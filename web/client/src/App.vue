@@ -139,10 +139,12 @@ document.title = 'Skaldbok';                         // the tab is always called
       <span class="wordmark">Skaldbok <small class="ver">0.8</small></span>
       <NavButtons />
       <div id="gm-tabs" class="gm-tabs"></div>
-      <SystemSwitch :token="gmToken" />
-      <LangSwitch />
-      <BackupMenu :token="gmToken" />
-      <span class="live"><span class="dot"></span>{{ t('GM') }}</span>
+      <div class="gm-tools">
+        <SystemSwitch :token="gmToken" />
+        <LangSwitch />
+        <BackupMenu :token="gmToken" />
+        <span class="live"><span class="dot"></span>{{ t('GM') }}</span>
+      </div>
     </header>
     <GmView :token="gmToken" />
   </main>

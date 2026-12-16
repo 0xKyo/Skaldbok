@@ -4,6 +4,8 @@ import { creatorFor, describeCharacter, rulesetOf, sheetFor } from './index.js';
 import CharacterCreator from './dragonbane/CharacterCreator.vue';
 import SheetView from './dragonbane/SheetView.vue';
 import UnsupportedSheet from './UnsupportedSheet.vue';
+import Dc20Sheet from './dc20/SheetView.vue';
+import Dc20Creator from './dc20/CharacterCreator.vue';
 
 describe('game systems', () => {
   it('a sheet is drawn by the ruleset it says, else by its system, else as the default one', () => {
@@ -15,14 +17,20 @@ describe('game systems', () => {
   });
 
   it('a system this page has no sheet or creator for gets the stand-in, and no creator', () => {
-    expect(sheetFor({ system: 'dc20', ruleset: 'dc20' })).toBe(UnsupportedSheet);
-    expect(creatorFor({ id: 'dc20', ruleset: 'dc20' })).toBeNull();
+    expect(sheetFor({ system: 'shadowdark', ruleset: 'shadowdark' })).toBe(UnsupportedSheet);
+    expect(creatorFor({ id: 'shadowdark', ruleset: 'shadowdark' })).toBeNull();
     expect(creatorFor({ id: 'dragonbane', ruleset: 'dragonbane' })).toBe(CharacterCreator);
+  });
+
+  it('DC20 has its own sheet and creator', () => {
+    expect(sheetFor({ system: 'dc20', ruleset: 'dc20' })).toBe(Dc20Sheet);
+    expect(creatorFor({ id: 'dc20', ruleset: 'dc20' })).toBe(Dc20Creator);
   });
 
   it('the character list says what each system says of a character', () => {
     expect(describeCharacter({ ruleset: 'dragonbane', kin: 'Human', profession: 'Fighter' })).toBe('Human Fighter');
-    expect(describeCharacter({ ruleset: 'dc20', kin: 'Human' })).toBe('');
+    expect(describeCharacter({ ruleset: 'dc20', ancestry: 'Dwarf', class: 'Champion', level: 3 })).toContain('Champion');
+    expect(describeCharacter({ ruleset: 'shadowdark', kin: 'Human' })).toBe('');
   });
 
   it('a character of the system that is not running waits: the stand-in, and the list says of which system it is', () => {

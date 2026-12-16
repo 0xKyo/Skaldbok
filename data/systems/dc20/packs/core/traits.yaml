@@ -1,0 +1,2181 @@
+traits:
+  - name: "Attribute Increase"
+    source: "rulebook"
+    subtitle: "Human · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "Choose an Attribute. The chosen Attribute increases by 1 (up to the Attribute Limit)."
+    page: 167
+    id: "humanAttributeIncrease"
+    ancestry: "Human"
+    cost: 2
+    type: "Default"
+    attribute: "choice"
+    attribute_change: 1
+  - name: "Skill Expertise"
+    source: "rulebook"
+    subtitle: "Human · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "Choose a Skill. Your Mastery Cap and Mastery Level in the chosen Skill both increase by 1. You can only benefit from 1 Feature that increases your Skill Mastery Limit at a time."
+    page: 167
+    id: "humanSkillExpertise"
+    ancestry: "Human"
+    cost: 2
+    type: "Default"
+    expertise: "skill"
+  - name: "Human Resolve"
+    source: "rulebook"
+    subtitle: "Human · Default · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Your Death’s Door Threshold value is expanded by 1."
+    page: 167
+    id: "humanHumanResolve"
+    ancestry: "Human"
+    cost: 1
+    type: "Default"
+    death_threshold: 1
+  - name: "Undying"
+    source: "rulebook"
+    subtitle: "Human · Default · 0 points"
+    fields:
+      - label: "Cost"
+        value: "0"
+    description: "You have ADV on Saves against the Doomed Condition."
+    page: 167
+    id: "humanUndying"
+    ancestry: "Human"
+    cost: 0
+    type: "Default"
+  - name: "Trade Expertise"
+    source: "rulebook"
+    subtitle: "Human · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Choose a Trade. Your Mastery Cap and Mastery Level in the chosen Trade both increase by 1. You can only benefit from 1 Feature that increases your Trade Mastery Limit at a time."
+    page: 167
+    id: "humanTradeExpertise"
+    ancestry: "Human"
+    cost: 1
+    type: "Expanded"
+    expertise: "trade"
+  - name: "Human Determination"
+    source: "rulebook"
+    subtitle: "Human · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Once per Combat, you can give yourself ADV on an Attack Check or Spell Check while Bloodied."
+    page: 167
+    id: "humanHumanDetermination"
+    ancestry: "Human"
+    cost: 1
+    type: "Expanded"
+  - name: "Unbreakable"
+    source: "rulebook"
+    subtitle: "Human · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have ADV on Death Saves."
+    page: 167
+    id: "humanUnbreakable"
+    ancestry: "Human"
+    cost: 1
+    type: "Expanded"
+  - name: "Attribute Decrease"
+    source: "rulebook"
+    subtitle: "Human · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "Choose an Attribute. You decrease the chosen Attribute by 1 (to a minimum of -2)."
+    page: 167
+    id: "humanAttributeDecrease"
+    ancestry: "Human"
+    cost: -1
+    type: "Expanded"
+    attribute: "choice"
+    attribute_change: -1
+  - name: "Elven Will"
+    source: "rulebook"
+    subtitle: "Elf · Default · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have ADV on Checks and Saves against being Charmed and put to Sleep."
+    page: 167
+    id: "elfElvenWill"
+    ancestry: "Elf"
+    cost: 1
+    type: "Default"
+  - name: "Nimble"
+    source: "rulebook"
+    subtitle: "Elf · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "When you take the Dodge Action, you instead gain the benefits of the Full Dodge Action."
+    page: 167
+    id: "elfNimble"
+    ancestry: "Elf"
+    cost: 2
+    type: "Default"
+  - name: "Agile Explorer"
+    source: "rulebook"
+    subtitle: "Elf · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You’re not affected by Difficult Terrain."
+    page: 167
+    id: "elfAgileExplorer"
+    ancestry: "Elf"
+    cost: 2
+    type: "Default"
+  - name: "Discerning Sight"
+    source: "rulebook"
+    subtitle: "Elf · Default · 0 points"
+    fields:
+      - label: "Cost"
+        value: "0"
+    description: "You have ADV on Checks and Saves made to discern through visual illusions."
+    page: 167
+    id: "elfDiscerningSight"
+    ancestry: "Elf"
+    cost: 0
+    type: "Default"
+  - name: "Quick Reactions"
+    source: "rulebook"
+    subtitle: "Elf · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "While you aren’t wearing Armor, you gain +1 PD."
+    page: 167
+    id: "elfQuickReactions"
+    ancestry: "Elf"
+    cost: 1
+    type: "Expanded"
+  - name: "Peerless Sight"
+    source: "rulebook"
+    subtitle: "Elf · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You don’t have DisADV as a result of making an Attack with a Weapon at Long Range"
+    page: 167
+    id: "elfPeerlessSight"
+    ancestry: "Elf"
+    cost: 1
+    type: "Expanded"
+  - name: "Climb Speed"
+    source: "rulebook"
+    subtitle: "Elf · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You gain a Climb Speed equal to your Movement Speed."
+    page: 167
+    id: "elfClimbSpeed"
+    ancestry: "Elf"
+    cost: 1
+    type: "Expanded"
+  - name: "Speed Increase"
+    source: "rulebook"
+    subtitle: "Elf · Expanded · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "Your Speed increases by 1 Space."
+    page: 167
+    id: "elfSpeedIncrease"
+    ancestry: "Elf"
+    cost: 2
+    type: "Expanded"
+    speed: 1
+  - name: "Trade Expertise"
+    source: "rulebook"
+    subtitle: "Elf · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Choose a Trade. Your Mastery Cap and Mastery Level in the chosen Trade both increase by 1. You can only benefit from 1 Feature that increases your Trade Mastery Limit at a time."
+    page: 167
+    id: "elfTradeExpertise"
+    ancestry: "Elf"
+    cost: 1
+    type: "Expanded"
+    expertise: "trade"
+  - name: "Plant Knowledge"
+    source: "rulebook"
+    subtitle: "Elf · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "While within forests, jungles, and swamps, you have ADV on Survival Checks. Additionally, you have ADV on Nature Checks made to recall information about plants."
+    page: 167
+    id: "elfPlantKnowledge"
+    ancestry: "Elf"
+    cost: 1
+    type: "Expanded"
+  - name: "Brittle"
+    source: "rulebook"
+    subtitle: "Elf · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "Your AD decreases by 1."
+    page: 167
+    id: "elfBrittle"
+    ancestry: "Elf"
+    cost: -1
+    type: "Expanded"
+  - name: "Frail"
+    source: "rulebook"
+    subtitle: "Elf · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "Your HP maximum decreases by 2."
+    page: 167
+    id: "elfFrail"
+    ancestry: "Elf"
+    cost: -1
+    type: "Expanded"
+    hp: -2
+  - name: "Might Attribute Decrease"
+    source: "rulebook"
+    subtitle: "Elf · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "You decrease your Might by 1 (to a minimum of -2)."
+    page: 167
+    id: "elfMightAttributeDecrease"
+    ancestry: "Elf"
+    cost: -1
+    type: "Expanded"
+    attribute: "might"
+    attribute_change: -1
+  - name: "Tough"
+    source: "rulebook"
+    subtitle: "Dwarf · Default · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Your HP maximum increases by 1."
+    page: 168
+    id: "dwarfTough"
+    ancestry: "Dwarf"
+    cost: 1
+    type: "Default"
+    hp: 1
+  - name: "Toxic Fortitude"
+    source: "rulebook"
+    subtitle: "Dwarf · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You have Poison Resistance (Half) and ADV on Saves against being Poisoned."
+    page: 168
+    id: "dwarfToxicFortitude"
+    ancestry: "Dwarf"
+    cost: 2
+    type: "Default"
+  - name: "Physically Sturdy"
+    source: "rulebook"
+    subtitle: "Dwarf · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You have ADV on Saves against being Impaired, Deafened, or Petrified."
+    page: 168
+    id: "dwarfPhysicallySturdy"
+    ancestry: "Dwarf"
+    cost: 2
+    type: "Default"
+  - name: "Iron Stomach"
+    source: "rulebook"
+    subtitle: "Dwarf · Default · 0 points"
+    fields:
+      - label: "Cost"
+        value: "0"
+    description: "You have ADV on Saves against effects that come from consuming food or liquids."
+    page: 168
+    id: "dwarfIronStomach"
+    ancestry: "Dwarf"
+    cost: 0
+    type: "Default"
+  - name: "Thick-Skinned"
+    source: "rulebook"
+    subtitle: "Dwarf · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "While you aren’t wearing Armor, you gain +1 AD."
+    page: 168
+    id: "dwarfThickSkinned"
+    ancestry: "Dwarf"
+    cost: 1
+    type: "Expanded"
+  - name: "Natural Combatant"
+    source: "rulebook"
+    subtitle: "Dwarf · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You gain Combat Training with Heavy Armor and All Shields."
+    page: 168
+    id: "dwarfNaturalCombatant"
+    ancestry: "Dwarf"
+    cost: 1
+    type: "Expanded"
+  - name: "Stone Blood"
+    source: "rulebook"
+    subtitle: "Dwarf · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have ADV on Saves against Bleeding. Additionally, you can spend 1 AP to end the Bleeding Condition on yourself."
+    page: 168
+    id: "dwarfStoneBlood"
+    ancestry: "Dwarf"
+    cost: 1
+    type: "Expanded"
+  - name: "Minor Tremorsense"
+    source: "rulebook"
+    subtitle: "Dwarf · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have Tremorsense 3 Spaces."
+    page: 168
+    id: "dwarfMinorTremorsense"
+    ancestry: "Dwarf"
+    cost: 1
+    type: "Expanded"
+  - name: "Stubborn"
+    source: "rulebook"
+    subtitle: "Dwarf · Expanded · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You have ADV on Saves against being Taunted and against being forcibly moved."
+    page: 168
+    id: "dwarfStubborn"
+    ancestry: "Dwarf"
+    cost: 2
+    type: "Expanded"
+  - name: "Trade Expertise"
+    source: "rulebook"
+    subtitle: "Dwarf · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Choose a Crafting or Services Trade. Your Mastery Cap and Mastery Level in the chosen Trade both increase by 1."
+    page: 168
+    id: "dwarfTradeExpertise"
+    ancestry: "Dwarf"
+    cost: 1
+    type: "Expanded"
+    expertise: "trade"
+  - name: "Earthen Knowledge"
+    source: "rulebook"
+    subtitle: "Dwarf · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "While within mountainous and subterranean environments, you have ADV on Survival Checks. Additionally, you have ADV on Nature Checks made to recall information about rocks, soil, crystals, and gems."
+    page: 168
+    id: "dwarfEarthenKnowledge"
+    ancestry: "Dwarf"
+    cost: 1
+    type: "Expanded"
+  - name: "Charisma Attribute Decrease"
+    source: "rulebook"
+    subtitle: "Dwarf · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "You decrease your Charisma by 1 (to a minimum of -2)."
+    page: 168
+    id: "dwarfCharismaAttributeDecrease"
+    ancestry: "Dwarf"
+    cost: -1
+    type: "Expanded"
+    attribute: "charisma"
+    attribute_change: -1
+  - name: "Short-Legged"
+    source: "rulebook"
+    subtitle: "Dwarf · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "Your Speed decreases by 1 Space."
+    page: 168
+    id: "dwarfShortLegged"
+    ancestry: "Dwarf"
+    cost: -1
+    type: "Expanded"
+    speed: -1
+  - name: "Small-Sized"
+    source: "rulebook"
+    subtitle: "Halfling · Default · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "Your Size is considered Small."
+    page: 168
+    id: "halflingSmallSized"
+    ancestry: "Halfling"
+    cost: -1
+    type: "Default"
+  - name: "Elusive"
+    source: "rulebook"
+    subtitle: "Halfling · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "When you take the Disengage Action, you instead gain the benefits of the Full Disengage Action."
+    page: 168
+    id: "halflingElusive"
+    ancestry: "Halfling"
+    cost: 2
+    type: "Default"
+  - name: "Halfling Bravery"
+    source: "rulebook"
+    subtitle: "Halfling · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You have ADV on Saves against being Frightened, Intimidated, or Terrified."
+    page: 168
+    id: "halflingHalflingBravery"
+    ancestry: "Halfling"
+    cost: 2
+    type: "Default"
+  - name: "Halfling Endurance"
+    source: "rulebook"
+    subtitle: "Halfling · Default · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have Exhaustion Resistance."
+    page: 168
+    id: "halflingHalflingEndurance"
+    ancestry: "Halfling"
+    cost: 1
+    type: "Default"
+  - name: "Deft Footwork"
+    source: "rulebook"
+    subtitle: "Halfling · Default · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You can move through the space of a hostile creature 1 size larger than you as if it were Difficult Terrain."
+    page: 168
+    id: "halflingDeftFootwork"
+    ancestry: "Halfling"
+    cost: 1
+    type: "Default"
+  - name: "Beast Whisperer"
+    source: "rulebook"
+    subtitle: "Halfling · Default · 0 points"
+    fields:
+      - label: "Cost"
+        value: "0"
+    description: "You can speak to Beasts in a limited manner. They can understand the meanings of simple words, concepts, or states of emotion. You don’t have a special ability to understand them in return."
+    page: 168
+    id: "halflingBeastWhisperer"
+    ancestry: "Halfling"
+    cost: 0
+    type: "Default"
+  - name: "Beast Insight"
+    source: "rulebook"
+    subtitle: "Halfling · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You can understand Beasts in a limited manner. You can understand the meaning of their noises and behaviors, though they have no special ability to understand you in return."
+    page: 168
+    id: "halflingBeastInsight"
+    ancestry: "Halfling"
+    cost: 1
+    type: "Expanded"
+  - name: "Burst of Bravery"
+    source: "rulebook"
+    subtitle: "Halfling · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Once per Combat, you can end the Frightened, Intimidated, or Terrified Condition on yourself for free at any time."
+    page: 168
+    id: "halflingBurstOfBravery"
+    ancestry: "Halfling"
+    cost: 1
+    type: "Expanded"
+  - name: "Trade Expertise"
+    source: "rulebook"
+    subtitle: "Halfling · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Choose a Trade. Your Mastery Cap and Mastery Level in the chosen Trade both increase by 1. You can only benefit from 1 Feature that increases your Trade Mastery Limit at a time."
+    page: 168
+    id: "halflingTradeExpertise"
+    ancestry: "Halfling"
+    cost: 1
+    type: "Expanded"
+    expertise: "trade"
+  - name: "Critter Knowledge"
+    source: "rulebook"
+    subtitle: "Halfling · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have ADV on Nature, Survival, and Animal Checks involving Small size creatures and smaller."
+    page: 168
+    id: "halflingCritterKnowledge"
+    ancestry: "Halfling"
+    cost: 1
+    type: "Expanded"
+  - name: "Brittle"
+    source: "rulebook"
+    subtitle: "Halfling · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "Your AD decreases by 1."
+    page: 168
+    id: "halflingBrittle"
+    ancestry: "Halfling"
+    cost: -1
+    type: "Expanded"
+  - name: "Intelligence Attribute Decrease"
+    source: "rulebook"
+    subtitle: "Halfling · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "You decrease your Intelligence by 1 (to a minimum of -2)."
+    page: 168
+    id: "halflingIntelligenceAttributeDecrease"
+    ancestry: "Halfling"
+    cost: -1
+    type: "Expanded"
+    attribute: "intelligence"
+    attribute_change: -1
+  - name: "Short-Legged"
+    source: "rulebook"
+    subtitle: "Halfling · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "Your Speed decreases by 1 Space."
+    page: 168
+    id: "halflingShortLegged"
+    ancestry: "Halfling"
+    cost: -1
+    type: "Expanded"
+    speed: -1
+  - name: "Small-Sized"
+    source: "rulebook"
+    subtitle: "Gnome · Default · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "Your Size is considered Small."
+    page: 169
+    id: "gnomeSmallSized"
+    ancestry: "Gnome"
+    cost: -1
+    type: "Default"
+  - name: "Escape Artist"
+    source: "rulebook"
+    subtitle: "Gnome · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You have ADV on Checks and Saves to avoid or escape being Grappled or Restrained."
+    page: 169
+    id: "gnomeEscapeArtist"
+    ancestry: "Gnome"
+    cost: 2
+    type: "Default"
+  - name: "Magnified Vision"
+    source: "rulebook"
+    subtitle: "Gnome · Default · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have ADV on Investigation Checks made on something you’re holding or touching."
+    page: 169
+    id: "gnomeMagnifiedVision"
+    ancestry: "Gnome"
+    cost: 1
+    type: "Default"
+  - name: "Mental Clarity"
+    source: "rulebook"
+    subtitle: "Gnome · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You have ADV on Saves against being Dazed or Stunned."
+    page: 169
+    id: "gnomeMentalClarity"
+    ancestry: "Gnome"
+    cost: 2
+    type: "Default"
+  - name: "Strong-Minded"
+    source: "rulebook"
+    subtitle: "Gnome · Default · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You gain Psychic Resistance (1)."
+    page: 169
+    id: "gnomeStrongMinded"
+    ancestry: "Gnome"
+    cost: 1
+    type: "Default"
+  - name: "Predict Weather"
+    source: "rulebook"
+    subtitle: "Gnome · Default · 0 points"
+    fields:
+      - label: "Cost"
+        value: "0"
+    description: "You can naturally tell what the weather is going to be in the next hour in the area within 1 mile of you. You don’t have DisADV on Checks or Saves as a result of naturally occurring weather."
+    page: 169
+    id: "gnomePredictWeather"
+    ancestry: "Gnome"
+    cost: 0
+    type: "Default"
+  - name: "Mana Increase"
+    source: "rulebook"
+    subtitle: "Gnome · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Your MP maximum increases by 1."
+    page: 169
+    id: "gnomeManaIncrease"
+    ancestry: "Gnome"
+    cost: 1
+    type: "Expanded"
+  - name: "Trapper"
+    source: "rulebook"
+    subtitle: "Gnome · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have ADV on Investigation Checks to spot Traps and on Trickery Checks to Hide Traps."
+    page: 169
+    id: "gnomeTrapper"
+    ancestry: "Gnome"
+    cost: 1
+    type: "Expanded"
+  - name: "Lightning Insulation"
+    source: "rulebook"
+    subtitle: "Gnome · Expanded · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You have Lightning Resistance (Half) and can’t be struck by natural lightning."
+    page: 169
+    id: "gnomeLightningInsulation"
+    ancestry: "Gnome"
+    cost: 2
+    type: "Expanded"
+  - name: "Trade Expertise"
+    source: "rulebook"
+    subtitle: "Gnome · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Choose a Crafting or Subterfuge Trade. Your Mastery Cap and Mastery Level in the chosen Trade both increase by 1."
+    page: 169
+    id: "gnomeTradeExpertise"
+    ancestry: "Gnome"
+    cost: 1
+    type: "Expanded"
+    expertise: "trade"
+  - name: "Storm Knowledge"
+    source: "rulebook"
+    subtitle: "Gnome · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "While within rainy, snowy, or stormy environments, you have ADV on Survival Checks. Additionally, you have ADV on Knowledge Checks made to recall information about rain, snow, and storms."
+    page: 169
+    id: "gnomeStormKnowledge"
+    ancestry: "Gnome"
+    cost: 1
+    type: "Expanded"
+  - name: "Agility Attribute Decrease"
+    source: "rulebook"
+    subtitle: "Gnome · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "You decrease your Agility by 1 (to a minimum of -2)."
+    page: 169
+    id: "gnomeAgilityAttributeDecrease"
+    ancestry: "Gnome"
+    cost: -1
+    type: "Expanded"
+    attribute: "agility"
+    attribute_change: -1
+  - name: "Short-Legged"
+    source: "rulebook"
+    subtitle: "Gnome · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "Your Speed decreases by 1 Space."
+    page: 169
+    id: "gnomeShortLegged"
+    ancestry: "Gnome"
+    cost: -1
+    type: "Expanded"
+    speed: -1
+  - name: "Cursed Mind"
+    source: "rulebook"
+    subtitle: "Orc · Default · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "You gain Psychic Vulnerability (1)."
+    page: 169
+    id: "orcCursedMind"
+    ancestry: "Orc"
+    cost: -1
+    type: "Default"
+  - name: "Orc Rush"
+    source: "rulebook"
+    subtitle: "Orc · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "Once per Combat when you willingly move toward an enemy, you can spend 1 AP to gain Temp HP equal to your Prime Modifier."
+    page: 169
+    id: "orcOrcRush"
+    ancestry: "Orc"
+    cost: 2
+    type: "Default"
+  - name: "Brutal Strikes"
+    source: "rulebook"
+    subtitle: "Orc · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You deal +1 damage when you score a Brutal or Critical Hit with a Melee Weapon or Unarmed Strike."
+    page: 169
+    id: "orcBrutalStrikes"
+    ancestry: "Orc"
+    cost: 2
+    type: "Default"
+  - name: "Tough"
+    source: "rulebook"
+    subtitle: "Orc · Default · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Your HP maximum increases by 1."
+    page: 169
+    id: "orcTough"
+    ancestry: "Orc"
+    cost: 1
+    type: "Default"
+    hp: 1
+  - name: "Orcish Resolve"
+    source: "rulebook"
+    subtitle: "Orc · Default · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You gain 1 additional AP while on Death’s Door."
+    page: 169
+    id: "orcOrcishResolve"
+    ancestry: "Orc"
+    cost: 1
+    type: "Default"
+  - name: "Already Cursed"
+    source: "rulebook"
+    subtitle: "Orc · Default · 0 points"
+    fields:
+      - label: "Cost"
+        value: "0"
+    description: "You have ADV on Saves against Curses."
+    page: 169
+    id: "orcAlreadyCursed"
+    ancestry: "Orc"
+    cost: 0
+    type: "Default"
+  - name: "Intimidating Shout"
+    source: "rulebook"
+    subtitle: "Orc · Expanded · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "Once per Combat, you can spend 1 AP to let out an Intimidating Shout. All creatures within 5 Spaces that can hear you must make a Charisma Save contested by your Attack Check. Failure: A target is Hindered on the next Attack Check or Spell Attack it makes before the start of your next turn."
+    page: 169
+    id: "orcIntimidatingShout"
+    ancestry: "Orc"
+    cost: 2
+    type: "Expanded"
+  - name: "Orc Dash"
+    source: "rulebook"
+    subtitle: "Orc · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Once per Combat you can use your Minor Action to move, as long as that movement is towards an enemy."
+    page: 169
+    id: "orcOrcDash"
+    ancestry: "Orc"
+    cost: 1
+    type: "Expanded"
+  - name: "Finishing Blow"
+    source: "rulebook"
+    subtitle: "Orc · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You deal +1 damage to creatures who are Well-Bloodied."
+    page: 169
+    id: "orcFinishingBlow"
+    ancestry: "Orc"
+    cost: 1
+    type: "Expanded"
+  - name: "Imposing Presence"
+    source: "rulebook"
+    subtitle: "Orc · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Once per Combat when a creature makes an Attack against you, you can force them to make a Charisma Save. Save Failure: They must choose a new target for the Attack. If there are no other targets, then the Attack is wasted."
+    page: 169
+    id: "orcImposingPresence"
+    ancestry: "Orc"
+    cost: 1
+    type: "Expanded"
+  - name: "Provocation"
+    source: "rulebook"
+    subtitle: "Orc · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "You have DisADV on Checks and Saves against being Taunted."
+    page: 169
+    id: "orcProvocation"
+    ancestry: "Orc"
+    cost: -1
+    type: "Expanded"
+  - name: "Reckless"
+    source: "rulebook"
+    subtitle: "Orc · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "Your PD decreases by 1."
+    page: 169
+    id: "orcReckless"
+    ancestry: "Orc"
+    cost: -1
+    type: "Expanded"
+  - name: "Darkvision"
+    source: "rulebook"
+    subtitle: "Dragonborn · Default · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have Darkvision 10 Spaces."
+    page: 170
+    id: "dragonbornDarkvision"
+    ancestry: "Dragonborn"
+    cost: 1
+    type: "Default"
+  - name: "Draconic Resistance"
+    source: "rulebook"
+    subtitle: "Dragonborn · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You gain Resistance (Half) to your Draconic damage type."
+    page: 170
+    id: "dragonbornDraconicResistance"
+    ancestry: "Dragonborn"
+    cost: 2
+    type: "Default"
+  - name: "Draconic Breath Weapon"
+    source: "rulebook"
+    subtitle: "Dragonborn · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You gain a Breath Weapon that you can use by spending 2 AP to exhale destructive power in an Area or Focused against a specific target. You can use this ability once per Long Rest, and regain the ability to use it again when you roll for Initiative.\nArea: Make a Spell Attack against every target’s AD within a 3 Space Cone or 6 Space Line. Hit: The target takes 2 Draconic damage.\nFocused: Make a Spell Attack against 1 target’s PD within 6 Spaces. Hit: The target takes 4 Draconic damage.\nBefore you make your Spell Check, you can spend 1 or more SP, MP, or a combination of both to increase the damage. When you do, the Area damage increases by 1 per 2 SP spent or 1 MP spent, and the Focused damage increases by 1 per SP spent and by 2 per MP spent."
+    page: 170
+    id: "dragonbornDraconicBreathWeapon"
+    ancestry: "Dragonborn"
+    cost: 2
+    type: "Default"
+  - name: "Reptilian Superiority"
+    source: "rulebook"
+    subtitle: "Dragonborn · Default · 0 points"
+    fields:
+      - label: "Cost"
+        value: "0"
+    description: "You have ADV on Intimidation Checks against reptilian creatures of Medium Size and smaller (not including other Dragonborn)."
+    page: 170
+    id: "dragonbornReptilianSuperiority"
+    ancestry: "Dragonborn"
+    cost: 0
+    type: "Default"
+  - name: "Mana Increase"
+    source: "rulebook"
+    subtitle: "Dragonborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Your MP maximum increases by 1."
+    page: 170
+    id: "dragonbornManaIncrease"
+    ancestry: "Dragonborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Thick-Skinned"
+    source: "rulebook"
+    subtitle: "Dragonborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "While you aren’t wearing Armor, you gain +1 AD."
+    page: 170
+    id: "dragonbornThickSkinned"
+    ancestry: "Dragonborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Second Breath"
+    source: "rulebook"
+    subtitle: "Dragonborn · Expanded · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "(requires Draconic Breath Weapon) You can now use your Draconic Breath Weapon twice per Combat. Additionally, whenever you use your Draconic Breath Weapon, you can spend 2 uses to increase the damage by 2 if it’s an Area, or by 4 if it’s Focused."
+    page: 170
+    id: "dragonbornSecondBreath"
+    ancestry: "Dragonborn"
+    cost: 2
+    type: "Expanded"
+  - name: "Concussive Breath"
+    source: "rulebook"
+    subtitle: "Dragonborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "(requires Draconic Breath Weapon) When you use your Draconic Breath Weapon, you can force all targets to make a Physical Save. Save\nFailure: The target is pushed 1 Space away +1 additional Space for every 5 it fails its Save by."
+    page: 170
+    id: "dragonbornConcussiveBreath"
+    ancestry: "Dragonborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Draconic Affinity"
+    source: "rulebook"
+    subtitle: "Dragonborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "When you take damage of the same type as your Draconic damage, your next Draconic Breath Weapon deals +1 bonus damage."
+    page: 170
+    id: "dragonbornDraconicAffinity"
+    ancestry: "Dragonborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Dying Breath"
+    source: "rulebook"
+    subtitle: "Dragonborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "(requires Draconic Breath Weapon) Once per Combat when you enter Death’s Door, you regain a use of your Draconic Breath Weapon and can immediately use it as a Reaction for free (0 AP)."
+    page: 170
+    id: "dragonbornDyingBreath"
+    ancestry: "Dragonborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Draconic Ward"
+    source: "rulebook"
+    subtitle: "Dragonborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Once per Combat when you enter Death’s Door, you gain 2 Temp HP. Whenever you’re Hit by a Melee Attack while you have this Temp HP, your Attacker takes 1 Draconic damage."
+    page: 170
+    id: "dragonbornDraconicWard"
+    ancestry: "Dragonborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Draconic Protection"
+    source: "rulebook"
+    subtitle: "Dragonborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Once per Combat, when an ally within 20 Spaces is on Death’s Door, you begin to surge with an ancient power. While they remain on Death’s Door their PD and AD increases by 5 until Combat ends."
+    page: 170
+    id: "dragonbornDraconicProtection"
+    ancestry: "Dragonborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Glide Speed"
+    source: "rulebook"
+    subtitle: "Dragonborn · Expanded · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You have a set of wings that you can use to horizontally glide and slow your descent. Provided you aren’t Incapacitated, you gain the following benefits while in the air:\nControlled Falling: You suffer no damage from Controlled Falling.\nAltitude Drop: If you end your turn midair, you Controlled Fall 4 Spaces.\nGlide Speed: You can use your movement to glide horizontally."
+    page: 170
+    id: "dragonbornGlideSpeed"
+    ancestry: "Dragonborn"
+    cost: 2
+    type: "Expanded"
+  - name: "Guardian’s Bond"
+    source: "rulebook"
+    subtitle: "Dragonborn · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "Once per Combat when an ally enters Death’s Door within 20 Spaces of you, you take an amount of True damage equal to your Prime Modifier."
+    page: 170
+    id: "dragonbornGuardianSBond"
+    ancestry: "Dragonborn"
+    cost: -1
+    type: "Expanded"
+  - name: "Tough"
+    source: "rulebook"
+    subtitle: "Giantborn · Default · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Your HP maximum increases by 1."
+    page: 171
+    id: "giantbornTough"
+    ancestry: "Giantborn"
+    cost: 1
+    type: "Default"
+    hp: 1
+  - name: "Powerful Build"
+    source: "rulebook"
+    subtitle: "Giantborn · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You increase by 1 Size, but you occupy the Space of a creature 1 Size smaller."
+    page: 171
+    id: "giantbornPowerfulBuild"
+    ancestry: "Giantborn"
+    cost: 2
+    type: "Default"
+  - name: "Unstoppable"
+    source: "rulebook"
+    subtitle: "Giantborn · Default · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have ADV on Saves against being Slowed or Stunned."
+    page: 171
+    id: "giantbornUnstoppable"
+    ancestry: "Giantborn"
+    cost: 1
+    type: "Default"
+  - name: "Giant’s Resolve"
+    source: "rulebook"
+    subtitle: "Giantborn · Default · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "While on Death’s Door, you reduce all damage taken by 1."
+    page: 171
+    id: "giantbornGiantSResolve"
+    ancestry: "Giantborn"
+    cost: 1
+    type: "Default"
+  - name: "Unyielding Movement"
+    source: "rulebook"
+    subtitle: "Giantborn · Default · 0 points"
+    fields:
+      - label: "Cost"
+        value: "0"
+    description: "You’re immune to being Slowed 2 (or higher)."
+    page: 171
+    id: "giantbornUnyieldingMovement"
+    ancestry: "Giantborn"
+    cost: 0
+    type: "Default"
+  - name: "Giant’s Fortitude"
+    source: "rulebook"
+    subtitle: "Giantborn · Expanded · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "(requires Giant’s Resolve) You also gain the benefits of your Giant’s Resolve Trait while Well-Bloodied."
+    page: 171
+    id: "giantbornGiantSFortitude"
+    ancestry: "Giantborn"
+    cost: 2
+    type: "Expanded"
+  - name: "Strong Body"
+    source: "rulebook"
+    subtitle: "Giantborn · Expanded · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "Once per Combat when you take damage from an Attack, you can reduce the damage taken by an amount equal to your Might or Agility (your choice)."
+    page: 171
+    id: "giantbornStrongBody"
+    ancestry: "Giantborn"
+    cost: 2
+    type: "Expanded"
+  - name: "Mighty Hurl"
+    source: "rulebook"
+    subtitle: "Giantborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You throw creatures 1 Space farther than normal, and objects (including Weapons) 5 Spaces farther than normal."
+    page: 171
+    id: "giantbornMightyHurl"
+    ancestry: "Giantborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Titanic Toss"
+    source: "rulebook"
+    subtitle: "Giantborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have ADV on Checks made to throw creatures. Additionally, you don’t have DisADV as a result of making an Attack with a Weapon with the Toss or Thrown Property at Long Range."
+    page: 171
+    id: "giantbornTitanicToss"
+    ancestry: "Giantborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Mighty Leap"
+    source: "rulebook"
+    subtitle: "Giantborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You can use your Might instead of Agility to determine your Jump Distance and the damage you take from Falling."
+    page: 171
+    id: "giantbornMightyLeap"
+    ancestry: "Giantborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Brute"
+    source: "rulebook"
+    subtitle: "Giantborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Once per Combat, you can take the Shove or Grapple Action as a Minor Action."
+    page: 171
+    id: "giantbornBrute"
+    ancestry: "Giantborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Heavy Riser"
+    source: "rulebook"
+    subtitle: "Giantborn · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "You have to spend 4 Spaces of movement to stand up from Prone."
+    page: 171
+    id: "giantbornHeavyRiser"
+    ancestry: "Giantborn"
+    cost: -1
+    type: "Expanded"
+  - name: "Clumsiness"
+    source: "rulebook"
+    subtitle: "Giantborn · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "You have DisADV on Agility Checks."
+    page: 171
+    id: "giantbornClumsiness"
+    ancestry: "Giantborn"
+    cost: -1
+    type: "Expanded"
+  - name: "Intelligence Attribute Decrease"
+    source: "rulebook"
+    subtitle: "Giantborn · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "You decrease your Intelligence by 1 (to a minimum of -2)."
+    page: 171
+    id: "giantbornIntelligenceAttributeDecrease"
+    ancestry: "Giantborn"
+    cost: -1
+    type: "Expanded"
+    attribute: "intelligence"
+    attribute_change: -1
+  - name: "Fallen"
+    source: "rulebook"
+    subtitle: "Angelborn · Default · 0 points"
+    fields:
+      - label: "Cost"
+        value: "0"
+    description: "You can now spend your Ancestry Points on Fiendborn Traits.\nDC Tip: You aren’t considered to be a Fiendborn, you just gain access to its Traits. You can only have one “0 Point” Ancestry Trait when creating your character, so if you want to start the game with this feature you can’t also take Divine Glow."
+    page: 172
+    id: "angelbornFallen"
+    ancestry: "Angelborn"
+    cost: 0
+    type: "Default"
+  - name: "Radiant Resistance"
+    source: "rulebook"
+    subtitle: "Angelborn · Default · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have Resistance (Half) to Radiant damage."
+    page: 172
+    id: "angelbornRadiantResistance"
+    ancestry: "Angelborn"
+    cost: 1
+    type: "Default"
+  - name: "Celestial Magic"
+    source: "rulebook"
+    subtitle: "Angelborn · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You learn 1 Spell of your choice from the Divine Spell List (Holy & Restoration during the Beta). Once per Long Rest, you can cast the chosen Spell spending 1 less MP than normal (minimum of 0 MP). The Spells total MP cost (before all reductions) still can’t exceed your Mana Spend Limit."
+    page: 172
+    id: "angelbornCelestialMagic"
+    ancestry: "Angelborn"
+    cost: 2
+    type: "Default"
+  - name: "Healing Touch"
+    source: "rulebook"
+    subtitle: "Angelborn · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "Once per Combat, you can spend 1 AP to touch a creature and Heal it. Make a DC 10 Spell Check. Success: You can restore up to 2 HP to the target.\nSuccess (each 5): +1 HP. Failure: You only restore 1 HP."
+    page: 172
+    id: "angelbornHealingTouch"
+    ancestry: "Angelborn"
+    cost: 2
+    type: "Default"
+  - name: "Divine Glow"
+    source: "rulebook"
+    subtitle: "Angelborn · Default · 0 points"
+    fields:
+      - label: "Cost"
+        value: "0"
+    description: "Your body can emit a Bright Light in a 5 Space radius around you at will."
+    page: 172
+    id: "angelbornDivineGlow"
+    ancestry: "Angelborn"
+    cost: 0
+    type: "Default"
+  - name: "Mana Increase"
+    source: "rulebook"
+    subtitle: "Angelborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Your MP maximum increases by 1."
+    page: 172
+    id: "angelbornManaIncrease"
+    ancestry: "Angelborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Celestial Clarity"
+    source: "rulebook"
+    subtitle: "Angelborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have ADV on Saves against being Blinded or Deafened."
+    page: 172
+    id: "angelbornCelestialClarity"
+    ancestry: "Angelborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Angelic Insight"
+    source: "rulebook"
+    subtitle: "Angelborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Once per Long Rest you can grant yourself ADV on an Insight Check to see if someone is lying."
+    page: 172
+    id: "angelbornAngelicInsight"
+    ancestry: "Angelborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Gift of the Angels"
+    source: "rulebook"
+    subtitle: "Angelborn · Expanded · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "Once per Combat you can spend 1 AP and 1 MP and touch a creature to heal them over time. The creature recovers 1 HP at the start of each of their turns for 1 minute (5 Rounds)."
+    page: 172
+    id: "angelbornGiftOfTheAngels"
+    ancestry: "Angelborn"
+    cost: 2
+    type: "Expanded"
+  - name: "Blinding Light"
+    source: "rulebook"
+    subtitle: "Angelborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Once per Combat, you can spend 1 AP to choose a creature within 5 Spaces and make a Spell Check contested by its Physical Save. Success: The target is Blinded until the end of your next turn."
+    page: 172
+    id: "angelbornBlindingLight"
+    ancestry: "Angelborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Glide Speed"
+    source: "rulebook"
+    subtitle: "Angelborn · Expanded · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You have a set of wings that you can use to horizontally glide and slow your descent. Provided you aren’t Incapacitated, you gain the following benefits while in the air:\nControlled Falling: You suffer no damage from Controlled Falling.\nAltitude Drop: If you end your turn midair, you Controlled Fall 4 Spaces.\nGlide Speed: You can use your movement to glide horizontally."
+    page: 172
+    id: "angelbornGlideSpeed"
+    ancestry: "Angelborn"
+    cost: 2
+    type: "Expanded"
+  - name: "Pacifist"
+    source: "rulebook"
+    subtitle: "Angelborn · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "Your divine call is to put others before yourself and resist doing harm. You suffer a -1 penalty to all Checks and Saves made during the first round of Combat."
+    page: 172
+    id: "angelbornPacifist"
+    ancestry: "Angelborn"
+    cost: -1
+    type: "Expanded"
+  - name: "Umbral Weakness"
+    source: "rulebook"
+    subtitle: "Angelborn · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "You have Umbral Vulnerability (1)."
+    page: 172
+    id: "angelbornUmbralWeakness"
+    ancestry: "Angelborn"
+    cost: -1
+    type: "Expanded"
+  - name: "Redeemed"
+    source: "rulebook"
+    subtitle: "Fiendborn · Default · 0 points"
+    fields:
+      - label: "Cost"
+        value: "0"
+    description: "You can now spend your Ancestry Points on Angelborn Traits.\nDC Tip: You aren’t considered to be an Angelborn, you just gain access to its Traits. You can only have one “0 Point” Ancestry Trait when creating your character, so if you want to start the game with this feature you can’t take Light’s Bane."
+    page: 173
+    id: "fiendbornRedeemed"
+    ancestry: "Fiendborn"
+    cost: 0
+    type: "Default"
+  - name: "Fiendish Resistance"
+    source: "rulebook"
+    subtitle: "Fiendborn · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You gain Resistance (Half) to your Fiendish damage type."
+    page: 173
+    id: "fiendbornFiendishResistance"
+    ancestry: "Fiendborn"
+    cost: 2
+    type: "Default"
+  - name: "Fiendish Magic"
+    source: "rulebook"
+    subtitle: "Fiendborn · Default · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You learn 1 Spell of your choice from the Arcane Spell List from the Destruction or Enchantment Spell Schools. If the Spell deals damage, it must be the same damage type as your Fiendish damage. Once per Long Rest, you can cast the chosen Spell spending 1 less MP than normal (minimum of 0 MP). The Spell’s total MP cost (before all reductions) still can’t exceed your Mana Spend Limit."
+    page: 173
+    id: "fiendbornFiendishMagic"
+    ancestry: "Fiendborn"
+    cost: 2
+    type: "Default"
+  - name: "Darkvision"
+    source: "rulebook"
+    subtitle: "Fiendborn · Default · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have a Darkvision of 10 Spaces."
+    page: 173
+    id: "fiendbornDarkvision"
+    ancestry: "Fiendborn"
+    cost: 1
+    type: "Default"
+  - name: "Light’s Bane"
+    source: "rulebook"
+    subtitle: "Fiendborn · Default · 0 points"
+    fields:
+      - label: "Cost"
+        value: "0"
+    description: "You can spend 1 AP to snuff out a mundane light source within 5 Spaces of you."
+    page: 173
+    id: "fiendbornLightSBane"
+    ancestry: "Fiendborn"
+    cost: 0
+    type: "Default"
+  - name: "Mana Increase"
+    source: "rulebook"
+    subtitle: "Fiendborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Your MP maximum increases by 1."
+    page: 173
+    id: "fiendbornManaIncrease"
+    ancestry: "Fiendborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Silver-Tongued"
+    source: "rulebook"
+    subtitle: "Fiendborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Once per Long Rest you can grant yourself ADV on an Influence Check when trying to deceive someone."
+    page: 173
+    id: "fiendbornSilverTongued"
+    ancestry: "Fiendborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Fiendish Aura"
+    source: "rulebook"
+    subtitle: "Fiendborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You learn the Sorcery Cantrip, but you must choose the type of energy that’s the same as your Fiendish Origin."
+    page: 173
+    id: "fiendbornFiendishAura"
+    ancestry: "Fiendborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Superior Darkvision (requires Darkvision)"
+    source: "rulebook"
+    subtitle: "Fiendborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Your Darkvision increases to 20 Spaces."
+    page: 173
+    id: "fiendbornSuperiorDarkvisionRequiresDarkvision"
+    ancestry: "Fiendborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Infernal Bravery"
+    source: "rulebook"
+    subtitle: "Fiendborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have ADV on Saves against being Intimidated."
+    page: 173
+    id: "fiendbornInfernalBravery"
+    ancestry: "Fiendborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Intimidator"
+    source: "rulebook"
+    subtitle: "Fiendborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Once per Combat you can take the Intimidate Action as a Minor Action."
+    page: 173
+    id: "fiendbornIntimidator"
+    ancestry: "Fiendborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Charming Gaze"
+    source: "rulebook"
+    subtitle: "Fiendborn · Expanded · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You can spend 1 AP to gaze upon a creature you can see within 10 Spaces that can also see you. Make a Spell Check contested by the target’s Repeated Charisma Save. Success: The creature becomes Charmed by you for 1 minute. You can use this ability once per Long Rest, and when you roll for Initiative, or meet some other unique criteria at the GM’s discretion, this ability recharges."
+    page: 173
+    id: "fiendbornCharmingGaze"
+    ancestry: "Fiendborn"
+    cost: 1
+    type: "Expanded"
+  - name: "Glide Speed"
+    source: "rulebook"
+    subtitle: "Fiendborn · Expanded · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You have a set of wings that you can use to horizontally glide and slow your descent. Provided you aren’t Incapacitated, you gain the following benefits while in the air:\nControlled Falling: You suffer no damage from Controlled Falling.\nAltitude Drop: If you end your turn midair, you Controlled Fall 4 Spaces.\nGlide Speed: You can use your movement to glide horizontally."
+    page: 173
+    id: "fiendbornGlideSpeed"
+    ancestry: "Fiendborn"
+    cost: 2
+    type: "Expanded"
+  - name: "Radiant Weakness"
+    source: "rulebook"
+    subtitle: "Fiendborn · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "You have Radiant Vulnerability (1)."
+    page: 173
+    id: "fiendbornRadiantWeakness"
+    ancestry: "Fiendborn"
+    cost: -1
+    type: "Expanded"
+  - name: "Divine Dampening"
+    source: "rulebook"
+    subtitle: "Fiendborn · Expanded · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "You recover 1 less HP when healed from divine sources."
+    page: 173
+    id: "fiendbornDivineDampening"
+    ancestry: "Fiendborn"
+    cost: -1
+    type: "Expanded"
+  - name: "Beastkind"
+    source: "rulebook"
+    subtitle: "Beastborn · Default · 0 points"
+    fields:
+      - label: "Cost"
+        value: "0"
+    description: "You can understand and speak to (in a limited capacity) the species of Beast your Beastborn is modeled after. You can understand the meaning of their noises and behaviors, and they understand the meanings of simple words, concepts, or states of emotion.\nDC Tip: It’s up to the GM how far the category of the beast you choose can be applied. Turtle for example might reference ONLY turtles, or might also include other reptiles. If you choose to be a “hybrid creature” of sorts, you’d have to choose just 1 type of Beast unless your GM makes an exception for you.\nBelow is a list of Beast Traits. You can only choose a Beast Trait once unless it says otherwise.\nSenses"
+    page: 174
+    id: "beastbornBeastkind"
+    ancestry: "Beastborn"
+    cost: 0
+    type: "Default"
+  - name: "Darkvision"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have Darkvision 10 Spaces."
+    page: 174
+    id: "beastbornDarkvision"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Echolocation"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You can spend 1 AP to roar, scream, or screech to gain Blindsight in a 10 Spaces radius that lasts until the start of your next turn. The sound can be heard from up to 100 Spaces away. You gain no benefit from this Trait in an area of Silence."
+    page: 174
+    id: "beastbornEcholocation"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Keen Sense"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Choose 1 of the following senses: hearing, sight, or smell. You make Awareness Checks with ADV using the chosen sense. You can choose this trait multiple times, choosing a different sense each time."
+    page: 174
+    id: "beastbornKeenSense"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Sunlight Sensitivity"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · -2 points"
+    fields:
+      - label: "Cost"
+        value: "-2"
+    description: "While you or your target is in sunlight, you have DisADV on Attacks and Awareness Checks that rely on sight.\nMobility"
+    page: 174
+    id: "beastbornSunlightSensitivity"
+    ancestry: "Beastborn"
+    cost: -2
+    type: "Beast"
+  - name: "Quick Reactions"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "While you aren’t wearing Armor, you gain +1 PD."
+    page: 174
+    id: "beastbornQuickReactions"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Climb Speed"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You gain a Climb Speed equal to your Ground Speed."
+    page: 174
+    id: "beastbornClimbSpeed"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Spider Climb"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "(requires Climb Speed) You can walk without falling on the ceiling and vertical surfaces normally without needing to Climb."
+    page: 174
+    id: "beastbornSpiderClimb"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Web Walk"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You can walk along and through webs unimpeded. Additionally, you know the location of any creature that’s in contact with the same web."
+    page: 174
+    id: "beastbornWebWalk"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Water Breathing"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You can breathe underwater."
+    page: 174
+    id: "beastbornWaterBreathing"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Swim Speed"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You gain a Swim Speed equal to your Ground Speed. Additionally, your Breath Duration increases by 3."
+    page: 174
+    id: "beastbornSwimSpeed"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Speed Increase"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "Your Speed increases by 1 Space."
+    page: 174
+    id: "beastbornSpeedIncrease"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+    speed: 1
+  - name: "Sprint"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You can use your Minor Action to take the Move Action. Once you use this Trait, you can’t use it again until you take a turn without taking the Move Action."
+    page: 174
+    id: "beastbornSprint"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Charge"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "If you move at least 2 Spaces in a straight line before making a Melee Attack, the damage of the Attack increases by 1."
+    page: 174
+    id: "beastbornCharge"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Burrow Speed"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You gain a Burrow Speed equal to half your Movement Speed.\nJumping"
+    page: 174
+    id: "beastbornBurrowSpeed"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Jumper"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Your Jump Distance increases by 2, and you can take the Jump Action as a Minor Action."
+    page: 174
+    id: "beastbornJumper"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Strong Jumper"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You no longer need to move 2 Spaces before performing a Running Jump, and you take 0 damage from Controlled Falling 5 Spaces or less.\nFlying"
+    page: 174
+    id: "beastbornStrongJumper"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Glide Speed"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You have a set of wings that you can use to horizontally glide and slow your descent. Provided you aren’t Incapacitated, you gain the following benefits while in the air:\nControlled Falling: You suffer no damage from Controlled Falling.\nAltitude Drop: If you end your turn midair, you Controlled Fall 4 Spaces.\nGlide Speed: You can use your movement to glide horizontally."
+    page: 174
+    id: "beastbornGlideSpeed"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Limited Flight"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "(requires Glide Speed) You have a set of wings that grant you limited flight. Provided you aren’t Incapacitated, you gain the following benefits:\nVertical Ascent: You can spend 2 Spaces of movement to ascend 1 Space vertically.\nHover: When you end your turn in the air, you maintain your altitude."
+    page: 174
+    id: "beastbornLimitedFlight"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Full Flight"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "(requires Limited Flight) You have a Fly Speed equal to your Ground Speed."
+    page: 174
+    id: "beastbornFullFlight"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Flyby"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "(requires Limited Flight) You don’t provoke Opportunity Attacks when you Fly out of an enemy’s reach."
+    page: 174
+    id: "beastbornFlyby"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Stealth Feathers"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "(requires Limited Flight) You have ADV on Stealth Checks while Flying."
+    page: 174
+    id: "beastbornStealthFeathers"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Winged Arms"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "(requires any Flying Beast Trait) Your arms are also your wings. Anytime you use a Glide Speed or Flying Speed, you can’t hold anything in your hands.\nBody"
+    page: 174
+    id: "beastbornWingedArms"
+    ancestry: "Beastborn"
+    cost: -1
+    type: "Beast"
+  - name: "Tough"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Your HP maximum increases by 1."
+    page: 174
+    id: "beastbornTough"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+    hp: 1
+  - name: "Thick-Skinned"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "While you aren’t wearing Armor, you gain +1 AD."
+    page: 174
+    id: "beastbornThickSkinned"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Powerful Build"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You increase by 1 Size, but you occupy the Space of a creature 1 Size smaller."
+    page: 174
+    id: "beastbornPowerfulBuild"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Long-Limbed"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 3 points"
+    fields:
+      - label: "Cost"
+        value: "3"
+    description: "When you make a Melee Martial Attack, your reach is 1 Space greater than normal."
+    page: 174
+    id: "beastbornLongLimbed"
+    ancestry: "Beastborn"
+    cost: 3
+    type: "Beast"
+  - name: "Additional Limb"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have an additional limb (such as an extra arm or prehensile tail or trunk) that has a range of 1 Space. You can use it to lift, hold, or drop objects, and to push, pull, or grapple creatures. It can’t wield Weapons, Shields, or Spell Focuses, and you can’t use it to perform the Somatic Components of Spells. You can choose this Trait multiple times."
+    page: 174
+    id: "beastbornAdditionalLimb"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Capable Limb"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "(requires Additional Limb) You can now use your limb to wield Weapons, Shields, or Spell Focuses, and perform the Somatic Components of Spells. You can choose this Trait multiple times, but only once per Additional Limb."
+    page: 174
+    id: "beastbornCapableLimb"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Natural Armor"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "(requires Thick-Skinned) While not wearing Armor, you gain PDR."
+    page: 174
+    id: "beastbornNaturalArmor"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Hard Shell"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "(requires Thick-Skinned) You have a large shell around your body for protection. Your AD increases by 1 (while you’re not wearing Armor), your Movement Speed decreases by 1, and you’re immune to being Flanked."
+    page: 174
+    id: "beastbornHardShell"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Shell Retreat"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "(requires Hard Shell) Your body has a shell that you can retreat into. You can spend 1 AP to retreat into or come back out of your shell. You gain +5 PD and AD, PDR, EDR and ADV on Might Saves. While in your shell, you’re Prone, you can’t move, you have DisADV on Agility Saves, and you can’t take Reactions."
+    page: 174
+    id: "beastbornShellRetreat"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Camouflage"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You can change the color and pattern of your body. You have ADV on Stealth Checks while motionless."
+    page: 174
+    id: "beastbornCamouflage"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Prowler"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have ADV on Stealth Checks while in Darkness."
+    page: 174
+    id: "beastbornProwler"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Cold Resistance"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You have Cold Resistance (Half) and Resistance to Exhaustion from cold temperatures."
+    page: 174
+    id: "beastbornColdResistance"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Fire Resistance"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You have Fire Resistance (Half) and Resistance to Exhaustion from hot temperatures."
+    page: 174
+    id: "beastbornFireResistance"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Short-Legged"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "Your Speed decreases by 1 Space."
+    page: 174
+    id: "beastbornShortLegged"
+    ancestry: "Beastborn"
+    cost: -1
+    type: "Beast"
+    speed: -1
+  - name: "Small-Sized"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "Your Size is considered Small."
+    page: 174
+    id: "beastbornSmallSized"
+    ancestry: "Beastborn"
+    cost: -1
+    type: "Beast"
+  - name: "Reckless"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · -1 point"
+    fields:
+      - label: "Cost"
+        value: "-1"
+    description: "Your PD decreases by 1.\nNatural Weapons"
+    page: 174
+    id: "beastbornReckless"
+    ancestry: "Beastborn"
+    cost: -1
+    type: "Beast"
+  - name: "Natural Weapon"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You have up to 2 Natural Weapons (claws, horns, fangs, tail, etc.) which you can use to make Unarmed Strikes that deal 1 Bludgeoning, Piercing, or Slashing damage (your choice upon gaining this Trait). You can perform Martial Enhancements with your Natural Weapons.\nThe following Traits require the Natural Weapon Trait:"
+    page: 174
+    id: "beastbornNaturalWeapon"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Extended Natural Weapon"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "Your Natural Weapon now has the Reach Property."
+    page: 174
+    id: "beastbornExtendedNaturalWeapon"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Natural Projectile"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You can use your Natural Weapon to make a Ranged Martial Attack with a Range of 10 Spaces. The Natural Weapon might produce a spine, barb, fluid, or other harmful projectile (your choice)."
+    page: 174
+    id: "beastbornNaturalProjectile"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Natural Weapon Passive"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You can choose 1 Weapon Style that fits your desired Natural Weapon. You can benefit from the chosen Weapon Style’s passive with your Natural Weapon."
+    page: 174
+    id: "beastbornNaturalWeaponPassive"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Rend"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You can spend 1 AP when making an Attack Check with your Natural Weapon to force the target to make a Physical Save. Failure: Target begins Bleeding."
+    page: 174
+    id: "beastbornRend"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Retractable Natural Weapon"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "Your Natural Weapon is able to be concealed or retracted and gains the Concealable Property (gain ADV on the first Attack Check you make in Combat)."
+    page: 174
+    id: "beastbornRetractableNaturalWeapon"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Venomous Natural Weapon"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "When you Hit a creature with your Natural Weapon, they make a Physical Save against your Save DC. Failure: The target becomes Impaired until the start of your next turn.\nMiscellaneous"
+    page: 174
+    id: "beastbornVenomousNaturalWeapon"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Fast Reflexes"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You gain ADV on Initiative Checks and on the first Attack Check you make in Combat."
+    page: 174
+    id: "beastbornFastReflexes"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Mimicry"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 1 point"
+    fields:
+      - label: "Cost"
+        value: "1"
+    description: "You can mimic simple sounds that you’ve heard (such as a baby’s crying, the creak of a door, or single words) and repeat short 3 word phrases that sound identical to what you heard. A creature can make an Insight Check contested by your Trickery Check to determine if this sound is real."
+    page: 174
+    id: "beastbornMimicry"
+    ancestry: "Beastborn"
+    cost: 1
+    type: "Beast"
+  - name: "Intimidating Shout"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "Once per Combat, you can spend 1 AP to let out an Intimidating Shout. All creatures within 5 Spaces that can hear you must make a Charisma Save contested by your Attack Check. Failure: A target is Hindered on the next Attack Check or Spell Attack it makes before the start of your next turn."
+    page: 174
+    id: "beastbornIntimidatingShout"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Toxic Fortitude"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You have Poison Resistance (Half) and ADV on Saves against being Poisoned."
+    page: 174
+    id: "beastbornToxicFortitude"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"
+  - name: "Shoot Webs"
+    source: "rulebook"
+    subtitle: "Beastborn · Beast · 2 points"
+    fields:
+      - label: "Cost"
+        value: "2"
+    description: "You can spend 1 AP to shoot web at a target within 5 Spaces. Make an Attack Check contested by the target’s Physical Save. Success: The target is Restrained by webbing and can spend 1 AP on their turn to attempt to escape (Acrobatics or Athletics Check vs your Save DC). The webbing can also be attacked and destroyed (PD 5, AD 10, 2 HP; Immunity to Bludgeoning, Poison, and Psychic damage)."
+    page: 174
+    id: "beastbornShootWebs"
+    ancestry: "Beastborn"
+    cost: 2
+    type: "Beast"

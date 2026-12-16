@@ -424,10 +424,11 @@ button.pip.tap { padding: 0; cursor: pointer; width: 1.6rem; height: 1.6rem; }
 .composer-row .btn[type='submit'] { margin-left: auto; }
 
 /* GM: name, version, arrows and tabs share one line */
-.gm-top { flex-wrap: nowrap; align-items: center; position: sticky; top: 0; z-index: 5; background: var(--paper); padding-bottom: 0; gap: 14px; }
+.gm-top { flex-wrap: wrap; align-items: center; position: sticky; top: 0; z-index: 5; background: var(--paper); padding-bottom: 0; gap: 14px; }
 .gm-top .wordmark, .gm-top .live { flex: none; }
-.gm-top .gm-tabs { flex: 1 1 auto; min-width: 0; }
+.gm-tools { display: flex; align-items: center; gap: 10px; margin-left: auto; flex: none; }   /* the switches, backup and the GM mark: they wrap as one */
+.gm-top .gm-tabs { flex: 0 1 auto; min-width: max-content; }     /* the tabs never shrink under the controls beside them: the row wraps */
 .gm-top .tabs { position: static; margin: 0; }
-.gm-top .tabs button { padding: 14px 6px; }
+.gm-top .tabs button { padding: 14px 5px; }
 @media (max-width: 760px) { .gm-top { flex-wrap: wrap; } .gm-top .gm-tabs { order: 5; flex-basis: 100%; } }
 .gm-top { padding-left: 16px; padding-right: 16px; }

@@ -841,6 +841,7 @@ WebResponse WebApp::gmApi(const WebRequest& request, long long now) {
             doc["created_at"] = at;
             doc["updated_at"] = at;
             const std::string path = config_.prefsDir + "/characters/" + id + ".yaml";
+            SDL_CreateDirectory((config_.prefsDir + "/characters").c_str());     // (the first character of a new installation)
             if (!fs::writeFile(path, doc.dump(2) + "\n")) return errorResponse(500, "Could not create character.");
             refreshedAt_ = -1;
             refresh(now);

@@ -1330,7 +1330,9 @@ struct ContentStore::Loader {
                 TableRow row;
                 ++index;
                 if (r.is_object()) {
-                    row.cells = jsonStrings(r, "cells");
+                    if (const json* cells = jsonFind(r, "cells"); cells && cells->is_array())      // (an empty cell keeps its column)
+                        for (const json& c : *cells) row.cells.push_back(jsonText(c));
+                    else row.cells = jsonStrings(r, "cells");
                     row.rollText = jsonStr(r, "roll");
                 } else if (r.is_array()) {
                     for (const json& c : r) row.cells.push_back(jsonText(c));

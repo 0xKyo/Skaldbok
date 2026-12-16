@@ -48,6 +48,9 @@ add_library(gm_core STATIC
   src/systems/dragonbane/character.cpp
   src/systems/dragonbane/creation.cpp
   src/systems/dragonbane/rules.cpp
+  src/systems/dc20/rules.cpp
+  src/systems/dc20/sheet.cpp
+  src/systems/dc20/creation.cpp
 )
 target_include_directories(gm_core PUBLIC src)
 target_include_directories(gm_core SYSTEM PUBLIC ${JSON_INCLUDE_DIR})
@@ -110,6 +113,7 @@ add_library(gm_web STATIC
   src/systems/dragonbane/web_creation.cpp
   src/systems/dragonbane/web_sheet.cpp
   src/systems/dragonbane/web_module.cpp
+  src/systems/dc20/web_module.cpp
   src/web/web_adventures.cpp
   src/web/web_board.cpp
   src/web/web_adventure_editor.cpp
@@ -155,12 +159,15 @@ foreach(t content_test character_test encounter_test messages_test sheet_test)
     target_compile_options(${t} PRIVATE /W4 /utf-8 /permissive-)
   endif()
 endforeach()
-add_executable(web_test tests/web_test.cpp)
-target_link_libraries(web_test PRIVATE gm_web)
-if(MSVC)
-  target_compile_options(web_test PRIVATE /W4 /utf-8 /permissive-)
-endif()
+foreach(t web_test dc20_test)
+  add_executable(${t} tests/${t}.cpp)
+  target_link_libraries(${t} PRIVATE gm_web)
+  if(MSVC)
+    target_compile_options(${t} PRIVATE /W4 /utf-8 /permissive-)
+  endif()
+endforeach()
 add_test(NAME web COMMAND web_test)
+add_test(NAME dc20 COMMAND dc20_test)
 add_test(NAME messages COMMAND messages_test)
 add_test(NAME sheet COMMAND sheet_test)
 add_test(NAME content COMMAND content_test)

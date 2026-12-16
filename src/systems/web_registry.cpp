@@ -1,6 +1,7 @@
 // The web modules this program has (web/web_systems.h): one per folder of src/systems, next to its ruleset (src/systems/registry.cpp).
 #include "parsing/i18n.h"
 #include "parsing/systems.h"
+#include "systems/dc20/web_module.h"
 #include "systems/dragonbane/web_module.h"
 #include "web/web_systems.h"
 
@@ -9,6 +10,7 @@ namespace gm {
 const SheetModule* sheetModuleFor(const std::string& systemId) {
     const std::string ruleset = rulesetOf(systemId);
     if (ruleset == dragonbaneSheetModule().id()) return &dragonbaneSheetModule();
+    if (ruleset == dc20SheetModule().id()) return &dc20SheetModule();
     return nullptr;
 }
 

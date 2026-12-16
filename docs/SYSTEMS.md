@@ -130,8 +130,22 @@ Las palabras del programa en cada idioma son comunes (`data/i18n/<idioma>/string
 
 `data/systems/dc20/` lo escribe `tools/dc20/build.py` a partir del libro (DC20 RPG 0.10 Beta, solo en inglés; ver `tools/README.md`): sus
 reglas en siete capítulos de la pestaña Reglas, y en su Core las cartas de hechizos, maniobras, estados, talentos, ancestrías, clases,
-habilidades, oficios, armas, armaduras, escudos y focos. Todas son cartas genéricas (`loader: card`). Todavía no tiene criaturas, ni hoja
-ni creador de personajes: se puede elegir y consultar, y sus personajes se ven con la hoja genérica.
+habilidades, oficios, idiomas, rasgos de ancestría y rasgos de clase por nivel. Todas son cartas genéricas (`loader: card`); las clases
+llevan además los números de su tabla (PV, PE, PM, maniobras y hechizos conocidos) y su lista de hechizos, y los rasgos su costo y lo que
+cambian (PV, velocidad, atributo, pericia). Todavía no tiene criaturas.
+
+Sus personajes tienen ficha y creador propios:
+
+* **Reglas** (`src/systems/dc20/rules.cpp`): las claves de la ficha, qué valores acepta cada una, y lo que se revisa (límites de atributo y
+  de maestría, puntos de habilidad, oficio, idioma y ancestría gastados). Lo que un jugador cambia fuera de las reglas queda marcado para el DJ.
+* **Números** (`sheet.cpp`): Maestría de Combate, atributo Primo, PV (tabla de clase + Poder + rasgos), DP y DA con armadura y escudo, sus
+  umbrales Pesado y Brutal, salvaciones, chequeos, CD de salvación, iniciativa, umbral de muerte, velocidad, salto, Puntos de Descanso y Coraje.
+* **Creación** (`creation.cpp`): los diez pasos del libro: clase, 1 o 2 ancestrías y sus rasgos (5 puntos), atributos (arreglo estándar,
+  compra de puntos o tirada), habilidades, oficios e idiomas (con sus conversiones), maniobras y hechizos de la lista de la clase, equipo
+  según su entrenamiento, nombre. El servidor revisa la elección y arma la ficha; también tira un personaje al azar válido.
+* **Web** (`web_module.cpp`, `web/client/src/systems/dc20/`): la hoja (recursos con estado Ensangrentado y Puerta de la Muerte, descanso
+  largo, defensas, estados con acumulaciones, habilidades con maestría, rasgos, maniobras, hechizos, equipo) y el creador por pasos, que
+  termina mostrando la ficha que va a salir. El libro no trae tablas de nombres: el nombre lo escribe el DJ.
 
 ## Lo que todavía es de Dragonbane
 

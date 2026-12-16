@@ -1,0 +1,124 @@
+languages:
+  - name: "Common"
+    source: "rulebook"
+    subtitle: "Mortal Language"
+    fields:
+      - label: "Typical Speakers"
+        value: "Civilized Societies"
+    description: "This is a very simple and universal language which is why all PCs start off being able to speak it Fluently without issue. This language’s lack of complexity makes it perfect for using across the entire world. You can assume that all humanoid creatures that can speak know Common. A group would have to be isolated or stubborn not to know this simple language."
+    page: 19
+    group: "Mortal"
+  - name: "Common Sign"
+    source: "rulebook"
+    subtitle: "Mortal Language"
+    fields:
+      - label: "Typical Speakers"
+        value: "Deaf, Hard of Hearing, Military, Spies"
+    description: "The Common language serves as a universal trade tongue, enabling communication between different cultures and species. This sign-based language is composed of intricate gestures, facial expressions, and hand movements that mirror the structure and nuances of spoken Common."
+    page: 19
+    group: "Mortal"
+  - name: "Human"
+    source: "rulebook"
+    subtitle: "Mortal Language"
+    fields:
+      - label: "Typical Speakers"
+        value: "Humans"
+    description: "There are many dialects of the Human language based on the distance and developments of different human civilizations."
+    page: 19
+    group: "Mortal"
+  - name: "Dwarvish"
+    source: "rulebook"
+    subtitle: "Mortal Language"
+    fields:
+      - label: "Typical Speakers"
+        value: "Dwarves"
+    page: 19
+    group: "Mortal"
+  - name: "Elvish"
+    source: "rulebook"
+    subtitle: "Mortal Language"
+    fields:
+      - label: "Typical Speakers"
+        value: "Elves"
+    page: 19
+    group: "Mortal"
+  - name: "Gnomish"
+    source: "rulebook"
+    subtitle: "Mortal Language"
+    fields:
+      - label: "Typical Speakers"
+        value: "Gnomes"
+    page: 19
+    group: "Mortal"
+  - name: "Halfling"
+    source: "rulebook"
+    subtitle: "Mortal Language"
+    fields:
+      - label: "Typical Speakers"
+        value: "Halflings"
+    page: 19
+    group: "Mortal"
+  - name: "Orcish"
+    source: "rulebook"
+    subtitle: "Mortal Language"
+    fields:
+      - label: "Typical Speakers"
+        value: "Orcs"
+    page: 19
+    group: "Mortal"
+  - name: "Giant"
+    source: "rulebook"
+    subtitle: "Exotic Language"
+    fields:
+      - label: "Typical Speakers"
+        value: "Giants, Giantkin"
+    page: 19
+    group: "Exotic"
+  - name: "Draconic"
+    source: "rulebook"
+    subtitle: "Exotic Language"
+    fields:
+      - label: "Typical Speakers"
+        value: "Dragons, Dragonkin"
+    page: 19
+    group: "Exotic"
+  - name: "Fey"
+    source: "rulebook"
+    subtitle: "Exotic Language"
+    fields:
+      - label: "Typical Speakers"
+        value: "Fey"
+    page: 19
+    group: "Exotic"
+  - name: "Elemental"
+    source: "rulebook"
+    subtitle: "Exotic Language"
+    fields:
+      - label: "Typical Speakers"
+        value: "Elementals"
+    page: 19
+    group: "Exotic"
+  - name: "Celestial"
+    source: "rulebook"
+    subtitle: "Divine Language"
+    fields:
+      - label: "Typical Speakers"
+        value: "Angels & Archons"
+    page: 19
+    group: "Divine"
+  - name: "Fiendish"
+    source: "rulebook"
+    subtitle: "Divine Language"
+    fields:
+      - label: "Typical Speakers"
+        value: "Devils & Demons"
+    page: 19
+    group: "Divine"
+  - name: "Deep Speech"
+    source: "rulebook"
+    subtitle: "Outer Language"
+    fields:
+      - label: "Typical Speakers"
+        value: "Aberrations"
+    page: 19
+    group: "Outer"

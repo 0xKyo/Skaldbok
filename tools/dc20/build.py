@@ -385,6 +385,181 @@ def classes(items):
     return out, tables
 
 
+def camel(*words: str) -> str:
+    """An id from words: "Barbarian", "Rage" -> barbarianRage (a key: core/feature/barbarian-rage)."""
+    parts = [w for w in re.split(r"[^A-Za-z0-9]+", " ".join(words)) if w]
+    return (parts[0].lower() + "".join(w[:1].upper() + w[1:].lower() for w in parts[1:])) if parts else ""
+
+
+def number(cell: str) -> int:
+    m = re.search(r"[+-]?\d+", cell or "")
+    return int(m.group(0)) if m else 0
+
+
+def class_features(items, class_cards, class_tables):
+    """What a sheet needs of a class, from its text and its table: its numbers at level 1 (HP, SP, MP, maneuvers and spells known), its
+    Combat Training, whether it is martial, a spellcaster or both; and each of its features as a card of its own (`features`): the class,
+    the level, the subclass, whether it is only flavor."""
+    features = []
+    by_name = {c["name"]: c for c in class_cards}
+    for head, body, _ in entries(items, 0, 178, 224):
+        cls = by_name.get(fix(head.text))
+        if cls is None:
+            continue
+        table = next((t for t in class_tables if t["name"] == f"{cls['name']} Class Table"), None)
+        if table:
+            cols = [c.lower() for c in table.get("columns", [])]
+            first = table["rows"][0]["cells"] if table["rows"] else []
+            for col, key in (("health points", "hp"), ("stamina points", "sp"), ("mana points", "mp"), ("maneuvers known", "maneuvers_known"),
+                             ("spells known", "spells_known"), ("cantrips known", "cantrips_known")):
+                if col in cols:
+                    cls[key] = number(first[cols.index(col)])
+            cls["kind"] = "hybrid" if "stamina points" in cols and "mana points" in cols else ("spellcaster" if "mana points" in cols else "martial")
+            cls["table"] = table["name"]
+            # "Martials get +1 bonus Max HP every Level and Spellcasters don't get any bonus HP. Rogues and Spellblades get +1 bonus Max
+            # HP every other Level" (Step 9): the bonus HP of each level, as "every", "odd" (levels 1, 3, 5...) or none
+            if cls["name"] in ("Rogue", "Spellblade"):
+                cls["hp_bonus"] = "odd"
+            elif cls["kind"] == "martial":
+                cls["hp_bonus"] = "every"
+        level, subclass, section, cur = 0, "", "", None
+        for it in body:
+            if it.kind == "head" and it.level <= 2:
+                t = fix(it.text)
+                cur = None
+                if it.level == 1:
+                    section = "subclasses" if t == "Subclasses" else "features"
+                    subclass = ""
+                    continue
+                m = re.match(r"Level (\d+) Class Features", t)
+                if m:
+                    level = int(m.group(1))
+                elif section == "subclasses":
+                    subclass, level = t, 3
+                else:
+                    level = 0                                 # Starting Equipment, the Path: text of the class, not features
+                continue
+            if it.kind == "head" and it.level == 3 and level:
+                name = fix(it.text)
+                flavor = name.endswith("(Flavor Feature)")
+                name = name.replace(" (Flavor Feature)", "")
+                cur = {"id": camel(cls["name"], subclass, name), "name": name, "source": SOURCE, "page": it.page,
+                       "subtitle": f"{cls['name']} · {subclass + ' · ' if subclass else ''}Level {level}" + (" · Flavor" if flavor else ""),
+                       "class": cls["name"], "level": level, "text": Text(name)}
+                if subclass:
+                    cur["subclass"] = subclass
+                if flavor:
+                    cur["flavor"] = True
+                features.append(cur)
+                continue
+            if cur is not None:
+                cur["text"].add(it)
+            elif level == 0 and it.kind in ("text", "bullet") and it.text.startswith("Combat Training:"):
+                cls["combat_training"] = fix(it.text.split(":", 1)[1])
+    for cls in class_cards:                             # its Spell List: what spells it may learn (`spell_list` choices)
+        m = re.search(r"Spell List: ([^\n]*)", cls["description"])
+        if not m:
+            continue
+        text = m.group(1)
+        sources = re.findall(r"(Arcane|Divine|Primal) Spell Source", text)
+        schools = [x for x in re.findall(r"the (\w+) Spell School", text) if x != "chosen"]
+        tags = re.search(r"Spell Tags: ([^.]*)\.", text) or re.search(r"have the ([\w ,]+?) Spell Tags", text)
+        if sources:
+            cls["spell_sources"] = sources
+        if schools:
+            cls["spell_schools"] = schools
+        if tags:
+            cls["spell_tags"] = [t.strip() for t in re.split(r",|\bor\b", tags.group(1)) if t.strip()]
+        if c := re.search(r"Choose (\d+) Spell Schools", text):
+            cls["spell_choice"] = f"schools:{c.group(1)}"
+        elif re.search(r"choose 1 Spell Source", text, re.I):
+            cls["spell_choice"] = "source:1"
+    used = set()
+    for f in features:
+        f["description"] = f.pop("text").body()
+        while f["id"] in used:
+            f["id"] += "X"
+        used.add(f["id"])
+    return features
+
+
+# What the program can do by itself with a trait: the numbers it changes, and the choice it asks for
+TRAIT_EFFECTS = [
+    (r"Your HP maximum increases by (\d+)", lambda m: {"hp": int(m.group(1))}),
+    (r"Your HP maximum decreases by (\d+)", lambda m: {"hp": -int(m.group(1))}),
+    (r"^Your Speed increases by (\d+)", lambda m: {"speed": int(m.group(1))}),
+    (r"^Your Speed decreases by (\d+)", lambda m: {"speed": -int(m.group(1))}),
+    (r"Death.s Door Threshold value is expanded by (\d+)", lambda m: {"death_threshold": int(m.group(1))}),
+    (r"^Choose an Attribute\. The chosen Attribute increases by (\d+)", lambda m: {"attribute": "choice", "attribute_change": int(m.group(1))}),
+    (r"^Choose an Attribute\. You decrease the chosen Attribute by (\d+)", lambda m: {"attribute": "choice", "attribute_change": -int(m.group(1))}),
+    (r"^You decrease your (Might|Agility|Charisma|Intelligence) by (\d+)", lambda m: {"attribute": m.group(1).lower(), "attribute_change": -int(m.group(2))}),
+    (r"^Your (Might|Agility|Charisma|Intelligence) increases by (\d+)", lambda m: {"attribute": m.group(1).lower(), "attribute_change": int(m.group(2))}),
+    (r"^Choose an? ([A-Za-z ]*?)Skill\. Your Mastery Cap and Mastery Level in the chosen Skill both increase by 1", lambda m: {"expertise": "skill"}),
+    (r"^Choose an? ([A-Za-z ]*?)Trade\. Your Mastery Cap and Mastery Level in the chosen Trade both increase by 1", lambda m: {"expertise": "trade"}),
+]
+
+
+def traits(ancestry_cards):
+    """Each trait of an ancestry ("(1) Tough: Your HP maximum increases by 1.") as a card: its ancestry, its cost in Ancestry Points,
+    whether it is a default or an expanded one, and what it changes that a sheet can work out."""
+    out = []
+    for a in ancestry_cards:
+        kind = "Default"
+        for line in a["description"].split("\n"):
+            line = line.removeprefix("• ").strip()
+            if line in ("Default Traits", "Expanded Traits"):
+                kind = line.split()[0]
+                continue
+            if line == "Beast Traits":
+                kind = "Beast"
+                continue
+            m = re.match(r"^\((-?\d+)\)\s*([^:]{2,60}):\s*(.+)$", line)
+            if not m:
+                if out and out[-1]["ancestry"] == a["name"] and line and not line.endswith("Traits"):
+                    out[-1]["description"] += "\n" + line            # a trait's text that goes on over more lines
+                continue
+            cost, name, text = int(m.group(1)), m.group(2).strip(), m.group(3).strip()
+            card = {"id": camel(a["name"], name), "name": name, "source": SOURCE, "page": a["page"],
+                    "subtitle": f"{a['name']} · {kind} · {cost} point{'s' if abs(cost) != 1 else ''}",
+                    "fields": [{"label": "Cost", "value": str(cost)}], "description": text,
+                    "ancestry": a["name"], "cost": cost, "type": kind}
+            for pat, eff in TRAIT_EFFECTS:
+                em = re.search(pat, text)
+                if em:
+                    card.update(eff(em))
+                    break
+            out.append(card)
+    used = set()
+    for t in out:
+        while t["id"] in used:
+            t["id"] += "X"
+        used.add(t["id"])
+    return out
+
+
+def languages(items):
+    """The languages of the book (page 19): a card each, with its group (Mortal, Exotic, Divine, Outer) and who speaks it."""
+    out, group, cur = [], "", None
+    for it in items:
+        if it.page != 19:
+            continue
+        if it.kind == "head" and it.level == 2 and it.text.endswith("Languages"):
+            group, cur = fix(it.text).replace(" Languages", ""), None
+            continue
+        if it.kind == "head" and it.level == 5 and group:
+            cur = {"name": fix(it.text), "subtitle": f"{group} Language", "group": group, "page": it.page, "lines": []}
+            out.append(cur)
+            continue
+        if cur is not None and it.kind == "text":
+            if it.text.startswith("Typical Speakers:"):
+                cur["fields"] = [{"label": "Typical Speakers", "value": fix(it.text.split(":", 1)[1])}]
+            else:
+                cur["lines"].append(fix(it.text))
+    for c in out:
+        c["description"] = "\n".join(c.pop("lines"))
+    return out
+
+
 def skills_and_trades(items):
     skills, trades = [], []
     for head, body, groups in entries(items, 3, 12, 18):
@@ -482,12 +657,15 @@ def write(path: Path, data) -> None:
 CATEGORIES = [   # key, file, title, intro page of the Rules (optional)
     ("skill", "skills", "Skills"),
     ("trade", "trades", "Trades"),
+    ("language", "languages", "Languages"),
     ("condition", "conditions", "Conditions"),
     ("maneuver", "maneuvers", "Maneuvers"),
     ("spell", "spells", "Spells"),
     ("talent", "talents", "Talents"),
     ("ancestry", "ancestries", "Ancestries"),
+    ("trait", "traits", "Ancestry Traits"),
     ("class", "classes", "Classes"),
+    ("feature", "features", "Class Features"),
     ("weapon", "weapons", "Weapons"),
     ("armor", "armor", "Armor"),
     ("shield", "shields", "Shields"),
@@ -506,6 +684,9 @@ def main(pdf: str) -> int:
     talent_cards = talents(items)
     ancestry_cards = ancestries(items)
     class_cards, class_tables = classes(items)
+    feature_cards = class_features(items, class_cards, class_tables)
+    trait_cards = traits(ancestry_cards)
+    language_cards = languages(items)
     skill_cards, trade_cards = skills_and_trades(items)
     gear = equipment(items)
 
@@ -523,18 +704,19 @@ def main(pdf: str) -> int:
         chapters.append(chapter(cid, title, part, lambda i, s=skipping: s[i]))
 
     targets = {r["name"] for c in chapters for r in [c, *c["children"]]}
-    cards = [spell_cards, maneuver_cards, condition_cards, talent_cards, ancestry_cards, class_cards, skill_cards, trade_cards, *gear.values()]
+    cards = [spell_cards, maneuver_cards, condition_cards, talent_cards, ancestry_cards, class_cards, skill_cards, trade_cards, feature_cards,
+             trait_cards, language_cards, *gear.values()]
     targets |= {c["name"] for cs in cards for c in cs} | {t for t, _, _ in [(x[2], 0, 0) for x in CATEGORIES]}
     chapters = relink(chapters, targets)
-    spell_cards, maneuver_cards, condition_cards, talent_cards, ancestry_cards, class_cards, skill_cards, trade_cards = (
-        relink(x, targets) for x in cards[:8])
+    (spell_cards, maneuver_cards, condition_cards, talent_cards, ancestry_cards, class_cards, skill_cards, trade_cards, feature_cards,
+     trait_cards, language_cards) = (relink(x, targets) for x in cards[:11])
     gear = {k: relink(v, targets) for k, v in gear.items()}
 
     SYSTEM.mkdir(parents=True, exist_ok=True)
     write(SYSTEM / "system.yaml", {
         "id": "dc20", "name": "DC20", "ruleset": "dc20",
         "categories": [{"key": k, "file": f, "title": t, "loader": "table" if k == "table" else "card"} for k, f, t in CATEGORIES],
-        "reference": ["spells", "maneuvers", "conditions", "talents", "ancestries", "classes", "skills", "trades", "weapons", "armor", "shields", "focuses"],
+        "reference": ["spells", "maneuvers", "conditions", "talents", "ancestries", "traits", "classes", "features", "skills", "trades", "languages", "weapons", "armor", "shields", "focuses"],
     })
     (SYSTEM / "system.yaml").write_text(
         "# DC20 (docs/SYSTEMS.md): made by tools/dc20/build.py from the rulebook (DC20 RPG 0.10 Beta). Its cards are generic cards (a name, its\n"
@@ -563,9 +745,12 @@ def main(pdf: str) -> int:
     pack("conditions", "condition", condition_cards)
     pack("talents", "talent", talent_cards, ("class",))
     pack("ancestries", "ancestry", ancestry_cards)
-    pack("classes", "class", class_cards)
+    pack("classes", "class", class_cards, ("kind", "hp", "hp_bonus", "sp", "mp", "maneuvers_known", "spells_known", "cantrips_known", "combat_training", "table", "spell_sources", "spell_schools", "spell_tags", "spell_choice"))
+    pack("features", "feature", feature_cards, ("id", "class", "subclass", "level", "flavor"))
+    pack("traits", "trait", trait_cards, ("id", "ancestry", "cost", "type", "hp", "speed", "death_threshold", "attribute", "attribute_change", "expertise"))
     pack("skills", "skill", skill_cards, ("attribute",))
     pack("trades", "trade", trade_cards, ("category",))
+    pack("languages", "language", language_cards, ("group",))
     pack("weapons", "weapon", gear.get("weapon", []))
     pack("armor", "armor", gear.get("armor", []))
     pack("shields", "shield", gear.get("shield", []))

@@ -1,0 +1,809 @@
+{
+ "name": "Kael",
+ "nickname": "",
+ "player": "Test",
+ "level": 1,
+ "ancestries": [
+  {
+   "name": "Elf",
+   "key": "core/ancestry/elf",
+   "subtitle": "",
+   "found": true
+  }
+ ],
+ "class": {
+  "name": "Cleric",
+  "key": "core/class/cleric",
+  "subtitle": "Clerics can reach out and call upon the power of a deity to aid them in battle and to support them and their allies",
+  "kind": "spellcaster",
+  "combatTraining": "Spell Focuses, Light Armor, Light Shields"
+ },
+ "subclass": "",
+ "subclasses": [
+  "Inquisitor",
+  "Priest"
+ ],
+ "combatMastery": 1,
+ "prime": {
+  "value": 3,
+  "attributes": [
+   "intelligence"
+  ]
+ },
+ "attributes": [
+  {
+   "key": "might",
+   "name": "Might",
+   "short": "MIG",
+   "value": -2,
+   "save": -1,
+   "prime": false
+  },
+  {
+   "key": "agility",
+   "name": "Agility",
+   "short": "AGI",
+   "value": 1,
+   "save": 2,
+   "prime": false
+  },
+  {
+   "key": "charisma",
+   "name": "Charisma",
+   "short": "CHA",
+   "value": 2,
+   "save": 3,
+   "prime": false
+  },
+  {
+   "key": "intelligence",
+   "name": "Intelligence",
+   "short": "INT",
+   "value": 3,
+   "save": 4,
+   "prime": true
+  }
+ ],
+ "hp": {
+  "current": 3,
+  "max": 5,
+  "temp": 0,
+  "bonus": 0,
+  "bloodied": 2,
+  "wellBloodied": 1,
+  "deathThreshold": -4
+ },
+ "sp": {
+  "current": 0,
+  "max": 0,
+  "bonus": 0
+ },
+ "mp": {
+  "current": 6,
+  "max": 6,
+  "bonus": 0
+ },
+ "rest": {
+  "current": 5,
+  "max": 5
+ },
+ "grit": {
+  "current": 4,
+  "max": 4
+ },
+ "defenses": {
+  "pd": {
+   "value": 13,
+   "heavy": 18,
+   "brutal": 23,
+   "bonus": 0
+  },
+  "ad": {
+   "value": 12,
+   "heavy": 17,
+   "brutal": 22,
+   "bonus": 0
+  },
+  "pdr": false,
+  "edr": false,
+  "mdr": false
+ },
+ "checks": {
+  "attack": 4,
+  "spell": 4,
+  "martial": 4,
+  "saveDc": 14,
+  "initiative": 2
+ },
+ "movement": {
+  "speed": 5,
+  "jump": 1,
+  "agilityDisadvantage": false
+ },
+ "skills": [
+  {
+   "name": "Athletics",
+   "id": "Athletics",
+   "key": "core/skill/athletics",
+   "attribute": "might",
+   "attributeShort": "MIG",
+   "mastery": 2,
+   "masteryName": "Adept",
+   "bonus": 2,
+   "limit": 1,
+   "disadvantage": false
+  },
+  {
+   "name": "Intimidation",
+   "id": "Intimidation",
+   "key": "core/skill/intimidation",
+   "attribute": "might",
+   "attributeShort": "MIG",
+   "mastery": 1,
+   "masteryName": "Novice",
+   "bonus": 0,
+   "limit": 1,
+   "disadvantage": false
+  },
+  {
+   "name": "Acrobatics",
+   "id": "Acrobatics",
+   "key": "core/skill/acrobatics",
+   "attribute": "agility",
+   "attributeShort": "AGI",
+   "mastery": 1,
+   "masteryName": "Novice",
+   "bonus": 3,
+   "limit": 1,
+   "disadvantage": false
+  },
+  {
+   "name": "Trickery",
+   "id": "Trickery",
+   "key": "core/skill/trickery",
+   "attribute": "agility",
+   "attributeShort": "AGI",
+   "mastery": 1,
+   "masteryName": "Novice",
+   "bonus": 3,
+   "limit": 1,
+   "disadvantage": false
+  },
+  {
+   "name": "Stealth",
+   "id": "Stealth",
+   "key": "core/skill/stealth",
+   "attribute": "agility",
+   "attributeShort": "AGI",
+   "mastery": 1,
+   "masteryName": "Novice",
+   "bonus": 3,
+   "limit": 1,
+   "disadvantage": false
+  },
+  {
+   "name": "Investigation",
+   "id": "Investigation",
+   "key": "core/skill/investigation",
+   "attribute": "intelligence",
+   "attributeShort": "INT",
+   "mastery": 0,
+   "masteryName": "Untrained",
+   "bonus": 3,
+   "limit": 1,
+   "disadvantage": false
+  },
+  {
+   "name": "Medicine",
+   "id": "Medicine",
+   "key": "core/skill/medicine",
+   "attribute": "intelligence",
+   "attributeShort": "INT",
+   "mastery": 1,
+   "masteryName": "Novice",
+   "bonus": 5,
+   "limit": 1,
+   "disadvantage": false
+  },
+  {
+   "name": "Survival",
+   "id": "Survival",
+   "key": "core/skill/survival",
+   "attribute": "intelligence",
+   "attributeShort": "INT",
+   "mastery": 1,
+   "masteryName": "Novice",
+   "bonus": 5,
+   "limit": 1,
+   "disadvantage": false
+  },
+  {
+   "name": "Animal",
+   "id": "Animal",
+   "key": "core/skill/animal",
+   "attribute": "charisma",
+   "attributeShort": "CHA",
+   "mastery": 0,
+   "masteryName": "Untrained",
+   "bonus": 2,
+   "limit": 1,
+   "disadvantage": false
+  },
+  {
+   "name": "Insight",
+   "id": "Insight",
+   "key": "core/skill/insight",
+   "attribute": "charisma",
+   "attributeShort": "CHA",
+   "mastery": 1,
+   "masteryName": "Novice",
+   "bonus": 4,
+   "limit": 1,
+   "disadvantage": false
+  },
+  {
+   "name": "Influence",
+   "id": "Influence",
+   "key": "core/skill/influence",
+   "attribute": "charisma",
+   "attributeShort": "CHA",
+   "mastery": 0,
+   "masteryName": "Untrained",
+   "bonus": 2,
+   "limit": 1,
+   "disadvantage": false
+  },
+  {
+   "name": "Awareness",
+   "id": "Awareness",
+   "key": "core/skill/awareness",
+   "attribute": "prime",
+   "attributeShort": "PRM",
+   "mastery": 0,
+   "masteryName": "Untrained",
+   "bonus": 3,
+   "limit": 1,
+   "disadvantage": false
+  }
+ ],
+ "trades": [
+  {
+   "name": "Sculpting",
+   "id": "Sculpting",
+   "key": "core/trade/sculpting",
+   "category": "Crafting",
+   "mastery": 1,
+   "masteryName": "Novice",
+   "bonus": 2,
+   "limit": 1
+  },
+  {
+   "name": "Lockpicking",
+   "id": "Lockpicking",
+   "key": "core/trade/lockpicking",
+   "category": "Subterfuge",
+   "mastery": 1,
+   "masteryName": "Novice",
+   "bonus": 2,
+   "limit": 1
+  },
+  {
+   "name": "Leatherworking",
+   "id": "Leatherworking",
+   "key": "core/trade/leatherworking",
+   "category": "Crafting",
+   "mastery": 1,
+   "masteryName": "Novice",
+   "bonus": 2,
+   "limit": 1
+  }
+ ],
+ "languages": [
+  {
+   "name": "Elvish",
+   "id": "Elvish",
+   "key": "core/language/elvish",
+   "level": 2,
+   "fluency": "Fluent"
+  },
+  {
+   "name": "Common",
+   "id": "Common",
+   "key": "core/language/common",
+   "level": 2,
+   "fluency": "Fluent"
+  }
+ ],
+ "features": [
+  {
+   "name": "Cleric Order",
+   "key": "core/feature/clericclericorder",
+   "subtitle": "Cleric · Level 1",
+   "level": 1,
+   "subclass": "",
+   "flavor": false
+  },
+  {
+   "name": "Divine Blessing",
+   "key": "core/feature/clericdivineblessing",
+   "subtitle": "Cleric · Level 1",
+   "level": 1,
+   "subclass": "",
+   "flavor": false
+  },
+  {
+   "name": "Divine Omen",
+   "key": "core/feature/clericdivineomen",
+   "subtitle": "Cleric · Level 1 · Flavor",
+   "level": 1,
+   "subclass": "",
+   "flavor": true
+  }
+ ],
+ "traits": [
+  {
+   "name": "Elven Will",
+   "key": "core/trait/elfelvenwill",
+   "subtitle": "Elf · Default · 1 point",
+   "found": true,
+   "cost": 1,
+   "choice": ""
+  },
+  {
+   "name": "Agile Explorer",
+   "key": "core/trait/elfagileexplorer",
+   "subtitle": "Elf · Default · 2 points",
+   "found": true,
+   "cost": 2,
+   "choice": ""
+  },
+  {
+   "name": "Nimble",
+   "key": "core/trait/elfnimble",
+   "subtitle": "Elf · Default · 2 points",
+   "found": true,
+   "cost": 2,
+   "choice": ""
+  }
+ ],
+ "maneuvers": [],
+ "spells": [
+  {
+   "name": "Death",
+   "key": "core/spell/death",
+   "subtitle": "Nullification · Arcane, Divine",
+   "found": true
+  },
+  {
+   "name": "Bane",
+   "key": "core/spell/bane",
+   "subtitle": "Nullification · Divine",
+   "found": true
+  },
+  {
+   "name": "Hex",
+   "key": "core/spell/hex",
+   "subtitle": "Enchantment · Arcane, Divine",
+   "found": true
+  },
+  {
+   "name": "Shatter Reality",
+   "key": "core/spell/shatter-reality",
+   "subtitle": "Enchantment · Arcane, Divine",
+   "found": true
+  }
+ ],
+ "talents": [],
+ "known": {
+  "maneuvers": 0,
+  "spells": 4,
+  "cantrips": 0
+ },
+ "equipment": {
+  "weapons": [
+   {
+    "name": "Orb",
+    "key": "core/focus/orb",
+    "subtitle": "One-Handed",
+    "found": true,
+    "fields": [
+     {
+      "label": "Properties",
+      "value": "Channeling"
+     }
+    ]
+   }
+  ],
+  "armor": {
+   "name": "Fortified (Light Armor)",
+   "key": "core/armor/fortified-light-armor",
+   "subtitle": "Light Armor",
+   "found": true,
+   "fields": [
+    {
+     "label": "AD",
+     "value": "2"
+    }
+   ]
+  },
+  "shield": {
+   "name": "Round Shield",
+   "key": "core/shield/round-shield",
+   "subtitle": "Light Shields",
+   "found": true,
+   "fields": [
+    {
+     "label": "AD",
+     "value": "1"
+    },
+    {
+     "label": "Properties",
+     "value": "Toss"
+    }
+   ]
+  },
+  "inventory": [],
+  "coins": {
+   "platinum": 0,
+   "gold": 0,
+   "silver": 0,
+   "copper": 0
+  }
+ },
+ "conditions": [
+  {
+   "id": "Bleeding X",
+   "name": "Bleeding",
+   "key": "core/condition/bleeding-x",
+   "stacks": true,
+   "value": 2
+  },
+  {
+   "id": "Blinded",
+   "name": "Blinded",
+   "key": "core/condition/blinded",
+   "stacks": false,
+   "value": 0
+  },
+  {
+   "id": "Burning X",
+   "name": "Burning",
+   "key": "core/condition/burning-x",
+   "stacks": true,
+   "value": 0
+  },
+  {
+   "id": "Charmed",
+   "name": "Charmed",
+   "key": "core/condition/charmed",
+   "stacks": false,
+   "value": 0
+  },
+  {
+   "id": "Dazed X",
+   "name": "Dazed",
+   "key": "core/condition/dazed-x",
+   "stacks": true,
+   "value": 0
+  },
+  {
+   "id": "Deafened",
+   "name": "Deafened",
+   "key": "core/condition/deafened",
+   "stacks": false,
+   "value": 0
+  },
+  {
+   "id": "Disoriented X",
+   "name": "Disoriented",
+   "key": "core/condition/disoriented-x",
+   "stacks": true,
+   "value": 0
+  },
+  {
+   "id": "Doomed X",
+   "name": "Doomed",
+   "key": "core/condition/doomed-x",
+   "stacks": true,
+   "value": 0
+  },
+  {
+   "id": "Exhaustion X",
+   "name": "Exhaustion",
+   "key": "core/condition/exhaustion-x",
+   "stacks": true,
+   "value": 0
+  },
+  {
+   "id": "Exposed X",
+   "name": "Exposed",
+   "key": "core/condition/exposed-x",
+   "stacks": true,
+   "value": 0
+  },
+  {
+   "id": "Frightened",
+   "name": "Frightened",
+   "key": "core/condition/frightened",
+   "stacks": false,
+   "value": 0
+  },
+  {
+   "id": "Hindered X",
+   "name": "Hindered",
+   "key": "core/condition/hindered-x",
+   "stacks": true,
+   "value": 0
+  },
+  {
+   "id": "Immobilized",
+   "name": "Immobilized",
+   "key": "core/condition/immobilized",
+   "stacks": false,
+   "value": 0
+  },
+  {
+   "id": "Impaired X",
+   "name": "Impaired",
+   "key": "core/condition/impaired-x",
+   "stacks": true,
+   "value": 0
+  },
+  {
+   "id": "Incapacitated",
+   "name": "Incapacitated",
+   "key": "core/condition/incapacitated",
+   "stacks": false,
+   "value": 0
+  },
+  {
+   "id": "Intimidated",
+   "name": "Intimidated",
+   "key": "core/condition/intimidated",
+   "stacks": false,
+   "value": 0
+  },
+  {
+   "id": "Invisible",
+   "name": "Invisible",
+   "key": "core/condition/invisible",
+   "stacks": false,
+   "value": 0
+  },
+  {
+   "id": "Paralyzed",
+   "name": "Paralyzed",
+   "key": "core/condition/paralyzed",
+   "stacks": false,
+   "value": 0
+  },
+  {
+   "id": "Petrified",
+   "name": "Petrified",
+   "key": "core/condition/petrified",
+   "stacks": false,
+   "value": 0
+  },
+  {
+   "id": "Restrained",
+   "name": "Restrained",
+   "key": "core/condition/restrained",
+   "stacks": false,
+   "value": 0
+  },
+  {
+   "id": "Slowed X",
+   "name": "Slowed",
+   "key": "core/condition/slowed-x",
+   "stacks": true,
+   "value": 0
+  },
+  {
+   "id": "Stunned X",
+   "name": "Stunned",
+   "key": "core/condition/stunned-x",
+   "stacks": true,
+   "value": 0
+  },
+  {
+   "id": "Surprised",
+   "name": "Surprised",
+   "key": "core/condition/surprised",
+   "stacks": false,
+   "value": 0
+  },
+  {
+   "id": "Taunted",
+   "name": "Taunted",
+   "key": "core/condition/taunted",
+   "stacks": false,
+   "value": 0
+  },
+  {
+   "id": "Terrified",
+   "name": "Terrified",
+   "key": "core/condition/terrified",
+   "stacks": false,
+   "value": 0
+  },
+  {
+   "id": "Tethered",
+   "name": "Tethered",
+   "key": "core/condition/tethered",
+   "stacks": false,
+   "value": 0
+  },
+  {
+   "id": "Unconscious",
+   "name": "Unconscious",
+   "key": "core/condition/unconscious",
+   "stacks": false,
+   "value": 0
+  },
+  {
+   "id": "Weakened X",
+   "name": "Weakened",
+   "key": "core/condition/weakened-x",
+   "stacks": true,
+   "value": 0
+  }
+ ],
+ "points": {
+  "skills": {
+   "spent": 9,
+   "total": 8
+  },
+  "trades": {
+   "spent": 3,
+   "total": 3
+  },
+  "languages": {
+   "spent": 2,
+   "total": 2
+  },
+  "ancestry": {
+   "spent": 5,
+   "total": 5
+  },
+  "attributes": {
+   "total": 0
+  }
+ },
+ "limits": {
+  "attribute": 3,
+  "mastery": 1,
+  "level": 10
+ },
+ "about": {
+  "appearance": "",
+  "notes": ""
+ },
+ "issues": [
+  {
+   "key": "skill:Athletics",
+   "message": "Athletics is above the Mastery Limit (Novice)",
+   "status": "pending"
+  },
+  {
+   "key": "points:skills",
+   "message": "More Skill, Trade and Language Points are spent than the character has (8 Skill Points)",
+   "status": "pending"
+  }
+ ],
+ "doc": {
+  "level": 1,
+  "traits": [
+   {
+    "name": "Elven Will",
+    "key": "core/trait/elfelvenwill",
+    "ancestry": "Elf",
+    "cost": 1
+   },
+   {
+    "name": "Agile Explorer",
+    "key": "core/trait/elfagileexplorer",
+    "ancestry": "Elf",
+    "cost": 2
+   },
+   {
+    "name": "Nimble",
+    "key": "core/trait/elfnimble",
+    "ancestry": "Elf",
+    "cost": 2
+   }
+  ],
+  "subclass": "",
+  "attributes": {
+   "might": -2,
+   "agility": 1,
+   "charisma": 2,
+   "intelligence": 3
+  },
+  "skills": {
+   "Medicine": 1,
+   "Stealth": 1,
+   "Survival": 1,
+   "Athletics": 2,
+   "Insight": 1,
+   "Trickery": 1,
+   "Acrobatics": 1,
+   "Intimidation": 1
+  },
+  "trades": {
+   "Sculpting": 1,
+   "Lockpicking": 1,
+   "Leatherworking": 1
+  },
+  "languages": {
+   "Elvish": 2,
+   "Common": 2
+  },
+  "maneuvers": [],
+  "spells": [
+   {
+    "name": "Death",
+    "key": "core/spell/death"
+   },
+   {
+    "name": "Bane",
+    "key": "core/spell/bane"
+   },
+   {
+    "name": "Hex",
+    "key": "core/spell/hex"
+   },
+   {
+    "name": "Shatter Reality",
+    "key": "core/spell/shatter-reality"
+   }
+  ],
+  "talents": [],
+  "weapons": [
+   {
+    "name": "Orb",
+    "key": "core/focus/orb"
+   }
+  ],
+  "armor": {
+   "name": "Fortified (Light Armor)",
+   "key": "core/armor/fortified-light-armor"
+  },
+  "shield": {
+   "name": "Round Shield",
+   "key": "core/shield/round-shield"
+  },
+  "inventory": [],
+  "coins": {
+   "platinum": 0,
+   "gold": 0,
+   "silver": 0,
+   "copper": 0
+  },
+  "hp": 3,
+  "temp_hp": 0,
+  "hp_bonus": 0,
+  "sp_bonus": 0,
+  "mp_bonus": 0,
+  "pd_bonus": 0,
+  "ad_bonus": 0,
+  "speed_bonus": 0,
+  "sp": 0,
+  "mp": 6,
+  "rest_points": 5,
+  "grit": 4,
+  "conditions": {
+   "Bleeding X": 2
+  },
+  "name": "Kael"
+ },
+ "updatedAt": "2026-12-16T17:16:35Z",
+ "revision": 1,
+ "locked": false,
+ "system": "dc20",
+ "systemName": "DC20",
+ "running": {
+  "id": "dc20",
+  "name": "DC20"
+ },
+ "ruleset": "dc20"
+}

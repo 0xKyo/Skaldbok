@@ -5,6 +5,8 @@
 // A new system: a folder next to dragonbane/ with its components, and an entry here.
 import CharacterCreator from './dragonbane/CharacterCreator.vue';
 import SheetView from './dragonbane/SheetView.vue';
+import Dc20Creator from './dc20/CharacterCreator.vue';
+import Dc20Sheet from './dc20/SheetView.vue';
 import UnsupportedSheet from './UnsupportedSheet.vue';
 
 export const DEFAULT_RULESET = 'dragonbane';
@@ -15,6 +17,12 @@ const systems = {
     creator: CharacterCreator,
     // what the character list adds after the name: "Human Fighter"
     describe: (c) => [c.kin, c.profession].filter(Boolean).join(' '),
+  },
+  dc20: {
+    sheet: Dc20Sheet,
+    creator: Dc20Creator,
+    // "Dwarf Champion 1"
+    describe: (c) => [c.ancestry, c.class, c.level].filter(Boolean).join(' '),
   },
 };
 
