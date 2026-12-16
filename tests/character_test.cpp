@@ -3,9 +3,9 @@
 #include <string>
 #include <vector>
 
-#include "game/character.h"
+#include "systems/dragonbane/character.h"
 #include "parsing/content.h"
-#include "game/creation.h"
+#include "systems/dragonbane/creation.h"
 #include "game/dice.h"
 #include "parsing/packs.h"
 #include "testutil.h"
@@ -42,14 +42,14 @@ int main(int argc, char** argv) {
     const std::string dataDir = test::dataDir(argc, argv);
     std::string err;
     ContentStore content;
-    content.load({PackSpec{dataDir + "/packs/core", true, true},
+    content.load({PackSpec{dataDir + "/systems/dragonbane/packs/core", true, true},
                   PackSpec{test::sourceDir() + "/docs/examples/frostmarch-tales", false, true}});
     Dice dice;
 
     // -------------------------------------------------------------------------------- the attributes and their tables
     const AttributeSet& rules = content.attributes();
     const auto abbr = [&](const std::string& id) { return content.attributeAbbr(id); };
-    check(rules.attributes().size() == 6 && rules.attributes()[0].id == "strength" && rules.attributes()[5].id == "charisma", "the six attributes come from data/system/attributes.yaml, by id");
+    check(rules.attributes().size() == 6 && rules.attributes()[0].id == "strength" && rules.attributes()[5].id == "charisma", "the six attributes come from data/systems/dragonbane/attributes.yaml, by id");
     check(rules.idOf("STR") == "strength" && rules.idOf("str") == "strength" && rules.idOf("strength") == "strength" && rules.idOf("Willpower") == "willpower" && rules.idOf("luck").empty() &&
               rules.indexOf("AGL") == 2 && rules.indexOf("nothing") < 0,
           "an attribute is found by its id or by an old code, any case");

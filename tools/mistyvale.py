@@ -1,4 +1,4 @@
-"""Parses the Misty Vale adventure (References/MistyValeAdventure.pdf) into a content pack: data/packs/mistyvale/.
+"""Parses the Misty Vale adventure (References/MistyValeAdventure.pdf) into a content pack: data/systems/dragonbane/packs/mistyvale/.
 
 What it writes (all YAML):
   manifest.yaml    the pack and the PDF it comes from (page links)
@@ -6,7 +6,7 @@ What it writes (all YAML):
   tables.yaml      the adventure's tables (random events, rumors, random encounters...), in the format of docs/HOMEBREW.md
 
 The creatures and NPCs themselves (their stat blocks and attack tables) are already in a pack (the named NPCs in
-data/packs/mistyvale/creatures.yaml, the groups and monsters in Core's creatures.yaml, "source: adventure"), so the NPC and monster nodes of the tree only point at them ("creatures: [mistyvale/monster/hardy]").
+data/systems/dragonbane/packs/mistyvale/creatures.yaml, the groups and monsters in Core's creatures.yaml, "source: adventure"), so the NPC and monster nodes of the tree only point at them ("creatures: [mistyvale/monster/hardy]").
 
 Usage:  python tools/mistyvale.py            (needs pymupdf; see tools/requirements.txt)
 """
@@ -26,9 +26,9 @@ import pymupdf  # noqa: E402
 from skaldbok import build  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "data" / "packs" / "mistyvale"
+OUT = ROOT / "data" / "systems" / "dragonbane" / "packs" / "mistyvale"
 # Where the adventure's creatures are: the named NPCs in this pack, the groups and monsters still in Core (pack id, file)
-CREATURES = [("mistyvale", ROOT / "data" / "packs" / "mistyvale" / "creatures.yaml"), ("core", ROOT / "data" / "packs" / "core" / "creatures.yaml")]
+CREATURES = [("mistyvale", ROOT / "data" / "systems" / "dragonbane" / "packs" / "mistyvale" / "creatures.yaml"), ("core", ROOT / "data" / "systems" / "dragonbane" / "packs" / "core" / "creatures.yaml")]
 PACK_ID = "mistyvale"
 SOURCE_KEY = "adventure"
 

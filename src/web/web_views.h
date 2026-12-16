@@ -6,24 +6,22 @@
 #include <functional>
 #include <string>
 
-#include "game/character.h"
 #include "parsing/content.h"
 #include "parsing/jsonutil.h"
 #include "game/messages.h"
 
 namespace gm {
 
-// The player's own sheet, complete, with the numbers derived.
-// `content` is the content in English (what the numbers are worked out with), `shown` the same in the language of the page (what its
-// names and texts are shown in; the same store for English). `asGm`: the editable document also carries kin, profession and school,
-// which only the GM may change.
-json characterView(const Character& c, const ContentStore& content, const ContentStore& shown, bool asGm = false);
+// (A character's sheet is its game system's: web/web_systems.h.)
 
-// Compact summary of one character for the GM's character list.
-json characterSummary(const Character& c, const ContentStore& content, const ContentStore& shown, const std::string& link);
-
-// The Reference: everything under it is the same for the GM and for the players (types, rule chapters, creatures, the NPC lists).
+// The Reference: everything under it is the same for the GM and for the players (types, rule chapters, creatures, the NPC lists), and
+// which game system it is.
 json contentSummary(const ContentStore& content);
+
+// Where a link of a text leads ("[[player characters|player character]]": a keyword, an entry, a category, a rule, a section of an intro): what the page needs to
+// open it. {"type": "none"} when it leads nowhere.
+//   category -> {page}; entry -> {page, key}; rule -> {chapter, key}; section -> {page, title}
+json linkTarget(const ContentStore& content, const std::string& ref);
 bool contentList(const ContentStore& content, const std::string& typeId, const std::string& query, json& out);
 bool rulesChapter(const ContentStore& content, const std::string& key, json& out);
 json npcLists(const ContentStore& content);   // the random NPC generator's lists

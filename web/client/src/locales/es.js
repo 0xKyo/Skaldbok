@@ -280,7 +280,7 @@ export default {
   'Create Random NPC': 'Crear PNJ al azar',
   'Re-roll': 'Volver a tirar',
   'Re-roll {what}': 'Volver a tirar {what}',
-  'The NPC lists (data/system/npcs.yaml) are not loaded.': 'Las listas de PNJs (data/system/npcs.yaml) no están cargadas.',
+  'The NPC lists (data/systems/dragonbane/npcs.yaml) are not loaded.': 'Las listas de PNJs (data/systems/dragonbane/npcs.yaml) no están cargadas.',
   'Could not load the NPC lists.': 'No se pudieron cargar las listas de PNJs.',
   'Attitude': 'Actitud',
   'Motivation': 'Motivación',
@@ -576,4 +576,7 @@ export default {
   'Add an NPC or a monster from the Reference…': 'Agregar un PNJ o un monstruo de la Referencia…',
   'No creatures to choose from': 'No hay criaturas para elegir',
   'Add a chapter to begin.': 'Agregá un capítulo para empezar.',
+  // ---- game systems (systems/index.js)
+  'This program has no character sheet for this game system.': 'Este programa no tiene hoja de personaje para este sistema de juego.',
+  '(unnamed)': '(sin nombre)',
 };

@@ -1,7 +1,7 @@
 // Languages. English is the language of the data and of the program: every id, key and saved file is in English, and a pack can
 // carry a translation of its files next to them (<pack>/i18n/<lang>/<file>.yaml, docs/HOMEBREW.md) that is laid over the English
 // when the content is read in that language. The program's own words (labels, messages) are translated by a catalog,
-// data/system/i18n/<lang>/strings.yaml: "English text": "translation".
+// in the game system's folder, data/systems/<id>/i18n/<lang>/strings.yaml: "English text": "translation".
 #pragma once
 
 #include <functional>
@@ -22,8 +22,9 @@ std::string normalize(const std::string& lang);
 // The name of a language in that language ("English", "Español").
 std::string nativeName(const std::string& lang);
 
-// Reads every catalog under <dataDir>/system/i18n (again: the latest call wins). Without it, tr() gives the English back.
-void loadCatalogs(const std::string& dataDir);
+// Reads every catalog under <systemDir>/i18n, the folder of the game system that runs (again: the latest call wins). Without it, tr()
+// gives the English back.
+void loadCatalogs(const std::string& systemDir);
 // The translation of a text of the program. A catalog key may hold placeholders, "{0}", "{1}"...: "Could not send: {0}." then
 // translates any text of that shape, and what fills a placeholder is translated in turn when the catalog has it. A text the
 // catalog lacks stays in English.

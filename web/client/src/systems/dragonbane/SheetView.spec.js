@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import SheetView from './SheetView.vue';
-import me from '../test/fixtures/me.json';
+import me from '../../test/fixtures/me.json';
 
 const clone = () => structuredClone(me);
 // meReadonly: strip the editable doc so the sheet renders in display mode (simulates a viewer without a token)

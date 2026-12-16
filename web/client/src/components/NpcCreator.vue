@@ -1,5 +1,5 @@
 <script setup>
-// Random NPC: one pick from each list of the rulebook's "Creating NPCs" (data/system/npcs.yaml); each result can be re-rolled alone.
+// Random NPC: one pick from each list of the rulebook's "Creating NPCs" (data/systems/dragonbane/npcs.yaml); each result can be re-rolled alone.
 import { onMounted, ref } from 'vue';
 import { apiGet } from '../api.js';
 import { t } from '../i18n.js';
@@ -31,7 +31,7 @@ function reroll(list) {
 onMounted(async () => {
   try {
     lists.value = (await apiGet(`${props.gmPrefix}/npcs`, props.token)).lists ?? [];
-    if (!lists.value.length) error.value = t('The NPC lists (data/system/npcs.yaml) are not loaded.');
+    if (!lists.value.length) error.value = t('The NPC lists (data/systems/dragonbane/npcs.yaml) are not loaded.');
   } catch (e) {
     error.value = e.message ?? t('Could not load the NPC lists.');
   }

@@ -13,6 +13,7 @@
 #include "game/changelog.h"
 #include "game/messages.h"
 #include "game/sheet_edit.h"
+#include "systems/dragonbane/character.h"
 #include "parsing/packs.h"
 #include "testutil.h"
 #include "web/web_app.h"
@@ -129,14 +130,14 @@ json body(const WebResponse& r) {
     return j;
 }
 
-const Character* byName(WebApp& app, const std::string& name) {
-    for (const Character& c : app.characters())
+const CharacterFile* byName(WebApp& app, const std::string& name) {
+    for (const CharacterFile& c : app.characters())
         if (c.name == name) return app.findCharacter(c.id);
     return nullptr;
 }
 
 std::string tokenOf(WebApp& app, const std::string& name) {
-    const Character* c = byName(app, name);
+    const CharacterFile* c = byName(app, name);
     return c ? app.access().tokens().at(c->id) : std::string();
 }
 
@@ -480,6 +481,8 @@ void chat() {
         const std::string inCampaign = json({{"campaign", campaignId}}).dump();
         check(campaignMade.status == 201 && body(campaignMade)["name"] == "The Misty Vale" && body(campaignMade)["characters"].empty() && body(get(app, "/api/gm/campaigns", gmTok))["campaigns"].size() == 1,
               "a campaign is made with its name");
+        check(body(campaignMade)["system"] == "dragonbane" && body(get(app, "/api/gm/campaigns", gmTok))["campaigns"][0]["system"] == "dragonbane",
+              "a campaign says which game system it is played in");
         const std::string brennaId = byName(app, "Brenna")->id, garmanderId = byName(app, "Garmander")->id;
         const json assigned = body(get(app, "/api/gm/campaigns/" + campaignId, gmTok, "10.0.0.1", "PUT", json({{"characters", json::array({brennaId, garmanderId, brennaId})}}).dump()));
         check(assigned["campaigns"][0]["characters"].size() == 2 && assigned["campaigns"][0]["characters"][0] == brennaId && assigned["campaigns"][0]["name"] == "The Misty Vale", "characters are assigned to it, once each");
@@ -584,10 +587,10 @@ void chat() {
                   get(app, "/api/gm/board/images/..%2Fboard.json", gmTok).status == 404 && get(app, "/api/gm/board/images/i1-2.png", gmTok).status == 404,
               "only pictures are kept; only the ones the server made are served");
         // adventures: a pack with an adventure.yaml (here in the book's data folder) is listed and read by the GM
-        test::write(e.data + "/packs/tale/manifest.yaml", "id: tale\nname: A Short Tale\n");
-        test::write(e.data + "/packs/tale/adventure.yaml",
+        test::write(e.data + "/systems/dragonbane/packs/tale/manifest.yaml", "id: tale\nname: A Short Tale\n");
+        test::write(e.data + "/systems/dragonbane/packs/tale/adventure.yaml",
                     "title: The Tale\nchapters:\n  - id: one\n    title: First\n    kind: chapter\n    page: 5\n    body: |\n      Line one.\n      Line two.\n    sections:\n      - id: one/gate\n        title: Gate\n        kind: location\n        number: \"1\"\n        page: 6\n        creatures:\n          - core/monster/nobody\n      - id: one/events\n        title: Events\n        kind: table\n        page: 7\n        table: Random Events\n");
-        test::write(e.data + "/packs/tale/tables.yaml", "tables:\n  - name: Random Events\n    dice: D6\n    columns:\n      - EVENT\n    rows:\n      - roll: 1-3\n        cells:\n          - A storm\n      - roll: 4-6\n        cells:\n          - Quiet\n  - name: Not Used\n    rows: []\n");
+        test::write(e.data + "/systems/dragonbane/packs/tale/tables.yaml", "tables:\n  - name: Random Events\n    dice: D6\n    columns:\n      - EVENT\n    rows:\n      - roll: 1-3\n        cells:\n          - A storm\n      - roll: 4-6\n        cells:\n          - Quiet\n  - name: Not Used\n    rows: []\n");
         const json adventures = body(get(app, "/api/gm/adventures", gmTok))["adventures"];
         check(adventures.size() == 1 && adventures[0]["id"] == "tale" && adventures[0]["name"] == "A Short Tale" && adventures[0]["title"] == "The Tale" && adventures[0]["chapters"] == 1,
               "the GM lists the adventures that are loaded (a pack with an adventure.yaml), by the name of the pack");
@@ -606,8 +609,8 @@ void chat() {
         check(get(app, notesRoute, gmTok, "10.0.0.1", "PUT", R"({"text": "no node"})").status == 400 && get(app, "/api/gm/adventures/nope/notes", gmTok, "10.0.0.1", "PUT", R"({"node": "x", "text": "y"})").status == 404 &&
                   get(app, notesRoute, brenna, "10.0.0.1", "PUT", R"({"node": "x", "text": "y"})").status != 200,
               "a note needs a node and an adventure that exists; a player cannot write one");
-        test::write(e.data + "/packs/tale/images/maps/gate.png", "not really a picture");
-        test::write(e.data + "/packs/tale/secret.png", "outside images/");
+        test::write(e.data + "/systems/dragonbane/packs/tale/images/maps/gate.png", "not really a picture");
+        test::write(e.data + "/systems/dragonbane/packs/tale/secret.png", "outside images/");
         const WebResponse picture = get(app, "/api/gm/adventures/tale/image?path=images/maps/gate.png", gmTok);
         check(picture.status == 200 && picture.contentType == "image/png" && picture.body == "not really a picture" && get(app, "/api/gm/adventures/tale/image?path=images/maps/gate.png", brenna).status != 200,
               "a picture of the adventure is served to the GM, with its type");
@@ -747,15 +750,12 @@ void editing() {
           "carrying too much, an attribute above 18, HP above the maximum: all allowed, all flagged as pending");
 
     // the GM rules on it (the app does this through the same file)
-    Character c = byName(app, "Brenna") ? *byName(app, "Brenna") : Character();
-    Character::fromJson(readText(file), c, nullptr);
-    c.id = brennaId;
-    sheet::review(c, "encumbrance", true);
-    sheet::review(c, "attr:intelligence", false);
+    json judged;
+    jsonParse(readText(file), judged, nullptr);
+    sheet::review(judged, "encumbrance", true);
+    sheet::review(judged, "attr:intelligence", false);
     json ruling = json::object();
-    json reviews = json::object();
-    for (const auto& [k, v] : c.reviews) reviews[k] = {{"status", v.status}, {"value", v.value}, {"at", v.at}};
-    ruling["reviews"] = reviews;
+    ruling["reviews"] = judged["reviews"];
     check(sheet::editFile(file, brennaId, ruling, false, &log).ok, "the GM approves the load and rejects the attribute");
     after = body(get(app, "/api/me", brenna));
     std::map<std::string, std::string> status;
@@ -892,6 +892,46 @@ void tokens() {
     check(token.size() == 8 && body(get(app, "/api/me", token))["name"] == "Newcomer", "a new character gets a link and can use it immediately");
 }
 
+// Characters of more than one game system: the server's routes are the same for all; each sheet is shown by the module of its system,
+// and one of a system this program has none for still lists, signs in and shows who it is.
+void gameSystems() {
+    Env e = makeEnv("systems");
+    test::write(e.prefs + "/characters/c-visitor.yaml", "format: 1\nsystem: othergame\nname: Visitor\nplayer: Ana\nlevel: 3\nnotes: From elsewhere\n");
+    WebApp app(e.config);
+    const std::string gmTok = app.access().gmToken();
+    check(app.system().id == "dragonbane", "the server runs the system the settings name (the default one when they name none)");
+
+    const json list = body(get(app, "/api/gm/characters", gmTok));
+    check(list["system"]["id"] == "dragonbane" && list["system"]["ruleset"] == "dragonbane" && list["system"]["creator"] == true, "the GM's list says which system runs and that it has a creator");
+    json visitor, brenna;
+    for (const json& c : list["characters"]) {
+        if (c["name"] == "Visitor") visitor = c;
+        if (c["name"] == "Brenna") brenna = c;
+    }
+    check(brenna["system"] == "dragonbane" && brenna["ruleset"] == "dragonbane" && !brenna.value("kin", "").empty() && !brenna.contains("unsupported"),
+          "a Dragonbane character: its system, and what its module says of it (kin, profession...)");
+    check(visitor["system"] == "othergame" && visitor["unsupported"] == true && visitor["player"] == "Ana" && !visitor["link"].get<std::string>().empty(),
+          "a character of a system this program has no module for is listed, with its player and its link");
+
+    const json sheet = body(get(app, "/api/gm/characters/c-visitor", gmTok));
+    check(sheet["unsupported"] == true && sheet["system"] == "othergame" && sheet["name"] == "Visitor" && sheet["doc"]["notes"] == "From elsewhere" && !sheet.contains("hp"),
+          "its sheet says who it is, and nothing of the rules it does not know");
+    const std::string token = app.access().tokens().at("c-visitor");
+    check(get(app, "/api/me", token).status == 200 && body(get(app, "/api/me", token))["unsupported"] == true, "its player can still sign in");
+    check(get(app, "/api/me", token, "10.0.0.1", "PATCH", R"({"set": {"notes": "x"}})").status == 400, "but nothing can be edited without the rules of its system");
+    check(readText(e.prefs + "/characters/c-visitor.yaml").find("level: 3") != std::string::npos, "and its file is never touched");
+
+    const json mine = body(get(app, "/api/me", tokenOf(app, "Brenna")));
+    check(mine["system"] == "dragonbane" && mine["ruleset"] == "dragonbane" && mine.contains("hp"), "a Dragonbane sheet says which system and ruleset it is for");
+    const json content = body(get(app, "/api/content", tokenOf(app, "Brenna")));
+    check(content["system"]["id"] == "dragonbane" && content["types"][0]["id"] == "spells" && content["types"][0]["kind"] == "spell",
+          "the Reference says which system it is, and which kind each page lists");
+
+    const WebResponse made = get(app, "/api/gm/characters", gmTok, "10.0.0.1", "POST", R"({"name": "Fresh"})");
+    check(made.status == 201 && readText(e.prefs + "/characters/" + body(made)["id"].get<std::string>() + ".yaml").find("dragonbane") != std::string::npos,
+          "a new character is made for the system that runs, and its file says so");
+}
+
 void guessing() {
     Env e = makeEnv("guess");
     e.config.maxFailures = 5;
@@ -994,7 +1034,7 @@ void behindProxy() {
 }
 
 void realData() {
-    if (!looksLikePack(std::string(SKALDBOK_DEV_DATA_DIR) + "/packs/core")) {
+    if (!looksLikePack(std::string(SKALDBOK_DEV_DATA_DIR) + "/systems/dragonbane/packs/core")) {
         std::printf("  (no real data/ here: skipping the check against the books' Core pack)\n");
         return;
     }
@@ -1013,6 +1053,10 @@ void realData() {
         if (p["canon"] == "Mage") mage = p;
     check(mage["schools"].size() == 3 && mage["skillsBySchool"].size() == 3 && mage["skillsBySchool"]["Mentalism"][0] == "Mentalism",
           "a mage chooses among the schools of magic (the skills of that category), each with its own skill list");
+    const auto leadsTo = [&](const std::string& ref) { return body(get(app, "/api/link?ref=" + ref, token)); };
+    check(leadsTo("wp")["type"] == "rule" && leadsTo("wp")["chapter"] == "character-creation" && leadsTo("boon")["type"] == "section" && leadsTo("boon")["page"] == "skills" &&
+              leadsTo("fireball")["type"] == "entry" && leadsTo("fireball")["key"] == "core/spell/fireball" && leadsTo("spells")["type"] == "category" && leadsTo("no-such-thing")["type"] == "none",
+          "a link leads somewhere the page can open: a keyword to its rule or section, an entry, a category, or nowhere");
     const json spells = body(get(app, "/api/content/spells", token))["entries"];
     check(spells.size() >= 66, "the real spells are there");
     check(spells[0]["pack"] == "Dragonbane Core", "every card says the pack it comes from (the page shows it as a Source tag)");
@@ -1053,6 +1097,7 @@ int main() {
     rules();
     liveUpdates();
     tokens();
+    gameSystems();
     guessing();
     staticClient();
     overHttp();

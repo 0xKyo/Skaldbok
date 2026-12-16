@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import EntryPicker from './EntryPicker.vue';
-import SheetView from './SheetView.vue';
+import SheetView from '../systems/dragonbane/SheetView.vue';
 import me from '../test/fixtures/me.json';
 
 let urls;

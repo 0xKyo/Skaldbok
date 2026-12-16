@@ -32,7 +32,7 @@ const type = computed(() => tab.value?.type ?? props.state.current?.type);
       :jump-to="state.jump"
       :gm-prefix="gmPrefix"
       hide-tabs
-      @follow-key="(key) => state.goTo({ key })"
+      @follow-key="(key) => state.goTo(key)"
       @seen="(key) => state.seen(key)"
     />
   </div>

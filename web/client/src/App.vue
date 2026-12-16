@@ -8,7 +8,7 @@ import BackupMenu from './components/BackupMenu.vue';
 import LangSwitch from './components/LangSwitch.vue';
 import NavButtons from './components/NavButtons.vue';
 import ReferenceView from './components/ReferenceView.vue';
-import SheetView from './components/SheetView.vue';
+import { sheetFor } from './systems/index.js';
 import { locale, t } from './i18n.js';
 import { createNav } from './nav.js';
 import { useReference } from './reference.js';
@@ -172,7 +172,7 @@ document.title = 'Skaldbok';                         // the tab is always called
           <span class="dot" :class="{ off: offline }"></span>{{ offline ? t('offline') : t('updated {time}', { time: updated }) }}
         </span>
       </header>
-      <SheetView v-if="tab === 'sheet'" :me="me" :token="token" @updated="(fresh) => (me = fresh)" @goto-rules="goToRules" />
+      <component :is="sheetFor(me)" v-if="tab === 'sheet'" :me="me" :token="token" @updated="(fresh) => (me = fresh)" @goto-rules="goToRules" />
       <ChatView v-else-if="tab === 'chat'" :thread="chat" :token="token" @sent="refresh" />
       <ReferenceView v-else-if="tab === 'rules'" :state="reference" :token="token" />
     </template>

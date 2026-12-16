@@ -6,7 +6,7 @@
 #include <utility>
 #include <vector>
 
-#include "game/character.h"
+#include "systems/dragonbane/character.h"
 #include "parsing/content.h"
 #include "game/dice.h"
 

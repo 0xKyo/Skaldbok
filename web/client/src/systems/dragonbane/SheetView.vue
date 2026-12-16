@@ -5,14 +5,14 @@
 // A player can edit all of it (kin, profession and school aside: those are chosen when the GM creates the character). Changes go to the
 // server a moment after they are made, field by field. Breaking a rule is allowed but shows in red, and the GM decides.
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
-import { ApiError, apiGet, apiSend } from '../api.js';
-import { t } from '../i18n.js';
-import { adopt, clone, diffDoc, issueFor } from '../lib/sheetdoc.js';
-import EntryPicker from './EntryPicker.vue';
-import InlineCard from './InlineCard.vue';
+import { ApiError, apiGet, apiSend } from '../../api.js';
+import { t } from '../../i18n.js';
+import { adopt, clone, diffDoc, issueFor } from '../../lib/sheetdoc.js';
+import EntryPicker from '../../components/EntryPicker.vue';
+import InlineCard from '../../components/InlineCard.vue';
 import DeathRolls from './DeathRolls.vue';
-import NumberField from './NumberField.vue';
-import Points from './Points.vue';
+import NumberField from '../../components/NumberField.vue';
+import Points from '../../components/Points.vue';
 
 const SAVE_DELAY_MS = 400;
 const RETRY_MS = 3000;

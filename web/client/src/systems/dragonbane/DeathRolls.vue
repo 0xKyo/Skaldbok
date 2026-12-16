@@ -1,7 +1,7 @@
 <script setup>
 // What takes the place of the hit points at 0: the death rolls, three boxes of successes and three of failures. Three successes bring the
 // hit points back (the sheet does that), three failures and the character is dead.
-import { t } from '../i18n.js';
+import { t } from '../../i18n.js';
 
 const props = defineProps({
   successes: { type: Number, default: 0 },

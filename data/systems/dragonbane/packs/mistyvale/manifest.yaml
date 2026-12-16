@@ -1,5 +1,6 @@
 id: mistyvale
 name: "Dragonbane: The Misty Vale"
+system: dragonbane
 version: "1.0.0"
 author: Free League
 description: "The Misty Vale adventure, parsed from the PDF: its chapters, locations, NPCs, monsters, sidebars, maps and tables."

@@ -73,7 +73,7 @@ bool locateData(const Options& o, gm::Paths& out) {
 #endif
     for (std::string c : candidates) {
         c = normalize(c);
-        if (gm::looksLikePack(c + "/packs/core")) {
+        if (gm::looksLikeDataDir(c)) {
             out.dataDir = c;
             out.root = parentDir(c);
             return true;
@@ -94,7 +94,7 @@ int main(int argc, char** argv) {
 
     gm::Paths paths;
     if (!locateData(opt, paths)) {
-        fail("Cannot find the Core content pack (data/packs/core).\nStart with --data <folder>, or set SKALDBOK_DATA.");
+        fail("Cannot find a game system (data/systems/<system>/packs/core).\nStart with --data <folder>, or set SKALDBOK_DATA.");
         return 2;
     }
     paths.prefDir = normalize(opt.prefDir);
@@ -121,7 +121,9 @@ int main(int argc, char** argv) {
     // The window icon: shown by the OS in the title bar, taskbar/dock and alt-tab switcher while the app is running
     // (the icon before/without a running window, e.g. pinned shortcuts or the .desktop entry, comes from the .ico
     // resource on Windows and assets/linux/icons on Linux — see the skaldbok target and install() rules in CMakeLists.txt).
-    if (SDL_Surface* icon = gm::surfaceFromFile(paths.dataDir + "/packs/core/images/skaldbok-icon.png")) {
+    gm::GameSystem iconSystem;                              // (the program's icon comes with the default system's Core)
+    gm::findSystem(paths.dataDir, gm::kDefaultSystem, iconSystem);
+    if (SDL_Surface* icon = gm::surfaceFromFile(iconSystem.coreDir() + "/images/skaldbok-icon.png")) {
         SDL_SetWindowIcon(window, icon);
         SDL_DestroySurface(icon);
     }

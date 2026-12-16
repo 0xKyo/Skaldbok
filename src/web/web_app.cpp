@@ -11,12 +11,11 @@
 #include "parsing/fsutil.h"
 #include "parsing/fts.h"
 #include "parsing/i18n.h"
-#include "game/creation.h"
 #include "game/sheet_edit.h"
 #include "game/settings.h"
 #include "web/web_views.h"
 #include "web/web_names.h"
-#include "web/web_creation.h"
+#include "web/web_systems.h"
 #include "web/web_adventures.h"
 #include "web/web_adventure_editor.h"
 #include "web/web_backup.h"
@@ -133,12 +132,12 @@ WebApp::WebApp(WebConfig config, Clock clock)
     : config_(std::move(config)), clock_(std::move(clock)), access_(config_.prefsDir, config_.publicUrl) {
     if (!clock_)
         clock_ = [] { return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count(); };
-    if (!looksLikePack(config_.dataDir + "/packs/core")) {
-        error_ = "Cannot find the Core pack (" + config_.dataDir + "/packs/core)";
+    Settings settings;
+    settings.open(config_.prefsDir + "/settings.yaml");
+    if (!useSystem(settings.system)) {
+        error_ = "Cannot find a game system (" + config_.dataDir + "/systems/<system>/packs/core)";
         return;
     }
-    packs_ = std::make_unique<PackManager>(config_.dataDir + "/packs/core", config_.prefsDir + "/packs");
-    i18n::loadCatalogs(config_.dataDir);
     chat_.setPrefDir(config_.prefsDir + "/");
     changes_.setPrefDir(config_.prefsDir + "/");
     refresh(clock_());
@@ -148,10 +147,23 @@ WebApp::~WebApp() = default;
 
 // ------------------------------------------------------------------------------------ files
 
+bool WebApp::useSystem(const std::string& id) {
+    if (packs_ && (system_.id == id || id.empty())) return true;
+    GameSystem found;
+    if (!findSystem(config_.dataDir, id, found)) return false;
+    if (packs_ && found.id == system_.id) return true;            // (it asked for one there is not: the one running stays)
+    system_ = found;
+    packs_ = std::make_unique<PackManager>(system_.coreDir(), config_.prefsDir + "/packs");
+    i18n::loadCatalogs(system_.dir);
+    contentSignature_.clear();                                    // read everything again, for this system
+    return true;
+}
+
 void WebApp::reloadContentIfChanged() {
     Settings settings;
     settings.open(config_.prefsDir + "/settings.yaml");
     language_ = settings.language;
+    useSystem(settings.system);
     const std::vector<PackSpec> specs = packs_->specs(settings.disabledPacks());
     const std::string sig = packSignature(specs);
     if (sig == contentSignature_) return;
@@ -172,31 +184,50 @@ const ContentStore& WebApp::shown() {
     return *store;
 }
 
-// Items that weigh nothing live in the tiny items, not in the inventory: moves the ones that are not there yet and saves the file.
-bool WebApp::moveTinyToList(const std::string& id) {
-    const Character* c = characters_.find(id);
+bool WebApp::upkeep(const std::string& id) {
+    const CharacterFile* c = characters_.find(id);
     if (!c) return false;
-    Character copy = *c;
-    if (!moveTinyItems(copy, content_)) return false;
-    json doc, set = json::object();
-    if (!jsonParse(copy.toJson(), doc, nullptr)) return false;
-    set["inventory"] = doc["inventory"];
-    set["tiny_items"] = doc["tiny_items"];
+    const SheetModule* module = sheetModuleFor(c->system);
+    if (!module) return false;
+    const json set = module->upkeep(*c, content_);
+    if (set.empty()) return false;
     return sheet::editFile(config_.prefsDir + "/characters/" + id + ".yaml", id, set, false, nullptr).ok;
+}
+
+json WebApp::sheetView(const CharacterFile& c, bool asGm) {
+    json view = json::object();
+    if (const SheetModule* module = sheetModuleFor(c.system)) view = module->sheetView(c, content_, shown(), asGm);
+    else view = unsupportedSheetView(c, shown());
+    view["system"] = c.system;
+    view["ruleset"] = rulesetOf(c.system);                 // which sheet the page draws it with (web/client/src/systems)
+    return view;
+}
+
+json WebApp::sheetSummary(const CharacterFile& c) {
+    json summary = json::object();
+    if (const SheetModule* module = sheetModuleFor(c.system)) summary = module->summary(c, content_, shown());
+    summary["id"] = c.id;
+    summary["name"] = c.name.empty() ? c.id : c.name;
+    summary["player"] = c.player;
+    summary["system"] = c.system;
+    summary["ruleset"] = rulesetOf(c.system);
+    summary["link"] = access_.linkFor(c.id);
+    if (!sheetModuleFor(c.system)) summary["unsupported"] = true;
+    return summary;
 }
 
 void WebApp::refresh(long long now) {
     if (!ok()) return;
     if (refreshedAt_ >= 0 && now - refreshedAt_ < config_.refreshMs) return;
     refreshedAt_ = now;
-    characters_.scan(config_.prefsDir + "/characters", [](const std::string& text, Character& c, const std::string& id) {
-        if (!Character::fromJson(text, c, nullptr)) return false;
+    characters_.scan(config_.prefsDir + "/characters", [](const std::string& text, CharacterFile& c, const std::string& id) {
+        if (!CharacterFile::fromJson(text, c, nullptr)) return false;
         c.id = id;                                       // the file name is the identity
         return true;
     });
     reloadContentIfChanged();
     bool moved = false;
-    for (const auto& [id, item] : characters_.items) moved = moveTinyToList(id) || moved;
+    for (const auto& [id, item] : characters_.items) moved = upkeep(id) || moved;
     if (moved) {                                         // the files changed: read them again
         refreshedAt_ = -1;
         refresh(now);
@@ -208,18 +239,18 @@ void WebApp::refresh(long long now) {
     access_.sync(readable, characters_.present);
 }
 
-std::vector<Character> WebApp::characters() {
+std::vector<CharacterFile> WebApp::characters() {
     std::lock_guard<std::mutex> lock(mutex_);
     refresh(clock_());
-    std::vector<Character> out;
+    std::vector<CharacterFile> out;
     for (const auto& [id, item] : characters_.items) out.push_back(item.doc);
-    std::ranges::sort(out, [](const Character& a, const Character& b) { return a.name != b.name ? a.name < b.name : a.id < b.id; });
+    std::ranges::sort(out, [](const CharacterFile& a, const CharacterFile& b) { return a.name != b.name ? a.name < b.name : a.id < b.id; });
     return out;
 }
 
-const Character* WebApp::findCharacter(const std::string& id) { return characters_.find(id); }
+const CharacterFile* WebApp::findCharacter(const std::string& id) { return characters_.find(id); }
 
-std::pair<std::string, std::string> WebApp::nameAndLink(const Character& c) const { return {c.name.empty() ? c.id : c.name, access_.linkFor(c.id)}; }
+std::pair<std::string, std::string> WebApp::nameAndLink(const CharacterFile& c) const { return {c.name.empty() ? c.id : c.name, access_.linkFor(c.id)}; }
 
 // ---------------------------------------------------------------------------- guessing
 
@@ -288,7 +319,7 @@ WebResponse WebApp::api(const WebRequest& request, long long now) {
     }
 
     const std::string id = access_.characterFor(token);
-    const Character* me = id.empty() ? nullptr : characters_.find(id);
+    const CharacterFile* me = id.empty() ? nullptr : characters_.find(id);
     if (!me) {
         failed(ip, now);
         return errorResponse(401, "This link is not valid. Ask your GM for your personal link.");
@@ -298,7 +329,7 @@ WebResponse WebApp::api(const WebRequest& request, long long now) {
     if (!reading && !writing) return errorResponse(405, "That is not allowed.");
     if (writing && tooManyWrites(id, now)) return errorResponse(429, "Too many changes at once. Wait a moment.");
 
-    if (sub == "/me") return request.method == "PATCH" ? editSheet(request, id, now, true) : jsonResponse(200, characterView(*me, content_, shown()));
+    if (sub == "/me") return request.method == "PATCH" ? editSheet(request, id, now, true) : jsonResponse(200, sheetView(*me, false));
     if (sub == "/chat") return request.method == "POST" ? postChat(request, id) : jsonResponse(200, chatView(chat_.thread(id)));
     if (sub == "/chat/read") {
         json body;
@@ -349,13 +380,16 @@ WebResponse WebApp::postChat(const WebRequest& request, const std::string& chara
 WebResponse WebApp::editSheet(const WebRequest& request, const std::string& characterId, long long now, bool asPlayer) {
     json body;
     if (!jsonParse(request.body, body, nullptr) || !body.is_object() || !body.contains("set")) return errorResponse(400, "Send {\"set\": {...}} with the fields to change.");
-    const ShownNames names{content_, shown()};          // a page in another language sends the names as it shows them: the file keeps them in English
-    const sheet::EditResult r = sheet::editFile(config_.prefsDir + "/characters/" + characterId + ".yaml", characterId, names.keepSet(body["set"]), asPlayer, &changes_);
+    const CharacterFile* before = characters_.find(characterId);
+    const SheetModule* module = before ? sheetModuleFor(before->system) : nullptr;
+    // a page in another language sends the names as it shows them: the file keeps them in English
+    const json set = module ? module->keepSet(body["set"], content_, shown()) : body["set"];
+    const sheet::EditResult r = sheet::editFile(config_.prefsDir + "/characters/" + characterId + ".yaml", characterId, set, asPlayer, &changes_);
     if (!r.ok) return errorResponse(r.status, r.error);
     refreshedAt_ = -1;                                   // the next look must see the file we just wrote
     refresh(now);
-    const Character* fresh = characters_.find(characterId);
-    return jsonResponse(200, characterView(fresh ? *fresh : r.character, content_, shown(), !asPlayer));
+    const CharacterFile* fresh = characters_.find(characterId);
+    return jsonResponse(200, sheetView(fresh ? *fresh : r.character, !asPlayer));
 }
 
 // Somebody typing quickly is fine; a script hammering the server is not.
@@ -391,6 +425,10 @@ std::optional<WebResponse> WebApp::referenceApi(const std::string& sub, const We
     };
     const ContentStore& cs = shown();                   // the Reference is read in the page's language
     if (sub == "/content") return jsonResponse(200, contentSummary(cs));
+    if (sub == "/link") {                                // where a link of a text leads (keywords, entries, rules, sections...)
+        const auto ref = request.query.find("ref");
+        return jsonResponse(200, linkTarget(cs, ref == request.query.end() ? std::string() : ref->second.substr(0, 120)));
+    }
     if (sub.starts_with("/content/")) {
         json out;
         if (!contentList(cs, sub.substr(9), queryText(), out)) return errorResponse(404, "Unknown content type.");
@@ -425,17 +463,21 @@ WebResponse WebApp::gmApi(const WebRequest& request, long long now) {
 
     if (sub == "/gm/me") return jsonResponse(200, {{"ok", true}, {"gmLink", access_.gmLink()}});
 
-    // ---- the character creator: what each step offers, and a check of the choices so far ----
-    if (sub == "/gm/creation" && reading) return jsonResponse(200, creationCatalog(content_, shown()));
-    if (sub == "/gm/creation/random" && request.method == "POST") {
-        Creation c = randomCreation(content_, dice_);
-        localizeCreation(c, content_, shown());
-        return jsonResponse(200, creationToJson(c));
-    }
-    if (sub == "/gm/creation/preview" && request.method == "POST") {
-        json body;
-        if (!bodyObject(request, body)) return errorResponse(400, "Send a JSON object.");
-        return jsonResponse(200, creationPreview(creationFromJson(body, content_), content_, shown(), dice_));
+    // ---- the character creator of the game system that runs: what each step offers, and a check of the choices so far ----
+    if (sub.starts_with("/gm/creation")) {
+        const SheetModule* module = sheetModuleFor(system_.id);
+        if (!module || !module->hasCreator()) return errorResponse(404, "This game system has no character creator.");
+        if (sub == "/gm/creation" && reading) {
+            json catalog = module->creationCatalog(content_, shown());
+            catalog["system"] = system_.id;
+            return jsonResponse(200, catalog);
+        }
+        if (sub == "/gm/creation/random" && request.method == "POST") return jsonResponse(200, module->creationRandom(content_, shown(), dice_));
+        if (sub == "/gm/creation/preview" && request.method == "POST") {
+            json body;
+            if (!bodyObject(request, body)) return errorResponse(400, "Send a JSON object.");
+            return jsonResponse(200, module->creationPreview(body, content_, shown(), dice_));
+        }
     }
 
     // ---- a backup of all the GM's work, to move it to another computer (export: a download; import: replaces what is here) ----
@@ -493,10 +535,12 @@ WebResponse WebApp::gmApi(const WebRequest& request, long long now) {
             if (!jsonParse(request.body, body, nullptr)) return errorResponse(400, "Send the campaign as JSON.");
             const BoardResult saved = campaignSave(config_.prefsDir, id, body);
             if (saved.status >= 300) return errorResponse(saved.status, saved.error);
-            if (const json* players = jsonFind(saved.body, "restReset"); players && players->is_array())      // a new shift: the rests of its characters are ticked off again
+            if (const json* players = jsonFind(saved.body, "restReset"); players && players->is_array())      // a new shift: what the rules give back with it (Dragonbane: the rests)
                 for (const json& who : *players)
                     if (who.is_string() && fs::safeId(who.get<std::string>()))
-                        sheet::editFile(config_.prefsDir + "/characters/" + who.get<std::string>() + ".yaml", who.get<std::string>(), {{"round_rest", false}, {"stretch_rest", false}}, false, nullptr);
+                        if (const CharacterFile* c = characters_.find(who.get<std::string>()))
+                            if (const Ruleset* rules = rulesetForSystem(c->system); rules && !rules->newShift().empty())
+                                sheet::editFile(config_.prefsDir + "/characters/" + c->id + ".yaml", c->id, rules->newShift(), false, nullptr);
             return jsonResponse(200, campaignList(config_.prefsDir));
         }
         if (request.method != "DELETE") return errorResponse(405, "That is not allowed.");
@@ -541,20 +585,20 @@ WebResponse WebApp::gmApi(const WebRequest& request, long long now) {
     }
 
     // ---- adventures: the packs that have an adventure.yaml, to be read (only the GM has them) ----
-    if (sub == "/gm/adventures" && reading) return jsonResponse(200, adventureList(config_.dataDir, config_.prefsDir));
+    if (sub == "/gm/adventures" && reading) return jsonResponse(200, adventureList(system_.dir, config_.prefsDir));
     if (sub.starts_with("/gm/adventures/") && sub.ends_with("/notes") && request.method == "PUT") {       // the GM's note on a part of the adventure
         json body;
         if (!bodyObject(request, body)) return errorResponse(400, "Send the note as JSON.");
         const std::string id = sub.substr(15, sub.size() - 15 - 6);
-        return answer(saveAdventureNote(config_.dataDir, config_.prefsDir, id, jsonStr(body, "node"), jsonStr(body, "text")), {{"ok", true}});
+        return answer(saveAdventureNote(system_.dir, config_.prefsDir, id, jsonStr(body, "node"), jsonStr(body, "text")), {{"ok", true}});
     }
     if (sub.starts_with("/gm/adventures/") && sub.ends_with("/image") && reading) {                  // a picture of the adventure
         const std::string id = sub.substr(15, sub.size() - 15 - 6);
         const auto asked = request.query.find("path");
-        return pictureResponse(adventureImagePath(config_.dataDir, config_.prefsDir, id, asked == request.query.end() ? std::string() : asked->second));
+        return pictureResponse(adventureImagePath(system_.dir, config_.prefsDir, id, asked == request.query.end() ? std::string() : asked->second));
     }
     if (sub.starts_with("/gm/adventures/") && reading) {
-        const json adventure = adventureDetail(config_.dataDir, config_.prefsDir, sub.substr(15), shown());
+        const json adventure = adventureDetail(system_.dir, config_.prefsDir, sub.substr(15), shown());
         return adventure.is_null() ? errorResponse(404, "There is no such adventure.") : jsonResponse(200, adventure);
     }
 
@@ -611,7 +655,7 @@ WebResponse WebApp::gmApi(const WebRequest& request, long long now) {
     // ---- homebrew: the GM's own pack (creatures, and an entry of every kind of data file of Core) ----
     if (sub == "/gm/homebrew" || sub.starts_with("/gm/homebrew/")) {
         const std::string pack = customPackDir(config_.prefsDir);
-        const std::string coreDir = config_.dataDir + "/packs/core";
+        const std::string coreDir = system_.coreDir();
         const auto respond = [&](const HomebrewResult& r) {
             if (r.status >= 300) return errorResponse(r.status, r.error);
             contentSignature_.clear();                           // what was just written must be read back now
@@ -723,32 +767,39 @@ WebResponse WebApp::gmApi(const WebRequest& request, long long now) {
     if (sub == "/gm/characters") {
         if (reading) {
             json list = json::array();
-            for (const auto& [id, item] : characters_.items)
-                list.push_back(characterSummary(item.doc, content_, shown(), access_.linkFor(id)));
-            return jsonResponse(200, {{"characters", list}});
+            for (const auto& [id, item] : characters_.items) list.push_back(sheetSummary(item.doc));
+            // and the game system that runs: what "New character" makes, and with which creator
+            const SheetModule* module = sheetModuleFor(system_.id);
+            const json running = {{"id", system_.id}, {"name", system_.name}, {"ruleset", rulesetOf(system_.id)}, {"creator", module && module->hasCreator()}};
+            return jsonResponse(200, {{"characters", list}, {"system", running}});
         }
         if (request.method == "POST") {
             json body;
             if (!jsonParse(request.body, body, nullptr) || !body.is_object()) body = json::object();
-            Character c;
-            if (const json* wizard = jsonFind(body, "creation"); wizard && wizard->is_object()) {     // the creator's choices: built by the book's rules
-                const Creation choices = creationFromJson(*wizard, content_);
-                const std::vector<std::string> problems = validateCreation(choices, content_);
-                if (!problems.empty()) {
-                    const ShownNames names{content_, shown()};
-                    return jsonResponse(400, {{"error", i18n::tr(i18n::current(), problems.front(), [&](const std::string& n) { return names.showAny(n); })}});
-                }
-                c = buildCharacter(choices, content_, dice_);
+            // a character of the game system that runs: made by its creator from the wizard's choices, or a blank sheet with a name
+            const Ruleset* rules = rulesetForSystem(system_.id);
+            const SheetModule* module = sheetModuleFor(system_.id);
+            json doc = rules ? rules->blankSheet() : json::object();
+            if (const json* wizard = jsonFind(body, "creation"); wizard && wizard->is_object()) {
+                std::string error;
+                if (!module || !module->create(*wizard, content_, shown(), dice_, doc, error)) return jsonResponse(400, {{"error", error}});
             } else {
-                c.name = jsonStr(body, "name");
+                doc["name"] = jsonStr(body, "name");
             }
-            c.id = fs::stampedId("c");
-            c.createdAt = c.updatedAt = nowIso();
-            const std::string path = config_.prefsDir + "/characters/" + c.id + ".yaml";
-            if (!fs::writeFile(path, c.toJson())) return errorResponse(500, "Could not create character.");
+            const std::string id = fs::stampedId("c");
+            const std::string at = nowIso();
+            doc["format"] = jsonInt(doc, "format", 1);
+            doc["revision"] = jsonInt(doc, "revision", 0);
+            doc["id"] = id;
+            doc["system"] = system_.id;
+            doc["created_at"] = at;
+            doc["updated_at"] = at;
+            const std::string path = config_.prefsDir + "/characters/" + id + ".yaml";
+            if (!fs::writeFile(path, doc.dump(2) + "\n")) return errorResponse(500, "Could not create character.");
             refreshedAt_ = -1;
             refresh(now);
-            return jsonResponse(201, characterSummary(c, content_, shown(), access_.linkFor(c.id)));
+            const CharacterFile* made = characters_.find(id);
+            return jsonResponse(201, sheetSummary(made ? *made : CharacterFile::fromDoc(doc, id)));
         }
     }
 
@@ -759,9 +810,9 @@ WebResponse WebApp::gmApi(const WebRequest& request, long long now) {
         const std::string cid = slash == std::string::npos ? rest : rest.substr(0, slash);
         if (!fs::safeId(cid)) return errorResponse(400, "Invalid character id.");
         if (reading && slash == std::string::npos) {
-            const Character* c = characters_.find(cid);
+            const CharacterFile* c = characters_.find(cid);
             if (!c) return errorResponse(404, "No such character.");
-            return jsonResponse(200, characterView(*c, content_, shown(), true));
+            return jsonResponse(200, sheetView(*c, true));
         }
         if (request.method == "PATCH" && slash == std::string::npos) {
             if (!characters_.find(cid)) return errorResponse(404, "No such character.");

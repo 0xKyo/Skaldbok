@@ -5,6 +5,8 @@
 #include <cstdlib>
 #include <functional>
 #include <iterator>
+#include <map>
+#include <set>
 
 #include <SDL3/SDL.h>
 #include <sqlite3.h>
@@ -14,6 +16,7 @@
 #include "parsing/i18n.h"
 #include "parsing/jsonutil.h"
 #include "parsing/sql.h"
+#include "parsing/systems.h"
 
 namespace gm {
 namespace {
@@ -160,18 +163,11 @@ std::string slugOf(const std::string& s) {
 
 // ------------------------------------------------------------------------------------- manifest
 
-// The kinds' data files in the order a pack loads them (after them, rules.json: see Loader::load). A new kind goes here too.
-// (the skills come first: a spell names its school, a profession its skills, by id)
-static constexpr Kind kLoadOrder[] = {Kind::Skill,  Kind::Spell, Kind::Ability, Kind::Kin,   Kind::Profession,
-                                      Kind::Weapon, Kind::Armor, Kind::Gear,    Kind::Table, Kind::Monster};
-
-const std::vector<std::string>& packDataFiles() {
-    static const std::vector<std::string> files = [] {
-        std::vector<std::string> f = {"rules", "world", "actions", "equipment"};
-        for (Kind k : kLoadOrder) f.push_back(kindFile(k));
-        return f;
-    }();
-    return files;
+// The kinds' data files, in the order a pack loads them, are the system's (game/model.h, kinds()); after them, rules.yaml (see Loader::run).
+std::vector<std::string> packDataFiles() {
+    std::vector<std::string> f = {"rules", "world", "actions", "equipment"};
+    for (const KindDef& k : kinds()) f.push_back(k.file);
+    return f;
 }
 
 std::string systemDirOf(const std::string& coreDir) {
@@ -179,12 +175,12 @@ std::string systemDirOf(const std::string& coreDir) {
     for (char& c : d)
         if (c == '\\') c = '/';
     while (d.size() > 1 && d.back() == '/') d.pop_back();
-    for (int up = 0; up < 2; ++up) {                              // packs/core -> packs -> data
+    for (int up = 0; up < 2; ++up) {                              // systems/<id>/packs/core -> packs -> systems/<id>
         const size_t slash = d.find_last_of('/');
         if (slash == std::string::npos) return std::string();
         d.erase(slash);
     }
-    return d + "/system";
+    return d;
 }
 
 bool looksLikePack(const std::string& dir) {
@@ -251,6 +247,7 @@ static bool readMeta(const std::string& dir, PackInfo& out, json& meta, const st
         return false;
     }
     out.name = jsonStr(meta, "name", out.id);
+    out.system = trimmed(jsonStr(meta, "system"));
     out.version = jsonStr(meta, "version");
     out.author = jsonStr(meta, "author");
     out.description = jsonStr(meta, "description");
@@ -1461,22 +1458,42 @@ struct ContentStore::Loader {
 
     // ------------------------------------------------------------------------------------------------
 
-    // What turns one object of a kind's data file into content. A new kind: its loader here, its row in model.cpp's table.
+    // What turns one object of a kind's data file into content: the reader the system's category names (system.yaml's "loader"). The
+    // program's own readers are for its own kinds; "card", and any reader it does not have, reads a generic card (card()).
+    // (A reader of the program's own is for the kind it was written for: a category of another key that names it is read as a card.)
     using LoadFn = void (Loader::*)(const json&, const std::string&);
-    static LoadFn loaderFor(Kind k) {
-        switch (k) {
-            case Kind::Spell: return &Loader::spell;
-            case Kind::Ability: return &Loader::ability;
-            case Kind::Skill: return &Loader::skill;
-            case Kind::Kin: return &Loader::kin;
-            case Kind::Profession: return &Loader::profession;
-            case Kind::Weapon: return &Loader::weapon;
-            case Kind::Armor: return &Loader::armor;
-            case Kind::Gear: return &Loader::gear;
-            case Kind::Table: return &Loader::table;
-            case Kind::Monster: return &Loader::creature;
+    static LoadFn loaderFor(const KindDef& def) {
+        static const std::map<std::string, std::pair<LoadFn, Kind>> readers = {
+            {"spell", {&Loader::spell, Kind::Spell}},          {"ability", {&Loader::ability, Kind::Ability}},
+            {"skill", {&Loader::skill, Kind::Skill}},          {"kin", {&Loader::kin, Kind::Kin}},
+            {"profession", {&Loader::profession, Kind::Profession}}, {"weapon", {&Loader::weapon, Kind::Weapon}},
+            {"armor", {&Loader::armor, Kind::Armor}},          {"gear", {&Loader::gear, Kind::Gear}},
+            {"table", {&Loader::table, Kind::Table}},          {"creature", {&Loader::creature, Kind::Monster}},
+        };
+        const auto it = readers.find(def.loader);
+        return it == readers.end() || it->second.second != def.kind ? nullptr : it->second.first;
+    }
+
+    // A card of a category the program has no reader of its own for (a system's "ancestry", "class"...): its name, its "subtitle", its
+    // "description" as the text, its "fields" as shown; every other key is data for the program, as Entry::props (text and numbers) and
+    // Entry::lists (lists of them).
+    void card(Kind k, const json& o, const std::string& name) {
+        Entry& e = push(k, o, name);
+        e.subtitle = trimmed(jsonStr(o, "subtitle"));
+        extraFields(o, e.fields);
+        e.body = jsonStr(o, "description");
+        static const std::set<std::string> own = {"name", "id", "subtitle", "description", "fields", "tables", "source", "page", "image", "replaces", "en"};
+        for (auto it = o.begin(); it != o.end(); ++it) {
+            if (own.contains(it.key())) continue;
+            if (it.value().is_array()) {
+                std::vector<std::string> list;
+                for (const json& x : it.value())
+                    if (!x.is_object() && !x.is_array()) list.push_back(trimmed(jsonText(x)));
+                e.lists[it.key()] = std::move(list);
+            } else if (!it.value().is_object()) {
+                e.props[it.key()] = trimmed(jsonText(it.value()));
+            }
         }
-        return &Loader::table;
     }
 
     // Core only: the lists of the random NPC generator, data/system/npcs.yaml ({"npc": {"<list>": {"dice": "D6", "values": [...]}}}).
@@ -1733,9 +1750,14 @@ struct ContentStore::Loader {
         if (!attributeFiles()) return;                    // before the cards: a skill names its attribute by id
         registerEntityIds();                              // and so does a weapon its damage types
         loadAges();                                       // (the reader's table of ages is made from them, in looseTables)
-        for (Kind k : kLoadOrder) {
-            const auto load = [&](const json& o, const std::string& n) { (this->*loaderFor(k))(o, n); };
-            if (!eachObject(kindFile(k), load)) return;
+        for (const KindDef& def : kinds()) {
+            const Kind k = def.kind;
+            const LoadFn reader = loaderFor(def);
+            const auto load = [&](const json& o, const std::string& n) {
+                if (reader) (this->*reader)(o, n);
+                else card(k, o, n);
+            };
+            if (!eachObject(def.file, load)) return;
             // the weapons, the armor and the gear may also share one file, equipment.yaml, with a list each (the files of a pack written
             // before it, one per kind, keep working)
             if ((k == Kind::Weapon || k == Kind::Armor || k == Kind::Gear) && !eachObject("equipment", load, kindFile(k))) return;
@@ -1868,6 +1890,26 @@ std::string ContentStore::lookupShown(const std::string& lookupId, int score) co
 void ContentStore::load(const std::vector<PackSpec>& specs, const std::string& lang, const ContentStore* english) {
     clear();
     lang_ = i18n::normalize(lang);
+    // the game system: Core's folder says which it is and what categories of cards its packs hold (without a system.yaml: the default
+    // one, with the program's own categories)
+    systemId_ = kDefaultSystem;
+    systemName_.clear();
+    ruleset_ = kDefaultSystem;
+    std::vector<KindDef> categories;
+    for (const PackSpec& spec : specs) {
+        if (!spec.core) continue;
+        GameSystem sys;
+        if (readSystem(systemDirOf(spec.dir), sys) && sys.error.empty()) {
+            systemId_ = sys.id;
+            systemName_ = sys.name;
+            ruleset_ = sys.ruleset;
+            for (const CategoryDef& c : sys.categories) categories.push_back({Kind::Spell, c.key, c.file, c.title, c.loader, c.intro, c.reference, c.menu});
+        }
+        break;
+    }
+    if (systemName_.empty()) systemName_ = systemId_;
+    setKinds(std::move(categories));
+    setActiveSystem(systemId_, ruleset_);
     std::set<std::string> seen;
     for (const PackSpec& spec : specs) {
         PackInfo pk;
@@ -1882,6 +1924,11 @@ void ContentStore::load(const std::vector<PackSpec>& specs, const std::string& l
         }
         if (!seen.insert(pk.id).second) {
             pk.error = "another pack already uses the id \"" + pk.id + "\"";
+            packs_.push_back(std::move(pk));
+            continue;
+        }
+        if (!spec.core && (pk.system.empty() ? std::string(kDefaultSystem) : pk.system) != systemId_) {
+            pk.error = "made for another game system (" + (pk.system.empty() ? std::string(kDefaultSystem) : pk.system) + ")";
             packs_.push_back(std::move(pk));
             continue;
         }

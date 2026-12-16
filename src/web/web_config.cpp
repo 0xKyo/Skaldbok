@@ -1,6 +1,7 @@
 #include "web/web_config.h"
 
 #include "parsing/content.h"
+#include "parsing/systems.h"
 
 #ifdef _WIN32
 #include <winsock2.h>
@@ -118,7 +119,7 @@ WebConfig WebConfig::fromEnvironment() {
 #endif
     c.dataDir = data.empty() ? "data" : normalize(data.front());
     for (const std::string& d : data)
-        if (looksLikePack(normalize(d) + "/packs/core")) {
+        if (looksLikeDataDir(normalize(d))) {
             c.dataDir = normalize(d);
             break;
         }

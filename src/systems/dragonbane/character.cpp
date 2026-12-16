@@ -1,4 +1,4 @@
-#include "game/character.h"
+#include "systems/dragonbane/character.h"
 
 #include <algorithm>
 #include <cctype>
@@ -14,16 +14,9 @@
 #include "parsing/fts.h"
 #include "parsing/i18n.h"
 #include "parsing/jsonutil.h"
+#include "parsing/systems.h"
 
 namespace gm {
-
-std::string legacyAttributeId(const std::string& code) {
-    static const std::pair<const char*, const char*> codes[] = {{"STR", kStrength}, {"CON", kConstitution}, {"AGL", kAgility},
-                                                                {"INT", kIntelligence}, {"WIL", kWillpower}, {"CHA", kCharisma}};
-    for (const auto& [old, id] : codes)
-        if (code == old) return id;
-    return code;
-}
 
 int Scores::get(const std::string& id, int otherwise) const {
     for (const auto& [k, v] : items_)
@@ -219,6 +212,7 @@ std::string Character::toJson() const {
     j["format"] = format;
     j["revision"] = revision;
     j["id"] = id;
+    j["system"] = system.empty() ? activeSystem() : system;
     j["name"] = name;
     j["nickname"] = nickname;
     j["player"] = player;
@@ -314,6 +308,7 @@ bool Character::fromJson(const std::string& text, Character& out, std::string* e
     c.format = std::max(kCharacterFormat, jsonInt(j, "format", kCharacterFormat));
     c.revision = jsonInt(j, "revision");
     c.id = jsonStr(j, "id");
+    c.system = jsonStr(j, "system", kDefaultSystem);
     c.name = jsonStr(j, "name");
     c.nickname = jsonStr(j, "nickname");
     c.player = jsonStr(j, "player");

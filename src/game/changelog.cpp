@@ -4,7 +4,7 @@
 
 #include <SDL3/SDL.h>
 
-#include "game/character.h"
+#include "parsing/jsonutil.h"
 #include "parsing/fsutil.h"
 
 namespace gm {

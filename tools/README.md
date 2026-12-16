@@ -1,24 +1,24 @@
 # Dragonbane data extraction (how the data was first made)
 
-> **The app no longer reads a database.** Its data is one content pack, `data/packs/core` (creatures, spells, kin...) plus `data/system/` (the books'
+> **The app no longer reads a database.** Its data is one content pack, `data/systems/dragonbane/packs/core` (creatures, spells, kin...) plus `data/systems/dragonbane/` (the books'
 > rules and tables, the adventure, and the intro of each page), loaded like any homebrew pack — see
 > [`docs/HOMEBREW.md`](../docs/HOMEBREW.md). These scripts are the original PDF extraction: they wrote an intermediate
-> `data/skaldbok.db` and part of the Core pack from it. The rules and tables (`data/system/rules.json`) were taken from that database once and are kept as JSON from then on,
+> `data/skaldbok.db` and part of the Core pack from it. The rules and tables (`data/systems/dragonbane/rules.json`) were taken from that database once and are kept as JSON from then on,
 > so nothing here is needed to run the app (and the scripts do not write `rules.json`). **Do not run `build_db.py` / `export_packs.py` on
-> an existing `data/`**: they regenerate `data/packs/core/` (with the old header in `rules.json`), overwriting what is edited by hand now.
+> an existing `data/`**: they regenerate `data/systems/dragonbane/packs/core/` (with the old header in `rules.json`), overwriting what is edited by hand now.
 
 One-off converter: reads the three PDFs in `References/` and writes
 
 * `data/skaldbok.db` (SQLite): the books themselves — page text, headings, every table, full-text index;
-* `data/packs/core/`: the **Core content pack** (JSON + `images/` with the creature art).
+* `data/systems/dragonbane/packs/core/`: the **Core content pack** (JSON + `images/` with the creature art).
 
 Nothing here ships with the app.
 
 ```
 pip install -r tools/requirements.txt
-python tools/build_db.py          # rebuilds data/skaldbok.db, data/packs/core/ (via export_packs.py) and its images
+python tools/build_db.py          # rebuilds data/skaldbok.db, data/systems/dragonbane/packs/core/ (via export_packs.py) and its images
 python tools/validate.py          # sanity report (exit code 1 on problems)
-python tools/export_packs.py      # only regenerates data/packs/core/ from the existing database
+python tools/export_packs.py      # only regenerates data/systems/dragonbane/packs/core/ from the existing database
 ```
 
 ## What is in the database
@@ -28,14 +28,14 @@ and `pdf_link` (`References/<file>.pdf#page=N`) to open the original.
 
 | Table | Content |
 |---|---|
-| `sources`, `pages`, `sections` | Book text in reading order, structured by the PDF bookmarks (the app takes the rules text and tables from `data/system/rules.json` now) |
+| `sources`, `pages`, `sections` | Book text in reading order, structured by the PDF bookmarks (the app takes the rules text and tables from `data/systems/dragonbane/rules.json` now) |
 | `game_tables`, `game_table_rows` | Every table (dice tables validated to cover 1..N; plain tables by column) |
 | `monsters`, `monster_statblocks`, `monster_attacks`, `monster_abilities` | Creatures/NPCs of all three books, kept apart by source; attack tables row by row; `image` = art |
 | `abilities`, `kin`, `professions`, `skills`, `spells`, `conditions` | Rulebook rules, typed |
 | `weapons`, `armor`, `gear_items` | Rulebook equipment, typed |
 | `search_index` | FTS5 over everything (`SELECT * FROM search_index WHERE search_index MATCH 'centaur'`) |
 
-The app reads none of it any more: rules and tables are in `data/system/rules.json`, and creatures, spells, abilities, skills, kin,
+The app reads none of it any more: rules and tables are in `data/systems/dragonbane/rules.json`, and creatures, spells, abilities, skills, kin,
 professions and equipment in the Core pack (exported from the typed tables above by `export_packs.py`).
 
 ```sql
@@ -47,7 +47,7 @@ WHERE m.name = 'Centaur' AND s.key = 'bestiary' ORDER BY a.ord;
 
 ## The Core pack
 
-`export_packs.py` writes `data/packs/core/{manifest,creatures,spells,abilities,skills,kin,professions,weapons,armor,gear,tables}.json`.
+`export_packs.py` writes `data/systems/dragonbane/packs/core/{manifest,creatures,spells,abilities,skills,kin,professions,weapons,armor,gear,tables}.json`.
 Beyond copying the typed tables it adds what the character creator needs and the books only print in running text or tables:
 
 * kin: `movement` (Movement table, p.29), `names` (the six first names), `innate_abilities`;
@@ -70,11 +70,11 @@ Beyond copying the typed tables it adds what the character creator needs and the
 ## The Misty Vale adventure (`mistyvale.py`)
 
 ```
-python tools/mistyvale.py        # writes data/packs/mistyvale/ (safe to rerun: it only writes that folder)
+python tools/mistyvale.py        # writes data/systems/dragonbane/packs/mistyvale/ (safe to rerun: it only writes that folder)
 ```
 
 Reads `References/MistyValeAdventure.pdf` with the same library as the rest (`tools/skaldbok`) and writes a pack the app can validate
-(`build/release/pack_check data/packs/mistyvale --data data`):
+(`build/release/pack_check data/systems/dragonbane/packs/mistyvale --data data`):
 
 * `manifest.yaml`: the pack and the PDF it comes from (so a `page` can open the original);
 * `adventure.yaml`: the book as a tree of `sections` (chapter, section, `location` with its number, `npc`, `monster`, `sidebar`, `map`,

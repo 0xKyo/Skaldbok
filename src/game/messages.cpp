@@ -5,7 +5,6 @@
 
 #include <SDL3/SDL.h>
 
-#include "game/character.h"
 #include "parsing/fsutil.h"
 #include "parsing/jsonutil.h"
 

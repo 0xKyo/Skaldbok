@@ -1,4 +1,4 @@
-"""Exports the Core content of data/skaldbok.db as a JSON content pack: data/packs/core/.
+"""Exports the Core content of data/skaldbok.db as a JSON content pack: data/systems/dragonbane/packs/core/.
 
 The app loads Core exactly like any homebrew pack (see docs/HOMEBREW.md for the format), so this file is
 also the reference for what a pack looks like. Book text, page images and generic tables stay in the SQLite
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PACK_DIR = ROOT / "data" / "packs" / "core"
+PACK_DIR = ROOT / "data" / "systems" / "dragonbane" / "packs" / "core"
 FORMAT = 1
 
 SHORT_NAMES = {"rulebook": "Rulebook", "bestiary": "Bestiary", "adventure": "Adventure"}
@@ -209,7 +209,7 @@ def main(db_path: str) -> int:
         key = src[m["source_id"]]
         image = m["image"]
         if image:
-            image = image.replace("data/packs/core/", "", 1)
+            image = image.replace("data/systems/dragonbane/packs/core/", "", 1).replace("data/packs/core/", "", 1)
             if not (PACK_DIR / image).exists():
                 print(f"  WARNING: image missing for {m['name']}: {image}")
             images += 1

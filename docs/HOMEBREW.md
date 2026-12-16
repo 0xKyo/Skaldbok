@@ -1,9 +1,9 @@
 # Packs de contenido (homebrew)
 
 Todo el contenido del juego —reglas, criaturas, hechizos, aptitudes, habilidades, razas, profesiones, equipo y tablas— vive en
-**packs**. El contenido de los libros es un solo pack incorporado, **Core** (`data/packs/core`): un pack como cualquier otro, con solo las criaturas,
+**packs**. El contenido de los libros es un solo pack incorporado, **Core** (`data/systems/dragonbane/packs/core`): un pack como cualquier otro, con solo las criaturas,
 hechizos, razas... (cada archivo tiene únicamente elementos de su categoría). Lo que no es un elemento de una categoría —las reglas
-genéricas con sus tablas y la aventura (`rules.yaml`) y el `"intro"` de cada página— está aparte, en `data/system/`, y se muestra en el
+genéricas con sus tablas y la aventura (`rules.yaml`) y el `"intro"` de cada página— está aparte, en `data/systems/dragonbane/`, y se muestra en el
 mismo lugar de la app. Cuando una categoría crece demasiado puede pasar a su propio YAML. Core se abre primero y el homebrew se suma a él:
 nunca lo reemplaza (salvo una regla con `replaces`, ver `rules.yaml`). Cada entrada mantiene su **fuente**: lo de los libros aparece
 como *Rulebook / Bestiary / Adventure*; lo de un pack de homebrew como *Homebrew · <nombre>*. El id `core` está reservado.
@@ -172,7 +172,7 @@ spells:
 — así es como los capítulos "Skills", "Bestiary", "Magic" y "Gear" de Rules terminaron adentro de `skills.yaml`,
 `creatures.yaml`, `spells.yaml` y `gear.yaml`. Un pack posterior con `intro` no vacío reemplaza el de uno anterior para esa categoría.
 
-El **intro se escribe en el YAML** (`data/system/<categoría>.yaml` en Core). Una tabla del intro se coloca en una sección con
+El **intro se escribe en el YAML** (`data/systems/dragonbane/<categoría>.yaml` en Core). Una tabla del intro se coloca en una sección con
 `{{table: Nombre}}` (sin él, la tabla sale al final de la página). Las celdas de una tabla también aceptan enlaces. Como cualquier texto, se escribe una línea por párrafo:
 `- ` o `* ` abre una viñeta, `1. ` una línea numerada (dos espacios al principio de la línea = un nivel más adentro: listas anidadas), `✦Etiqueta: texto` una línea con etiqueta, y hay **enlaces** en cualquier texto
 (el de una regla, el de una tarjeta, un intro): `[[Fighter]]` va a la entrada, página o regla con ese nombre (también `[[Spells]]`, una
@@ -233,7 +233,7 @@ personaje (vienen con la profesión).
   Si existe `skills_by_school` el creador pide elegir escuela, y la profesión no da aptitud heroica.
 
 ### equipment.yaml — equipo
-Un solo archivo con tres listas de primer nivel, una por tipo (el Core lo usa así; `data/packs/core/equipment.yaml`):
+Un solo archivo con tres listas de primer nivel, una por tipo (el Core lo usa así; `data/systems/dragonbane/packs/core/equipment.yaml`):
 ```yaml
 format: 1
 weapons:
@@ -372,13 +372,13 @@ enlaza a esa, y si no, a la primera con ese título.
 Cada edad (`age_young`, `age_adult`, `age_old`) lleva sus reglas en `fields`: `trained_skills_profession` y `trained_skills_free` (cuántas habilidades entrenadas da, de la profesión y a elección) y `mods` (atributo -> lo que suma o resta al tirado, nunca por encima de 18). Lo que se ve (la tabla de edades, el resumen del creador) se arma con eso y con el idioma; el programa usa los mismos números.
 
 ### Cantidades con dado en los `fields` de una entidad
-Una cantidad que se tira se escribe como regla, no como texto: `rations_amount: 2` y `rations_dice: core_dice_D6` (en `data/system/dice.yaml`: `core_dice_D3`, `D4`, `D6`, `D8`, `D10`, `D12`, `D20`, `D100`; o `"-"` si no hay dado) son **una columna**, RATIONS, que dice "2D6". Una cantidad de 1 con dado dice solo "D3"; sin dado, el número (`rations_amount: 1` + `"-"` dice "1"). La palabra de la columna es `LOC_LABEL_RATIONS` (el nombre de la regla en mayúsculas). Sirve para cualquier `<nombre>_amount` / `<nombre>_dice`.
+Una cantidad que se tira se escribe como regla, no como texto: `rations_amount: 2` y `rations_dice: core_dice_D6` (en `data/systems/dragonbane/dice.yaml`: `core_dice_D3`, `D4`, `D6`, `D8`, `D10`, `D12`, `D20`, `D100`; o `"-"` si no hay dado) son **una columna**, RATIONS, que dice "2D6". Una cantidad de 1 con dado dice solo "D3"; sin dado, el número (`rations_amount: 1` + `"-"` dice "1"). La palabra de la columna es `LOC_LABEL_RATIONS` (el nombre de la regla en mayúsculas). Sirve para cualquier `<nombre>_amount` / `<nombre>_dice`.
 
 ### Entidades — los datos no son tablas
 
 En el Core no hay ninguna tabla escrita a mano: cada fila de un libro es una **entidad**, un dato como cualquier otro (una criatura,
 un hechizo). Una **tabla** es solo una forma de *mostrar* entidades, y eso es cosa de la vista. Cualquier archivo `.yaml` del pack (y los
-de `data/system` en Core) puede llevar una lista `entities:` en su primer nivel; una carta (`kin`, `professions`…) o la `intro` de un
+de `data/systems/dragonbane` en Core) puede llevar una lista `entities:` en su primer nivel; una carta (`kin`, `professions`…) o la `intro` de un
 archivo puede llevar la suya, y esas entidades pertenecen a esa carta o a esa página.
 ```yaml
 rollable:                     # opcional: las categorías sobre las que se puede tirar
@@ -503,9 +503,9 @@ habilidades entrenadas dan y cómo cambian los atributos). Sirve como referencia
 
 ### Archivos de textos: `i18n/en.csv` y `i18n/es.csv` (la forma nueva)
 
-Los archivos de datos migrados (todo `data/system` y los packs `core` y `mistyvale`, salvo manifiestos y `strings.yaml`) no llevan palabras:
+Los archivos de datos migrados (todo `data/systems/dragonbane` y los packs `core` y `mistyvale`, salvo manifiestos y `strings.yaml`) no llevan palabras:
 cada entidad tiene un `id` explícito y cada texto es una **clave** `LOC_...` (`name: LOC_SKILL_BUSHCRAFT`, `description: LOC_SKILL_BUSHCRAFT_DESC`).
-Las palabras viven en `i18n/en.csv` y `i18n/es.csv` del pack (o de `data/system`), con la forma `key,text` (CSV estándar: comillas
+Las palabras viven en `i18n/en.csv` y `i18n/es.csv` del pack (o de `data/systems/dragonbane`), con la forma `key,text` (CSV estándar: comillas
 dobles si el texto lleva coma, comillas o saltos de línea). Para agregar un idioma basta escribir su `xx.csv`.
 
 * Los `id` son `<lo que es>_<nombre en camelCase>`: `skills_bluffing`, `ability_musician`, `spell_cookFood`, `profession_bard`, `injuries_teethKnockedOut`
@@ -524,13 +524,13 @@ dobles si el texto lleva coma, comillas o saltos de línea). Para agregar un idi
 * `{agility}` dentro de un texto se reemplaza por la abreviatura de ese atributo en el idioma activo.
 * Un `name` o `category` que es clave conserva su inglés (`_key`, `_category_key`), así las claves de entidades, los vínculos y `rollable` no cambian.
 * Un homebrew puede seguir escribiendo texto plano, o traer su propio `i18n/*.csv` con sus claves.
-* Atributos: `data/system/attributes.yaml` (ids `strength`, `agility`...; `name`, `abbr`, `description` son claves) y las tablas numéricas
-  (`base-chance`, `movement-modifier`, `damage-bonus`) en `data/system/lookups.yaml`. Los códigos viejos (`STR`...) se aceptan como `aliases`.
+* Atributos: `data/systems/dragonbane/attributes.yaml` (ids `strength`, `agility`...; `name`, `abbr`, `description` son claves) y las tablas numéricas
+  (`base-chance`, `movement-modifier`, `damage-bonus`) en `data/systems/dragonbane/lookups.yaml`. Los códigos viejos (`STR`...) se aceptan como `aliases`.
 
 ### Superposición por idioma (la forma anterior, aún válida para packs que no migraron)
 
 Los datos se escriben en inglés: los `id`, las claves, los nombres que usan los personajes guardados y los archivos de la app están
-en inglés y no cambian con el idioma. Un pack (y `data/system`) puede traer, al lado de sus archivos, la **traducción** de cada uno:
+en inglés y no cambian con el idioma. Un pack (y `data/systems/dragonbane`) puede traer, al lado de sus archivos, la **traducción** de cada uno:
 
 ```
 mipack/
@@ -559,7 +559,7 @@ Cuando se lee el contenido en ese idioma, la traducción se **superpone** al arc
 * Una aventura (`adventure.yaml`) se traduce igual: `title` y `chapters`, cada capítulo y sección emparejados por `id`, con su `title` y
   su `body`. Los dibujos de la aventura que llevan palabras (mapas con nombres, cabeceras de capítulo) pueden tener su versión en
   `i18n/<idioma>/images/...`, con la misma ruta que el inglés; los que no la tienen se muestran como están.
-* Las palabras del programa (botones, mensajes) no están en los packs: van en `data/system/i18n/<idioma>/strings.yaml`
+* Las palabras del programa (botones, mensajes) no están en los packs: van en `data/systems/dragonbane/i18n/<idioma>/strings.yaml`
   (`"English text": "traducción"`) y, en la web, en `web/client/src/locales/<idioma>.js`.
 
 Idiomas disponibles: inglés (`en`) y español (`es`). Core y El Valle Brumoso traen la traducción completa de los libros en español

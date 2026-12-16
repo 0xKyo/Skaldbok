@@ -1,5 +1,6 @@
 id: core
 name: Dragonbane Core
+system: dragonbane
 version: 1.0.0
 author: Free League
 description: "The Dragonbane books: their generic rules and tables (rules.json, the adventure included), and the creatures, spells, abilities, skills, kin, professions and equipment."

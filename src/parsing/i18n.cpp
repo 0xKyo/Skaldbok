@@ -145,11 +145,11 @@ std::string normalize(const std::string& lang) {
 
 std::string nativeName(const std::string& lang) { return normalize(lang) == "es" ? "Español" : "English"; }
 
-void loadCatalogs(const std::string& dataDir) {
+void loadCatalogs(const std::string& systemDir) {
     catalogs().clear();
     for (const std::string& lang : languages()) {
         if (lang == kDefault) continue;
-        const std::string dir = fs::withoutTrailingSlash(dataDir) + "/system/i18n/" + lang;
+        const std::string dir = fs::withoutTrailingSlash(systemDir) + "/i18n/" + lang;
         Catalog cat;
         std::vector<std::string> files = fs::listDir(dir);
         std::ranges::sort(files);

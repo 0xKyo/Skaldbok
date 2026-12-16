@@ -1,8 +1,9 @@
-// Player characters: the data, the rules that derive numbers from it, and where the files live. No UI.
+// A Dragonbane character: the sheet, the rules that derive numbers from it, and where the files live. No UI.
 //
-// A character is one JSON file (see docs/CHARACTERS.md). Everything it takes from the game content (kin, skills,
-// abilities, spells, gear) is stored as a reference: the content's stable key plus its name at that moment, so a
-// sheet still reads correctly if the pack it came from is later removed. A future web app can read the same files.
+// A character is one YAML file (see docs/CHARACTERS.md). The parts every game system shares (who the character is, the bookkeeping) are
+// game/character_file.h's; everything else in the file is this sheet, Dragonbane's. Everything it takes from the game content (kin,
+// skills, abilities, spells, gear) is stored as a reference: the content's stable key plus its name at that moment, so a sheet still
+// reads correctly if the pack it came from is later removed.
 #pragma once
 
 #include <functional>
@@ -17,7 +18,7 @@
 
 namespace gm {
 
-// The attributes the rules of this game system are written for (data/system/attributes.yaml lists the attributes; a rule that needs a
+// The attributes the rules of this game system are written for (data/systems/dragonbane/attributes.yaml lists the attributes; a rule that needs a
 // particular one names it by id). Everything the program stores about an attribute uses its id.
 inline constexpr const char* kStrength = "strength";
 inline constexpr const char* kConstitution = "constitution";
@@ -26,9 +27,6 @@ inline constexpr const char* kIntelligence = "intelligence";
 inline constexpr const char* kWillpower = "willpower";
 inline constexpr const char* kCharisma = "charisma";
 constexpr int kDefaultScore = 10;                       // what an attribute a sheet does not give is worth
-
-// Files written before attributes had ids (character format 1) used the codes: "STR" -> "strength". Anything else is returned as it is.
-std::string legacyAttributeId(const std::string& code);
 
 // Attribute id -> score, in the order they were given.
 class Scores {
@@ -78,6 +76,7 @@ struct Character {
     int format = kCharacterFormat;
     int revision = 0;                // +1 on every save, by whichever program saves: readers can tell that something changed
     std::string id;                  // file name without .json
+    std::string system;              // the game system it is for: Dragonbane, or one that uses its rules ("" = the one that runs)
     std::string name, nickname, player;
     std::string age = "adult";       // young | adult | old
     Ref kin, profession;
@@ -115,7 +114,7 @@ struct Character {
 // ------------------------------------------------------------------------------------------ rules
 // Numbers from the Dragonbane Rulebook, chapter 2 (pages 28-29 of the printed book).
 
-// The three that read a table of the attributes (data/system/lookups.yaml: "base-chance", "movement-modifier", "damage-bonus").
+// The three that read a table of the attributes (data/systems/dragonbane/lookups.yaml: "base-chance", "movement-modifier", "damage-bonus").
 int baseChance(const AttributeSet& rules, int score);           // a skill's base chance: 1-5:3, 6-8:4, 9-12:5, 13-15:6, 16+:7
 int movementModifier(const AttributeSet& rules, int agility);   // 1-6:-4, 7-9:-2, 10-12:0, 13-15:+2, 16+:+4
 std::string damageBonus(const AttributeSet& rules, int score);  // "" up to 12, "D4" 13-16, "D6" 17+ (strength or agility)

@@ -31,18 +31,23 @@ add_library(gm_core STATIC
   src/parsing/content.cpp
   src/parsing/i18n.cpp
   src/parsing/packs.cpp
+  src/parsing/systems.cpp
   src/parsing/fsutil.cpp
   src/game/model.cpp
   src/game/settings.cpp
   src/game/dice.cpp
   src/game/encounter.cpp
   src/game/attributes.cpp
-  src/game/character.cpp
+  src/game/character_file.cpp
   src/game/changelog.cpp
   src/game/sheet_edit.cpp
   src/game/web_link.cpp
-  src/game/creation.cpp
   src/game/messages.cpp
+  # the game systems' rules (src/systems/<id>/, listed in registry.cpp); their web halves are in gm_web
+  src/systems/registry.cpp
+  src/systems/dragonbane/character.cpp
+  src/systems/dragonbane/creation.cpp
+  src/systems/dragonbane/rules.cpp
 )
 target_include_directories(gm_core PUBLIC src)
 target_include_directories(gm_core SYSTEM PUBLIC ${JSON_INCLUDE_DIR})
@@ -101,7 +106,10 @@ add_library(gm_web STATIC
   src/web/web_access.cpp
   src/web/web_views.cpp
   src/web/web_names.cpp
-  src/web/web_creation.cpp
+  src/systems/web_registry.cpp
+  src/systems/dragonbane/web_creation.cpp
+  src/systems/dragonbane/web_sheet.cpp
+  src/systems/dragonbane/web_module.cpp
   src/web/web_adventures.cpp
   src/web/web_board.cpp
   src/web/web_adventure_editor.cpp

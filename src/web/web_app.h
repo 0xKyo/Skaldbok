@@ -16,12 +16,13 @@
 #include <utility>
 #include <vector>
 
-#include "game/character.h"
+#include "game/character_file.h"
 #include "game/dice.h"
 #include "parsing/content.h"
 #include "game/changelog.h"
 #include "game/messages.h"
 #include "parsing/packs.h"
+#include "parsing/systems.h"
 #include "web/web_access.h"
 #include "web/web_config.h"
 
@@ -54,14 +55,15 @@ public:
     bool ok() const { return error_.empty(); }
     const std::string& error() const { return error_; }
     const WebConfig& config() const { return config_; }
+    const GameSystem& system() const { return system_; }   // the game system that runs (the GM's settings say which)
 
     WebResponse handle(const WebRequest& request);       // thread-safe
 
     // For the command line and the tests.
     WebAccess& access() { return access_; }
-    std::vector<Character> characters();                 // what is readable now, sorted by name
-    const Character* findCharacter(const std::string& id);
-    std::pair<std::string, std::string> nameAndLink(const Character& c) const;
+    std::vector<CharacterFile> characters();             // what is readable now, sorted by name
+    const CharacterFile* findCharacter(const std::string& id);
+    std::pair<std::string, std::string> nameAndLink(const CharacterFile& c) const;
 
 private:
     template <class T>
@@ -91,10 +93,16 @@ private:
     bool tooManyWrites(const std::string& characterId, long long now);
     void refresh(long long now);
     void reloadContentIfChanged();
+    // The game system the settings name: (re)opens its packs and its words when it is not the one running. False when there is none.
+    bool useSystem(const std::string& id);
     // The content in the language of the request being answered (i18n::current()): the English one, or its translation, read the first
     // time it is asked for. The English one (content_) is what the rules work with; this one is what is shown.
     const ContentStore& shown();
-    bool moveTinyToList(const std::string& id);
+    // A sheet as the page shows it, and as the GM's list does: by the module of its game system (web/web_systems.h).
+    json sheetView(const CharacterFile& c, bool asGm);
+    json sheetSummary(const CharacterFile& c);
+    // The upkeep its module asks of a sheet that was just read (it writes the file): true if it changed anything.
+    bool upkeep(const std::string& id);
     bool blocked(const std::string& ip, long long now);
     void failed(const std::string& ip, long long now);
 
@@ -107,9 +115,10 @@ private:
     std::vector<PackSpec> specs_;                        // the packs content_ was read from
     std::string language_ = "en";                        // the GM's language (settings): what a page that says none is answered in
     Dice dice_;                                          // for the creator: gear dice the browser did not roll
+    GameSystem system_;                                  // the game system that runs: its Core, its packs, its words
     std::unique_ptr<PackManager> packs_;
     std::string contentSignature_;
-    DirCache<Character> characters_;
+    DirCache<CharacterFile> characters_;
     MessageStore chat_;                                  // the conversation with the GM, written by both programs
     ChangeLog changes_;                                  // what players changed on their sheets
     WebAccess access_;

@@ -96,15 +96,15 @@ int main(int argc, char** argv) {
 
     gm::WebApp app(config);
     if (!app.ok()) {
-        std::fprintf(stderr, "%s\nPoint --data at the data folder (it holds packs/core).\n", app.error().c_str());
+        std::fprintf(stderr, "%s\nPoint --data at the data folder (it holds systems/<system>/packs/core).\n", app.error().c_str());
         return 2;
     }
-    const std::vector<gm::Character> characters = app.characters();
+    const std::vector<gm::CharacterFile> characters = app.characters();
 
     if (!regenerate.empty()) {
         const std::string want = lowerText(regenerate);
-        const gm::Character* target = nullptr;
-        for (const gm::Character& c : characters)
+        const gm::CharacterFile* target = nullptr;
+        for (const gm::CharacterFile& c : characters)
             if (c.id == regenerate || lowerText(c.name) == want) target = &c;
         if (!target) {
             std::fprintf(stderr, "No character called \"%s\".\n", regenerate.c_str());
@@ -118,7 +118,7 @@ int main(int argc, char** argv) {
         std::printf("GM link:                 %s\n", app.access().gmLink().c_str());
         if (!characters.empty()) std::printf("\nPlayer links:\n");
         else std::printf("No characters found in %s. Create them in the GM app first.\n", config.prefsDir.c_str());
-        for (const gm::Character& c : characters) {
+        for (const gm::CharacterFile& c : characters) {
             const auto [name, link] = app.nameAndLink(c);
             std::printf("  %-22s %s\n", name.c_str(), link.c_str());
         }

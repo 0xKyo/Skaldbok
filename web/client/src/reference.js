@@ -83,6 +83,12 @@ export function useReference(token, gmPrefix = '') {
 
   // Open whatever a link points at: {key, type?} — a chapter, or an entry of a content type
   function goTo(target) {
+    if (typeof target === 'string') target = { key: target };
+    // where the server says a link leads (/link): a rule of a chapter, a section of an intro, an entry of a page, a whole page
+    if (target?.type === 'rule') target = { key: target.chapter, entry: target.key };
+    else if (target?.type === 'section') target = { key: target.title };
+    else if (target?.type === 'entry') target = { key: target.key, type: target.page };
+    else if (target?.type === 'category') target = { key: target.page };
     const key = target?.key ?? '';
     const hostOf = (mode, type) => {
       for (const item of items.value) {
@@ -97,10 +103,12 @@ export function useReference(token, gmPrefix = '') {
       if (found) select(found.item, target?.entry || null, found.tab);
       return;
     }
-    // a full key of a card ("core/ability/adaptive"): the page of its kind, open on it
+    // a full key of a card ("core/ability/adaptive"): the page of its kind, open on it (the game system says which page each kind has;
+    // a summary that does not, Dragonbane's)
     const kindPage = { skill: 'skills', ability: 'abilities', spell: 'spells', kin: 'kin', profession: 'professions', weapon: 'weapons', armor: 'armor', gear: 'gear' };
     const parts = key.split('/');
-    const typeId = target?.type || (parts.length === 3 && kindPage[parts[1]]) || key;
+    const pageOf = (kind) => contentTypes.value.find((t) => t.kind === kind)?.id ?? kindPage[kind];
+    const typeId = target?.type || (parts.length === 3 && pageOf(parts[1])) || key;
     if (typeId !== key && !target?.type) target = { ...target, type: typeId };
     const found = hostOf('tables', typeId);
     if (found) {

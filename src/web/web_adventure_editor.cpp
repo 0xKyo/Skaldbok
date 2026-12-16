@@ -9,6 +9,7 @@
 #include "parsing/content.h"
 #include "parsing/fsutil.h"
 #include "parsing/fts.h"
+#include "parsing/systems.h"
 
 namespace gm {
 namespace {
@@ -157,7 +158,7 @@ HomebrewResult createAdventure(const std::string& prefsDir, const std::string& t
     for (int n = 2; n < 1000 && (id == "core" || isDirectory(packsRoot(prefsDir) + id)); ++n) id = base + "-" + std::to_string(n);
     const std::string dir = packsRoot(prefsDir) + id;
     SDL_CreateDirectory(dir.c_str());
-    const json manifest = {{"format", 1}, {"id", id}, {"name", clean}, {"version", "1"}, {"description", "An adventure made on the GM page."}};
+    const json manifest = {{"format", 1}, {"id", id}, {"name", clean}, {"version", "1"}, {"description", "An adventure made on the GM page."}, {"system", activeSystem()}};
     if (!fs::writeFile(dir + "/manifest.yaml", manifest.dump(2)) || !fs::writeFile(dir + "/adventure.yaml", json({{"title", clean}, {"chapters", json::array()}}).dump(2)))
         return failure(500, "Could not create the adventure.");
     HomebrewResult r;

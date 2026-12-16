@@ -1,0 +1,31 @@
+# A game system: what Skaldbok needs to know to load it (docs/SYSTEMS.md). Its folder holds the system's own text (rules.yaml, the
+# "intro" of each data file, attributes.yaml, lookups.yaml, i18n/...), and packs/: its Core pack (packs/core) and the packs that come
+# with it. The user's imported packs say which system they are for (`system:` in their manifest); one for another system is not loaded.
+id: dragonbane
+name: Dragonbane
+# Which character sheet, creator and rules of the program this system uses (src/systems/<ruleset>/, web/client/src/systems/<ruleset>/).
+ruleset: dragonbane
+
+# The categories of cards a pack may hold, in the order a pack loads them (a spell names its school, a profession its skills: the skills
+# come first). Each one:
+#   key     what saved files and content keys call one ("<pack>/spell/<id>")
+#   file    its data file in a pack (spells.yaml), and the word a rule's "see" uses for the whole category
+#   title   all of them, in English (the program's words translate it: data/systems/<id>/i18n/<lang>/strings.yaml)
+#   loader  how the program reads it: one of the readers it has for this system's kinds (spell, ability, skill, kin, profession,
+#           weapon, armor, gear, table, creature), or `card` for any other category: a name, a text, fields, and the rest as data
+#   intro   the title of the Rules page that shows only its intro (optional)
+categories:
+  - {key: skill, file: skills, title: Skills, loader: skill, intro: Skills}
+  - {key: spell, file: spells, title: Spells, loader: spell, intro: Magic}
+  - {key: ability, file: abilities, title: Abilities, loader: ability}
+  - {key: kin, file: kin, title: Kin, loader: kin}
+  - {key: profession, file: professions, title: Professions, loader: profession}
+  - {key: weapon, file: weapons, title: Weapons, loader: weapon}
+  - {key: armor, file: armor, title: Armor, loader: armor}
+  - {key: gear, file: gear, title: Gear, loader: gear, intro: Gear}
+  - {key: table, file: tables, title: Tables, loader: table}
+  - {key: monster, file: creatures, title: Creatures, loader: creature}
+
+# The categories that are pages of the Reference, by file, in the order its index lists them (without this list: every category but the
+# tables and the creatures, which have pages of their own, in load order).
+reference: [spells, abilities, skills, kin, professions, weapons, armor, gear]

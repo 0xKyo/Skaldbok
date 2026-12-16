@@ -1,8 +1,8 @@
 // The game content the app shows: rules, creatures, spells, abilities, skills, kin, professions, equipment and tables.
 //
 // It lives in *content packs*: a folder of JSON files, one per type, and optionally a manifest.json (docs/HOMEBREW.md).
-// The Core pack (data/packs/core: the creatures, spells, kin...; the books' generic rules and each page's intro live next to it in data/system) opens
-// first and is the base the others build on; imported homebrew, homerules included, loads through the same code after it. Nothing
+// The Core pack of the game system that runs (data/systems/<id>/packs/core: the creatures, spells, kin...; the books' generic rules and each
+// page's intro live in the system's folder, data/systems/<id>, parsing/systems.h) opens first and is the base the others build on; imported homebrew, homerules included, loads through the same code after it. Nothing
 // here draws anything.
 #pragma once
 
@@ -36,6 +36,7 @@ struct SourceInfo {
 
 struct PackInfo {
     std::string id, name, version, author, description, dir;
+    std::string system;                  // the game system it was made for (`system:` in its manifest); "" = it does not say (the default one)
     bool core = false;
     bool enabled = true;
     bool loaded = false;                 // content was read (false when disabled or broken)
@@ -70,11 +71,11 @@ std::string includeMarkerRef(const std::string& line);
 std::string slugOf(const std::string& s);
 
 // The data files a pack may have, one per type (docs/HOMEBREW.md): "rules" for rules.json, "spells" for spells.json...
-const std::vector<std::string>& packDataFiles();
+std::vector<std::string> packDataFiles();
 // A folder is a pack when it has a manifest.json or at least one of those data files.
 bool looksLikePack(const std::string& dir);
-// Where Core keeps what is not an item of a category (data/system: rules.json, the "intro" of each data file), given its pack folder
-// (data/packs/core). Empty if it cannot be worked out.
+// Where Core keeps what is not an item of a category (its system's folder, data/systems/<id>: rules.yaml, the "intro" of each data file,
+// system.yaml), given its pack folder (data/systems/<id>/packs/core). Empty if it cannot be worked out.
 std::string systemDirOf(const std::string& coreDir);
 
 // A kind's own general text (its data file's top-level "intro"): shown as its page's "Intro" tab. Either a plain string
@@ -115,8 +116,13 @@ public:
     // (Re)reads every pack. Never fails as a whole: a broken pack is reported in packs() and skipped. In a language other than English
     // (i18n.h) every pack's translations are laid over its files: the same entries with the same keys, their texts in that language.
     // `english`, the same packs read in English, lets a translated text still link to a keyword by its English word.
+    // The game system is Core's (its folder's system.yaml): its categories become the kinds (game/model.h, setKinds), and a pack made
+    // for another system is not loaded (its PackInfo says why).
     void load(const std::vector<PackSpec>& specs, const std::string& lang = "en", const ContentStore* english = nullptr);
     const std::string& language() const { return lang_; }
+    const std::string& systemId() const { return systemId_; }      // "dragonbane"
+    const std::string& systemName() const { return systemName_; }  // "Dragonbane"
+    const std::string& ruleset() const { return ruleset_; }        // which of the program's sheets and rules it uses
 
     // The words of the content, by key: data files write `name: LOC_SKILL_BUSHCRAFT` and the text is in i18n/<lang>.csv (i18n.h). In the
     // language of the content, else in English, else the key itself (so a missing text shows what to write). A text may name an
@@ -207,6 +213,7 @@ private:
     void checkRuleLinks();
 
     std::string lang_ = "en";
+    std::string systemId_, systemName_, ruleset_;
     AttributeSet attributes_;
     i18n::Texts texts_, textsEn_;                     // the localization files read (i18n/<lang>.csv, i18n/en.csv), every pack's laid over the last
     std::vector<PackInfo> packs_;

@@ -68,4 +68,19 @@ describe('useReference', () => {
     expect(ref.current.label).toBe('Gear');
     expect(ref.jump).toEqual({ type: 'weapons', key: 'core/weapon/axe' });
   });
+
+  it('opens where the server says a link leads: a rule of a chapter, a section of an intro, an entry, a page', async () => {
+    const ref = await loaded();
+    ref.goTo({ type: 'rule', chapter: 'world', key: 'core/rule/wilderness' });
+    expect(ref.current.type).toBe('world');
+    expect(ref.jump.key).toBe('core/rule/wilderness');
+    ref.goTo({ type: 'section', page: 'gear', title: 'Encumbrance' });
+    expect(ref.current.label).toBe('Gear');
+    ref.goTo({ type: 'entry', page: 'weapons', key: 'core/weapon/axe' });
+    expect(ref.jump).toEqual({ type: 'weapons', key: 'core/weapon/axe' });
+    ref.goTo({ type: 'category', page: 'skills' });
+    expect(ref.current.label).toBe('Skills');
+    ref.goTo('encumbrance');
+    expect(ref.current.label).toBe('Gear');
+  });
 });

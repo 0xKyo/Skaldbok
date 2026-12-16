@@ -5,10 +5,11 @@
 #include <string>
 
 #include "game/changelog.h"
-#include "game/character.h"
+#include "systems/dragonbane/character.h"
 #include "parsing/fsutil.h"
 #include "parsing/packs.h"
 #include "game/sheet_edit.h"
+#include "systems/dragonbane/rules.h"
 #include "testutil.h"
 
 using namespace gm;
@@ -45,6 +46,13 @@ json parse(const std::string& text) {
     json j;
     jsonParse(text, j, nullptr);
     return j;
+}
+
+// The Dragonbane sheet of an edit's result (sheet::editFile works on files of any system).
+Character sheetOf(const sheet::EditResult& r) {
+    Character c;
+    Character::fromJson(r.character.doc.dump(), c, nullptr);
+    return c;
 }
 
 }  // namespace
@@ -117,6 +125,15 @@ int main() {
                                                parse(R"({"skills": [{"name": "Axes", "level": 13, "trained": true, "marked": true}, {"name": "Bows", "level": 6}]})"));
     check(skills.find("Axes 12 → 13") != std::string::npos && skills.find("Axes marked") != std::string::npos && skills.find("+Bows 6") != std::string::npos, "skills: levels, marks and new ones: " + skills);
 
+    // ------------------------------------------------------------------------------- the sheet's game system
+    check(sheet::playerMayEdit("name") && sheet::playerMayEdit("notes") && sheet::playerMayEdit("hp") && !sheet::playerMayEdit("kin") && !sheet::playerMayEdit("system") && !sheet::playerMayEdit("reviews"),
+          "a player may change who the character is called (every system) and Dragonbane's own fields, never its kin, its system or the rulings");
+    check(sheet::rulesFor(toDoc(sample())) == &dragonbaneRuleset() && toDoc(sample())["system"] == "dragonbane", "a Dragonbane sheet says so, and is read with Dragonbane's rules");
+    json foreign = parse(R"({"system": "othergame", "name": "Visitor", "level": 3})");
+    const sheet::Applied refused = sheet::applySet(foreign, parse(R"({"name": "Other"})"), false);
+    check(!refused.ok && foreign["name"] == "Visitor" && sheet::rulesIssues(foreign).empty(), "a sheet of a system this program has no rules for is never changed");
+    check(!sheet::applySet(doc, parse(R"({"system": "othergame"})"), false).ok, "and nobody can move a sheet to another system");
+
     // ------------------------------------------------------------------------------------ the rules
     Character rules = sample();
     check(sheet::rulesIssues(rules).empty() && sheet::openIssues(rules).empty(), "a normal sheet has nothing to flag");
@@ -163,7 +180,7 @@ int main() {
     check(log.poll().empty(), "the log's first look only takes note");
 
     sheet::EditResult r = sheet::editFile(path, "c-test", parse(R"({"hp": 7, "inventory": [{"name": "Torch"}, {"name": "Rope"}, {"name": "Lantern"}]})"), true, &log);
-    check(r.ok && r.status == 200 && r.character.hp == 7 && r.character.inventory.size() == 3 && r.character.revision == 5 && r.keys.size() == 2, "a player edit is applied to the file, revision + 1");
+    check(r.ok && r.status == 200 && sheetOf(r).hp == 7 && sheetOf(r).inventory.size() == 3 && r.character.revision == 5 && r.keys.size() == 2, "a player edit is applied to the file, revision + 1");
     Character onDisk;
     Character::fromJson(fs::readFile(path).value_or(""), onDisk, nullptr);
     check(onDisk.hp == 7 && onDisk.revision == 5 && onDisk.player == "Sebastián" && onDisk.kin.name == "Human" && onDisk.updatedAt.size() == 20, "and written back whole, with everything else as it was");
@@ -184,19 +201,20 @@ int main() {
     json setMany = json::object();
     setMany["inventory"] = many;
     r = sheet::editFile(path, "c-test", setMany, true, &log);
-    check(r.ok && !sheet::openIssues(r.character).empty() && sheet::openIssues(r.character)[0].key == "encumbrance", "carrying too much is allowed, and flagged");
-    check(sheet::review(r.character, "encumbrance", true), "the GM approves it");
-    Character approved = r.character;
+    check(r.ok && !sheet::openIssues(r.character.doc).empty() && sheet::openIssues(r.character.doc)[0].key == "encumbrance", "carrying too much is allowed, and flagged");
+    check(sheet::review(r.character.doc, "encumbrance", true), "the GM approves it");
+    json approved = r.character.doc;
     check(sheet::openIssues(approved).empty(), "it is normal now");
     json ruling = json::object();
-    ruling["reviews"] = toDoc(approved)["reviews"];
+    ruling["reviews"] = approved["reviews"];
     check(sheet::editFile(path, "c-test", ruling, false, &log).ok, "the GM's own path writes the ruling");
     r = sheet::editFile(path, "c-test", parse(R"({"notes": "still carrying it"})"), true, &log);
-    check(r.ok && r.character.reviews.contains("encumbrance") && sheet::openIssues(r.character).empty(), "the ruling survives edits that do not touch what it judged");
+    check(r.ok && sheetOf(r).reviews.contains("encumbrance") && sheet::openIssues(r.character.doc).empty(), "the ruling survives edits that do not touch what it judged");
     r = sheet::editFile(path, "c-test", parse(R"({"inventory": [{"name": "Torch"}]})"), true, &log);
-    check(r.ok && r.character.reviews.empty(), "and is forgotten once the player fixes the problem");
+    check(r.ok && sheetOf(r).reviews.empty(), "and is forgotten once the player fixes the problem");
 
-    Character lockedC = r.character;
+    Character lockedC = sheetOf(r);
+    lockedC.id = "c-test";
     lockedC.locked = true;
     test::write(path, lockedC.toJson());
     check(sheet::editFile(path, "c-test", parse(R"({"hp": 1})"), true, &log).status == 423 && sheet::editFile(path, "c-test", parse(R"({"hp": 1})"), false, &log).ok, "a locked sheet refuses the player, not the GM");

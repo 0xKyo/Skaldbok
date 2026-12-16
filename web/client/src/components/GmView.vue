@@ -8,13 +8,12 @@ import ChatView from './ChatView.vue';
 import AdventuresView from './AdventuresView.vue';
 import HomebrewView from './HomebrewView.vue';
 import MasterView from './MasterView.vue';
-import CharacterCreator from './CharacterCreator.vue';
 import ReferenceView from './ReferenceView.vue';
 import { useBoard } from '../board.js';
 import { useCampaigns } from '../campaigns.js';
 import { useReference } from '../reference.js';
 import { useSessions } from '../sessions.js';
-import SheetView from './SheetView.vue';
+import { creatorFor, describeCharacter, sheetFor } from '../systems/index.js';
 
 const POLL_MS = 3000;
 const nav = inject('nav', null);        // back and forward between what was looked at (App provides it)
@@ -26,6 +25,8 @@ const props = defineProps({
 // ---- state ----
 const characters = ref([]);
 const threads = ref([]);
+const system = ref(null);           // the game system that runs ({id, name, ruleset, creator}): what "New character" makes
+const creatorView = computed(() => (system.value?.creator === false ? null : creatorFor(system.value)));
 
 const TABS = ['character', 'chat', 'rules', 'adventures', 'master', 'homebrew'];
 const tab = ref(TABS.includes(window.location.hash.slice(1).split('/')[0]) ? window.location.hash.slice(1).split('/')[0] : 'character');       // the tab is in the address (#master), so a reload comes back to it
@@ -64,6 +65,7 @@ const tabs = computed(() => [
 async function loadCharacterList() {
   const data = await apiGet('/gm/characters', props.token);
   characters.value = (data.characters ?? []).sort((a, b) => a.name.localeCompare(b.name));
+  if (data.system) system.value = data.system;
 }
 
 async function loadSelected() {
@@ -125,9 +127,19 @@ watch(() => nav?.tick.value, async () => {
   if (s.char && s.char !== selectedId.value && characters.value.some((c) => c.id === s.char)) await selectCharacter(s.char);
 });
 
-function openCreator(mode) {
+async function openCreator(mode) {
   tab.value = 'character';
-  creator.value = mode;
+  if (creatorView.value) {
+    creator.value = mode;
+    return;
+  }
+  // a game system without a creator: a blank sheet, to fill in by hand
+  try {
+    const made = await apiSend('POST', '/gm/characters', props.token, {});
+    await characterCreated(made.id);
+  } catch (e) {
+    problem.value = e instanceof ApiError ? e.message : t('Could not create the character.');
+  }
 }
 
 async function characterCreated(id) {
@@ -190,11 +202,11 @@ onBeforeUnmount(() => clearTimeout(timer));
       <div v-if="(tab === 'character' && !creator) || tab === 'chat'" class="pick-bar">
         <select :value="selectedId ?? ''" :aria-label="t('Character')" data-test="character-select" :disabled="!characters.length" @change="selectCharacter($event.target.value)">
           <option v-if="!characters.length" value="">{{ t('No characters yet') }}</option>
-          <option v-for="c in characters" :key="c.id" :value="c.id">{{ c.name || c.id }}{{ unreadOf(c.id) ? ` (${unreadOf(c.id)})` : '' }} · {{ c.kin }} {{ c.profession }}</option>
+          <option v-for="c in characters" :key="c.id" :value="c.id">{{ c.name || c.id }}{{ unreadOf(c.id) ? ` (${unreadOf(c.id)})` : '' }}{{ describeCharacter(c) ? ` · ${describeCharacter(c)}` : '' }}</option>
         </select>
         <template v-if="tab === 'character'">
           <button type="button" class="pick-btn" data-test="new-character" @click="openCreator('wizard')">{{ t('+ New character') }}</button>
-          <button type="button" class="pick-btn" data-test="new-random" @click="openCreator('random')">{{ t('Random') }}</button>
+          <button v-if="creatorView" type="button" class="pick-btn" data-test="new-random" @click="openCreator('random')">{{ t('Random') }}</button>
           <span v-if="selected" class="char-actions">
             <a v-if="selected.link" :href="selected.link" target="_blank" class="player-link">{{ t('Player link ↗') }}</a>
             <button v-if="!confirmingCharDelete" type="button" class="del-btn" data-test="delete-character" @click="confirmingCharDelete = true">{{ t('Delete character') }}</button>
@@ -208,9 +220,10 @@ onBeforeUnmount(() => clearTimeout(timer));
 
       <!-- Character -->
       <template v-if="tab === 'character'">
-        <CharacterCreator v-if="creator" :key="creator" :token="token" :random="creator === 'random'" @created="characterCreated" @cancel="creator = null" />
+        <component :is="creatorView" v-if="creator && creatorView" :key="creator" :token="token" :random="creator === 'random'" @created="characterCreated" @cancel="creator = null" />
         <template v-else-if="selected">
-          <SheetView
+          <component
+            :is="sheetFor(sheet)"
             v-if="sheet"
             :me="sheet"
             :token="token"

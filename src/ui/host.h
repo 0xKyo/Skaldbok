@@ -7,6 +7,7 @@
 #include "game/settings.h"
 #include "parsing/content.h"
 #include "parsing/packs.h"
+#include "parsing/systems.h"
 
 struct SDL_Window;
 
@@ -14,9 +15,10 @@ namespace gm {
 
 struct Paths {
     std::string root;        // project root: holds data/ and References/
-    std::string dataDir;
+    std::string dataDir;     // data/: systems/<id>/ for each game system
     std::string prefDir;     // per-user files, ends with '/': settings, imported packs, web files
-    std::string coreDir() const { return dataDir + "/packs/core"; }
+    GameSystem system;       // the game system that runs (Settings::system), found in data/systems
+    std::string coreDir() const { return system.coreDir(); }
     std::string userPacksDir() const { return prefDir + "packs"; }
 };
 

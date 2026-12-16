@@ -2,10 +2,10 @@
 // The GM's character creator: the Rulebook's steps (kin, profession, age, attributes, skills, ability & magic, gear, name & details,
 // review). It only collects choices; what is valid and the sheet that comes out are the server's (POST /gm/characters {creation}).
 import { computed, onMounted, reactive, ref, watch } from 'vue';
-import { ApiError, apiGet, apiSend } from '../api.js';
-import { t } from '../i18n.js';
-import ChoiceLayout from './ChoiceLayout.vue';
-import NumberField from './NumberField.vue';
+import { ApiError, apiGet, apiSend } from '../../api.js';
+import { t } from '../../i18n.js';
+import ChoiceLayout from '../../components/ChoiceLayout.vue';
+import NumberField from '../../components/NumberField.vue';
 
 const props = defineProps({
   token: { type: String, required: true },

@@ -1,6 +1,6 @@
 // The attributes of the game system and the numeric tables the rules read from them (docs/HOMEBREW.md, "Attributes").
 //
-// data/system/attributes.yaml says which attributes exist (an id each: "strength", never "STR"); data/system/lookups.yaml holds the
+// The system's attributes.yaml says which attributes exist (an id each: "strength", never "STR"); its lookups.yaml holds the
 // tables that turn a score into a number (base chance, movement modifier, damage bonus). Neither has any words in it: names, short
 // forms and descriptions are texts, found by the keys the files write (`name: LOC_ATTRIBUTE_STRENGTH`) in i18n/<lang>.csv.
 // What the program stores (characters, skills, professions) always uses the id.
@@ -12,6 +12,10 @@
 #include "parsing/jsonutil.h"
 
 namespace gm {
+
+// Files and pages written before attributes had ids (Dragonbane's character format 1) used the codes: "STR" -> "strength". Anything else is
+// returned as it is.
+std::string legacyAttributeId(const std::string& code);
 
 struct AttributeDef {
     std::string id;                          // "strength": what everything else refers to

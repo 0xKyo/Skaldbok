@@ -3,7 +3,7 @@ import { flushPromises, mount } from '@vue/test-utils';
 import GmView from './GmView.vue';
 import { createNav } from '../nav.js';
 import ChatView from './ChatView.vue';
-import SheetView from './SheetView.vue';
+import SheetView from '../systems/dragonbane/SheetView.vue';
 
 const ch = (id, name, kin = 'Human', profession = 'Fighter') => ({
   id, name, kin, profession, age: 'adult', conditions: [], link: '', hp: { current: 10, max: 12 }, wp: { current: 8, max: 10 },

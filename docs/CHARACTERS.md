@@ -16,6 +16,16 @@ jugadores los lea (y escriba) tal cual.
   por el nombre inglés). Lo que escribe la persona (nombre del personaje, notas, apariencia) se guarda tal como lo escribió. Así el
   mismo personaje se abre igual en cualquier idioma; ver HOMEBREW.md › Traducciones.
 
+## Núcleo y hoja del sistema
+
+Un personaje es de **un sistema de juego** (`docs/SYSTEMS.md`): la clave `system` del archivo lo dice (`dragonbane`; un archivo sin ella es de
+Dragonbane, como todos los anteriores). Unas pocas claves son **iguales en todos los sistemas**, el núcleo: quién es (`name`, `nickname`,
+`player`, `appearance`, `notes`, `system`) y la contabilidad (`format`, `id`, `revision`, `locked`, `reviews`, `created_at`, `updated_at`). El
+resto es **la hoja del sistema**, que solo su conjunto de reglas lee y escribe (`src/systems/<id>/`); lo que sigue es la de Dragonbane.
+
+El servidor web, las campañas, los enlaces y la edición campo por campo tratan igual a todos los personajes. Uno de un sistema para el que el
+programa no tiene hoja se lista, su jugador puede entrar y se ve quién es, pero no se puede editar y su archivo no se toca.
+
 ## Formato (`format: 2`)
 
 Los atributos se guardan por **id** (`strength`, `constitution`, `agility`, `intelligence`, `willpower`, `charisma`), no por código (`STR`...):
@@ -28,6 +38,7 @@ Los archivos se guardan en YAML. El bloque de abajo usa la sintaxis JSON (que ta
 {
   "format": 1,
   "id": "c-19a2b3c4d5e-07f",
+  "system": "dragonbane",                           // el sistema de juego (núcleo); sin ella, Dragonbane
   "name": "Brenna", "nickname": "Grimjaw", "player": "Sebastián",
   "age": "adult",                                   // young | adult | old
   "kin":        { "key": "core/kin/human",           "name": "Human" },

@@ -6,12 +6,13 @@
 
 #include <SDL3/SDL.h>
 
-#include "game/character.h"
+#include "game/attributes.h"
 #include "parsing/content.h"
 #include "game/messages.h"
 #include "parsing/fsutil.h"
 #include "parsing/fts.h"
 #include "parsing/i18n.h"
+#include "parsing/systems.h"
 
 namespace gm {
 namespace {
@@ -58,7 +59,7 @@ json readCreatures(const std::string& packDir) {
 bool writeCreatures(const std::string& packDir, const json& list) {
     SDL_CreateDirectory(packDir.c_str());
     if (!fs::isFile(packDir + "/manifest.yaml")) {
-        const json manifest = {{"format", 1}, {"id", baseName(packDir)}, {"name", homebrewPackName(prefsOf(packDir))}, {"version", "1"}, {"description", "Made on the GM page."}};
+        const json manifest = {{"format", 1}, {"id", baseName(packDir)}, {"name", homebrewPackName(prefsOf(packDir))}, {"version", "1"}, {"description", "Made on the GM page."}, {"system", activeSystem()}};
         if (!fs::writeFile(packDir + "/manifest.yaml", manifest.dump(2))) return false;
     }
     return fs::writeFile(packDir + "/creatures.yaml", json({{"format", 1}, {"creatures", list}}).dump(2));
@@ -207,6 +208,7 @@ std::string homebrewPackName(const std::string& prefsDir) {
 std::string customPackDir(const std::string& prefsDir) {
     std::string id = slugOf(homebrewPackName(prefsDir));
     if (id.empty() || !fs::safeId(id)) id = "homebrew";
+    if (activeSystem() != kDefaultSystem) id += "-" + activeSystem();       // each game system keeps its own (the default one's has no suffix, as always)
     return fs::withoutTrailingSlash(prefsDir) + "/packs/" + id;
 }
 
@@ -295,7 +297,7 @@ HomebrewResult saveHomebrewCreatureImage(const std::string& packDir, std::string
     }
     SDL_CreateDirectory(packDir.c_str());
     if (!fs::isFile(packDir + "/manifest.yaml")) {
-        const json manifest = {{"format", 1}, {"id", baseName(packDir)}, {"name", homebrewPackName(prefsOf(packDir))}, {"version", "1"}, {"description", "Made on the GM page."}};
+        const json manifest = {{"format", 1}, {"id", baseName(packDir)}, {"name", homebrewPackName(prefsOf(packDir))}, {"version", "1"}, {"description", "Made on the GM page."}, {"system", activeSystem()}};
         fs::writeFile(packDir + "/manifest.yaml", manifest.dump(2));
     }
     SDL_CreateDirectory((packDir + "/images").c_str());
@@ -687,7 +689,7 @@ bool writeFile(const std::string& packDir, const Section& s, json root, const js
     root[s.list] = list;
     SDL_CreateDirectory(packDir.c_str());
     if (!fs::isFile(packDir + "/manifest.yaml")) {
-        const json manifest = {{"format", 1}, {"id", baseName(packDir)}, {"name", homebrewPackName(prefsOf(packDir))}, {"version", "1"}, {"description", "Made on the GM page."}};
+        const json manifest = {{"format", 1}, {"id", baseName(packDir)}, {"name", homebrewPackName(prefsOf(packDir))}, {"version", "1"}, {"description", "Made on the GM page."}, {"system", activeSystem()}};
         if (!fs::writeFile(packDir + "/manifest.yaml", manifest.dump(2))) return false;
     }
     return fs::writeFile(packDir + "/" + s.file + ".yaml", root.dump(2));

@@ -6,6 +6,14 @@
 #include "parsing/fts.h"
 
 namespace gm {
+
+std::string legacyAttributeId(const std::string& code) {
+    static const std::pair<const char*, const char*> codes[] = {{"STR", "strength"}, {"CON", "constitution"}, {"AGL", "agility"},
+                                                                {"INT", "intelligence"}, {"WIL", "willpower"}, {"CHA", "charisma"}};
+    for (const auto& [old, id] : codes)
+        if (code == old) return id;
+    return code;
+}
 namespace {
 
 // "base-chance" -> "BASE_CHANCE": the text of a key made from an id when the file writes none.

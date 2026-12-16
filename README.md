@@ -34,7 +34,7 @@ supports **homebrew content** imported as a data plugin.
     * Rule tables drawn in place, and each category's Intro always open above its list.
     * **Creatures** with their picture next to the stat block, and **NPC / Animal / Monster** filter tags.
     * **World › NPC Creator**: *Create Random NPC* rolls a name, attitude, kin, motivation, profession and trait from the book's
-      lists (`data/system/npcs.yaml`), and each result has its own *Re-roll*.
+      lists (`data/systems/dragonbane/npcs.yaml`), and each result has its own *Re-roll*.
 * **Player interface** (`/?t=<token>`): on their phone and with **their personal link**, each player sees their complete sheet
   and the whole Reference (exactly what the GM sees there: rules, creatures, NPC Creator, everything). It updates
   by itself every few seconds, lets them edit their sheet and chat with the GM, and it shows no GM notes or other players' data.
@@ -68,9 +68,9 @@ inventory, coins, texts. What changes syncs by itself, field by field, and you s
 All the content — rules, creatures, spells, abilities, skills, kin, professions, equipment, tables — lives in **packs**: a folder (or a
 `.zip`) with **one YAML file per type** (`rules.yaml`, `creatures.yaml`, `spells.yaml`, …), plus `images/` for the art. The
 `manifest.yaml` is **optional**: without it the `id` is the folder name, and the pack's name, books and other data go in the header of
-its first data file (Core's are in its `manifest.yaml`). The books' content is a single built-in pack, **Core** (`data/packs/core`), which
+its first data file (Core's are in its `manifest.yaml`). The books' content is a single built-in pack, **Core** (`data/systems/dragonbane/packs/core`), which
 opens first and is the base of the others; it holds the creatures, spells, kin, professions, gear… A category that grows a lot may get its
-own file. What is not an item of a category goes apart, in `data/system/`: `rules.yaml` (the generic rules and their tables),
+own file. What is not an item of a category goes apart, in `data/systems/dragonbane/`: `rules.yaml` (the generic rules and their tables),
 `world.yaml` (the World chapter: journeys, non-player characters), `npcs.yaml` (the lists of the NPC generator) and the `intro` of each
 page (`spells.yaml`, `creatures.yaml`…); the app shows them in the same place as always.
 
@@ -120,14 +120,17 @@ and the server can write at the same time without stepping on each other.
 ## How it is built
 
 ```
-data/packs/core/    (the Core pack, the base: creatures, spells, kin, professions, gear… + images/)
-data/system/        (the books' generic rules and tables, the World chapter, the NPC lists, the intro of each page)
+data/systems/dragonbane/              (the game system: system.yaml, the books' generic rules and tables, the World chapter,
+                                       the NPC lists, the intro of each page)
+data/systems/dragonbane/packs/core/   (its Core pack, the base: creatures, spells, kin, professions, gear… + images/)
+src/systems/dragonbane/               (its character sheet, creator and rules; web/client/src/systems/dragonbane/ draws them)
                           ▼
    skaldbok  (C++ / SDL3 / Dear ImGui: packs and the server)  ◄── homebrew and house-rules packs (user folder)
    skaldbok_web  (C++ server + Vue 3 page)  ── the data, for the GM and the players in a browser
 ```
 
-1. **Data**: `data/packs/core` and `data/system` (the app no longer reads any database). It comes from your copy of the books; `tools/`
+1. **Data**: `data/systems/dragonbane` and its `packs/core` (the app no longer reads any database). One game system runs at a time
+   (`system` in the settings; Dragonbane by default): `docs/SYSTEMS.md` says how another one is added. It comes from your copy of the books; `tools/`
    keeps the Python scripts the data was first extracted with (see `tools/README.md`).
 2. **App on Windows** (Visual Studio with the C++ workload). The simplest is `Build.bat`, which compiles the Vue client (if Node is installed)
    and then the C++ release (`Build.bat --test` also runs the tests, `--clean` starts from scratch). Or by hand:
@@ -149,7 +152,7 @@ data/system/        (the books' generic rules and tables, the World chapter, the
 CMake downloads SDL3, Dear ImGui, SQLite, stb_image, nlohmann/json, yaml-cpp, miniz (zip) and cpp-httplib (web server) as source files and
 compiles them statically: the executable is self-contained. `scripts\build.ps1 -Headless` compiles only the core and the tests, without a window.
 
-The app looks for `data/` (with `packs/core`) next to the executable, one to three levels up, in `$SKALDBOK_DATA` or with `--data <folder>`.
+The app looks for `data/` (with `systems/<system>/packs/core`) next to the executable, one to three levels up, in `$SKALDBOK_DATA` or with `--data <folder>`.
 The user's files (settings, characters, chat, imported packs) go to `%APPDATA%\skaldbok\gm\` (`--prefs <folder>` to change it).
 
 ## Lightweight

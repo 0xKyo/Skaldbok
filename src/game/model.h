@@ -10,12 +10,37 @@
 namespace gm {
 
 // What an entry is; also the `kind` of search hits.
-enum class Kind { Monster, Spell, Ability, Skill, Kin, Profession, Table, Weapon, Armor, Gear };
-constexpr int kKindCount = 10;
+//
+// The categories of cards come from the game system (system.yaml's "categories", parsing/systems.h): which there are, in what order a
+// pack loads them, what their files and titles are. The kinds named here are the ones the program has its own readers and rules for
+// (Dragonbane's); a system that declares another category ("ancestry", "class"...) gets one of the values after them, read as a
+// generic card. Code that needs a particular kind names it here; everything that lists them asks kinds().
+enum class Kind : int { Monster, Spell, Ability, Skill, Kin, Profession, Table, Weapon, Armor, Gear };
+constexpr int kBuiltinKinds = 10;
+constexpr int kKindCount = 32;                       // room for every kind a system may declare: what the per-kind arrays are sized by
 
-// One table (model.cpp) says everything about each kind; a new kind is a row there plus its loader in content.cpp,
-// and it gets its page, "see" word and counts from it.
-const char* kindKey(Kind k);                         // "monster", "spell"... stable name used in saved files
+struct KindDef {
+    Kind kind = Kind::Spell;
+    std::string key;                                 // "spell": saved files, content keys ("<pack>/spell/<id>")
+    std::string file;                                // "spells": its data file in a pack, and the word a "see" uses for the whole category
+    std::string title;                               // "Spells", in English
+    std::string loader;                              // how content.cpp reads it: "spell", "kin"... or "card"
+    std::string intro;                               // the title of the Rules page that shows only its intro ("Magic"); empty if none
+    bool reference = true;                           // a page of the Reference
+    int menu = -1;                                   // its place in the Reference's index; -1 when it is no page of it
+};
+
+// The kinds of the system that is loaded, in load order. Until a system says otherwise (setKinds), the program's own ten.
+const std::vector<KindDef>& kinds();
+// Replaces them (ContentStore::load, from the system's system.yaml). A definition whose key is one of the program's own kinds takes
+// that kind; any other gets the next free value. Empty = the program's own. More than kKindCount are not kept.
+void setKinds(std::vector<KindDef> defs);
+// The kinds that are pages of the Reference, in the order its index lists them.
+std::vector<KindDef> referenceKinds();
+const KindDef* kindDef(Kind k);                      // null when the loaded system has no such kind
+bool kindActive(Kind k);
+
+const char* kindKey(Kind k);                         // "monster", "spell"... stable name used in saved files ("" for none)
 const char* kindFile(Kind k);                        // "creatures", "spells"...: its data file, and its word in a "see"
 const char* kindTitle(Kind k);                       // "Creatures", "Spells"...
 bool kindFromKey(const std::string& s, Kind& out);

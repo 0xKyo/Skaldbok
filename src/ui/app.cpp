@@ -45,8 +45,9 @@ App::App(SDL_Window* window, SDL_Renderer* renderer, Paths paths) : window_(wind
         SDL_CreateDirectory(paths_.userPacksDir().c_str());
         settings_.open(prefDir + "settings.yaml");
     }
+    findSystem(paths_.dataDir, settings_.system, paths_.system);       // (main() made sure there is at least one)
     packs_ = std::make_unique<PackManager>(paths_.coreDir(), paths_.userPacksDir());
-    i18n::loadCatalogs(paths_.dataDir);
+    i18n::loadCatalogs(paths_.system.dir);
     i18n::setCurrent(settings_.language);                  // the GM's language: this window's, and the web pages' until a player picks one
 
     setupStyle();

@@ -7,7 +7,7 @@
 
 #include <string>
 
-#include "game/creation.h"
+#include "systems/dragonbane/creation.h"
 #include "parsing/jsonutil.h"
 
 namespace gm {

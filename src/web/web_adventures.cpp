@@ -8,6 +8,7 @@
 #include "parsing/fsutil.h"
 #include "parsing/fts.h"
 #include "parsing/i18n.h"
+#include "parsing/systems.h"
 
 namespace gm {
 namespace {
@@ -15,21 +16,24 @@ namespace {
 // A file of the adventure in the language of the request (its translation laid over it, i18n.h).
 std::optional<json> load(const std::string& dir, const std::string& file) { return i18n::loadLocalized(dir, file, i18n::current()); }
 
+// An adventure of the game system that runs: one the user made for another system is not offered (its creatures are not loaded).
+bool isAdventure(const std::string& dir) { return fs::isFile(dir + "/adventure.yaml") && packSystem(dir) == activeSystem(); }
+
 // The folder of the adventure with that id (the user's wins), or "".
-std::string adventureDir(const std::string& dataDir, const std::string& prefsDir, const std::string& id) {
+std::string adventureDir(const std::string& systemDir, const std::string& prefsDir, const std::string& id) {
     if (!fs::safeId(id)) return std::string();
-    for (const std::string& root : {fs::withoutTrailingSlash(prefsDir) + "/packs/", fs::withoutTrailingSlash(dataDir) + "/packs/"}) {
+    for (const std::string& root : {fs::withoutTrailingSlash(prefsDir) + "/packs/", fs::withoutTrailingSlash(systemDir) + "/packs/"}) {
         const std::string dir = root + id;
-        if (fs::isFile(dir + "/adventure.yaml")) return dir;
+        if (isAdventure(dir)) return dir;
     }
     return std::string();
 }
 
-std::set<std::string> adventureIds(const std::string& dataDir, const std::string& prefsDir) {
+std::set<std::string> adventureIds(const std::string& systemDir, const std::string& prefsDir) {
     std::set<std::string> ids;
-    for (const std::string& root : {fs::withoutTrailingSlash(prefsDir) + "/packs/", fs::withoutTrailingSlash(dataDir) + "/packs/"})
+    for (const std::string& root : {fs::withoutTrailingSlash(prefsDir) + "/packs/", fs::withoutTrailingSlash(systemDir) + "/packs/"})
         for (const std::string& f : fs::listDir(root))
-            if (fs::safeId(f) && fs::isFile(root + f + "/adventure.yaml")) ids.insert(f);
+            if (fs::safeId(f) && isAdventure(root + f)) ids.insert(f);
     return ids;
 }
 
@@ -59,10 +63,10 @@ void collect(const json& nodes, std::set<std::string>& creatures, std::set<std::
 
 }  // namespace
 
-json adventureList(const std::string& dataDir, const std::string& prefsDir) {
+json adventureList(const std::string& systemDir, const std::string& prefsDir) {
     json list = json::array();
-    for (const std::string& id : adventureIds(dataDir, prefsDir)) {
-        const std::string dir = adventureDir(dataDir, prefsDir, id);
+    for (const std::string& id : adventureIds(systemDir, prefsDir)) {
+        const std::string dir = adventureDir(systemDir, prefsDir, id);
         const auto root = load(dir, "adventure.yaml");
         if (!root || !root->is_object()) continue;
         const json* chapters = jsonFind(*root, "chapters");
@@ -73,8 +77,8 @@ json adventureList(const std::string& dataDir, const std::string& prefsDir) {
     return {{"adventures", list}};
 }
 
-json adventureDetail(const std::string& dataDir, const std::string& prefsDir, const std::string& id, const ContentStore& content) {
-    const std::string dir = adventureDir(dataDir, prefsDir, id);
+json adventureDetail(const std::string& systemDir, const std::string& prefsDir, const std::string& id, const ContentStore& content) {
+    const std::string dir = adventureDir(systemDir, prefsDir, id);
     if (dir.empty()) return nullptr;
     const auto root = load(dir, "adventure.yaml");
     if (!root || !root->is_object()) return nullptr;
@@ -108,8 +112,8 @@ json adventureDetail(const std::string& dataDir, const std::string& prefsDir, co
     return {{"id", id}, {"name", packName(dir, title)}, {"title", title}, {"chapters", nodes}, {"tables", tables}, {"creatures", creatures}, {"notes", adventureNotes(prefsDir, id)}};
 }
 
-std::string adventureImagePath(const std::string& dataDir, const std::string& prefsDir, const std::string& id, const std::string& relative) {
-    const std::string dir = adventureDir(dataDir, prefsDir, id);
+std::string adventureImagePath(const std::string& systemDir, const std::string& prefsDir, const std::string& id, const std::string& relative) {
+    const std::string dir = adventureDir(systemDir, prefsDir, id);
     const std::string lower = lowerCopy(relative);
     const bool picture = lower.ends_with(".png") || lower.ends_with(".jpg") || lower.ends_with(".jpeg") || lower.ends_with(".webp");
     if (dir.empty() || !picture || !relative.starts_with("images/") || relative.find("..") != std::string::npos || relative.find('\\') != std::string::npos || relative.find("//") != std::string::npos)
@@ -135,9 +139,9 @@ json adventureNotes(const std::string& prefsDir, const std::string& id) {
     return notes;
 }
 
-NoteResult saveAdventureNote(const std::string& dataDir, const std::string& prefsDir, const std::string& id, const std::string& node, const std::string& text) {
+NoteResult saveAdventureNote(const std::string& systemDir, const std::string& prefsDir, const std::string& id, const std::string& node, const std::string& text) {
     NoteResult r;
-    if (adventureDir(dataDir, prefsDir, id).empty()) {
+    if (adventureDir(systemDir, prefsDir, id).empty()) {
         r.status = 404;
         r.error = "There is no such adventure.";
         return r;

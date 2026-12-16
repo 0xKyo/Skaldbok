@@ -1,5 +1,5 @@
 // The Core content pack, homebrew packs (loading, validation, importing, homerules) and search.
-// Needs data/packs/core (the book pack, kept out of git because the books are copyrighted).
+// Needs data/systems/dragonbane/packs/core (the book pack, kept out of git because the books are copyrighted).
 #include <algorithm>
 #include <functional>
 #include <set>
@@ -10,6 +10,7 @@
 #include "parsing/i18n.h"
 #include "game/dice.h"
 #include "parsing/packs.h"
+#include "parsing/systems.h"
 #include "testutil.h"
 
 using namespace gm;
@@ -37,7 +38,7 @@ bool hasWarning(const PackInfo& p, const std::string& needle) {
 
 int main(int argc, char** argv) {
     const std::string dataDir = test::dataDir(argc, argv);
-    const std::string coreDir = dataDir + "/packs/core";
+    const std::string coreDir = dataDir + "/systems/dragonbane/packs/core";
     const std::string example = test::sourceDir() + "/docs/examples/frostmarch-tales";
 
     // ------------------------------------------------------------------------ the built-in pack: Core, its items and its system files
@@ -48,10 +49,10 @@ int main(int argc, char** argv) {
     check(test::exists(coreDir + "/manifest.yaml") && core.packs()[0].name == "Dragonbane Core" && core.packs()[0].author == "Free League",
           "Core describes itself in its manifest.yaml (name, author...)");
     check(!test::exists(coreDir + "/rules.yaml") && test::exists(systemDirOf(coreDir) + "/rules.yaml") && core.rules().size() > 20,
-          "Core's rules are in data/system, not in the pack folder");
+          "Core's rules are in its system folder, not in the pack folder");
     check(!core.introOf(Kind::Spell).empty() && !core.introOf(Kind::Monster).empty() && !core.introOf(Kind::Skill).empty(),
-          "each page keeps its intro, read from data/system");
-    check(core.introOf(Kind::Spell).file.ends_with("/system/spells.yaml"), "an intro remembers the file it came from (the editor writes it back)");
+          "each page keeps its intro, read from the system folder");
+    check(core.introOf(Kind::Spell).file.ends_with("/systems/dragonbane/spells.yaml"), "an intro remembers the file it came from (the editor writes it back)");
     {
         // the keywords a text can link to: a category (any case), an entry by name, a rule by title, a full key; junk goes nowhere
         const SeeTarget cat = core.resolveLink("Spells"), cat2 = core.resolveLink("spells");
@@ -1169,7 +1170,7 @@ int main(int argc, char** argv) {
         check(weapons && weapons->prop("attribute").empty() && weapons->list("attributes") == std::vector<std::string>{"strength", "agility"}, "a skill of several attributes lists them and has none of its own");
 
         // the adventure: every part of the translation is a part of the English book, the English ids untouched
-        const std::string vale = dataDir + "/packs/mistyvale";
+        const std::string vale = dataDir + "/systems/dragonbane/packs/mistyvale";
         if (test::exists(vale + "/i18n/es/adventure.yaml")) {
             const auto en = i18n::loadLocalized(vale, "adventure.yaml", "en"), sp = i18n::loadLocalized(vale, "adventure.yaml", "es");
             check(en && sp && (*sp)["title"] == "El Valle Brumoso" && (*en)["title"] == "The Misty Vale", "the adventure's title in each language");
@@ -1185,6 +1186,58 @@ int main(int argc, char** argv) {
             check(enIds == spIds && enIds.size() > 300, "the Spanish adventure has the same parts, with the same ids, as the English");
             check((*sp)["chapters"][0]["page"] == (*en)["chapters"][0]["page"], "and keeps the English page numbers");
         }
+    }
+
+    // ------------------------------------------------------------------------ game systems (parsing/systems.h)
+    {
+        const std::vector<GameSystem> systems = listSystems(dataDir);
+        check(std::ranges::any_of(systems, [](const GameSystem& g) { return g.id == "dragonbane" && g.name == "Dragonbane" && g.ruleset == "dragonbane"; }),
+              "data/systems lists Dragonbane, with its name and ruleset (system.yaml)");
+        GameSystem found;
+        check(findSystem(dataDir, "no-such-game", found) && found.id == kDefaultSystem && found.coreDir() == coreDir, "a system that is not there falls back to the default one");
+        check(core.systemId() == "dragonbane" && core.ruleset() == "dragonbane" && activeSystem() == "dragonbane", "the content knows which system it was loaded for");
+        check(kinds().size() == 10 && kinds().front().key == "skill" && referenceKinds().front().file == "spells" && referenceKinds().size() == 8,
+              "Dragonbane's categories come from its system.yaml: the load order, and the Reference's own order");
+
+        // a made-up game with a category of its own, and a pack that was made for Dragonbane
+        const std::string root = test::scratch("systems");
+        removeTree(root);
+        const std::string game = root + "/systems/testgame";
+        test::write(game + "/system.yaml",
+                    "id: testgame\nname: Test Game\ncategories:\n  - {key: ancestry, file: ancestries, title: Ancestries, loader: card}\n"
+                    "  - {key: spell, file: spells, title: Spells, loader: spell}\n");
+        test::write(game + "/packs/core/manifest.yaml", "id: core\nname: Test Core\nsystem: testgame\n");
+        test::write(game + "/packs/core/ancestries.yaml",
+                    "ancestries:\n  - name: Dwarf\n    subtitle: Stout folk\n    description: Short and stubborn.\n    ancestry_points: 5\n    traits: [Tough, Darkvision]\n"
+                    "    fields:\n      Speed: \"5\"\n");
+        test::write(root + "/user/dragon-pack/manifest.yaml", "id: dragon-pack\nname: Dragon Pack\n");
+        test::write(root + "/user/dragon-pack/spells.yaml", "spells:\n  - name: Old Spell\n    rank: 1\n");
+        test::write(root + "/user/test-pack/manifest.yaml", "id: test-pack\nname: Test Pack\nsystem: testgame\n");
+        test::write(root + "/user/test-pack/ancestries.yaml", "ancestries:\n  - name: Elf\n");
+        check(looksLikeDataDir(root) && listSystems(root).size() == 1 && listSystems(root)[0].id == "testgame", "a folder of systems is a data folder");
+
+        PackManager pm(game + "/packs/core", root + "/user");
+        ContentStore other;
+        other.load(pm.specs({}));
+        Kind ancestry = Kind::Spell;
+        check(other.systemId() == "testgame" && kindFromKey("ancestry", ancestry) && static_cast<int>(ancestry) >= kBuiltinKinds && kindFromFile("ancestries", ancestry),
+              "a category the program has no reader for gets a kind of its own");
+        check(!kindActive(Kind::Kin) && !kindFromFile("kin", ancestry) && kindActive(Kind::Spell), "the program's own kinds the system does not have are not there");
+        const Entry* dwarf = other.findByName(ancestry, "Dwarf");
+        bool speed = false;
+        if (dwarf)
+            for (const Field& f : dwarf->fields) speed |= f.label == "Speed" && f.value == "5";
+        check(dwarf && dwarf->subtitle == "Stout folk" && dwarf->body == "Short and stubborn." && dwarf->prop("ancestry_points") == "5" &&
+                  dwarf->list("traits") == std::vector<std::string>{"Tough", "Darkvision"} && speed && dwarf->key == "core/ancestry/dwarf",
+              "it is read as a generic card: name, subtitle, text, fields, and the rest as data");
+        check(other.findByName(ancestry, "Elf") != nullptr, "a pack made for the same system adds to it");
+        const PackInfo* dragon = other.pack("dragon-pack");
+        check(dragon && !dragon->loaded && dragon->error.find("another game system (dragonbane)") != std::string::npos && !other.findByName(Kind::Spell, "Old Spell"),
+              "a pack made for another system (one that says none is the default's) is not loaded, and says why");
+        check(packSystem(root + "/user/test-pack") == "testgame" && packSystem(root + "/user/dragon-pack") == kDefaultSystem, "what a pack says it is for");
+
+        core.load({PackSpec{coreDir, true, true}});                                   // (back to Dragonbane for what follows)
+        check(kindActive(Kind::Kin) && core.systemId() == "dragonbane", "loading Dragonbane again brings its categories back");
     }
 
     return test::finish();

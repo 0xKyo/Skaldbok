@@ -8,6 +8,7 @@
 
 #include "parsing/fsutil.h"
 #include "parsing/fts.h"
+#include "parsing/systems.h"
 
 namespace gm {
 namespace {
@@ -118,7 +119,10 @@ json readCampaign(const std::string& prefsDir, const std::string& id) {
     if (!fs::safeId(id)) return nullptr;
     const auto root = jsonLoad(campaignFile(prefsDir, id));
     if (!root || !root->is_object()) return nullptr;
-    json c = {{"id", id}, {"name", jsonStr(*root, "name", id)}, {"created", jsonStr(*root, "created")}, {"characters", json::array()}, {"shifts", std::clamp(jsonInt(*root, "shifts"), 0, kShiftsPerDay)}};
+    // (the game system it is played in: a campaign started before there were systems is the default one's)
+    const std::string system = trimmed(jsonStr(*root, "system"));
+    json c = {{"id", id}, {"name", jsonStr(*root, "name", id)}, {"system", system.empty() ? std::string(kDefaultSystem) : system}, {"created", jsonStr(*root, "created")},
+              {"characters", json::array()}, {"shifts", std::clamp(jsonInt(*root, "shifts"), 0, kShiftsPerDay)}};
     if (const json* list = jsonFind(*root, "characters"); list && list->is_array())
         for (const json& ch : *list)
             if (ch.is_string() && fs::safeId(ch.get<std::string>())) c["characters"].push_back(ch);
@@ -164,7 +168,7 @@ void adoptOrphans(const std::string& prefsDir) {
     std::string id;
     do id = newId("c");
     while (fs::isFile(campaignFile(prefsDir, id)));
-    json c = {{"id", id}, {"name", "Campaign 1"}, {"created", oldest}, {"characters", json::array()}};
+    json c = {{"id", id}, {"name", "Campaign 1"}, {"system", activeSystem()}, {"created", oldest}, {"characters", json::array()}};
     if (!writeCampaign(prefsDir, c)) return;
     for (json s : orphans) {
         s["campaign"] = id;
@@ -235,7 +239,8 @@ BoardResult campaignCreate(const std::string& prefsDir, const std::string& name,
     std::string id;
     do id = newId("c");
     while (fs::isFile(campaignFile(prefsDir, id)));
-    json c = {{"id", id}, {"name", clean.empty() ? "Campaign " + std::to_string(allCampaigns(prefsDir).size() + 1) : clean}, {"created", now}, {"characters", json::array()}};
+    json c = {{"id", id}, {"name", clean.empty() ? "Campaign " + std::to_string(allCampaigns(prefsDir).size() + 1) : clean}, {"system", activeSystem()}, {"created", now},
+              {"characters", json::array()}};
     if (!writeCampaign(prefsDir, c)) return failure(500, "Could not start the campaign.");
     BoardResult r;
     r.status = 201;

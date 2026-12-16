@@ -206,7 +206,12 @@ async function followLink(key) {
     }
   }
 
-  // 3. Bubble up to parent (App may switch tabs)
+  // 3. Whatever else the text can lead to (a keyword, an entry of another page, a rule of another chapter...): the server says where
+  try {
+    const target = await apiGet(`${props.gmPrefix}/link?ref=${encodeURIComponent(key)}`, props.token);
+    if (target.type !== 'none') return emit('follow-key', target);
+  } catch { /* nothing to open */ }
+  // 4. Bubble up to parent (App may switch tabs)
   emit('follow-key', key);
 }
 

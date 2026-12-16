@@ -13,6 +13,7 @@
 
 #include "parsing/content.h"
 #include "parsing/packs.h"
+#include "parsing/systems.h"
 
 namespace {
 
@@ -36,7 +37,7 @@ std::string findData(const std::string& given) {
 #endif
     for (std::string c : candidates) {
         c = normalize(c);
-        if (gm::looksLikePack(c + "/packs/core")) return c;
+        if (gm::looksLikeDataDir(c)) return c;
     }
     return {};
 }
@@ -58,14 +59,17 @@ int main(int argc, char** argv) {
     }
     const std::string data = findData(dataArg);
     if (data.empty()) {
-        std::printf("cannot find data/packs/core (use --data <folder>)\n");
+        std::printf("cannot find a game system, data/systems/<system>/packs/core (use --data <folder>)\n");
         return 64;
     }
     // import into a throw-away folder: that is the app's own code path
     std::string tmp = SDL_GetBasePath() ? normalize(SDL_GetBasePath()) : std::string(".");
     tmp += "/pack-check-tmp";
     gm::removeTree(tmp);
-    gm::PackManager pm(data + "/packs/core", tmp);
+    // checked against the game system it says it is for (a folder's manifest; a .zip is taken to be for the default one)
+    gm::GameSystem system;
+    gm::findSystem(data, gm::packSystem(normalize(path)), system);
+    gm::PackManager pm(system.coreDir(), tmp);
     const gm::ImportResult r = pm.import(path);
     if (!r.ok) {
         std::printf("REFUSED: %s\n", r.message.c_str());
