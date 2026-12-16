@@ -5,7 +5,7 @@
 #include "systems/dragonbane/creation.h"
 #include "systems/dragonbane/web_creation.h"
 #include "systems/dragonbane/web_sheet.h"
-#include "web/web_names.h"
+#include "systems/dragonbane/web_names.h"
 
 namespace gm {
 namespace {

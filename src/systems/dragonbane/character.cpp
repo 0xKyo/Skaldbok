@@ -8,7 +8,7 @@
 
 #include <SDL3/SDL.h>
 
-#include "game/encounter.h"
+#include "systems/dragonbane/conditions.h"
 #include "parsing/fsutil.h"
 #include "game/sheet_edit.h"
 #include "parsing/fts.h"

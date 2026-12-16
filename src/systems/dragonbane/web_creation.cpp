@@ -4,7 +4,7 @@
 #include <cstdlib>
 
 #include "parsing/i18n.h"
-#include "web/web_names.h"
+#include "systems/dragonbane/web_names.h"
 
 namespace gm {
 namespace {

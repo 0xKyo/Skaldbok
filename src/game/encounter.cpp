@@ -8,11 +8,6 @@
 
 namespace gm {
 
-const ConditionInfo kConditions[6] = {
-    {"Exhausted", "strength"}, {"Angry", "intelligence"}, {"Sickly", "constitution"},
-    {"Scared", "willpower"},   {"Dazed", "agility"},      {"Disheartened", "charisma"},
-};
-
 int Encounter::add(Combatant c) {
     c.hp = std::max(0, c.hp);
     c.maxHp = std::max(c.maxHp, c.hp);

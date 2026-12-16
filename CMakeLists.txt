@@ -105,7 +105,7 @@ add_library(gm_web STATIC
   src/web/web_config.cpp
   src/web/web_access.cpp
   src/web/web_views.cpp
-  src/web/web_names.cpp
+  src/systems/dragonbane/web_names.cpp
   src/systems/web_registry.cpp
   src/systems/dragonbane/web_creation.cpp
   src/systems/dragonbane/web_sheet.cpp

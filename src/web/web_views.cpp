@@ -6,11 +6,9 @@
 #include <unordered_set>
 
 #include "systems/dragonbane/creation.h"
-#include "game/encounter.h"
 #include "game/sheet_edit.h"
 #include "parsing/fts.h"
 #include "parsing/i18n.h"
-#include "web/web_names.h"
 
 namespace gm {
 namespace {

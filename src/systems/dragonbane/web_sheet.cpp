@@ -3,13 +3,13 @@
 #include <algorithm>
 #include <cstdlib>
 
-#include "game/encounter.h"
+#include "systems/dragonbane/conditions.h"
 #include "game/sheet_edit.h"
 #include "parsing/fts.h"
 #include "parsing/i18n.h"
 #include "systems/dragonbane/creation.h"
 #include "systems/dragonbane/rules.h"
-#include "web/web_names.h"
+#include "systems/dragonbane/web_names.h"
 #include "web/web_views.h"
 
 namespace gm {

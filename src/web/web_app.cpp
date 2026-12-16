@@ -14,7 +14,6 @@
 #include "game/sheet_edit.h"
 #include "game/settings.h"
 #include "web/web_views.h"
-#include "web/web_names.h"
 #include "web/web_systems.h"
 #include "web/web_adventures.h"
 #include "web/web_adventure_editor.h"

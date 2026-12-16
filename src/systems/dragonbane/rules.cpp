@@ -6,7 +6,7 @@
 #include <set>
 
 #include "game/character_file.h"
-#include "game/encounter.h"
+#include "systems/dragonbane/conditions.h"
 #include "parsing/fsutil.h"
 
 namespace gm {

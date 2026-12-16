@@ -8,13 +8,6 @@
 
 namespace gm {
 
-// The six conditions of Dragonbane, in the book's order. Bit i of Combatant::conditions is kConditions[i].
-struct ConditionInfo {
-    const char* name;
-    const char* attribute;    // the attribute (and its skills) that get a bane
-};
-extern const ConditionInfo kConditions[6];
-
 struct Combatant {
     int uid = 0;                // stable while the app runs (not saved); lets the UI keep its selection across sorts
     int monsterId = 0;          // 0 = a player character or a custom entry; a handle, valid while the content stays loaded
@@ -23,7 +16,7 @@ struct Combatant {
     std::string name;
     int hp = 0, maxHp = 0;
     int initiative = 0;         // card 1..10, lower acts first; 0 = not drawn yet
-    unsigned conditions = 0;
+    unsigned conditions = 0;    // bit i: the game system's condition i (Dragonbane: systems/dragonbane/conditions.h)
     std::string note;
     bool alive() const { return hp > 0; }
 };

@@ -1,6 +1,6 @@
-#include "web/web_names.h"
+#include "systems/dragonbane/web_names.h"
 
-#include "game/encounter.h"
+#include "systems/dragonbane/conditions.h"
 #include "parsing/fts.h"
 #include "parsing/i18n.h"
 
