@@ -111,6 +111,8 @@ Cave) keep their stat line in the text.
 
 ```
 python tools/dc20/build.py       # writes data/systems/dc20/ (system.yaml, rules.yaml, packs/core/): safe to rerun
+python tools/dc20/monsters.py    # checks tools/dc20/monsters/*.yaml, then writes the monster cards and data/systems/dc20/art/
+python tools/dc20/monsters.py --check | --strict | --table | --stats
 ```
 
 Reads `References/dc20/en/DC20 RPG 0.10 Beta v1.0.pdf` (pages 9–224; the intro and the changelog are left out). The license of DC20
@@ -127,6 +129,13 @@ allows its text in the data; the PDF itself is never committed. English only: th
     repeated here;
   * **links**: "see “Prone” on page 132" becomes `[[Prone]]`; one to a heading that is not a rule goes to the rule it is in
     (`[[Grapple|Offensive Actions]]`), and one that goes nowhere is plain text.
+
+* `starter.py` reads `References/dc20/en/DC20_Monster_Starter_Pack.pdf` when it is there: `build.py` adds its rules as the chapter
+  *Monsters* (its three tables transcribed by hand) and the pack as a second source of the Core.
+* `monsters.py` (needs PyYAML) reads the hand-written monsters of `monsters/` (`starter.yaml` goes to Core, the rest to the
+  `bestiary` pack), checks each against the Starter Pack's numbers extrapolated to levels 1–10 (`--table` prints them), and writes
+  `packs/*/monsters.yaml` plus the ComfyUI prompts (`art/prompts.txt`, `art/prompts.csv`, `negative.txt`, `style.txt`). How to write one:
+  the `crear-monstruo` skill.
 
 Check it with the content test (`DC20 loads ... without a warning`) and the index of the PDF: every title of the index is a rule, a
 section, a tab or a card, or a line of a class's text (the headings that only group others have no text of their own).

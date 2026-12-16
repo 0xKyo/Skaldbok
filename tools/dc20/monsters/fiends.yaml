@@ -1,0 +1,560 @@
+# Fiends: demons of the chaotic abyss, devils of the ordered pits, and the lesser horrors summoned by fools.
+monsters:
+  - name: "Imp"
+    size: "Tiny"
+    type: "Fiend"
+    level: 1
+    role: "Lurker"
+    tier: "Low"
+    hp: 5
+    pd: 13
+    ad: 9
+    attributes: [-2, 3, 1, 1]
+    saves: ["agility"]
+    speed: 4
+    movement: ["Fly 8"]
+    skills: ["Trickery +5", "Stealth +5"]
+    senses: "Darkvision 24 (sees through magical darkness)"
+    languages: "Infernal, Common"
+    resistances: ["Cold (Half)"]
+    immunities: ["Fire", "Poison"]
+    features:
+      - "Shapechanger: It can look like a rat, a raven or a spider for 1 AP."
+      - "Invisibility: It can spend 1 AP to become Invisible until it attacks."
+    actions:
+      - "(1) Sting: Melee, 1 Piercing and the target makes a Physical Save. Failure: +1 Poison and Poisoned until the end of its next turn."
+    lore: "A small winged devil sent to tempt mortals with little favors, keeping a ledger of every debt."
+    tactics: "It stings from invisibility and flees."
+    habitat: ["City", "Tower"]
+    art: "a small red-skinned imp with bat wings and curled horns, a barbed tail, perched on a stack of old books with a quill and a ledger, sly grin"
+
+  - name: "Molten Damned"
+    size: "Medium"
+    type: "Fiend"
+    level: 1
+    role: "Brute"
+    tier: "Minion"
+    hp: 1
+    pd: 8
+    ad: 8
+    attributes: [1, -2, -4, -4]
+    saves: []
+    speed: 3
+    senses: "Darkvision 24"
+    languages: "Understands Infernal"
+    immunities: ["Fire", "Poison"]
+    features:
+      - "Hellish Rejuvenation: A lemure that dies in the infernal pits returns in 1d10 days."
+    actions:
+      - "(1) Fist: Melee, 1 Bludgeoning."
+    lore: "The lowest of the damned, a lump of molten flesh with a face, endlessly marching where its masters point."
+    tactics: "Lemures shamble forward in a wall of flesh."
+    habitat: ["Hell"]
+    art: "a lumpy blob of melted reddish flesh with a vaguely human face, drooping arms, oozing slowly forward over cracked burning ground"
+
+  - name: "Hellhound Pup"
+    size: "Medium"
+    type: "Fiend"
+    level: 2
+    role: "Skirmisher"
+    tier: "Low"
+    hp: 7
+    pd: 13
+    ad: 7
+    attributes: [1, 3, -2, -2]
+    saves: ["agility"]
+    speed: 7
+    senses: "Darkvision 12, Keen Smell"
+    languages: "Understands Infernal"
+    immunities: ["Fire"]
+    features:
+      - "Pack Tactics: ADV on Attacks against a creature an ally is adjacent to."
+    actions:
+      - "(1) Bite: Melee, 1 Piercing and +1 Fire."
+      - "(2) Spark Breath: 3 Space Cone, Agility Save. Failure: 2 Fire."
+    lore: "A smoldering black hound of the pits, small enough yet to fit through a summoning circle."
+    tactics: "They run in packs and set the grass on fire."
+    habitat: ["Hell", "Volcano"]
+    art: "a lean black hound with smoldering cracks of fire along its ribs, glowing ember eyes, smoke curling from its open jaws, singed paw prints behind it"
+
+  - name: "Swarm of Lost Souls"
+    size: "Large"
+    type: "Fiend"
+    level: 2
+    role: "Brute"
+    tier: "Mid"
+    hp: 14
+    pd: 9
+    ad: 7
+    attributes: [2, 0, -3, -4]
+    saves: ["might"]
+    speed: 4
+    senses: "Darkvision 12"
+    languages: "Understands Abyssal"
+    resistances: ["Cold (Half)", "Fire (Half)", "Lightning (Half)"]
+    immunities: ["Poison"]
+    features:
+      - "Swarm: It occupies other creatures' Spaces."
+      - "Death Burst: When it dies, it bursts into a cloud of stinking vapor (3 Space Sphere, Poisoned on a failed Physical Save)."
+    actions:
+      - "(1) Claws: Melee, 2 Slashing to every creature in its Space."
+    lore: "The pitiful souls of the wicked, shrunk into clawing grey things that the demons throw at the enemy by the hundred."
+    tactics: "It rolls over the enemy and bursts."
+    habitat: ["Abyss"]
+    art: "a mob of small grey pot-bellied demons with long claws and gaping mouths, clambering over each other in a hateful heap"
+
+  - name: "Hellborn Duelist"
+    size: "Medium"
+    type: "Fiend"
+    level: 3
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 20
+    pd: 14
+    ad: 11
+    attributes: [2, 3, 3, 1]
+    saves: ["agility", "charisma"]
+    movement: ["Fly 6"]
+    skills: ["Influence +6", "Trickery +6"]
+    senses: "Darkvision 12"
+    languages: "Abyssal, Infernal, Common"
+    resistances: ["Cold (Half)", "Fire (Half)"]
+    features:
+      - "Fiendish Charm: A creature it Hits with a Heavy Hit makes a Charisma Save. Failure: Charmed until the end of its next turn."
+    actions:
+      - "(1) Hellforged Sword: Melee, 2 Slashing and +1 Fire."
+      - "(2) Fire Ray: Ranged 15, 3 Fire."
+    lore: "The child of a demon and a mortal, handsome and arrogant, raised to be its parent's sword in the world."
+    tactics: "It flies over the line, duels the caster and charms anyone who hits too hard."
+    habitat: ["City", "Tower"]
+    art: "a handsome cambion with small black horns and leathery wings, ash-grey skin and burning eyes, an elegant black doublet, a hellforged sword wreathed in flame"
+
+  - name: "Grinning Pest"
+    size: "Tiny"
+    type: "Fiend"
+    level: 2
+    role: "Controller"
+    tier: "Minion"
+    hp: 2
+    pd: 14
+    ad: 9
+    attributes: [-3, 3, 1, 0]
+    saves: []
+    speed: 7
+    skills: ["Stealth +5"]
+    senses: "Darkvision 24"
+    languages: "Abyssal, Common"
+    immunities: ["Poison"]
+    features:
+      - "Scare: It can spend 1 AP so that a creature within 4 Spaces makes a Mental Save. Failure: Frightened until the end of its next turn."
+    actions:
+      - "(1) Claws: Melee, 1 Piercing and Poisoned (Physical Save)."
+    lore: "A little clawed demon, a spy and a pest, which delights in making brave people jump."
+    tactics: "It frightens and runs."
+    habitat: ["Abyss", "Tower"]
+    art: "a small green warty demon with long ears and clawed fingers, a toad-like face with a wide malicious grin, crouched on a candelabrum"
+
+  - name: "Serpent-Bearded Devil"
+    size: "Medium"
+    type: "Fiend"
+    level: 3
+    role: "Defender"
+    tier: "Mid"
+    hp: 19
+    pd: 15
+    ad: 9
+    pdr: 1
+    attributes: [3, 1, 0, -1]
+    saves: ["might"]
+    senses: "Darkvision 24"
+    languages: "Infernal"
+    resistances: ["Cold (Half)"]
+    immunities: ["Fire", "Poison"]
+    features:
+      - "Steadfast: It can't be Frightened while an allied devil is within 6 Spaces."
+    actions:
+      - "(1) Glaive: Melee 2, 2 Slashing and the target begins Bleeding (Physical Save)."
+      - "(1) Beard: Melee, 1 Piercing and Poisoned until the end of its next turn (Physical Save)."
+    lore: "A soldier of hell whose writhing beard is a nest of poisonous snakes."
+    tactics: "Devils hold the line and bleed whoever approaches."
+    habitat: ["Hell"]
+    art: "a muscular red-skinned devil with a long writhing beard of living snakes, small horns, a saw-toothed glaive, scaly armor plates"
+
+  - name: "Shadow Demon"
+    size: "Medium"
+    type: "Fiend"
+    level: 4
+    role: "Lurker"
+    tier: "Mid"
+    hp: 20
+    pd: 15
+    ad: 11
+    attributes: [-4, 3, 2, 2]
+    saves: ["agility"]
+    movement: ["Fly 6"]
+    skills: ["Stealth +7"]
+    senses: "Darkvision 24"
+    languages: "Abyssal, telepathy 12"
+    resistances: ["Bludgeoning (Half)", "Piercing (Half)", "Slashing (Half)", "Fire (Half)"]
+    immunities: ["Cold", "Poison", "Umbral"]
+    vulnerabilities: ["Radiant (2)"]
+    features:
+      - "Incorporeal: It moves through creatures and objects."
+      - "Light Sensitivity: In Bright Light it has DisADV on Attacks."
+    actions:
+      - "(1) Claws: Melee, 3 Psychic; +2 if it is Hidden."
+    lore: "The disembodied essence of a demon whose body was destroyed, a whisper of hate in the corners."
+    tactics: "It hides, claws the mind and fades away."
+    habitat: ["Ruins", "Abyss"]
+    art: "a shadow demon of smoky darkness with long talons and a vaguely horned head, its body fading into black mist, two violet eyes burning"
+
+  - name: "Chain Jailer"
+    size: "Medium"
+    type: "Fiend"
+    level: 5
+    role: "Controller"
+    tier: "Mid"
+    hp: 30
+    pd: 16
+    ad: 12
+    pdr: 1
+    attributes: [3, 3, 1, 1]
+    saves: ["agility"]
+    senses: "Darkvision 24"
+    languages: "Infernal"
+    resistances: ["Cold (Half)"]
+    immunities: ["Fire", "Poison"]
+    features:
+      - "Animate Chains: Once per round it can make a chain within 12 Spaces attack (Chain Attack, as its own)."
+    actions:
+      - "(1) Chain: Melee 3, 3 Slashing and the target makes a Physical Save. Failure: It is Restrained and takes 2 Piercing at the start of its turns (DC 17)."
+      - "(2) Unnerving Mask: A creature within 6 Spaces makes a Mental Save. Failure: Frightened for 1 minute (DC 17 Repeated Save)."
+    lore: "A jailer of hell wrapped in barbed chains, which it uses to bind the damned."
+    tactics: "It binds the strongest in chains and terrifies the rest."
+    habitat: ["Hell", "Dungeon"]
+    art: "a devil wrapped tightly in barbed hooked chains that coil around it like living serpents, a mask of flayed skin, chains whipping outward"
+
+  - name: "Carrion Demon"
+    size: "Large"
+    type: "Fiend"
+    level: 5
+    role: "Skirmisher"
+    tier: "High"
+    hp: 42
+    pd: 16
+    ad: 12
+    attributes: [3, 3, -1, -1]
+    saves: ["agility"]
+    movement: ["Fly 10"]
+    senses: "Darkvision 24"
+    languages: "Abyssal"
+    resistances: ["Cold (Half)", "Fire (Half)", "Lightning (Half)"]
+    immunities: ["Poison"]
+    features:
+      - "Spores (1/Combat): Every creature within 3 Spaces makes a Physical Save. Failure: 3 Poison at the start of each of its turns for 1 minute (DC 17 Repeated Save)."
+    actions:
+      - "(1) Beak: Melee, 3 Piercing."
+      - "(1) Talons: Melee, 4 Slashing."
+      - "(2) Stunning Screech: Every creature within 4 Spaces makes a Physical Save. Failure: Stunned 1 until the end of its next turn."
+    lore: "A vulture-demon that circles over battlefields and screeches when it smells blood."
+    tactics: "It dives in, screeches and spreads its spores."
+    habitat: ["Abyss", "Battlefield"]
+    art: "a vulture-headed demon with grey feathered wings and a gaunt muscular body, cruel hooked beak, talons dripping, a ruff of filthy feathers around its neck"
+
+  - name: "Succubus"
+    size: "Medium"
+    type: "Fiend"
+    level: 5
+    role: "Controller"
+    tier: "Mid"
+    hp: 26
+    pd: 15
+    ad: 15
+    attributes: [0, 3, 4, 2]
+    saves: ["charisma"]
+    movement: ["Fly 7"]
+    skills: ["Influence +8", "Trickery +8", "Insight +7"]
+    senses: "Darkvision 24"
+    languages: "Abyssal, Common, Infernal, telepathy 12"
+    resistances: ["Cold (Half)", "Fire (Half)", "Lightning (Half)"]
+    features:
+      - "Shapechanger: It can look like any Medium humanoid."
+      - "Telepathic Bond: It can talk to a creature it Charmed across any distance."
+    actions:
+      - "(1) Claw: Melee, 3 Slashing."
+      - "(2) Charm: Ranged 6, Charisma Save. Failure: Charmed for 1 day (DC 17 Repeated Save each time it takes damage)."
+      - "(2) Draining Kiss: Melee against a Charmed creature, 5 Psychic and its maximum HP drops by that much until a Long Rest."
+    lore: "A fiend that wears the face of desire, corrupting heroes one bargain and one kiss at a time."
+    tactics: "It charms the strongest hero to fight its friends."
+    habitat: ["City", "Court"]
+    art: "an alluring fiend with dark curved horns, crimson skin and folded bat wings, flowing black hair, a knowing smile, holding out a hand in invitation"
+
+  - name: "Thorn-Hide Devil"
+    size: "Medium"
+    type: "Fiend"
+    level: 6
+    role: "Defender"
+    tier: "Mid"
+    hp: 34
+    pd: 17
+    ad: 12
+    pdr: 1
+    attributes: [3, 3, 1, 1]
+    saves: ["might"]
+    senses: "Darkvision 24"
+    languages: "Infernal"
+    resistances: ["Cold (Half)"]
+    immunities: ["Fire", "Poison"]
+    features:
+      - "Barbed Hide: A creature that Grapples it or Hits it with an unarmed Attack takes 3 Piercing."
+    actions:
+      - "(1) Claws: Melee, 3 Piercing."
+      - "(1) Hurl Flame: Ranged 15, 3 Fire and Burning (Agility Save)."
+    reactions:
+      - "(1) Spiked Rebuke: When a creature within 1 Space misses it, that creature takes 2 Piercing."
+    lore: "A hell-guard covered in spines, ever watchful, ever suspicious."
+    tactics: "It guards a door and lets enemies hurt themselves on it."
+    habitat: ["Hell"]
+    art: "a devil covered from head to toe in long barbs and spines, crouched with clawed hands, flames dancing in one palm, a long spiny tail"
+
+  - name: "Bog Toad Demon"
+    size: "Large"
+    type: "Fiend"
+    level: 6
+    role: "Brute"
+    tier: "High"
+    hp: 52
+    pd: 15
+    ad: 12
+    pdr: 1
+    attributes: [4, 0, 0, -2]
+    saves: ["might"]
+    senses: "Darkvision 24"
+    languages: "Abyssal"
+    resistances: ["Cold (Half)", "Fire (Half)", "Lightning (Half)"]
+    immunities: ["Poison"]
+    features:
+      - "Stench: A creature that starts its turn within 2 Spaces makes a Physical Save. Failure: Poisoned until the start of its next turn."
+    actions:
+      - "(1) Claws: Melee, 4 Slashing."
+      - "(1) Bite: Melee, 4 Piercing."
+      - "(2) Body Slam: Melee, 5 Bludgeoning and Prone (Might Save)."
+    lore: "A toad-demon the size of an ox, reeking of rot, that serves the demon lords as a shock trooper."
+    tactics: "It wades into the enemy line and lets its stench do half the work."
+    habitat: ["Abyss"]
+    art: "a hulking toad-like demon with a wide fanged mouth and warty green-brown hide, long clawed arms, spines on its back, sickly vapors rising"
+
+  - name: "Gaunt Taskmaster"
+    size: "Large"
+    type: "Fiend"
+    level: 7
+    role: "Controller"
+    tier: "High"
+    hp: 58
+    pd: 17
+    ad: 15
+    pdr: 1
+    mdr: 1
+    attributes: [4, 3, 3, 2]
+    saves: ["might", "intelligence"]
+    movement: ["Fly 8"]
+    skills: ["Insight +8", "Trickery +8"]
+    senses: "Darkvision 24"
+    languages: "Infernal, telepathy 24"
+    resistances: ["Cold (Half)"]
+    immunities: ["Fire", "Poison"]
+    features:
+      - "Devil's Sight: Magical darkness doesn't impede its vision."
+    actions:
+      - "(1) Claw: Melee, 4 Slashing."
+      - "(2) Sting: Melee 2, 4 Piercing and the target makes a Physical Save. Failure: +4 Poison and Poisoned for 1 minute (DC 18 Repeated Save)."
+    lore: "A skeletal taskmaster of hell, its scorpion tail lashing those who slack."
+    tactics: "It stings and poisons, flying out of reach."
+    habitat: ["Hell"]
+    art: "a tall gaunt devil with skin stretched over a skeletal frame, a skull-like head, tattered wings and a long scorpion tail with a dripping stinger"
+
+  - name: "Boar Judge of the Abyss"
+    size: "Huge"
+    type: "Fiend"
+    level: 8
+    role: "Controller"
+    tier: "Boss"
+    hp: 88
+    pd: 16
+    ad: 17
+    pdr: 2
+    mdr: 1
+    attributes: [5, 0, 4, 3]
+    saves: ["might", "charisma", "intelligence"]
+    movement: ["Fly 4"]
+    skills: ["Insight +9"]
+    senses: "Truesight 24"
+    languages: "Abyssal, telepathy 24"
+    resistances: ["Cold (Half)", "Fire (Half)", "Lightning (Half)"]
+    immunities: ["Poison"]
+    features:
+      - "Magic Resistance: ADV on Saves against Spells."
+    actions:
+      - "(1) Bite: Melee 2, 5 Piercing."
+      - "(1) Claws: Melee 2, 5 Slashing."
+      - "(3) Horror Nimbus: Every creature within 3 Spaces makes a Mental Save. Failure: Frightened for 1 minute (DC 18 Repeated Save)."
+      - "(2) Teleport: It teleports 24 Spaces."
+    legendary:
+      - "(1) Judgment: A creature within 10 Spaces makes a Charisma Save. Failure: 4 Psychic."
+      - "(1) Claws: It makes a Claws Attack."
+    lap: 2
+    boss_points: 1
+    lore: "A boar-headed demon judge that weighs the souls of the damned and finds them all wanting."
+    tactics: "It terrifies the group, then judges the strongest."
+    habitat: ["Abyss"]
+    art: "a huge corpulent demon with an ape body and boar head, tiny useless feathered wings, a crown of rusted iron, glowing yellow eyes, sitting on a throne of bones"
+
+  - name: "Infernal General"
+    size: "Large"
+    type: "Fiend"
+    level: 9
+    role: "Leader"
+    tier: "Boss"
+    hp: 100
+    pd: 19
+    ad: 17
+    pdr: 2
+    mdr: 2
+    attributes: [5, 3, 5, 4]
+    saves: ["might", "charisma", "intelligence"]
+    movement: ["Fly 12"]
+    skills: ["Intimidation +10", "Insight +10"]
+    senses: "Truesight 24"
+    languages: "Infernal, telepathy 24"
+    resistances: ["Cold (Half)"]
+    immunities: ["Fire", "Poison"]
+    features:
+      - "Fear Aura: An enemy that starts its turn within 4 Spaces makes a Mental Save. Failure: Frightened until the start of its next turn."
+      - "Infernal Command: Devils within 20 Spaces have ADV on Attacks."
+    actions:
+      - "(1) Mace: Melee 2, 6 Bludgeoning and +3 Fire."
+      - "(1) Tail: Melee 2, 5 Bludgeoning and Grappled (Might Save)."
+      - "(3) Fireball: Ranged 25, 4 Space Sphere, Agility Save. Failure: 9 Fire; Success: half."
+    legendary:
+      - "(1) Order: A devil within 20 Spaces makes an Attack."
+      - "(2) Fireball: It casts Fireball with 3 damage less."
+    lap: 2
+    boss_points: 2
+    lore: "A general of the infernal legions, an ancient strategist that has fought the same war for ten thousand years."
+    tactics: "It burns the group from the air and commands its devils with perfect discipline."
+    habitat: ["Hell"]
+    art: "a massive red-scaled arch-devil with huge bat wings wrapped like a cloak, horned head, a flaming spiked mace, a long tail, an aura of hellfire"
+
+  - name: "Demon Lord of Hunger"
+    size: "Gargantuan"
+    type: "Fiend"
+    level: 10
+    role: "Brute"
+    tier: "Solo"
+    hp: 135
+    pd: 19
+    ad: 18
+    pdr: 3
+    mdr: 2
+    attributes: [6, 1, 4, 2]
+    saves: ["might", "charisma"]
+    speed: 8
+    skills: ["Intimidation +11", "Athletics +11"]
+    senses: "Truesight 24"
+    languages: "Abyssal, telepathy 30"
+    resistances: ["Cold (Half)", "Fire (Half)", "Lightning (Half)"]
+    immunities: ["Poison"]
+    condition_immunities: ["Charmed", "Frightened", "Poisoned"]
+    features:
+      - "Insatiable: When it drops a creature to 0 HP, it regains 10 HP."
+      - "Rampage: Each round its Bite deals +1 damage (up to +4)."
+      - "Maw of the Abyss: The ground within 6 Spaces of it is Difficult Terrain of grasping mouths."
+    actions:
+      - "(1) Bite: Melee 3, 7 Piercing."
+      - "(2) Swallow: Melee against a Medium or smaller creature, Physical Save. Failure: It is swallowed: Blinded, Restrained, 6 Corrosion at the start of its turns. 15 damage from inside frees it."
+      - "(3) Devouring Howl: Every creature within 8 Spaces makes a Mental Save. Failure: 8 Psychic and Frightened; Success: half."
+      - "(2) Stomp: 3 Space Sphere around it, Agility Save. Failure: 6 Bludgeoning and Prone."
+    legendary:
+      - "(1) Bite: It makes a Bite Attack."
+      - "(1) Gnash: A creature within 3 Spaces makes a Physical Save. Failure: It begins Bleeding."
+      - "(2) Stomp: It uses Stomp."
+    lap: 4
+    boss_points: 3
+    lore: "A demon prince that is nothing but appetite, a mountain of mouths that has eaten worlds."
+    tactics: "It swallows whoever is closest, stomps the rest and heals on every kill."
+    habitat: ["Abyss"]
+    art: "a colossal demon of hunger with a gaping maw as wide as a gate, rows of teeth spiraling inward, many smaller mouths on its arms and chest, horns like broken towers"
+
+  - name: "Hell Hound"
+    size: "Medium"
+    type: "Fiend"
+    level: 4
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 25
+    pd: 14
+    ad: 9
+    attributes: [3, 3, -2, -2]
+    saves: ["agility"]
+    speed: 8
+    skills: ["Awareness +6"]
+    senses: "Darkvision 12, Keen Smell"
+    languages: "Understands Infernal"
+    immunities: ["Fire"]
+    features:
+      - "Pack Tactics: ADV on Attacks against a creature an ally is adjacent to."
+    actions:
+      - "(1) Bite: Melee, 2 Piercing and +1 Fire."
+      - "(2) Fire Breath: 4 Space Cone, Agility Save. Failure: 4 Fire; Success: half."
+    lore: "A full-grown hound of hell, the size of a wolf and as hot as a forge."
+    tactics: "The pack breathes fire together, then bites whoever is Burning."
+    habitat: ["Hell", "Volcano"]
+    art: "a black hellhound with cracked smoldering hide revealing fire beneath, horn-like ridges on its skull, flames pouring from its open jaws"
+
+  - name: "Cultist Summoned Horror"
+    size: "Large"
+    type: "Fiend"
+    level: 3
+    role: "Brute"
+    tier: "Low"
+    hp: 11
+    pd: 10
+    ad: 8
+    attributes: [3, 0, -2, -3]
+    saves: ["might"]
+    languages: "None"
+    immunities: ["Poison"]
+    features:
+      - "Bound: It disappears when the cultist who summoned it dies."
+    actions:
+      - "(1) Tentacle Lash: Melee 2, 2 Bludgeoning."
+      - "(1) Grab: Melee, Might Save. Failure: Grappled."
+    lore: "A thing from beyond, half-formed by a clumsy summoning, that does not know what it is supposed to be."
+    tactics: "It lashes out at whatever moves."
+    habitat: ["Temple", "Ruins"]
+    art: "a half-formed fiendish horror with a lopsided body of red flesh, a cluster of tentacles and one large eye, emerging from a glowing summoning circle"
+
+  - name: "Frost Warden Devil"
+    size: "Large"
+    type: "Fiend"
+    level: 8
+    role: "Defender"
+    tier: "Mid"
+    hp: 46
+    pd: 19
+    ad: 13
+    pdr: 2
+    attributes: [4, 2, 2, 2]
+    saves: ["might"]
+    senses: "Darkvision 24"
+    languages: "Infernal"
+    immunities: ["Cold", "Fire", "Poison"]
+    features:
+      - "Freezing Aura: The ground within 2 Spaces is Difficult Terrain of ice."
+    actions:
+      - "(1) Ice Spear: Melee 2, 5 Piercing and Slowed 1 (Physical Save)."
+      - "(2) Wall of Ice: A wall 5 Spaces long and 2 high appears within 12 Spaces (each Space has 10 HP)."
+    lore: "An insect-like devil of the frozen depths of hell, cold of mind as of body."
+    tactics: "It walls off part of the group and spears the rest."
+    habitat: ["Hell", "Tundra"]
+    art: "a tall insectoid devil with pale blue chitin and mandibles, frost-covered spikes, a long ice spear, frozen mist pouring off its body"

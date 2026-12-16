@@ -1,0 +1,523 @@
+# Fey: the folk of the twilight woods, the hollow hills and the fairy courts; charming, cruel and bound by strange rules.
+monsters:
+  - name: "Pixie Trickster"
+    size: "Tiny"
+    type: "Fey"
+    level: 1
+    role: "Controller"
+    tier: "Low"
+    hp: 4
+    pd: 14
+    ad: 9
+    attributes: [-4, 3, 2, 1]
+    saves: ["agility"]
+    speed: 2
+    movement: ["Fly 6"]
+    skills: ["Trickery +5", "Stealth +5"]
+    languages: "Sylvan, Common"
+    features:
+      - "Invisible Flight: It can spend 1 AP to become Invisible until it attacks or casts."
+    actions:
+      - "(1) Pinprick: Melee, 1 Piercing."
+      - "(2) Fairy Dust: Ranged 5, Mental Save. Failure: The target falls asleep (Unconscious) until it takes damage or someone spends 1 AP to wake it."
+    lore: "A thumb-sized fairy with dragonfly wings who thinks that sleeping strangers are hilarious."
+    tactics: "It puts the guards to sleep and steals their boots."
+    habitat: ["Forest", "Meadow"]
+    art: "a tiny mischievous pixie with dragonfly wings and a dandelion-fluff hat, sitting cross-legged in mid-air, throwing a sparkling pinch of fairy dust, impish grin"
+
+  - name: "Redcap"
+    size: "Small"
+    type: "Fey"
+    level: 2
+    role: "Brute"
+    tier: "Mid"
+    hp: 15
+    pd: 12
+    ad: 8
+    attributes: [3, 2, -1, 0]
+    saves: ["might"]
+    skills: ["Athletics +5", "Stealth +4"]
+    senses: "Darkvision 10"
+    languages: "Sylvan, Common"
+    features:
+      - "Blood-Soaked Cap: When it drops a creature to 0 HP, it regains 2 HP and has ADV on its next Attack."
+      - "Iron Boots: It can't swim and is Slowed 1 in water."
+    actions:
+      - "(1) Wicked Sickle: Melee, 2 Slashing."
+      - "(1) Iron Stomp: Melee against a Prone creature, 2 Bludgeoning."
+    lore: "A wiry old goblin-fey in iron boots who dyes its cap in the blood of travelers; if the cap dries, it dies."
+    tactics: "It stomps the fallen and keeps its cap wet."
+    habitat: ["Ruins", "Hills"]
+    art: "a wizened little redcap with a long grey beard and sharp teeth, a dripping crimson cap, heavy iron boots and a curved sickle, crouched in the ruins of a tower"
+
+  - name: "Will-o'-Wisp"
+    size: "Tiny"
+    type: "Fey"
+    level: 2
+    role: "Lurker"
+    tier: "Low"
+    hp: 6
+    pd: 16
+    ad: 10
+    attributes: [-4, 3, 1, 0]
+    saves: ["agility"]
+    speed: 0
+    movement: ["Fly 10", "Hover"]
+    languages: "None"
+    resistances: ["Bludgeoning (Half)", "Piercing (Half)", "Slashing (Half)"]
+    immunities: ["Lightning", "Poison"]
+    features:
+      - "Variable Light: It sheds Bright Light in 4 Spaces, or none (Invisible) for free."
+      - "Consume Life: It regains 3 HP when a creature within 1 Space drops to 0 HP."
+    actions:
+      - "(1) Shock: Melee, 2 Lightning."
+    enhancements:
+      - "(+1) Lure: Mental Save. Failure: The target must use its next movement to follow the wisp."
+    lore: "A dancing blue light over the marsh that leads the lost into quicksand and feeds on their last breath."
+    tactics: "It goes dark, lures one creature away, then shocks it."
+    habitat: ["Swamp", "Moor"]
+    art: "a floating orb of pale blue light with a faint wispy face inside, trailing sparks over a dark marsh, reeds and fog below it"
+
+  - name: "Satyr Reveler"
+    size: "Medium"
+    type: "Fey"
+    level: 2
+    role: "Support"
+    tier: "Mid"
+    hp: 13
+    pd: 13
+    ad: 10
+    attributes: [1, 3, 2, 0]
+    saves: ["agility"]
+    speed: 7
+    skills: ["Influence +5", "Acrobatics +5"]
+    languages: "Sylvan, Common, Elvish"
+    features:
+      - "Magic Resistance: ADV on Saves against Spells."
+    actions:
+      - "(1) Ram: Melee, 1 Bludgeoning and the target is pushed 1 Space."
+      - "(1) Shortbow: Ranged 15/45, 1 Piercing."
+      - "(2) Panpipes: Every creature of its choice within 6 Spaces makes a Mental Save. Failure: It is Charmed (dances) until the end of its next turn."
+    lore: "A goat-legged reveler of the wild woods who plays music that no mortal can resist dancing to."
+    tactics: "It pipes the warriors into a dance and shoots the rest."
+    habitat: ["Forest", "Meadow"]
+    art: "a cheerful satyr with curled ram horns and shaggy goat legs, playing wooden panpipes, a wineskin at the hip, flower garland around the neck, dancing"
+
+  - name: "Thornling"
+    size: "Small"
+    type: "Fey"
+    level: 1
+    role: "Skirmisher"
+    tier: "Minion"
+    hp: 1
+    pd: 11
+    ad: 8
+    attributes: [0, 2, -2, -2]
+    saves: []
+    skills: ["Stealth +4"]
+    languages: "Sylvan"
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "Thorny: A creature that Grapples it takes 1 Piercing."
+    actions:
+      - "(1) Thorn Jab: Melee, 1 Piercing."
+    lore: "Little prickly spirits of the bramble that defend the hedge with their whole bodies."
+    tactics: "They swarm out of the thicket and jab at ankles."
+    habitat: ["Forest", "Hedge"]
+    art: "a small spiky woodland sprite made of tangled bramble and thorns, with two glowing green eyes, holding a long thorn like a spear"
+
+  - name: "Hag of the Fen"
+    size: "Medium"
+    type: "Fey"
+    level: 4
+    role: "Controller"
+    tier: "High"
+    hp: 32
+    pd: 14
+    ad: 13
+    attributes: [3, 1, 3, 2]
+    saves: ["charisma", "intelligence"]
+    movement: ["Swim 5"]
+    skills: ["Trickery +6", "Insight +6"]
+    senses: "Darkvision 10"
+    languages: "Sylvan, Common, Giant"
+    features:
+      - "Illusory Appearance: She looks like a kindly old woman until she attacks."
+      - "Bog Cauldron: Once per Combat, she can spend 1 AP to make a potion that heals her 4 HP."
+    actions:
+      - "(1) Claws: Melee, 3 Slashing."
+      - "(2) Curse of the Fen: Ranged 10, Charisma Save. Failure: The target is Hindered and Slowed 1 for 1 minute (DC 15 Repeated Save)."
+      - "(2) Mire: Ranged 10, 3 Space Sphere becomes Difficult Terrain; creatures in it make an Agility Save. Failure: Restrained (DC 15)."
+    lore: "A green-skinned hag of the fens who trades favors for names and memories and always collects."
+    tactics: "She traps the group in the mire and curses whoever tries to escape."
+    habitat: ["Swamp"]
+    art: "a green-skinned fen hag with long matted hair full of pondweed, crooked nose and iron teeth, a patchwork shawl of reeds, long clawed fingers beckoning"
+
+  - name: "Dryad Guardian"
+    size: "Medium"
+    type: "Fey"
+    level: 3
+    role: "Controller"
+    tier: "Mid"
+    hp: 18
+    pd: 12
+    ad: 13
+    attributes: [0, 2, 3, 1]
+    saves: ["charisma"]
+    skills: ["Influence +6", "Stealth +5"]
+    senses: "Darkvision 10"
+    languages: "Sylvan, Elvish"
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "Tree Stride: Once per turn it can step into a tree and out of another within 10 Spaces for 1 AP."
+      - "Bound to Her Tree: If her oak dies, she dies with it."
+    actions:
+      - "(1) Lashing Branch: Melee 2, 2 Bludgeoning."
+      - "(2) Fey Charm: Ranged 6, Charisma Save. Failure: Charmed for 1 minute (DC 15 Repeated Save)."
+      - "(2) Entangling Roots: 3 Space Sphere within 10, Agility Save. Failure: Restrained (DC 15)."
+    lore: "The spirit of an ancient oak, beautiful and fierce, who loves her grove more than any mortal."
+    tactics: "She charms the strongest intruder to defend her and roots the rest."
+    habitat: ["Forest"]
+    art: "a graceful dryad with bark-like skin and hair of green leaves and blossoms, emerging from an ancient oak trunk, eyes like amber sap, a hand raised as roots rise"
+
+  - name: "Boggart"
+    size: "Small"
+    type: "Fey"
+    level: 3
+    role: "Lurker"
+    tier: "Low"
+    hp: 9
+    pd: 14
+    ad: 9
+    attributes: [1, 3, 1, 0]
+    saves: ["agility"]
+    skills: ["Stealth +6", "Trickery +6"]
+    senses: "Darkvision 10"
+    languages: "Common, Sylvan"
+    features:
+      - "Shape of Fear: It looks like whatever the creature looking at it fears most; a creature seeing it for the first time makes a Mental Save. Failure: Frightened until the end of its next turn."
+    actions:
+      - "(1) Nasty Bite: Melee, 2 Piercing."
+      - "(1) Scurry: It hides in a shadow, a cupboard or under a bed within 3 Spaces."
+    lore: "A house-spirit gone sour, that lives in the dark corners and wears the shape of your nightmare."
+    tactics: "It frightens, bites and hides."
+    habitat: ["Village", "Manor"]
+    art: "a crooked little boggart with long ears and spindly limbs, half in shadow under a bed, its face shifting and blurred like a nightmare, glowing eyes"
+
+  - name: "Kelpie"
+    size: "Large"
+    type: "Fey"
+    level: 4
+    role: "Lurker"
+    tier: "Mid"
+    hp: 26
+    pd: 14
+    ad: 10
+    attributes: [3, 2, 2, 0]
+    saves: ["might"]
+    speed: 7
+    movement: ["Swim 8"]
+    skills: ["Trickery +6"]
+    languages: "Sylvan, Common"
+    features:
+      - "Adhesive Hide: A creature that touches or rides it is stuck (Grappled, DC 15 to escape)."
+      - "Water Horse: It can look like a fine black horse or a handsome stranger."
+    actions:
+      - "(1) Hooves: Melee, 2 Bludgeoning."
+      - "(2) Plunge: It moves 8 Spaces into deep water with every creature stuck to it; they begin to drown."
+    lore: "A black water-horse of the lochs, gentle and saddled, waiting for a rider who will never come back up."
+    tactics: "It lets someone ride it, then dives."
+    habitat: ["Lake", "River"]
+    art: "a sleek black horse with a dripping seaweed mane and webbed hooves, standing at the edge of a misty loch, eyes pale and drowned, water pouring off its back"
+
+  - name: "Sprite Knight"
+    size: "Tiny"
+    type: "Fey"
+    level: 3
+    role: "Skirmisher"
+    tier: "Minion"
+    hp: 2
+    pd: 15
+    ad: 9
+    attributes: [-4, 3, 1, 0]
+    saves: []
+    speed: 2
+    movement: ["Fly 8"]
+    languages: "Sylvan"
+    features:
+      - "Tiny Champion: It has ADV on Attacks against Large or bigger creatures."
+    actions:
+      - "(1) Needle Sword: Melee, 2 Piercing and the target makes a Physical Save. Failure: It falls asleep if it is Bloodied."
+    lore: "Fairy knights who ride bumblebees and wear acorn helmets, sworn to the Summer Queen."
+    tactics: "They duel the biggest foe as a pack, buzzing in and out."
+    habitat: ["Forest", "Meadow"]
+    art: "a tiny fairy knight in acorn-cap helmet and beetle-shell armor, riding a fat bumblebee, a needle sword raised in salute, gossamer wings"
+
+  - name: "Gloomstalker"
+    size: "Medium"
+    type: "Fey"
+    level: 5
+    role: "Lurker"
+    tier: "Mid"
+    hp: 28
+    pd: 16
+    ad: 12
+    attributes: [1, 4, 2, 1]
+    saves: ["agility"]
+    skills: ["Stealth +8", "Awareness +7"]
+    senses: "Darkvision 20"
+    languages: "Sylvan"
+    vulnerabilities: ["Radiant (1)"]
+    features:
+      - "Shadow Step: In Dim Light or darkness it can teleport 6 Spaces for 1 AP."
+      - "Ambusher: It deals +2 damage to a creature that can't see it."
+    actions:
+      - "(1) Shadow Blade: Melee, 3 Slashing and +1 Umbral."
+      - "(1) Thorn Darts: Ranged 10, 2 Piercing and the target is Impaired until the end of its next turn."
+    lore: "A hunter of the Winter Court, cloaked in dusk, that never lets its prey reach the edge of the woods."
+    tactics: "It steps from shadow to shadow, striking from behind."
+    habitat: ["Forest"]
+    art: "a slender fey hunter with grey skin and long pointed ears, a cloak woven of dusk and leaves, a curved black blade, half-merged with the shadow of a tree"
+
+  - name: "Bramble Wolf"
+    size: "Medium"
+    type: "Fey"
+    level: 4
+    role: "Skirmisher"
+    tier: "Low"
+    hp: 12
+    pd: 13
+    ad: 9
+    attributes: [2, 3, -1, -2]
+    saves: ["agility"]
+    speed: 7
+    skills: ["Stealth +6"]
+    languages: "Understands Sylvan"
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "Thorny Hide: A creature that Hits it with a Melee Attack takes 1 Piercing."
+    actions:
+      - "(1) Bite: Melee, 2 Piercing and the target makes a Physical Save. Failure: Bleeding."
+    lore: "A wolf grown from thorny vines, hunting for the fairy lords who planted it."
+    tactics: "Bramble wolves bleed their prey and wait."
+    habitat: ["Forest"]
+    art: "a wolf formed of twisted bramble vines and thorns, with red berries for eyes and roses blooming along its spine, snarling with wooden fangs"
+
+  - name: "Fey Duchess of Thorns"
+    size: "Medium"
+    type: "Fey"
+    level: 6
+    role: "Leader"
+    tier: "Boss"
+    hp: 66
+    pd: 17
+    ad: 16
+    mdr: 1
+    attributes: [1, 3, 5, 3]
+    saves: ["charisma", "agility"]
+    skills: ["Influence +9", "Insight +8", "Trickery +8"]
+    languages: "Sylvan, Elvish, Common"
+    condition_immunities: ["Charmed"]
+    features:
+      - "Courtly Rules: A creature that breaks a promise in her presence is Doomed 1 until it apologizes."
+      - "Thorn Court: Fey within 10 Spaces deal +1 damage."
+    actions:
+      - "(1) Rose Rapier: Melee, 4 Piercing and Bleeding (Physical Save)."
+      - "(2) Command of the Court: Ranged 10, Charisma Save. Failure: The target is Charmed until the end of its next turn and obeys one word."
+      - "(3) Wall of Thorns: A wall 6 Spaces long that is Difficult Terrain; a creature that enters it takes 4 Piercing."
+    legendary:
+      - "(1) Disdain: A creature within 10 Spaces makes a Mental Save. Failure: Dazed."
+      - "(1) Dance Away: She teleports 4 Spaces."
+    lap: 2
+    boss_points: 1
+    lore: "A noble of the fairy courts, exquisite and terrible, who collects mortal hearts in glass jars."
+    tactics: "She splits the group with thorns, commands the warrior and duels at her leisure."
+    habitat: ["Forest", "Fey Court"]
+    art: "a regal fey duchess in a gown of living roses and thorny vines, a crown of briar and dewdrops, a slender rapier like a rose stem, cold beautiful face with green eyes"
+
+  - name: "Troll of the Bridge"
+    size: "Large"
+    type: "Fey"
+    level: 5
+    role: "Brute"
+    tier: "High"
+    hp: 50
+    pd: 14
+    ad: 11
+    attributes: [4, 0, -1, -1]
+    saves: ["might"]
+    skills: ["Athletics +8"]
+    senses: "Darkvision 10, Keen Smell"
+    languages: "Common, Giant"
+    vulnerabilities: ["Fire (2)"]
+    features:
+      - "Regeneration: It regains 4 HP at the start of its turn unless it took Fire or Corrosion damage since its last turn."
+      - "Toll: It won't fight anyone who pays (in gold or riddles)."
+    actions:
+      - "(1) Claw: Melee 2, 4 Slashing."
+      - "(2) Throw Over: Melee, Might Save. Failure: The target is thrown 4 Spaces off the bridge."
+    lore: "A troll that lives under the old stone bridge and demands its toll from all who cross, usually in meat."
+    tactics: "It throws the strongest into the river and eats the rest."
+    habitat: ["River", "Bridge"]
+    art: "a hulking warty troll with long arms and a drooping nose, mossy grey-green skin, crouched under an old stone bridge, holding out a huge clawed hand for a toll"
+
+  - name: "Moon Hare"
+    size: "Small"
+    type: "Fey"
+    level: 6
+    role: "Support"
+    tier: "Low"
+    hp: 16
+    pd: 17
+    ad: 13
+    attributes: [-1, 4, 3, 2]
+    saves: ["agility"]
+    speed: 9
+    skills: ["Acrobatics +8"]
+    languages: "Sylvan"
+    features:
+      - "Lucky Foot: Allies within 5 Spaces can reroll a 1 on the d20 once per round."
+      - "Moonlit: In moonlight it is Invisible while it doesn't move."
+    actions:
+      - "(1) Kick: Melee, 3 Bludgeoning."
+      - "(2) Silver Blessing: An ally within 10 Spaces regains 3 HP and ends one condition."
+    lore: "A silver hare that runs on moonbeams; the fey who keep one never seem to lose a fight."
+    tactics: "It bounds around the battle, keeping its allies lucky."
+    habitat: ["Meadow", "Moor"]
+    art: "a silvery white hare with luminous fur and long ears, leaping through the air with a crescent moon mark on its forehead, trailing moonlight sparkles"
+
+  - name: "Hollow Hill Giant"
+    size: "Huge"
+    type: "Fey"
+    level: 7
+    role: "Brute"
+    tier: "Mid"
+    hp: 44
+    pd: 14
+    ad: 11
+    pdr: 1
+    attributes: [4, -1, 1, -1]
+    saves: ["might"]
+    speed: 7
+    languages: "Sylvan, Giant"
+    features:
+      - "Earthen Body: It can sink into the earth and rise again 6 Spaces away for 2 AP."
+    actions:
+      - "(1) Stone Club: Melee 2, 5 Bludgeoning."
+      - "(2) Rumble: Every creature within 3 Spaces makes an Agility Save. Failure: Prone."
+    lore: "The guardian of a fairy mound, a giant of earth and grass that rises when the hill is dug."
+    tactics: "It knocks everyone down and clubs them."
+    habitat: ["Hills"]
+    art: "a huge giant made of earth, turf and stones, with grass growing on its shoulders and a small tree on its head, holding a standing stone like a club"
+
+  - name: "Nightmare Weaver"
+    size: "Medium"
+    type: "Fey"
+    level: 7
+    role: "Controller"
+    tier: "High"
+    hp: 56
+    pd: 15
+    ad: 18
+    mdr: 2
+    attributes: [-1, 3, 4, 4]
+    saves: ["intelligence", "charisma"]
+    skills: ["Insight +9", "Trickery +9"]
+    languages: "Sylvan, Common, telepathy 20"
+    immunities: ["Psychic"]
+    condition_immunities: ["Charmed", "Unconscious"]
+    features:
+      - "Dream Thief: It knows what a creature it Hit with a Psychic attack fears most."
+    actions:
+      - "(1) Needle of Dreams: Ranged 15, 4 Psychic."
+      - "(2) Nightmare: Ranged 15, Mental Save. Failure: The target is Frightened and takes 4 Psychic at the start of each of its turns for 1 minute (DC 18 Repeated Save)."
+      - "(3) Lullaby: 4 Space Sphere within 15, Mental Save. Failure: Unconscious for 1 minute or until it takes damage."
+    lore: "A spindly fey that spins bad dreams from stolen sleep and sells them at the Goblin Market."
+    tactics: "It puts half the group to sleep and gives the rest nightmares."
+    habitat: ["Fey Court", "Village"]
+    art: "a tall spindly fey with an elongated pale face and too many fingers, weaving glowing threads of dreams on a spectral loom, robes of moth wings"
+
+  - name: "Wild Hunt Rider"
+    size: "Medium"
+    type: "Fey"
+    level: 8
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 45
+    pd: 18
+    ad: 13
+    attributes: [3, 4, 3, 1]
+    saves: ["agility"]
+    speed: 10
+    skills: ["Survival +9", "Awareness +9"]
+    languages: "Sylvan, Common"
+    features:
+      - "Spectral Steed: Its horse can run across water and up walls."
+      - "Hunter's Mark: It chooses a creature at the start of Combat; its Attacks deal +2 damage against it."
+    actions:
+      - "(1) Antler Spear: Melee 2, 4 Piercing."
+      - "(1) Hunting Bow: Ranged 20/60, 4 Piercing."
+      - "(2) Ride Through: It moves 10 Spaces and makes an Antler Spear Attack against every creature it passes."
+    lore: "A rider of the Wild Hunt that crosses the sky on stormy nights; those it marks are never seen again."
+    tactics: "It marks one creature and rides it down."
+    habitat: ["Forest", "Sky", "Moor"]
+    art: "a fey rider with an antlered helmet and a cloak of autumn leaves, on a ghostly pale horse with burning eyes, blowing a curved horn, spear in hand"
+
+  - name: "Queen of Ash and Winter"
+    size: "Medium"
+    type: "Fey"
+    level: 10
+    role: "Controller"
+    tier: "Solo"
+    hp: 130
+    pd: 20
+    ad: 21
+    mdr: 3
+    attributes: [1, 4, 6, 4]
+    saves: ["charisma", "agility", "intelligence"]
+    skills: ["Influence +11", "Insight +11", "Trickery +11"]
+    senses: "Truesight 20"
+    languages: "All languages"
+    resistances: ["Cold (Half)", "Psychic (Half)"]
+    condition_immunities: ["Charmed", "Frightened"]
+    features:
+      - "Eternal Winter: The area within 10 Spaces of her is Difficult Terrain of ice for her enemies."
+      - "Fey Bargain: Once per round, when a creature fails a Save against her, she can offer to end the effect in exchange for a promise."
+    actions:
+      - "(1) Frost Scepter: Melee 2, 6 Cold and Slowed 1 (Physical Save)."
+      - "(2) Heart of Ice: Ranged 20, Physical Save. Failure: 7 Cold and Restrained by ice (DC 20)."
+      - "(3) Blizzard: 5 Space Sphere within 20, Agility Save. Failure: 8 Cold and Blinded until the end of its next turn; Success: half."
+      - "(2) Royal Decree: Every enemy within 10 Spaces makes a Charisma Save. Failure: It kneels (Prone) and can't stand until the end of its next turn."
+    legendary:
+      - "(1) Frost Step: She teleports 6 Spaces."
+      - "(1) Chill Glance: A creature within 10 Spaces makes a Mental Save. Failure: Hindered."
+      - "(2) Shatter: Every Restrained creature takes 5 Cold."
+    lap: 4
+    boss_points: 3
+    lore: "The ruler of the Winter Court, cold as the longest night, whose bargains last longer than mortal lives."
+    tactics: "She freezes the strongest, buries the rest in a blizzard and offers bargains to the desperate."
+    habitat: ["Fey Court", "Tundra"]
+    art: "a tall pale fey queen with a crown of icicles and black branches, a gown of frost and grey ash flowing like snow, a crystal scepter, eyes of winter blue"
+
+  - name: "Changeling Spy"
+    size: "Medium"
+    type: "Fey"
+    level: 4
+    role: "Lurker"
+    tier: "Low"
+    hp: 12
+    pd: 14
+    ad: 11
+    attributes: [0, 3, 3, 2]
+    saves: ["charisma"]
+    skills: ["Trickery +7", "Insight +6"]
+    languages: "Common, Sylvan, two others"
+    features:
+      - "Shapechanger: It can take the shape of any Medium humanoid it has seen for 1 AP."
+      - "Mimicry: It copies voices perfectly."
+    actions:
+      - "(1) Hidden Dagger: Melee, 3 Piercing; +2 if the target thought it was a friend."
+    lore: "A fairy child left in a cradle and grown up among mortals, now a spy for the courts."
+    tactics: "It pretends to be an ally until the worst moment."
+    habitat: ["City", "Village", "Court"]
+    art: "a changeling caught mid-transformation, half a smiling village woman and half a grey featureless fey face, holding a hidden dagger behind its back"

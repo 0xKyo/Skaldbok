@@ -1,5 +1,6 @@
 # DC20 (docs/SYSTEMS.md): made by tools/dc20/build.py from the rulebook (DC20 RPG 0.10 Beta). Its cards are generic cards (a name, its
-# fields and its text); its rules are seven chapters of the Rules tab.
+# fields and its text); its rules are seven chapters of the Rules tab, and the Monster Starter Pack's guide an eighth. Its monsters are
+# written by tools/dc20/monsters.py.
 id: "dc20"
 name: "DC20"
 ruleset: "dc20"
@@ -64,6 +65,10 @@ categories:
     file: "focuses"
     title: "Spell Focuses"
     loader: "card"
+  - key: "creature"
+    file: "monsters"
+    title: "Monsters"
+    loader: "card"
   - key: "table"
     file: "tables"
     title: "Tables"
@@ -72,6 +77,7 @@ reference:
   - "spells"
   - "maneuvers"
   - "conditions"
+  - "monsters"
   - "talents"
   - "ancestries"
   - "traits"

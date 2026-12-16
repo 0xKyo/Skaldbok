@@ -1,0 +1,144 @@
+# The DC20 Monster Starter Pack's example monsters (pages 9 and 10), as the pack prints them. They go to the Core pack.
+# The pack's "MD" (Mystical Defense) is the rulebook's AD (Area Defense). Their tier is not printed: it is the column of the pack's
+# table their Health is nearest to. `lore`, `tactics` and `art` are Skaldbok's.
+monsters:
+  - name: Skeleton
+    page: 9
+    size: Medium
+    type: Undead
+    level: 1
+    role: Skirmisher
+    tier: Mid
+    hp: 8
+    pd: 12
+    ad: 7
+    attributes: [2, 1, -1, -2]
+    saves: [agility]
+    speed: 4
+    senses: Darkvision 10
+    languages: Understands any it knew in life, but can't speak
+    resistances: [Piercing (1), Slashing (1)]
+    vulnerabilities: [Bludgeoning (1), Radiant (1)]
+    features:
+      - "Bones: Arrows and blades slip between its ribs, but a hammer shatters it."
+    actions:
+      - "(1) Sword: Melee, 2 Slashing."
+      - "(1) Bow: Ranged 10/30, 1 Piercing."
+    lore: The bones of the dead, raised by a necromancer's will or a curse that never let them rest. They keep the drills of the soldiers they once were.
+    tactics: They hold a line with swords while the archers among them shoot from behind; they never flee.
+    habitat: [Crypt, Ruins, Battlefield]
+    art: a skeleton warrior in a rusted dented helmet and tattered red tabard, notched sword raised, empty eye sockets, a broken round shield on its arm, bones yellowed with age
+
+  - name: Wolf
+    page: 9
+    size: Medium
+    type: Beast
+    level: 1
+    role: Lurker
+    tier: Mid
+    hp: 11
+    pd: 11
+    ad: 7
+    attributes: [2, 3, -1, -2]
+    saves: [agility]
+    speed: 6
+    skills: [Awareness +5, Stealth +5]
+    senses: Animal Senses
+    languages: None
+    features:
+      - "Animal Senses: ADV on Awareness Checks using smell or hearing."
+    actions:
+      - "(1) Bite or Claw: Melee, 1 Piercing or Slashing."
+      - "(2) Tear Apart: Melee Attack against a Prone Creature, 2 Piercing and target makes a Physical Save. Failure: It begins Bleeding."
+    enhancements:
+      - "(+1) Prone: Physical Save. Failure: It's knocked Prone."
+    lore: Grey hunters of the forests and the snow. A pack follows its quarry for days and strikes when it stumbles.
+    tactics: The pack surrounds one target, knocks it Prone, then tears it apart.
+    habitat: [Forest, Tundra, Hills]
+    art: a lean grey wolf stalking low with bared fangs and raised hackles, shaggy winter coat, amber eyes, one paw lifted mid-step
+
+  - name: Brown Bear
+    page: 9
+    size: Large
+    type: Beast
+    level: 2
+    role: Brute
+    tier: High
+    hp: 20
+    pd: 11
+    ad: 8
+    attributes: [3, 0, -2, -1]
+    saves: [might]
+    speed: 6
+    skills: [Awareness +5]
+    senses: Keen Smell
+    languages: None
+    features:
+      - "Keen Smell: ADV on Awareness Checks using Smell."
+      - "Maul: When the Bear Heavy Hits a creature, the target makes a Might Save. Failure: The target is knocked back 1 Space. Failure 5: +1 Space."
+    actions:
+      - "(1) Bite or Claw: Melee, 2 Slashing or Piercing."
+      - "(2) Swipe: 1 Space Arc, 1 Slashing."
+    enhancements:
+      - "(+1) Grapple: Physical Save against 1 target of an Attack. Failure: The target is Grappled."
+      - "(+1) Power: 1 Damage to a Bite or Claw Attack."
+    lore: A great bear of the old woods, quick to anger when its cubs or its den are threatened.
+    tactics: It charges the nearest threat, grapples it and mauls; it swipes when it is surrounded.
+    habitat: [Forest, Mountains]
+    art: a massive brown bear rearing on its hind legs, claws spread, jaws open in a roar, thick shaggy fur matted with burrs
+
+  - name: Bandit Captain
+    page: 10
+    size: Medium
+    type: Humanoid
+    level: 2
+    role: Leader
+    tier: Mid
+    hp: 15
+    pd: 13
+    ad: 10
+    attributes: [2, 2, 1, 1]
+    saves: [might]
+    skills: [Awareness +4, Stealth +4, Trickery +4]
+    languages: 1 Language of your choice
+    features:
+      - "Commander: Increase the range of your Help Action for allies Attacks to 10 Spaces instead of 1."
+    actions:
+      - "(1) Knife: Melee, 1 Piercing. The first Knife Attack in an encounter gains ADV and +1 damage."
+      - "(1) Battle Axe: Melee, 2 Slashing, +1 damage on a Heavy Hit."
+      - "(1) Dart: Ranged 10/20, 1 Piercing."
+    enhancements:
+      - "(+2) Poison: Physical Save. Failure: The target is Poisoned for 1 Minute (DC10 Repeated Save)."
+    reactions:
+      - "(1) Undermine: When missed by a Melee Attack, the Bandit Captain can force the attacker to make an Agility Save. Failure: The attacker is knocked Prone."
+    lore: "The one the bandits follow: the cleverest blade on the road, with a poisoned knife for anyone who argues."
+    tactics: It opens with a poisoned knife, then stands behind its bandits and helps their attacks from afar.
+    habitat: [Road, Forest, Hills]
+    art: a scarred bandit captain in a hooded leather jerkin and patched red cloak, battle axe on the shoulder and a knife in the other hand, sly grin, belt of pouches and darts
+
+  - name: Bandit
+    page: 10
+    size: Medium
+    type: Humanoid
+    level: 1
+    role: Skirmisher
+    tier: Mid
+    hp: 10
+    pd: 10
+    ad: 9
+    attributes: [0, 1, 0, 0]
+    saves: [agility]
+    skills: [Stealth +3, Trickery +3]
+    languages: 1 Language of your choice
+    features:
+      - "Impact: Their Attacks deal +1 damage on Heavy Hits."
+    actions:
+      - "(1) Axe: Melee, 1 Slashing."
+      - "(2) Light Crossbow: Ranged 15/45, 2 Piercing."
+    enhancements:
+      - "(+1) Slow: Physical Save. Failure: Slowed 1 until the end of their next turn."
+      - "(+1) Power: +1 damage"
+    lore: "Outlaws of the roads: hungry, desperate and quick to run when the fight turns."
+    tactics: They shoot from cover first and close in with axes when the target is Slowed.
+    habitat: [Road, Forest]
+    art: a ragged highway bandit in a hood and mud-stained tunic, aiming a light crossbow, hatchet at the belt, cloth mask over the face

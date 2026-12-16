@@ -1,0 +1,544 @@
+# Elementals: living fire, water, earth, air, storm, ice and the stranger elements between them.
+monsters:
+  - name: "Ember Sprite"
+    size: "Tiny"
+    type: "Elemental"
+    level: 1
+    role: "Artillery"
+    tier: "Minion"
+    hp: 1
+    pd: 12
+    ad: 9
+    attributes: [-3, 3, 0, -1]
+    saves: []
+    speed: 2
+    movement: ["Fly 6"]
+    languages: "Ignan"
+    immunities: ["Fire", "Poison"]
+    vulnerabilities: ["Cold (1)"]
+    features:
+      - "Kindling: When it dies, its Space catches fire (1 Fire to whoever enters it this round)."
+    actions:
+      - "(1) Spark: Ranged 10, 1 Fire."
+    lore: "A cinder that floated up from a great fire and decided to stay alive."
+    tactics: "They flit around and set things on fire."
+    habitat: ["Volcano", "Forge", "Burning village"]
+    art: "a tiny flame spirit with a flickering body of orange fire and two bright white eyes, trailing embers as it darts through the air"
+
+  - name: "Mud Wallower"
+    size: "Medium"
+    type: "Elemental"
+    level: 1
+    role: "Controller"
+    tier: "Mid"
+    hp: 11
+    pd: 9
+    ad: 8
+    attributes: [2, -1, -2, -2]
+    saves: ["might"]
+    speed: 4
+    movement: ["Burrow 3 (mud)"]
+    languages: "Terran"
+    resistances: ["Bludgeoning (1)"]
+    immunities: ["Poison"]
+    features:
+      - "Sucking Mud: The ground within 1 Space of it is Difficult Terrain."
+    actions:
+      - "(1) Mud Slap: Melee, 1 Bludgeoning and the target makes an Agility Save. Failure: Slowed 1 until the end of its next turn."
+      - "(1) Spit Mud: Ranged 5, Agility Save. Failure: Blinded until the end of its next turn."
+    lore: "A lump of animated swamp mud that bubbles and pulls at boots."
+    tactics: "It slows, blinds and sinks the enemy into the mire."
+    habitat: ["Swamp", "River"]
+    art: "a lumpy humanoid of dripping brown mud with bubbles popping on its surface, reeds and pebbles stuck in it, two dark holes for eyes"
+
+  - name: "Dust Devil"
+    size: "Medium"
+    type: "Elemental"
+    level: 2
+    role: "Skirmisher"
+    tier: "Low"
+    hp: 6
+    pd: 14
+    ad: 7
+    attributes: [-1, 3, -2, -2]
+    saves: ["agility"]
+    speed: 0
+    movement: ["Fly 8", "Hover"]
+    languages: "Auran"
+    resistances: ["Bludgeoning (Half)", "Piercing (Half)", "Slashing (Half)"]
+    immunities: ["Poison"]
+    features:
+      - "Whirl: It can move through other creatures' Spaces; each makes an Agility Save. Failure: Blinded until the end of its turn."
+    actions:
+      - "(1) Sand Blast: Melee, 1 Slashing to every creature in its Space or adjacent."
+    lore: "A spinning column of sand and grit that wanders the desert like a lost child."
+    tactics: "It whirls through the group, blinding and scouring."
+    habitat: ["Desert", "Badlands"]
+    art: "a spinning column of sand and grit in the vague shape of a hunched figure, pebbles and bones caught in its swirl, two hollow eye-shapes in the dust"
+
+  - name: "Fire Elemental"
+    size: "Large"
+    type: "Elemental"
+    level: 4
+    role: "Brute"
+    tier: "High"
+    hp: 34
+    pd: 15
+    ad: 9
+    attributes: [1, 3, -1, -2]
+    saves: ["agility"]
+    speed: 8
+    languages: "Ignan"
+    resistances: ["Bludgeoning (1)", "Piercing (1)", "Slashing (1)"]
+    immunities: ["Fire", "Poison"]
+    vulnerabilities: ["Cold (2)"]
+    features:
+      - "Fire Form: It moves through creatures; a creature it touches or that Hits it in Melee takes 2 Fire and begins Burning."
+      - "Water Susceptibility: Each gallon of water thrown on it deals 1 Cold."
+    actions:
+      - "(1) Touch: Melee, 3 Fire and Burning (Agility Save)."
+      - "(2) Flame Surge: It moves its Speed through the Spaces of creatures; each takes 2 Fire."
+    lore: "A pillar of living flame that consumes everything it touches and is never sated."
+    tactics: "It surges through the group, setting everyone alight."
+    habitat: ["Volcano", "Burning forest"]
+    art: "a towering elemental of roaring flame in a vaguely human shape, arms of fire lashing out, a core of white heat in its chest, sparks and smoke"
+
+  - name: "Water Elemental"
+    size: "Large"
+    type: "Elemental"
+    level: 4
+    role: "Controller"
+    tier: "Mid"
+    hp: 28
+    pd: 12
+    ad: 10
+    pdr: 1
+    attributes: [3, 2, -2, -2]
+    saves: ["might"]
+    speed: 5
+    movement: ["Swim 10"]
+    languages: "Aquan"
+    resistances: ["Corrosion (Half)", "Fire (Half)"]
+    immunities: ["Poison"]
+    features:
+      - "Freeze: If it takes Cold damage, it is Slowed 1 until the end of its next turn."
+    actions:
+      - "(1) Slam: Melee, 3 Bludgeoning."
+      - "(2) Whelm: Every creature within 1 Space makes a Might Save. Failure: Grappled inside it and drowning (it can hold 2 Medium creatures); 2 Bludgeoning each turn."
+    lore: "A wave that stands up and walks, crashing over whatever offends the sea."
+    tactics: "It engulfs two creatures and drowns them while the others hit it."
+    habitat: ["Sea", "Lake"]
+    art: "a churning elemental of sea water rising in the shape of a great wave with arms, foam crests and seaweed swirling inside, translucent blue-green"
+
+  - name: "Earth Elemental"
+    size: "Large"
+    type: "Elemental"
+    level: 5
+    role: "Defender"
+    tier: "High"
+    hp: 40
+    pd: 18
+    ad: 10
+    pdr: 2
+    attributes: [4, -1, -2, -2]
+    saves: ["might"]
+    speed: 4
+    movement: ["Burrow 4"]
+    senses: "Tremorsense 12"
+    languages: "Terran"
+    vulnerabilities: ["Corrosion (1)"]
+    immunities: ["Poison"]
+    features:
+      - "Earth Glide: It burrows through stone and earth without leaving a tunnel."
+      - "Siege Monster: It deals double damage to structures."
+    actions:
+      - "(1) Slam: Melee 2, 4 Bludgeoning."
+      - "(2) Quake: Every creature within 3 Spaces makes an Agility Save. Failure: 3 Bludgeoning and Prone."
+    lore: "A hill that rose and walked, heavy and patient, and very hard to move."
+    tactics: "It rises under the enemy, quakes and slams."
+    habitat: ["Mountains", "Caves"]
+    art: "a massive hulking elemental of boulders and packed earth, crystals glinting in its craggy body, fists like millstones, roots and moss clinging to its shoulders"
+
+  - name: "Air Elemental"
+    size: "Large"
+    type: "Elemental"
+    level: 5
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 26
+    pd: 18
+    ad: 10
+    attributes: [1, 4, -2, -2]
+    saves: ["agility"]
+    speed: 0
+    movement: ["Fly 14", "Hover"]
+    languages: "Auran"
+    resistances: ["Bludgeoning (Half)", "Piercing (Half)", "Slashing (Half)", "Lightning (Half)"]
+    immunities: ["Poison"]
+    features:
+      - "Air Form: It moves through creatures and gaps 1 inch wide."
+    actions:
+      - "(1) Slam: Melee, 3 Bludgeoning."
+      - "(2) Whirlwind: Every creature in its Space or adjacent makes a Might Save. Failure: 3 Bludgeoning and thrown 4 Spaces."
+    lore: "A howling gale given shape, as hard to hit as the wind."
+    tactics: "It scatters the group in every direction."
+    habitat: ["Mountains", "Sky"]
+    art: "a swirling elemental of howling wind and grey cloud with a vague face in the vortex, leaves and debris caught spinning in it, lightning flickers"
+
+  - name: "Magma Crawler"
+    size: "Medium"
+    type: "Elemental"
+    level: 3
+    role: "Brute"
+    tier: "Mid"
+    hp: 18
+    pd: 14
+    ad: 8
+    pdr: 1
+    attributes: [3, 0, -2, -3]
+    saves: ["might"]
+    speed: 4
+    movement: ["Burrow 2"]
+    languages: "Ignan, Terran"
+    immunities: ["Fire", "Poison"]
+    vulnerabilities: ["Cold (1)"]
+    features:
+      - "Molten Trail: The Spaces it leaves burn for 1 round (2 Fire to a creature that enters)."
+    actions:
+      - "(1) Molten Bite: Melee, 2 Fire and the target's armor gives -1 PD until repaired (if metal)."
+    lore: "A lizard of cooling lava with a glowing belly that crawls out of fissures after an eruption."
+    tactics: "It crawls through the group, leaving burning stone behind."
+    habitat: ["Volcano", "Caves"]
+    art: "a salamander-like creature made of black cooling lava rock with glowing orange cracks, molten drool dripping from its jaws, smoke rising from its back"
+
+  - name: "Frost Wisp"
+    size: "Small"
+    type: "Elemental"
+    level: 3
+    role: "Controller"
+    tier: "Low"
+    hp: 9
+    pd: 14
+    ad: 10
+    attributes: [-3, 3, 0, 0]
+    saves: ["agility"]
+    speed: 0
+    movement: ["Fly 7", "Hover"]
+    languages: "Aquan"
+    immunities: ["Cold", "Poison"]
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "Chilling Presence: Creatures within 2 Spaces have DisADV on Agility Checks."
+    actions:
+      - "(1) Frost Kiss: Ranged 6, 2 Cold and Slowed 1 until the end of its next turn (Physical Save)."
+    lore: "A drifting shard of winter air that freezes breath and fingers."
+    tactics: "It slows the fastest enemies for its friends."
+    habitat: ["Tundra", "Mountains"]
+    art: "a small floating spirit of frost and snowflakes with an icicle crown and a pale blue glowing heart, frosty mist curling behind it"
+
+  - name: "Storm Herald"
+    size: "Medium"
+    type: "Elemental"
+    level: 6
+    role: "Artillery"
+    tier: "Mid"
+    hp: 30
+    pd: 16
+    ad: 14
+    attributes: [0, 4, 2, 1]
+    saves: ["agility"]
+    speed: 0
+    movement: ["Fly 10", "Hover"]
+    languages: "Auran"
+    resistances: ["Lightning (Half)", "Bludgeoning (1)"]
+    immunities: ["Poison"]
+    features:
+      - "Static: A creature in metal armor has DisADV on Saves against its Lightning."
+    actions:
+      - "(1) Lightning Bolt: Ranged 15, 4 Lightning."
+      - "(2) Chain Lightning: Ranged 15, 4 Lightning to the target and 2 Lightning to 2 creatures within 3 Spaces of it."
+    lore: "The thunderclap before a storm, a crackling figure that rides the leading edge of the clouds."
+    tactics: "It stays high and chains lightning through armored foes."
+    habitat: ["Sky", "Mountains", "Coast"]
+    art: "a humanoid figure of crackling blue-white lightning inside a shell of dark storm cloud, arms raised with bolts arcing between its fingers"
+
+  - name: "Obsidian Golem of Fire"
+    size: "Large"
+    type: "Elemental"
+    level: 6
+    role: "Defender"
+    tier: "High"
+    hp: 50
+    pd: 18
+    ad: 11
+    pdr: 2
+    attributes: [4, 0, -2, -2]
+    saves: ["might"]
+    speed: 4
+    languages: "Ignan"
+    immunities: ["Fire", "Poison"]
+    vulnerabilities: ["Cold (1)"]
+    features:
+      - "Heated Body: A creature that touches it or Hits it in Melee takes 2 Fire."
+      - "Brittle When Cold: After it takes Cold damage, its PDR is 0 until the end of its next turn."
+    actions:
+      - "(1) Obsidian Fist: Melee, 4 Bludgeoning and +1 Fire."
+      - "(2) Shard Burst: Every creature within 2 Spaces makes an Agility Save. Failure: 4 Slashing."
+    lore: "A shape of volcanic glass with fire inside, raised to guard the forge-temples of the deep."
+    tactics: "It blocks a corridor and shatters shards over attackers."
+    habitat: ["Volcano", "Forge"]
+    art: "a heavy humanoid of black obsidian glass with cracks glowing molten orange, sharp shards jutting from shoulders and elbows, heat shimmer around it"
+
+  - name: "Sandstorm Djinn"
+    size: "Large"
+    type: "Elemental"
+    level: 7
+    role: "Controller"
+    tier: "High"
+    hp: 56
+    pd: 17
+    ad: 16
+    mdr: 1
+    attributes: [3, 4, 4, 3]
+    saves: ["agility", "charisma"]
+    speed: 0
+    movement: ["Fly 12", "Hover"]
+    skills: ["Influence +9", "Insight +8"]
+    languages: "Auran, Common"
+    resistances: ["Lightning (Half)"]
+    immunities: ["Poison"]
+    features:
+      - "Wish-Bound: If it is bound to a lamp, it can't harm its master."
+    actions:
+      - "(1) Scimitar: Melee, 5 Slashing and +1 Lightning."
+      - "(3) Sandstorm: 5 Space Sphere within 15, Agility Save. Failure: 5 Slashing and Blinded until the end of its next turn; Success: half."
+      - "(2) Lift: Ranged 10, Might Save. Failure: The target is lifted 6 Spaces into the air and dropped."
+    lore: "A proud spirit of the desert winds, merchant and warrior, that grants favors at a terrible price."
+    tactics: "It blinds the group in a storm and lifts the dangerous ones away."
+    habitat: ["Desert"]
+    art: "a towering djinn with blue skin and a swirling sand vortex instead of legs, golden bracers and a curved scimitar, a turban with a jewel, a proud smile"
+
+  - name: "Tidal Serpent"
+    size: "Huge"
+    type: "Elemental"
+    level: 8
+    role: "Brute"
+    tier: "High"
+    hp: 66
+    pd: 15
+    ad: 13
+    pdr: 1
+    attributes: [4, 3, -1, -1]
+    saves: ["might"]
+    speed: 0
+    movement: ["Swim 14"]
+    languages: "Aquan"
+    resistances: ["Fire (Half)", "Corrosion (Half)"]
+    immunities: ["Poison"]
+    features:
+      - "Wave Body: Creatures in water within 4 Spaces of it are Slowed 1."
+    actions:
+      - "(1) Bite: Melee 3, 5 Piercing."
+      - "(2) Crashing Wave: 6 Space Line, Might Save. Failure: 5 Bludgeoning and Prone, pushed 4 Spaces."
+    lore: "A sea serpent of living water that rises from the surf when a storm rolls in."
+    tactics: "It smashes ships and sweeps sailors off the deck."
+    habitat: ["Sea", "Coast"]
+    art: "a huge sea serpent made of living sea water and foam, coils rising out of crashing waves, eyes of glowing aquamarine, seaweed mane"
+
+  - name: "Ash Wraith"
+    size: "Medium"
+    type: "Elemental"
+    level: 5
+    role: "Lurker"
+    tier: "Low"
+    hp: 15
+    pd: 16
+    ad: 11
+    attributes: [-1, 4, 1, 0]
+    saves: ["agility"]
+    movement: ["Fly 6"]
+    skills: ["Stealth +8"]
+    languages: "Ignan"
+    resistances: ["Bludgeoning (Half)", "Piercing (Half)", "Slashing (Half)"]
+    immunities: ["Fire", "Poison"]
+    features:
+      - "Smother: While it is in a creature's Space, that creature is Blinded and can't speak."
+    actions:
+      - "(1) Choking Ash: Melee, 3 Fire and the target makes a Physical Save. Failure: Impaired until the end of its next turn."
+    lore: "A cloud of ash from a burned city, still remembering the screams."
+    tactics: "It envelops casters to stop them speaking."
+    habitat: ["Ruins", "Volcano"]
+    art: "a drifting cloud of grey ash and embers in the shape of a screaming figure, cinders glowing in its eyes and mouth"
+
+  - name: "Crystal Sentinel"
+    size: "Large"
+    type: "Elemental"
+    level: 7
+    role: "Artillery"
+    tier: "Mid"
+    hp: 40
+    pd: 18
+    ad: 12
+    pdr: 2
+    attributes: [3, 0, 2, 2]
+    saves: ["might"]
+    speed: 3
+    languages: "Terran"
+    immunities: ["Poison"]
+    vulnerabilities: ["Bludgeoning (1)", "Lightning (1)"]
+    features:
+      - "Refract: When a Spell that deals Radiant or Fire damage misses it, it reflects the Spell at another creature within 10 Spaces."
+    actions:
+      - "(1) Prism Beam: Ranged 20, 5 Radiant."
+      - "(2) Shardstorm: 3 Space Sphere within 15, Agility Save. Failure: 5 Slashing; Success: half."
+    lore: "A cluster of singing crystals that grew a mind deep beneath the mountains."
+    tactics: "It stands still and fires beams of light."
+    habitat: ["Caves", "Underground"]
+    art: "a towering cluster of violet and clear crystals in a rough humanoid shape, light refracting into rainbows through it, glowing core in the chest"
+
+  - name: "Volcano's Heart"
+    size: "Gargantuan"
+    type: "Elemental"
+    level: 9
+    role: "Brute"
+    tier: "Solo"
+    hp: 125
+    pd: 18
+    ad: 15
+    pdr: 3
+    attributes: [5, 0, 3, 1]
+    saves: ["might", "charisma"]
+    speed: 5
+    movement: ["Burrow 5"]
+    senses: "Tremorsense 30"
+    languages: "Ignan, Terran"
+    immunities: ["Fire", "Poison"]
+    vulnerabilities: ["Cold (2)"]
+    condition_immunities: ["Exhausted", "Paralyzed", "Petrified", "Poisoned", "Unconscious"]
+    features:
+      - "Lava Pool: The ground within 4 Spaces of it is molten: 3 Fire to a creature that starts its turn there."
+      - "Eruption Cycle: At the start of each round, roll a d6. On a 5 or 6, it uses Eruption for free."
+    actions:
+      - "(1) Molten Fist: Melee 3, 6 Bludgeoning and +2 Fire."
+      - "(3) Eruption: Every creature within 8 Spaces makes an Agility Save. Failure: 7 Fire and Burning; Success: half."
+      - "(2) Lava Spit: Ranged 20, 3 Space Sphere, Agility Save. Failure: 6 Fire."
+    legendary:
+      - "(1) Quake: Every creature within 4 Spaces makes an Agility Save. Failure: Prone."
+      - "(1) Fist: It makes a Molten Fist Attack."
+      - "(2) Lava Spit: It uses Lava Spit."
+    lap: 4
+    boss_points: 2
+    lore: "The living core of a volcano, risen to punish those who mined too deep."
+    tactics: "It holds the center of its lava pool and erupts again and again."
+    habitat: ["Volcano"]
+    art: "a colossal elemental of molten rock and magma rising from a volcanic crater, cracked black stone skin over rivers of glowing lava, a crown of smoke and fire"
+
+  - name: "Bog Gas Elemental"
+    size: "Large"
+    type: "Elemental"
+    level: 4
+    role: "Controller"
+    tier: "Low"
+    hp: 12
+    pd: 13
+    ad: 9
+    attributes: [-2, 2, -2, -2]
+    saves: ["agility"]
+    speed: 0
+    movement: ["Fly 4", "Hover"]
+    languages: "None"
+    resistances: ["Bludgeoning (Half)", "Piercing (Half)", "Slashing (Half)"]
+    immunities: ["Poison"]
+    vulnerabilities: ["Fire (2)"]
+    features:
+      - "Explosive: If it takes Fire damage, it explodes: 4 Fire to every creature within 3 Spaces and it dies."
+    actions:
+      - "(1) Choking Cloud: Every creature in its Space or adjacent makes a Physical Save. Failure: 2 Poison and Poisoned until the end of its next turn."
+    lore: "A drifting cloud of marsh gas that has learned to follow the warm-blooded."
+    tactics: "It envelops and poisons; careless spellcasters blow it up."
+    habitat: ["Swamp"]
+    art: "a drifting sickly green cloud of marsh gas with a vague drowsy face, bubbles and tiny will-o-wisp sparks inside, hanging over stagnant water"
+
+  - name: "Thunder Ram"
+    size: "Large"
+    type: "Elemental"
+    level: 6
+    role: "Brute"
+    tier: "Mid"
+    hp: 34
+    pd: 15
+    ad: 12
+    attributes: [4, 2, -2, -2]
+    saves: ["might"]
+    speed: 9
+    languages: "Auran"
+    resistances: ["Lightning (Half)"]
+    immunities: ["Poison"]
+    features:
+      - "Thunderous Charge: If it moves at least 4 Spaces straight before Ram, every creature within 1 Space of the target takes 2 Lightning."
+    actions:
+      - "(1) Ram: Melee, 4 Bludgeoning and knocked back 2 Spaces (Might Save)."
+    lore: "A storm-cloud ram that leaps from peak to peak with a crack of thunder."
+    tactics: "It charges and scatters."
+    habitat: ["Mountains", "Sky"]
+    art: "a huge ram made of dark storm clouds with curling horns of crackling lightning, hooves striking sparks, rain falling from its fleece"
+
+  - name: "Ice Maiden"
+    size: "Medium"
+    type: "Elemental"
+    level: 8
+    role: "Controller"
+    tier: "Mid"
+    hp: 42
+    pd: 16
+    ad: 16
+    mdr: 1
+    attributes: [0, 3, 4, 3]
+    saves: ["charisma", "agility"]
+    skills: ["Influence +9"]
+    languages: "Aquan, Common"
+    immunities: ["Cold", "Poison"]
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "Frozen Kiss: A creature Charmed by her takes 2 Cold at the start of each of its turns."
+    actions:
+      - "(1) Ice Dagger: Melee, 4 Piercing and +2 Cold."
+      - "(2) Captivate: Ranged 10, Charisma Save. Failure: Charmed for 1 minute (DC 18 Repeated Save)."
+      - "(2) Freeze Solid: Ranged 10, Physical Save. Failure: Restrained in ice and Exposed (DC 18)."
+    lore: "A beautiful figure of snow who appears to travelers lost in blizzards and offers them warmth that is not warm."
+    tactics: "She charms, freezes and shatters."
+    habitat: ["Tundra", "Mountains"]
+    art: "a beautiful pale woman made of packed snow and ice crystals, long white hair turning into blowing snow, a gown of frost, eyes like frozen lakes"
+
+  - name: "Primordial Storm"
+    size: "Gargantuan"
+    type: "Elemental"
+    level: 10
+    role: "Artillery"
+    tier: "Boss"
+    hp: 102
+    pd: 19
+    ad: 17
+    attributes: [3, 5, 3, 2]
+    saves: ["agility", "might"]
+    speed: 0
+    movement: ["Fly 16", "Hover"]
+    languages: "Primordial"
+    resistances: ["Bludgeoning (Half)", "Piercing (Half)", "Slashing (Half)"]
+    immunities: ["Lightning", "Poison", "Cold"]
+    features:
+      - "Eye of the Storm: Ranged Attacks against it have DisADV."
+      - "Heavy Rain: The area within 20 Spaces is Lightly Obscured and Difficult Terrain."
+    actions:
+      - "(1) Lightning Lash: Ranged 20, 6 Lightning."
+      - "(3) Thunderstorm: 5 Space Sphere within 25, Physical Save. Failure: 8 Lightning and Deafened; Success: half."
+      - "(2) Gale: 8 Space Cone, Might Save. Failure: Pushed 6 Spaces and Prone."
+    legendary:
+      - "(1) Lash: It makes a Lightning Lash Attack."
+      - "(1) Shift: It flies 8 Spaces."
+    lap: 2
+    boss_points: 2
+    lore: "An ancient storm that never ended, roaming the coasts with a mind as old as the sea."
+    tactics: "It blows the group apart, then strikes them one by one with lightning."
+    habitat: ["Sky", "Coast", "Sea"]
+    art: "a colossal living storm cloud with a vast face formed in the thunderheads, lightning for eyes and teeth, curtains of rain hanging beneath it, a funnel forming"

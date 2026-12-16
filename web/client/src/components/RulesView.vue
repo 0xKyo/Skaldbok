@@ -9,6 +9,7 @@ import RuleText from './RuleText.vue';
 import IntroBlocks from './IntroBlocks.vue';
 import TextBlocks from './TextBlocks.vue';
 import { tablesMarkedIn, unplacedTables } from '../lib/ruletables.js';
+import { cardViewFor } from '../systems/index.js';
 
 const props = defineProps({
   token: { type: String, required: true },
@@ -30,6 +31,8 @@ let pendingKey = props.jumpTo?.key ?? null;
 let request = 0;
 
 const showDetail = computed(() => selected.value !== null);
+// a card its system draws its own way (a DC20 monster's stat block); the rest, as fields and text
+const cardView = computed(() => (selected.value?.kind ? cardViewFor(summary.value?.system?.ruleset, selected.value.kind) : null));
 
 // what the 📌 button puts on the master's board: the entry open now, as it is on screen
 function pinSelected() {
@@ -342,6 +345,8 @@ watch(
         <p v-if="selected.found === false" class="muted">
           {{ t('This entry is no longer in the loaded content; only its name is known.') }}
         </p>
+        <component :is="cardView" v-if="cardView" :entry="selected" :token="token" :gm-prefix="gmPrefix" @follow="followLink" />
+        <template v-else>
         <dl v-if="selected.fields?.length" class="fields" style="margin: 10px 0;">
           <template v-for="f in selected.fields" :key="f.label">
             <dt>{{ f.label }}</dt>
@@ -354,6 +359,7 @@ watch(
           <TextBlocks :text="s.body" :tables="selected.tables" :includes="selected.includes" @follow="followLink" />
         </template>
         <DataTable v-for="tb in unplacedTables([selected.body, ...selectedSections.map((s) => s.body)], selected.tables)" :key="tb.title" :table="tb" />
+        </template>
         <NpcCreator v-if="selected.tool === 'npc-creator'" :token="token" :gm-prefix="gmPrefix" />
       </article>
 

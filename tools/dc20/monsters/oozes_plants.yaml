@@ -1,0 +1,556 @@
+# Oozes and plants: slimes, jellies and molds; walking trees, carnivorous flowers and fungal colonies.
+monsters:
+  - name: "Green Slime"
+    size: "Small"
+    type: "Ooze"
+    level: 1
+    role: "Lurker"
+    tier: "Low"
+    hp: 5
+    pd: 8
+    ad: 6
+    attributes: [1, -2, -4, -4]
+    saves: ["might"]
+    speed: 2
+    movement: ["Climb 2"]
+    senses: "Blindsight 6"
+    languages: "None"
+    immunities: ["Corrosion"]
+    condition_immunities: ["Blinded", "Charmed", "Frightened", "Prone"]
+    features:
+      - "Drop: It falls from the ceiling onto a creature below; the creature makes an Agility Save. Failure: Hit by Dissolve."
+    actions:
+      - "(1) Dissolve: Melee, 2 Corrosion."
+    lore: "A dripping patch of green goo on a dungeon ceiling that eats leather, wood and flesh."
+    tactics: "It drops and dissolves."
+    habitat: ["Dungeon", "Sewer"]
+    art: "a dripping blob of bright green translucent slime hanging from a mossy dungeon ceiling, bones and a half-dissolved boot visible inside it"
+
+  - name: "Brushwood Imp"
+    size: "Small"
+    type: "Plant"
+    level: 1
+    role: "Skirmisher"
+    tier: "Minion"
+    hp: 1
+    pd: 12
+    ad: 6
+    attributes: [-1, 3, -4, -3]
+    saves: []
+    senses: "Blindsight 10"
+    languages: "None"
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "False Appearance: While still, it is a dead shrub."
+    actions:
+      - "(1) Claws: Melee, 1 Piercing."
+    lore: "Dry thorny shrubs that pull up their roots and hunt in packs."
+    tactics: "They hide in the undergrowth and swarm."
+    habitat: ["Forest"]
+    art: "a small creature made of dry twisted twigs and thorns in a hunched humanoid shape, sharp twig claws, two hollow knots for eyes"
+
+  - name: "Screaming Toadstool"
+    size: "Medium"
+    type: "Plant"
+    level: 1
+    role: "Support"
+    tier: "Low"
+    hp: 5
+    pd: 8
+    ad: 6
+    attributes: [-4, -4, -4, -4]
+    saves: []
+    speed: 0
+    senses: "Blindsight 6"
+    languages: "None"
+    features:
+      - "Shriek: When light or a creature comes within 6 Spaces, it shrieks; every creature within 60 Spaces hears it, and allies of the monsters there have ADV on their next Initiative."
+    actions:
+      - "(1) Spore Puff: Every creature within 1 Space makes a Physical Save. Failure: 1 Poison."
+    lore: "A man-sized mushroom that screams when anything comes near, waking every monster in the cavern."
+    tactics: "It shrieks. That is enough."
+    habitat: ["Underground", "Caves"]
+    art: "a man-sized pale purple mushroom with a wide cap and a gaping mouth-like slit in its stalk, screaming, tiny spores puffing around it in a dark cave"
+
+  - name: "Puddle Ooze"
+    size: "Medium"
+    type: "Ooze"
+    level: 2
+    role: "Lurker"
+    tier: "Mid"
+    hp: 15
+    pd: 8
+    ad: 6
+    attributes: [2, -2, -4, -4]
+    saves: ["might"]
+    speed: 2
+    movement: ["Climb 2"]
+    senses: "Blindsight 6"
+    languages: "None"
+    resistances: ["Corrosion (Half)", "Cold (Half)", "Fire (Half)"]
+    condition_immunities: ["Blinded", "Charmed", "Frightened", "Prone"]
+    features:
+      - "Amorphous: It can move through a space 1 inch wide."
+      - "Corrode Metal: A nonmagical metal weapon that Hits it gets -1 to Attacks until repaired."
+      - "False Appearance: While still, it is a wet stone."
+    actions:
+      - "(1) Pseudopod: Melee, 2 Bludgeoning and +1 Corrosion."
+    lore: "A puddle of grey slime that looks like wet stone and eats metal."
+    tactics: "It waits in a puddle."
+    habitat: ["Dungeon", "Caves"]
+    art: "a puddle of glistening grey slime that looks like wet stone rising into a lumpy pseudopod, a corroded sword dissolving inside it"
+
+  - name: "Vine Strangler"
+    size: "Large"
+    type: "Plant"
+    level: 2
+    role: "Controller"
+    tier: "Mid"
+    hp: 15
+    pd: 10
+    ad: 8
+    attributes: [3, 0, -4, -3]
+    saves: ["might"]
+    speed: 1
+    senses: "Blindsight 10"
+    languages: "None"
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "False Appearance: While still, it is ordinary hanging vines."
+    actions:
+      - "(1) Vine: Melee 3, 1 Bludgeoning and Grappled (DC 14)."
+      - "(1) Squeeze: Every creature it is Grappling takes 2 Bludgeoning."
+    lore: "A curtain of hanging creepers that tightens around anything warm."
+    tactics: "It grabs whoever comes close and squeezes."
+    habitat: ["Jungle", "Forest", "Ruins"]
+    art: "a curtain of thick green vines hanging over a ruined doorway, several vines coiling like snakes around a struggling figure's leg, small purple flowers"
+
+  - name: "Corridor Jelly"
+    size: "Large"
+    type: "Ooze"
+    level: 3
+    role: "Brute"
+    tier: "High"
+    hp: 30
+    pd: 9
+    ad: 7
+    attributes: [3, -3, -4, -4]
+    saves: ["might"]
+    speed: 3
+    senses: "Blindsight 10"
+    languages: "None"
+    condition_immunities: ["Blinded", "Charmed", "Frightened", "Prone"]
+    features:
+      - "Transparent: It is invisible while still unless a creature succeeds on a DC 15 Awareness Check."
+    actions:
+      - "(1) Pseudopod: Melee, 3 Corrosion."
+      - "(2) Engulf: It moves its Speed; every creature in its path makes an Agility Save. Failure: Engulfed (Restrained, 3 Corrosion at the start of each of its turns, DC 15 Might Check to escape)."
+    lore: "A clear cube of jelly that cleans dungeon corridors, and everything in them, down to the bone."
+    tactics: "It glides down a corridor and engulfs."
+    habitat: ["Dungeon"]
+    art: "a nearly transparent cube of quivering jelly filling a stone dungeon corridor, a skeleton, coins, a helmet and a sword suspended inside it"
+
+  - name: "Cellar Mold"
+    size: "Medium"
+    type: "Plant"
+    level: 2
+    role: "Controller"
+    tier: "Minion"
+    hp: 2
+    pd: 8
+    ad: 6
+    attributes: [-4, -4, -4, -4]
+    saves: []
+    speed: 0
+    languages: "None"
+    features:
+      - "Spore Burst: When touched or damaged, every creature within 2 Spaces makes a Physical Save. Failure: 2 Poison and Poisoned until the end of its next turn."
+    actions:
+      - "(1) Spores: Every creature within 1 Space makes a Physical Save. Failure: 1 Poison."
+    lore: "A furry yellow mold on the walls of old cellars, which bursts into choking spores when disturbed."
+    tactics: "It just waits to be touched."
+    habitat: ["Dungeon", "Cellar"]
+    art: "a furry patch of sickly yellow mold spreading over old cellar stones, a cloud of golden spores puffing out of it in a shaft of light"
+
+  - name: "Bloodrose"
+    size: "Medium"
+    type: "Plant"
+    level: 3
+    role: "Controller"
+    tier: "Mid"
+    hp: 20
+    pd: 11
+    ad: 12
+    attributes: [1, 2, -3, 3]
+    saves: ["charisma"]
+    speed: 0
+    senses: "Blindsight 12"
+    languages: "None"
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "Sweet Perfume: Every creature that starts its turn within 6 Spaces makes a Charisma Save. Failure: Charmed; it moves toward the rose (DC 15 Repeated Save)."
+    actions:
+      - "(1) Thorn Embrace: Melee 2, 3 Piercing and Bleeding."
+    lore: "A bush of deep red roses that drinks the blood of whoever stops to smell them."
+    tactics: "It lures and embraces."
+    habitat: ["Garden", "Ruins"]
+    art: "a lush rose bush with enormous blood-red roses and long thorny tendrils reaching out, petals dripping red, a pale hand caught among the thorns"
+
+  - name: "Fungal Shambler"
+    size: "Medium"
+    type: "Plant"
+    level: 4
+    role: "Brute"
+    tier: "Mid"
+    hp: 25
+    pd: 11
+    ad: 9
+    attributes: [3, 0, -3, -2]
+    saves: ["might"]
+    senses: "Blindsight 10"
+    languages: "None"
+    resistances: ["Poison (Half)"]
+    features:
+      - "Spore Cloud: When it dies, every creature within 2 Spaces makes a Physical Save. Failure: Poisoned for 1 hour."
+    actions:
+      - "(1) Fungal Fist: Melee, 3 Bludgeoning and +1 Poison."
+    lore: "A dead miner overgrown with mushrooms, still walking the tunnels where the fungus claimed him."
+    tactics: "It shuffles forward and spreads spores when it dies."
+    habitat: ["Underground", "Mines"]
+    art: "a shambling dead miner overgrown with clusters of glowing blue mushrooms sprouting from his back and helmet, a rusted pickaxe in hand"
+
+  - name: "Walking Willow"
+    size: "Huge"
+    type: "Plant"
+    level: 5
+    role: "Defender"
+    tier: "High"
+    hp: 46
+    pd: 16
+    ad: 11
+    pdr: 2
+    attributes: [4, -1, 0, 0]
+    saves: ["might"]
+    speed: 3
+    languages: "Sylvan"
+    vulnerabilities: ["Fire (2)"]
+    resistances: ["Bludgeoning (Half)", "Piercing (Half)"]
+    features:
+      - "False Appearance: While still, it is a willow tree."
+      - "Drowsy Song: Creatures that start their turn within 4 Spaces make a Mental Save. Failure: DisADV on Agility Checks until the start of their next turn."
+    actions:
+      - "(1) Lashing Branch: Melee 3, 4 Bludgeoning."
+      - "(2) Root Grip: Every creature within 3 Spaces makes an Agility Save. Failure: Restrained (DC 17)."
+    lore: "An old grumpy willow by the river that sings travelers to sleep and swallows them in its trunk."
+    tactics: "It lulls, grips and crushes."
+    habitat: ["River", "Forest"]
+    art: "an ancient gnarled willow tree with a face in its trunk, drooping branches reaching like long fingers, roots twisting out of a misty riverbank"
+
+  - name: "Tar Ooze"
+    size: "Large"
+    type: "Ooze"
+    level: 5
+    role: "Brute"
+    tier: "High"
+    hp: 46
+    pd: 11
+    ad: 9
+    attributes: [4, -3, -4, -4]
+    saves: ["might"]
+    speed: 3
+    movement: ["Climb 3"]
+    senses: "Blindsight 12"
+    languages: "None"
+    immunities: ["Corrosion", "Cold", "Lightning"]
+    condition_immunities: ["Blinded", "Charmed", "Frightened", "Prone"]
+    features:
+      - "Split: When it takes Slashing or Lightning damage and has at least 10 HP, it splits into two puddings with half its HP each."
+      - "Corrosive: Wooden and metal weapons that Hit it corrode: -1 to Attacks until repaired."
+    actions:
+      - "(1) Pseudopod: Melee, 4 Bludgeoning and +2 Corrosion."
+    lore: "A heap of black tar-like ooze that dissolves wood and steel and divides when cut."
+    tactics: "It splits and keeps coming."
+    habitat: ["Dungeon", "Underground"]
+    art: "a large heap of glossy black tar-like ooze oozing over a dungeon floor, steaming acid, corroded weapons and bones sinking into it"
+
+  - name: "Elder Oakwarden"
+    size: "Huge"
+    type: "Plant"
+    level: 8
+    role: "Defender"
+    tier: "Boss"
+    hp: 84
+    pd: 18
+    ad: 14
+    pdr: 2
+    attributes: [5, -1, 2, 2]
+    saves: ["might", "charisma"]
+    speed: 4
+    languages: "Common, Sylvan"
+    vulnerabilities: ["Fire (2)"]
+    resistances: ["Bludgeoning (Half)", "Piercing (Half)"]
+    features:
+      - "Siege Monster: Double damage to structures."
+      - "Wake the Trees: Once per day, it animates 2 trees within 20 Spaces (use the Walking Willow stat block)."
+    actions:
+      - "(1) Slam: Melee 3, 6 Bludgeoning."
+      - "(2) Hurl Rock: Ranged 20, 6 Bludgeoning and Prone (Might Save)."
+      - "(2) Rooted Fury: Every creature within 4 Spaces makes an Agility Save. Failure: 5 Bludgeoning and Restrained by roots (DC 18)."
+    legendary:
+      - "(1) Slam: It makes a Slam Attack."
+      - "(1) Root: A creature within 4 Spaces makes an Agility Save. Failure: Restrained."
+    lap: 2
+    boss_points: 2
+    lore: "An ancient tree-shepherd, slow to wrath, guardian of the old forest against axes and fire."
+    tactics: "It wakes the forest and roots enemies in place."
+    habitat: ["Forest"]
+    art: "a towering ancient tree-giant with bark skin covered in moss and lichen, a long beard of hanging moss, wise knotted eyes, birds nesting in its branches"
+
+  - name: "Corpse Flower"
+    size: "Large"
+    type: "Plant"
+    level: 6
+    role: "Support"
+    tier: "Mid"
+    hp: 34
+    pd: 13
+    ad: 13
+    attributes: [3, -1, -2, 4]
+    saves: ["might"]
+    speed: 2
+    movement: ["Climb 2"]
+    senses: "Blindsight 12"
+    languages: "None"
+    features:
+      - "Stench of Death: Every living creature that starts its turn within 3 Spaces makes a Physical Save. Failure: Poisoned until the start of its next turn."
+      - "Corpse Garden: It carries 3 corpses in its tendrils."
+    actions:
+      - "(1) Tendril: Melee 2, 4 Bludgeoning."
+      - "(2) Raise Corpse: A corpse it carries rises as a Zombie and drops off."
+      - "(1) Digest: It regains 5 HP by consuming a corpse it carries."
+    lore: "A huge rotting flower that gathers the dead of battlefields and sends them walking."
+    tactics: "It raises zombies and heals by eating the rest."
+    habitat: ["Battlefield", "Graveyard"]
+    art: "a huge rotting purple flower with tendrils dragging corpses, a giant central bloom swarming with flies, an undead body lurching off it"
+
+  - name: "Marsh Heap"
+    size: "Large"
+    type: "Plant"
+    level: 5
+    role: "Brute"
+    tier: "Mid"
+    hp: 30
+    pd: 14
+    ad: 10
+    pdr: 1
+    attributes: [4, -1, -3, -3]
+    saves: ["might"]
+    movement: ["Swim 4"]
+    senses: "Blindsight 12"
+    languages: "None"
+    resistances: ["Cold (Half)", "Fire (Half)"]
+    immunities: ["Lightning"]
+    features:
+      - "Lightning Absorption: Lightning damage heals it."
+    actions:
+      - "(1) Slam: Melee, 4 Bludgeoning."
+      - "(2) Engulf: Melee against a creature it Hit this turn, Might Save. Failure: Engulfed (Blinded, Restrained, 3 Bludgeoning at the start of each of its turns)."
+    lore: "A heap of rotting swamp vegetation that rose after a lightning strike and walks the marsh."
+    tactics: "It engulfs one and pounds another."
+    habitat: ["Swamp"]
+    art: "a towering heap of rotting swamp weeds, roots, mud and vines in a rough humanoid shape, stagnant water dripping, a skull peeking out of its mass"
+
+  - name: "Amber Seep"
+    size: "Large"
+    type: "Ooze"
+    level: 4
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 25
+    pd: 10
+    ad: 8
+    attributes: [3, 1, -4, -4]
+    saves: ["might"]
+    speed: 4
+    movement: ["Climb 4"]
+    senses: "Blindsight 12"
+    languages: "None"
+    resistances: ["Corrosion (Half)"]
+    immunities: ["Lightning"]
+    features:
+      - "Amorphous: It can move through a space 1 inch wide."
+    actions:
+      - "(1) Pseudopod: Melee, 3 Bludgeoning and +2 Corrosion."
+    lore: "A yellow-brown jelly that slides under doors and through cracks after prey."
+    tactics: "It seeps under the door and strikes."
+    habitat: ["Dungeon"]
+    art: "an amber-yellow translucent jelly squeezing under a heavy wooden dungeon door, a pseudopod reaching up the wall, bubbles inside"
+
+  - name: "Mandrake Choir"
+    size: "Small"
+    type: "Plant"
+    level: 4
+    role: "Controller"
+    tier: "Low"
+    hp: 12
+    pd: 12
+    ad: 12
+    attributes: [-1, 2, -2, 3]
+    saves: ["charisma"]
+    speed: 3
+    languages: "None"
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "Pulled Up: It only acts once it has been pulled from the earth."
+    actions:
+      - "(1) Scream: Every creature within 4 Spaces makes a Mental Save. Failure: 2 Psychic and Deafened; on a failure by 5 or more, Stunned until the end of its next turn."
+    lore: "Root-people with screaming faces, sold by herbalists and much regretted."
+    tactics: "They all scream at once."
+    habitat: ["Garden", "Forest"]
+    art: "a group of small screaming mandrake roots with human-like faces and leafy tops, wriggling out of dark soil, tiny root arms waving"
+
+  - name: "Hanging Moss Hag"
+    size: "Medium"
+    type: "Plant"
+    level: 6
+    role: "Lurker"
+    tier: "Low"
+    hp: 17
+    pd: 16
+    ad: 12
+    attributes: [2, 4, 0, 1]
+    saves: ["agility"]
+    movement: ["Climb 6"]
+    skills: ["Stealth +9"]
+    languages: "Sylvan"
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "Camouflage: In forest or swamp it can Hide as a free action."
+    actions:
+      - "(1) Strangling Moss: Melee 2, 4 Bludgeoning and the target can't speak until the end of its next turn."
+    lore: "A clump of grey moss hanging from cypress trees that drops onto travelers' shoulders and strangles them."
+    tactics: "It drops on casters and silences them."
+    habitat: ["Swamp"]
+    art: "a long clump of grey Spanish moss hanging from a cypress branch, shaped like a gaunt old woman with long moss fingers reaching down"
+
+  - name: "Fungal Queen"
+    size: "Large"
+    type: "Plant"
+    level: 7
+    role: "Leader"
+    tier: "Boss"
+    hp: 80
+    pd: 16
+    ad: 16
+    attributes: [3, 0, 3, 4]
+    saves: ["charisma", "might"]
+    speed: 2
+    senses: "Blindsight 20"
+    languages: "Telepathy through spores 30"
+    resistances: ["Poison (Half)"]
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "Mycelial Network: She knows the location of every creature touching the ground within 30 Spaces."
+    actions:
+      - "(1) Lash: Melee 2, 5 Bludgeoning and +1 Poison."
+      - "(3) Spore Bloom: 4 Space Sphere within 15, Physical Save. Failure: 6 Poison and Charmed by her until the end of its next turn; Success: half."
+      - "(1) Sprout: A Fungal Shambler grows from a corpse within 20 Spaces."
+    legendary:
+      - "(1) Lash: She makes a Lash Attack."
+      - "(1) Command: A fungal ally makes an Attack."
+    lap: 2
+    boss_points: 2
+    lore: "The center of a fungal colony the size of a city, which speaks through spores and dreams of covering the world."
+    tactics: "She charms intruders into her thralls and grows more."
+    habitat: ["Underground"]
+    art: "a towering regal figure of interlocking pale mushrooms and glowing fungal frills shaped like a crowned queen, spores drifting like snow in a vast luminous cave"
+
+  - name: "Mother Ooze"
+    size: "Huge"
+    type: "Ooze"
+    level: 9
+    role: "Brute"
+    tier: "Solo"
+    hp: 125
+    pd: 15
+    ad: 14
+    attributes: [5, -2, -2, 2]
+    saves: ["might"]
+    speed: 4
+    movement: ["Climb 4"]
+    senses: "Blindsight 20"
+    languages: "Telepathy 20"
+    immunities: ["Corrosion", "Poison"]
+    condition_immunities: ["Blinded", "Charmed", "Frightened", "Prone", "Exhausted"]
+    features:
+      - "Spawn: At the start of each round, a Puddle Ooze splits off her body."
+      - "Engulfing Mass: A creature that ends its turn within 1 Space makes an Agility Save. Failure: Engulfed (Restrained, 4 Corrosion at the start of its turn)."
+    actions:
+      - "(1) Pseudopod: Melee 3, 6 Bludgeoning and +2 Corrosion."
+      - "(3) Acid Wave: 6 Space Cone, Agility Save. Failure: 8 Corrosion; Success: half."
+      - "(2) Absorb: She absorbs an ooze within 2 Spaces and regains its HP."
+    legendary:
+      - "(1) Pseudopod: She makes a Pseudopod Attack."
+      - "(2) Surge: She moves 4 Spaces; creatures she moves through make the Engulfing Mass Save."
+    lap: 4
+    boss_points: 2
+    lore: "The ancient source of all oozes, a lake of living slime in the deepest sewer of an ancient city."
+    tactics: "She spawns oozes, engulfs, and absorbs her children to heal."
+    habitat: ["Sewer", "Underground"]
+    art: "a huge lake of iridescent living slime rising into a towering mass in a vast ancient sewer, smaller slimes budding off it, skeletons and treasure floating within"
+
+  - name: "World Tree Root"
+    size: "Gargantuan"
+    type: "Plant"
+    level: 10
+    role: "Controller"
+    tier: "Boss"
+    hp: 105
+    pd: 19
+    ad: 17
+    pdr: 3
+    attributes: [5, -2, 3, 4]
+    saves: ["might", "charisma"]
+    speed: 0
+    senses: "Tremorsense 60"
+    languages: "Sylvan, Telepathy 30"
+    vulnerabilities: ["Fire (2)"]
+    features:
+      - "Rooted: It can't move, but its roots reach any Space within 20."
+    actions:
+      - "(1) Root Lash: Melee 20, 7 Bludgeoning."
+      - "(3) Upheaval: 5 Space Sphere within 20, Agility Save. Failure: 8 Bludgeoning and Restrained by roots (DC 20); Success: half."
+      - "(2) Life Drain: A Restrained creature takes 6 Umbral and it regains that much HP."
+    legendary:
+      - "(1) Lash: It makes a Root Lash Attack."
+      - "(1) Grip: A creature within 20 makes an Agility Save. Failure: Restrained."
+    lap: 2
+    boss_points: 2
+    lore: "One root of the great tree that holds the worlds together, awake and angry after a sorcerer tried to poison it."
+    tactics: "It holds the whole area and drains the trapped."
+    habitat: ["Underground", "Forest"]
+    art: "a gargantuan ancient root as thick as a tower bursting through a cavern ceiling, its bark carved with glowing runes, smaller roots grasping like hands"
+
+  - name: "Thorn Dryad Sentinel"
+    size: "Medium"
+    type: "Plant"
+    level: 7
+    role: "Artillery"
+    tier: "Mid"
+    hp: 40
+    pd: 16
+    ad: 15
+    attributes: [1, 4, 1, 3]
+    saves: ["agility"]
+    movement: ["Climb 6"]
+    languages: "Sylvan"
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "Tree Stride: Once per turn, it can step into a tree and out of another within 10 Spaces."
+    actions:
+      - "(1) Thorn Volley: Ranged 20, 5 Piercing."
+      - "(2) Bramble Wall: 6 Space Line of thorns within 15 for 1 minute; a creature that passes takes 4 Piercing."
+    lore: "A sentinel grown from a holly tree, guarding the forest's edge with volleys of thorns."
+    tactics: "It walls off approaches and shoots from the trees."
+    habitat: ["Forest"]
+    art: "a slender humanoid of holly wood with dark glossy leaves for hair, red berries like eyes, launching a volley of thorns from outstretched hands"

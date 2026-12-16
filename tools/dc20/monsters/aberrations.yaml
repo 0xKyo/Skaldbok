@@ -1,0 +1,465 @@
+# Aberrations: things from beyond the stars and beneath the world, whose shapes and minds are wrong.
+monsters:
+  - name: "Eyestalk Crawler"
+    size: "Small"
+    type: "Aberration"
+    level: 1
+    role: "Artillery"
+    tier: "Low"
+    hp: 5
+    pd: 11
+    ad: 10
+    attributes: [-2, 2, 1, 0]
+    saves: ["intelligence"]
+    movement: ["Climb 4"]
+    senses: "Darkvision 12, sees invisible creatures"
+    languages: "Understands Deep Speech"
+    features:
+      - "Many Eyes: It can't be Surprised or Flanked."
+    actions:
+      - "(1) Stinging Gaze: Ranged 8, 1 Psychic and the target makes a Mental Save. Failure: Dazed until the end of its next turn."
+    lore: "A crab-like thing with a dozen eyes on long stalks, that watches from cracks in cellar walls."
+    tactics: "It stares from a crack while bigger things fight."
+    habitat: ["Underground", "Sewer"]
+    art: "a small crab-like creature with a soft grey body and a dozen bulging eyes on long wobbling stalks, peeking out of a crack in a damp cellar wall"
+
+  - name: "Gibbering Puddle"
+    size: "Medium"
+    type: "Aberration"
+    level: 2
+    role: "Controller"
+    tier: "Mid"
+    hp: 15
+    pd: 9
+    ad: 10
+    attributes: [1, -2, -2, 3]
+    saves: ["charisma"]
+    speed: 2
+    movement: ["Swim 2"]
+    senses: "Darkvision 12"
+    languages: "None"
+    features:
+      - "Gibbering: Every creature that starts its turn within 4 Spaces makes a Mental Save. Failure: It spends its first AP moving in a random direction."
+      - "Sucking Ground: The ground within 1 Space of it is Difficult Terrain."
+    actions:
+      - "(1) Bite: Melee, 2 Piercing."
+    lore: "A pool of flesh full of mouths that babble in the voices of those it has eaten."
+    tactics: "Its babbling scatters the group; then it bites."
+    habitat: ["Underground", "Swamp"]
+    art: "a quivering puddle of pinkish flesh covered in dozens of mismatched mouths and eyes, babbling, spreading across a cave floor"
+
+  - name: "Brainleech"
+    size: "Tiny"
+    type: "Aberration"
+    level: 2
+    role: "Lurker"
+    tier: "Minion"
+    hp: 2
+    pd: 12
+    ad: 9
+    attributes: [-3, 3, 1, -1]
+    saves: []
+    speed: 3
+    movement: ["Swim 4"]
+    senses: "Blindsight 6"
+    languages: "Telepathy 6"
+    features:
+      - "Crawl Inside: A creature Hit while Unconscious or Paralyzed is infested; it takes 1 Psychic each hour until healed by magic."
+    actions:
+      - "(1) Latch: Melee, 1 Psychic."
+    lore: "A grey leech with a mind, that whispers into sleepers' ears before crawling in."
+    tactics: "They swarm whoever falls down."
+    habitat: ["Swamp", "Underground"]
+    art: "a slimy translucent grey leech the length of a finger with a faintly glowing brain visible inside its body, slithering across a pillow"
+
+  - name: "Tentacled Lurker"
+    size: "Large"
+    type: "Aberration"
+    level: 3
+    role: "Lurker"
+    tier: "High"
+    hp: 30
+    pd: 13
+    ad: 11
+    attributes: [3, 1, 0, -1]
+    saves: ["might"]
+    movement: ["Climb 4"]
+    skills: ["Stealth +6"]
+    senses: "Darkvision 12"
+    languages: "Deep Speech"
+    features:
+      - "Ceiling Dweller: It has ADV on Stealth Checks while on a ceiling."
+    actions:
+      - "(1) Tentacle: Melee 3, 2 Bludgeoning and Grappled (DC 15)."
+      - "(1) Beak: Melee against a Grappled creature, 3 Piercing."
+      - "(2) Reel In: It pulls every creature it is Grappling up to the ceiling; they are Restrained."
+    lore: "A pale sack of a thing with a ring of tentacles, clinging to the roof of caverns."
+    tactics: "It grabs someone and pulls them up out of reach."
+    habitat: ["Caves", "Underground"]
+    art: "a pale bulbous creature clinging to a cave ceiling with a ring of long tentacles hanging down like stalactites, a hooked beak in its center"
+
+  - name: "Starspawn Grub"
+    size: "Medium"
+    type: "Aberration"
+    level: 3
+    role: "Brute"
+    tier: "Mid"
+    hp: 20
+    pd: 11
+    ad: 12
+    attributes: [3, 0, -1, 1]
+    saves: ["might"]
+    senses: "Darkvision 12"
+    languages: "Telepathy 6"
+    resistances: ["Psychic (Half)"]
+    features:
+      - "Alien Mind: A creature that tries to read its mind takes 3 Psychic."
+    actions:
+      - "(1) Bite: Melee, 3 Piercing."
+      - "(2) Psychic Shriek: Every creature within 3 Spaces makes a Mental Save. Failure: 3 Psychic; Success: half."
+    lore: "A larva of something that fell from the stars, still growing in a crater."
+    tactics: "It shrieks and bites."
+    habitat: ["Crater", "Ruins"]
+    art: "a fat glistening larva with a mouth full of crystal teeth and a speckled starry pattern on its skin, crawling out of a smoking meteor crater"
+
+  - name: "Mindgrafted Thrall"
+    size: "Medium"
+    type: "Aberration"
+    level: 4
+    role: "Brute"
+    tier: "Low"
+    hp: 12
+    pd: 13
+    ad: 9
+    attributes: [3, 1, -2, -2]
+    saves: ["might"]
+    languages: "Telepathy (master only)"
+    features:
+      - "Puppet: It can't be Charmed or Frightened; if its master dies, it falls Unconscious."
+    actions:
+      - "(1) Fists: Melee, 3 Bludgeoning."
+    lore: "A villager with a pulsing growth on the back of their skull, moving at the will of something else."
+    tactics: "Thralls throw themselves between their master and the enemy."
+    habitat: ["Village", "Underground"]
+    art: "a blank-eyed villager in torn clothes with a pulsing purple tendrilled growth on the back of their skull, shambling forward with arms outstretched"
+
+  - name: "Choir of Mouths"
+    size: "Large"
+    type: "Aberration"
+    level: 5
+    role: "Controller"
+    tier: "High"
+    hp: 44
+    pd: 14
+    ad: 15
+    attributes: [2, 0, 2, 4]
+    saves: ["charisma"]
+    speed: 3
+    senses: "Blindsight 12"
+    languages: "Every language, badly"
+    resistances: ["Psychic (Half)"]
+    features:
+      - "Discordant: Spellcasters within 6 Spaces have DisADV on Spell Checks."
+    actions:
+      - "(1) Bite: Melee 2, 4 Piercing."
+      - "(2) Song of Unmaking: 6 Space Cone, Mental Save. Failure: 4 Psychic and Dazed until the end of its next turn; Success: half."
+      - "(1) Mimic: It repeats a sentence it heard in any voice it heard."
+    lore: "A mound of flesh with a dozen human mouths that sing in harmony, terribly."
+    tactics: "It sings to unravel minds and spells."
+    habitat: ["Underground", "Ruins"]
+    art: "a lumpy mound of pale flesh bristling with a dozen human mouths of different shapes, all singing in unison, candles melted onto its surface"
+
+  - name: "Void Jelly"
+    size: "Large"
+    type: "Aberration"
+    level: 5
+    role: "Defender"
+    tier: "Mid"
+    hp: 30
+    pd: 13
+    ad: 15
+    mdr: 2
+    attributes: [3, -1, 1, 2]
+    saves: ["intelligence"]
+    speed: 0
+    movement: ["Fly 4", "Hover"]
+    senses: "Blindsight 10"
+    languages: "Telepathy 10"
+    immunities: ["Psychic"]
+    features:
+      - "Null Field: Spells that target a creature within 2 Spaces of it have DisADV."
+    actions:
+      - "(1) Stinging Filaments: Melee 2, 3 Umbral and the target makes a Physical Save. Failure: Paralyzed until the end of its next turn."
+    lore: "A drifting jellyfish of starless black that eats light and magic."
+    tactics: "It floats near the casters and paralyzes them."
+    habitat: ["Underground", "Sky"]
+    art: "a floating jellyfish of pitch-black translucent flesh with tiny stars visible deep inside it, long trailing filaments, a faint violet glow at its edges"
+
+  - name: "Brain Tyrant"
+    size: "Medium"
+    type: "Aberration"
+    level: 6
+    role: "Leader"
+    tier: "High"
+    hp: 50
+    pd: 15
+    ad: 17
+    mdr: 1
+    attributes: [0, 2, 4, 3]
+    saves: ["intelligence", "charisma"]
+    skills: ["Insight +9", "Influence +9"]
+    senses: "Darkvision 12"
+    languages: "Telepathy 20"
+    features:
+      - "Hive Master: Its thralls within 20 Spaces act on its Initiative and have +1 to Attacks."
+    actions:
+      - "(1) Psychic Lash: Ranged 10, 4 Psychic."
+      - "(2) Dominate: Ranged 10, Charisma Save. Failure: Charmed and obeys its telepathic commands (DC 17 Repeated Save)."
+      - "(1) Command Thrall: A thrall within 20 Spaces makes an Attack."
+    lore: "A creature with an exposed, swollen brain inside a glass dome, carried by thralls who serve its every thought."
+    tactics: "It stays behind its thralls and dominates the strongest foe."
+    habitat: ["Underground"]
+    art: "a frail grey humanoid with a huge swollen brain inside a cracked glass dome on its head, carried on a palanquin by blank-eyed thralls"
+
+  - name: "Skinthief"
+    size: "Medium"
+    type: "Aberration"
+    level: 6
+    role: "Lurker"
+    tier: "Mid"
+    hp: 34
+    pd: 17
+    ad: 13
+    attributes: [2, 4, 2, 2]
+    saves: ["agility"]
+    skills: ["Trickery +9", "Stealth +8"]
+    languages: "Common"
+    features:
+      - "Wear Skin: It looks exactly like the last humanoid it killed; only Truesight reveals it."
+    actions:
+      - "(1) Unfolding Claws: Melee, 4 Slashing; +3 if the target didn't know what it was."
+      - "(2) Reveal: Every creature within 3 Spaces that sees its true form makes a Charisma Save. Failure: Frightened and Dazed until the end of its next turn."
+    lore: "A thing that hides under the skins of the dead and walks among their families."
+    tactics: "It strikes when trusted and flees by changing faces."
+    habitat: ["Village", "City"]
+    art: "a figure in a villager's clothes whose face is peeling open like a flower to reveal a mass of glistening tendrils and long hooked claws beneath"
+
+  - name: "Gravity Warper"
+    size: "Large"
+    type: "Aberration"
+    level: 7
+    role: "Controller"
+    tier: "Mid"
+    hp: 40
+    pd: 17
+    ad: 16
+    attributes: [2, 2, 4, 2]
+    saves: ["intelligence"]
+    speed: 0
+    movement: ["Fly 6", "Hover"]
+    senses: "Darkvision 20"
+    languages: "Telepathy 10"
+    features:
+      - "Warped Space: Ranged Attacks that pass within 3 Spaces of it have DisADV."
+    actions:
+      - "(1) Crush: Ranged 10, 5 Bludgeoning."
+      - "(2) Reverse Gravity: 3 Space Sphere within 15, Agility Save. Failure: Falls 6 Spaces upward, then down (6 Bludgeoning) at the end of its next turn."
+      - "(2) Pull: Every creature within 8 Spaces makes a Might Save. Failure: Pulled 4 Spaces toward it."
+    lore: "A floating, spinning knot of stone shards and eyes that bends the pull of the world."
+    tactics: "It throws enemies into the air and pulls them together."
+    habitat: ["Underground", "Ruins"]
+    art: "a floating knot of spinning stone shards orbiting a single huge eye, pebbles and dust swirling upward around it, warped space rippling the air"
+
+  - name: "Deep Angler"
+    size: "Huge"
+    type: "Aberration"
+    level: 7
+    role: "Lurker"
+    tier: "High"
+    hp: 60
+    pd: 17
+    ad: 13
+    attributes: [4, 2, 0, 3]
+    saves: ["might"]
+    movement: ["Swim 10"]
+    senses: "Blindsight 20"
+    languages: "None"
+    features:
+      - "Lure: Its glowing lure looks like a lantern or a person calling for help. A creature that sees it makes a Charisma Save. Failure: Charmed and moves toward it."
+    actions:
+      - "(1) Bite: Melee 2, 5 Piercing and the target makes an Agility Save. Failure: Swallowed (Restrained, Blinded, 3 Corrosion each turn; 12 damage from inside frees it)."
+      - "(1) Fin Slap: Melee 2, 4 Bludgeoning."
+    lore: "A huge blind fish from the underground lakes with a glowing lure that mimics lost friends."
+    tactics: "It lures one victim to the water's edge and swallows them."
+    habitat: ["Underground lake", "Sea"]
+    art: "a huge deep-sea angler fish rising from a black underground lake, its glowing lure shaped like a pale lantern held by a ghostly figure, needle teeth"
+
+  - name: "Flesh Weaver"
+    size: "Medium"
+    type: "Aberration"
+    level: 8
+    role: "Support"
+    tier: "Mid"
+    hp: 45
+    pd: 15
+    ad: 17
+    attributes: [1, 2, 4, 3]
+    saves: ["intelligence"]
+    skills: ["Medicine +9"]
+    languages: "Deep Speech, Common"
+    features:
+      - "Grafted Servants: Its allies within 10 Spaces regain 2 HP at the start of their turns."
+    actions:
+      - "(1) Bone Needle: Melee, 5 Piercing."
+      - "(2) Rewrite Flesh: Ranged 10, Physical Save. Failure: 5 True and Slowed 2 until the end of its next turn; Success: half."
+      - "(2) Stitch: An ally within 6 Spaces regains 8 HP."
+    lore: "A surgeon of the deep who improves creatures by stitching them together, whether they want it or not."
+    tactics: "It keeps its abominations alive and unmakes the enemy's flesh."
+    habitat: ["Underground", "Laboratory"]
+    art: "a tall thin figure in a stained leather surgical apron with too many long-fingered arms holding needles and thread, a face of stitched-together patches"
+
+  - name: "Hollow Prophet"
+    size: "Medium"
+    type: "Aberration"
+    level: 8
+    role: "Controller"
+    tier: "High"
+    hp: 66
+    pd: 15
+    ad: 18
+    mdr: 2
+    attributes: [0, 2, 4, 4]
+    saves: ["charisma", "intelligence"]
+    skills: ["Influence +12"]
+    languages: "All, in dreams"
+    immunities: ["Psychic"]
+    features:
+      - "Empty Within: Its body is hollow; Critical Hits against it are normal Hits."
+    actions:
+      - "(1) Whisper: Ranged 10, 5 Psychic."
+      - "(3) Revelation: Every creature within 6 Spaces makes a Mental Save. Failure: 7 Psychic and Confused until the end of its next turn (it attacks the nearest creature); Success: half."
+      - "(2) Dream Cage: Ranged 10, Charisma Save. Failure: Unconscious, dreaming of the void (DC 18 Repeated Save)."
+    lore: "A preacher whose insides were eaten by the thing he worships, still giving sermons."
+    tactics: "He drives minds mad and sets the group against itself."
+    habitat: ["City", "Temple"]
+    art: "a gaunt preacher in tattered black robes whose open mouth and eye sockets reveal only starry void inside, preaching from a ruined pulpit"
+
+  - name: "Abyssal Leviathan Spawn"
+    size: "Huge"
+    type: "Aberration"
+    level: 9
+    role: "Brute"
+    tier: "High"
+    hp: 74
+    pd: 18
+    ad: 15
+    pdr: 2
+    attributes: [4, 1, 0, 3]
+    saves: ["might"]
+    movement: ["Swim 12"]
+    senses: "Blindsight 20"
+    languages: "Telepathy 10"
+    resistances: ["Cold (Half)", "Psychic (Half)"]
+    features:
+      - "Ink Cloud: When first Bloodied, it releases ink: 6 Space Sphere Heavily Obscured underwater."
+    actions:
+      - "(1) Tentacle: Melee 4, 6 Bludgeoning and Grappled (DC 19)."
+      - "(2) Crush: Every creature it is Grappling takes 6 Bludgeoning."
+      - "(2) Capsize: It rams a ship; the ship takes 20 damage and everyone aboard makes an Agility Save. Failure: Thrown overboard."
+    lore: "One of the children of the thing beneath the sea, already larger than a warship."
+    tactics: "It capsizes the ship, then grabs swimmers."
+    habitat: ["Sea"]
+    art: "a huge many-tentacled sea horror wrapping a sailing ship, a cluster of pale eyes on its bulbous head, waves crashing, sailors falling"
+
+  - name: "The Thing Under the Ice"
+    size: "Gargantuan"
+    type: "Aberration"
+    level: 10
+    role: "Controller"
+    tier: "Solo"
+    hp: 135
+    pd: 19
+    ad: 21
+    pdr: 2
+    mdr: 3
+    attributes: [5, 1, 5, 4]
+    saves: ["intelligence", "charisma", "might"]
+    speed: 4
+    movement: ["Swim 10"]
+    senses: "Truesight 30"
+    languages: "Telepathy 100"
+    immunities: ["Cold", "Psychic"]
+    condition_immunities: ["Charmed", "Frightened"]
+    features:
+      - "Dreaming Mind: Every creature within 1 mile has nightmares; Long Rests there don't remove Exhaustion."
+      - "Fractured Reality: At the start of each round, roll a d6: 1–2 gravity reverses within 10 Spaces until the next round; 3–4 every creature swaps places with another of the GM's choice; 5–6 nothing."
+    actions:
+      - "(1) Tentacle: Melee 5, 7 Bludgeoning and Grappled."
+      - "(4) Gaze of the Void: 10 Space Cone, Mental Save. Failure: 10 Psychic and Stunned until the end of its next turn; Success: half."
+      - "(2) Rend Mind: Ranged 20, Charisma Save. Failure: Charmed; it attacks its allies (DC 20 Repeated Save)."
+    legendary:
+      - "(1) Tentacle: It makes a Tentacle Attack."
+      - "(1) Whisper: A creature within 20 Spaces takes 4 Psychic."
+      - "(2) Crack the Ice: Every creature on the ice within 8 Spaces makes an Agility Save. Failure: Falls into freezing water."
+    lap: 4
+    boss_points: 3
+    lore: "Something old and vast that sleeps beneath a frozen lake, whose dreams have been leaking into the world for a thousand years."
+    tactics: "It turns the party against itself while tentacles break the ice beneath them."
+    habitat: ["Tundra", "Frozen lake"]
+    art: "a gargantuan shadowy shape beneath cracked lake ice, countless eyes and tentacles pressing up against the frozen surface, aurora lights in the night sky above"
+
+  - name: "Psychic Moth"
+    size: "Small"
+    type: "Aberration"
+    level: 4
+    role: "Skirmisher"
+    tier: "Minion"
+    hp: 3
+    pd: 15
+    ad: 11
+    attributes: [-2, 3, 1, 1]
+    saves: []
+    speed: 1
+    movement: ["Fly 10"]
+    languages: "Telepathy 6"
+    features:
+      - "Dizzying Wings: Creatures within 1 Space have DisADV on Mental Checks."
+    actions:
+      - "(1) Dream Sip: Melee, 2 Psychic."
+    lore: "Dust-grey moths the size of crows that feed on memories."
+    tactics: "A cloud of them clouds minds."
+    habitat: ["Underground", "Ruins"]
+    art: "a crow-sized moth with dusty grey wings patterned with staring eye spots and a curled proboscis, fluttering around a candle in a ruined library"
+
+  - name: "Dark Lotus"
+    size: "Large"
+    type: "Aberration"
+    level: 9
+    role: "Artillery"
+    tier: "Boss"
+    hp: 98
+    pd: 19
+    ad: 18
+    mdr: 2
+    attributes: [1, 2, 5, 4]
+    saves: ["intelligence", "charisma"]
+    speed: 0
+    movement: ["Fly 4", "Hover"]
+    senses: "Truesight 20"
+    languages: "Deep Speech, Telepathy 20"
+    features:
+      - "Blind Spot: Creatures directly beneath it can't be targeted by its Rays."
+    actions:
+      - "(1) Petal Lash: Melee, 5 Slashing."
+      - "(1) Fear Ray: Ranged 20, Charisma Save. Failure: Frightened until the end of its next turn and 3 Psychic."
+      - "(2) Frost Ray: Ranged 20, 7 Cold and Slowed 1."
+      - "(2) Sleep Ray: Ranged 20, Mental Save. Failure: Unconscious (DC 19 Repeated Save)."
+    legendary:
+      - "(1) Ray: It uses Fear Ray."
+      - "(2) Glare: It uses Frost Ray."
+    lap: 2
+    boss_points: 2
+    lore: "A drifting blossom of fleshy petals around one great eye; each petal it unfolds casts a different curse."
+    tactics: "It keeps its distance and fires rays."
+    habitat: ["Underground"]
+    art: "a huge floating lotus flower of pale fleshy petals with veins of violet, one enormous unblinking eye in its center, long dangling roots below, drifting through a black cavern"

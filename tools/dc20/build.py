@@ -6,6 +6,7 @@ What the book teaches is the rules: seven chapters (Core Rules, Combat Rules, Ge
 the text of Ancestries and Classes), each a page of the Rules tab whose tabs are the book's sections. What a player picks from a list is a
 card: spells, maneuvers, conditions, talents, ancestries, classes, skills, trades, weapons, armor, shields and spell focuses. Everything is
 written in English, as the book says it; links to other parts of the book ("see “Prone” on page 132") become links of the Reference.
+When the Monster Starter Pack is there too, its rules are an eighth chapter (starter.py); the monsters themselves are monsters.py's.
 """
 from __future__ import annotations
 
@@ -19,10 +20,12 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pdftree import Item, stream  # noqa: E402
+import starter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 PDF = ROOT / "References" / "dc20" / "en" / "DC20 RPG 0.10 Beta v1.0.pdf"
 PDF_REL = "References/dc20/en/DC20 RPG 0.10 Beta v1.0.pdf"
+STARTER = ROOT / starter.PDF_REL
 SYSTEM = ROOT / "data" / "systems" / "dc20"
 CORE = SYSTEM / "packs" / "core"
 SOURCE = "rulebook"
@@ -670,6 +673,7 @@ CATEGORIES = [   # key, file, title, intro page of the Rules (optional)
     ("armor", "armor", "Armor"),
     ("shield", "shields", "Shields"),
     ("focus", "focuses", "Spell Focuses"),
+    ("creature", "monsters", "Monsters"),        # written by monsters.py, not from the rulebook
     ("table", "tables", "Tables"),
 ]
 
@@ -702,6 +706,10 @@ def main(pdf: str) -> int:
                 inside = (it.page, fix(it.text)) in card_heads
             skipping[i] = inside
         chapters.append(chapter(cid, title, part, lambda i, s=skipping: s[i]))
+    if STARTER.is_file():                         # the Monster Starter Pack: its guide is the chapter "Monsters"
+        chapters.append(starter.chapter(str(STARTER)))
+    else:
+        print(f"  (no {starter.PDF_REL}: no Monsters chapter)")
 
     targets = {r["name"] for c in chapters for r in [c, *c["children"]]}
     cards = [spell_cards, maneuver_cards, condition_cards, talent_cards, ancestry_cards, class_cards, skill_cards, trade_cards, feature_cards,
@@ -716,18 +724,20 @@ def main(pdf: str) -> int:
     write(SYSTEM / "system.yaml", {
         "id": "dc20", "name": "DC20", "ruleset": "dc20",
         "categories": [{"key": k, "file": f, "title": t, "loader": "table" if k == "table" else "card"} for k, f, t in CATEGORIES],
-        "reference": ["spells", "maneuvers", "conditions", "talents", "ancestries", "traits", "classes", "features", "skills", "trades", "languages", "weapons", "armor", "shields", "focuses"],
+        "reference": ["spells", "maneuvers", "conditions", "monsters", "talents", "ancestries", "traits", "classes", "features", "skills", "trades", "languages", "weapons", "armor", "shields", "focuses"],
     })
     (SYSTEM / "system.yaml").write_text(
         "# DC20 (docs/SYSTEMS.md): made by tools/dc20/build.py from the rulebook (DC20 RPG 0.10 Beta). Its cards are generic cards (a name, its\n"
-        "# fields and its text); its rules are seven chapters of the Rules tab.\n" + (SYSTEM / "system.yaml").read_text(encoding="utf-8"),
+        "# fields and its text); its rules are seven chapters of the Rules tab, and the Monster Starter Pack's guide an eighth. Its monsters are\n"
+        "# written by tools/dc20/monsters.py.\n" + (SYSTEM / "system.yaml").read_text(encoding="utf-8"),
         encoding="utf-8", newline="\n")
     write(SYSTEM / "rules.yaml", {"format": 1, "rules": chapters})
 
     write(CORE / "manifest.yaml", {
         "format": 1, "id": "core", "name": "DC20 Core", "system": "dc20", "version": "0.10", "author": "The Dungeon Coach",
-        "description": "The DC20 RPG 0.10 Beta rulebook: its rules, spells, maneuvers, conditions, talents, ancestries, classes and equipment.",
-        "sources": [{"key": SOURCE, "title": "DC20 RPG 0.10 Beta", "short": "Rulebook", "file": PDF_REL, "pages": 231, "page_offset": 0}],
+        "description": "The DC20 RPG 0.10 Beta rulebook: its rules, spells, maneuvers, conditions, talents, ancestries, classes and equipment; and the Monster Starter Pack: its guide to building monsters and its example monsters.",
+        "sources": [{"key": SOURCE, "title": "DC20 RPG 0.10 Beta", "short": "Rulebook", "file": PDF_REL, "pages": 231, "page_offset": 0},
+                    {"key": starter.SOURCE, "title": starter.TITLE, "short": "Monsters", "file": starter.PDF_REL, "pages": 10, "page_offset": 0}],
     })
     def pack(file, key, cards, extra=()):
         rows = []

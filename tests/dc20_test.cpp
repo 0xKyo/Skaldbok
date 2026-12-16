@@ -13,6 +13,7 @@
 #include "systems/dc20/web_module.h"
 #include "testutil.h"
 #include "web/web_systems.h"
+#include "web/web_views.h"
 
 using namespace gm;
 using test::check;
@@ -155,5 +156,28 @@ int main(int argc, char** argv) {
     check(bleeding && view["conditions"].size() == 28, "the conditions, stacking ones with their stacks");
     check(view["doc"].contains("hp") && !view["doc"].contains("class") && sheetView(doc, content, true)["doc"].contains("class"), "the editable part: the class only for the GM");
     check(view["points"]["skills"]["total"] == 6 && view["issues"].empty(), "the points the sheet has (5 + Intelligence 1)");
+
+    // ---- monsters: the Starter Pack's in Core, the Bestiary's in its own pack (tools/dc20/monsters.py writes both)
+    Kind creature{};
+    check(kindFromKey("creature", creature) && content.entries(creature).size() == 5, "Core has the Starter Pack's five monsters");
+    const Entry* wolf = content.findByName(creature, "Wolf");
+    check(wolf && wolf->prop("hp") == "11" && wolf->prop("pd") == "11" && wolf->prop("ad") == "7" && wolf->prop("attack") == "4" && wolf->prop("save_dc") == "14"
+              && wolf->prop("speed") == "6" && wolf->lists.at("actions").size() == 2 && wolf->lists.at("saves") == std::vector<std::string>{"agility"},
+          "a monster keeps the pack's numbers and its actions as the card's data");
+    if (wolf) {
+        const json card = publicCard(content, *wolf);
+        check(card["props"]["tier"] == "Mid" && card["lists"]["enhancements"].size() == 1 && card["image"].is_null() && !card["fields"].empty()
+                  && card["props"]["art"].get<std::string>().find("watercolor") != std::string::npos,
+              "the Reference gets its data, its stat block as fields, its art prompt, and no picture while there is none");
+    }
+    ContentStore withBestiary;
+    withBestiary.load({PackSpec{dc20.coreDir(), true, true}, PackSpec{dc20.coreDir() + "/../bestiary", false, true}});
+    int good = 0, total = 0;
+    for (const Entry& m : withBestiary.entries(creature)) {
+        ++total;
+        const int level = std::atoi(m.prop("level").c_str());
+        good += level >= 1 && level <= 10 && std::atoi(m.prop("hp").c_str()) > 0 && m.lists.contains("actions") && !m.prop("art").empty() && !m.body.empty();
+    }
+    check(total >= 5 && good == total, "every monster of the Bestiary has a level of 1 to 10, Health, actions, a text and an art prompt");
     return test::finish();
 }

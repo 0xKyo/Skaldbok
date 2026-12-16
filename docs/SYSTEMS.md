@@ -132,7 +132,22 @@ Las palabras del programa en cada idioma son comunes (`data/i18n/<idioma>/string
 reglas en siete capítulos de la pestaña Reglas, y en su Core las cartas de hechizos, maniobras, estados, talentos, ancestrías, clases,
 habilidades, oficios, idiomas, rasgos de ancestría y rasgos de clase por nivel. Todas son cartas genéricas (`loader: card`); las clases
 llevan además los números de su tabla (PV, PE, PM, maniobras y hechizos conocidos) y su lista de hechizos, y los rasgos su costo y lo que
-cambian (PV, velocidad, atributo, pericia). Todavía no tiene criaturas.
+cambian (PV, velocidad, atributo, pericia).
+
+### Monstruos
+
+* **Starter Pack**: si está `References/dc20/en/DC20_Monster_Starter_Pack.pdf`, `build.py` agrega con `tools/dc20/starter.py` el capítulo
+  *Monsters* de Reglas (armado de monstruos, rasgos y maniobras, dificultad, encuentros, consejos, legendarios) y su fuente al Core.
+* **Cartas** (`creature`, archivo `monsters.yaml`, título *Monsters*): las escribe `tools/dc20/monsters.py` desde
+  `tools/dc20/monsters/*.yaml`. Los 5 del Starter Pack van al Core; el resto (≈300, niveles 1 a 10, extrapolados con las tablas del
+  pack) al pack **Bestiary** (`packs/bestiary/`, fuente `bestiary`). Cada carta lleva sus `fields` para la vista genérica, un cuerpo con
+  rasgos, acciones, mejoras, reacciones, legendarias y tácticas, y en `props`/`lists` los números para la vista propia
+  (`web/client/src/systems/dc20/MonsterBlock.vue`, elegida por `cardViewFor(ruleset, kind)`).
+* **Arte**: cada carta tiene `art` (prompt de ComfyUI en el estilo acuarela del bestiario) e `image: images/monsters/<id>.png`, que solo se
+  muestra si el archivo existe (servido por `/cards/<pack>/creature/<id>/image`). `data/systems/dc20/art/` tiene `prompts.txt` (uno por
+  línea), `prompts.csv` (id, archivo donde guardar la imagen, nombre, prompt), `negative.txt` y `style.txt`.
+* **Crear más**: el skill `crear-monstruo` (`.claude/skills/crear-monstruo/SKILL.md`) explica el formato, las tablas por nivel y lo que
+  revisa `python tools/dc20/monsters.py --check`.
 
 Sus personajes tienen ficha y creador propios:
 

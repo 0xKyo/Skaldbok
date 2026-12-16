@@ -1,0 +1,374 @@
+# Celestials: servants of the gods and the heavens: messengers, wardens, judges and fallen ones.
+monsters:
+  - name: "Lantern Archon"
+    size: "Tiny"
+    type: "Celestial"
+    level: 1
+    role: "Support"
+    tier: "Low"
+    hp: 5
+    pd: 12
+    ad: 10
+    attributes: [-3, 3, 0, 2]
+    saves: ["charisma"]
+    speed: 0
+    movement: ["Fly 8", "Hover"]
+    languages: "Celestial, Common"
+    resistances: ["Radiant (Half)"]
+    features:
+      - "Light: It sheds Bright Light 4 Spaces and Dim Light 4 more."
+    actions:
+      - "(1) Light Ray: Ranged 10, 1 Radiant."
+      - "(1) Soothe: An ally within 4 Spaces regains 2 HP."
+    lore: "A floating mote of holy light sent to guide pilgrims through dark places."
+    tactics: "It lights the way and heals the faithful."
+    habitat: ["Temple", "Road"]
+    art: "a small floating orb of warm golden light with tiny feathered wings and a faint serene face inside, glowing above a pilgrim's path at night"
+
+  - name: "Temple Guardian Hound"
+    size: "Medium"
+    type: "Celestial"
+    level: 2
+    role: "Defender"
+    tier: "Mid"
+    hp: 15
+    pd: 14
+    ad: 10
+    attributes: [3, 2, -2, 1]
+    saves: ["might"]
+    speed: 7
+    senses: "Darkvision 12, detects evil within 6 Spaces"
+    languages: "Understands Celestial"
+    resistances: ["Radiant (Half)"]
+    features:
+      - "Guardian: Enemies within 1 Space of it have DisADV on Attacks against other creatures."
+    actions:
+      - "(1) Bite: Melee, 2 Piercing and +1 Radiant against Undead or Fiends."
+    lore: "A great white lion-dog of stone and light that guards temple gates."
+    tactics: "It stands in front of the priests."
+    habitat: ["Temple"]
+    art: "a lion-dog guardian with a curly white mane and golden eyes, half stone statue half living creature, a halo of light behind it, sitting at a temple gate"
+
+  - name: "Winged Messenger"
+    size: "Medium"
+    type: "Celestial"
+    level: 4
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 25
+    pd: 15
+    ad: 13
+    attributes: [1, 3, 1, 3]
+    saves: ["agility", "charisma"]
+    movement: ["Fly 14"]
+    skills: ["Influence +8", "Insight +6"]
+    languages: "All"
+    resistances: ["Radiant (Half)"]
+    features:
+      - "Swift Herald: It never provokes Opportunity Attacks."
+    actions:
+      - "(1) Spear of Light: Melee, 3 Piercing and +1 Radiant."
+      - "(2) Proclamation: Every enemy within 6 Spaces makes a Charisma Save. Failure: Dazed until the end of its next turn."
+    lore: "A herald of the gods with wings of white feathers, sent to deliver warnings no one wants to hear."
+    tactics: "It strikes and moves on, never stopping."
+    habitat: ["Sky", "Temple"]
+    art: "a tall androgynous winged messenger with white swan wings, golden skin and a scroll-case at the hip, holding a spear of light, robes streaming"
+
+  - name: "Unicorn"
+    size: "Large"
+    type: "Celestial"
+    level: 5
+    role: "Support"
+    tier: "Mid"
+    hp: 30
+    pd: 16
+    ad: 13
+    attributes: [3, 4, 1, 3]
+    saves: ["agility", "charisma"]
+    speed: 10
+    languages: "Celestial, Sylvan, Telepathy 12"
+    immunities: ["Poison"]
+    condition_immunities: ["Charmed", "Paralyzed", "Poisoned"]
+    features:
+      - "Charge: If it moves 4 Spaces straight before Horn, +2 damage and the target is pushed 2 Spaces."
+    actions:
+      - "(1) Horn: Melee, 4 Piercing."
+      - "(1) Hooves: Melee, 3 Bludgeoning."
+      - "(2) Healing Touch: A creature it touches regains 6 HP and ends one disease or poison."
+    lore: "A white horse with a spiral horn, guardian of holy groves, which only the pure-hearted may touch."
+    tactics: "It heals the innocent and charges the cruel."
+    habitat: ["Forest"]
+    art: "a graceful white unicorn with a pearlescent spiral horn, silver mane and feathered fetlocks, standing in a misty sunlit glade"
+
+  - name: "Shield Warden Angel"
+    size: "Medium"
+    type: "Celestial"
+    level: 6
+    role: "Defender"
+    tier: "High"
+    hp: 50
+    pd: 18
+    ad: 15
+    pdr: 2
+    attributes: [4, 1, 1, 3]
+    saves: ["might", "charisma"]
+    movement: ["Fly 10"]
+    languages: "All"
+    resistances: ["Radiant (Half)"]
+    features:
+      - "Aegis: Allies within 2 Spaces have +2 PD."
+    actions:
+      - "(1) Holy Mace: Melee, 4 Bludgeoning and +1 Radiant."
+      - "(2) Shield Wall: Allies within 3 Spaces gain 5 temp HP."
+    reactions:
+      - "(1) Intercept: When an ally within 2 Spaces is Hit, it takes the damage instead."
+    lore: "An armored angel that guards a sacred place and those within it."
+    tactics: "It intercepts attacks and holds the line."
+    habitat: ["Temple", "Sky"]
+    art: "an armored angel with broad grey-white wings and a great tower shield engraved with a sun, a face of calm resolve under a winged helm, a halo"
+
+  - name: "Qilin Steed"
+    size: "Large"
+    type: "Celestial"
+    level: 7
+    role: "Artillery"
+    tier: "Mid"
+    hp: 40
+    pd: 16
+    ad: 16
+    attributes: [3, 3, 3, 4]
+    saves: ["charisma"]
+    movement: ["Fly 14"]
+    languages: "All"
+    resistances: ["Radiant (Half)", "Lightning (Half)"]
+    features:
+      - "Sky Walker: It can walk on clouds and air as solid ground."
+    actions:
+      - "(1) Horn: Melee, 5 Piercing."
+      - "(2) Heavenly Light: 6 Space Line, Agility Save. Failure: 6 Radiant and Blinded until the end of its next turn; Success: half."
+    lore: "A scaled, antlered sky-steed of the eastern heavens, bringing omens of good rulers."
+    tactics: "It burns evil from the sky."
+    habitat: ["Sky", "Mountains"]
+    art: "a celestial sky steed with golden scales, a deer-like body and flowing flame-like mane, two branching antlers, galloping on clouds"
+
+  - name: "Judicator"
+    size: "Medium"
+    type: "Celestial"
+    level: 7
+    role: "Leader"
+    tier: "High"
+    hp: 60
+    pd: 17
+    ad: 17
+    pdr: 1
+    mdr: 1
+    attributes: [3, 2, 2, 4]
+    saves: ["charisma", "intelligence"]
+    movement: ["Fly 10"]
+    skills: ["Insight +11"]
+    senses: "Truesight 10"
+    languages: "All"
+    resistances: ["Radiant (Half)"]
+    condition_immunities: ["Charmed"]
+    features:
+      - "Zone of Truth: Creatures within 6 Spaces can't knowingly lie."
+    actions:
+      - "(1) Sword of Judgement: Melee, 5 Slashing and +2 Radiant."
+      - "(2) Sentence: Ranged 10, Charisma Save. Failure: Restrained by chains of light until the end of its next turn."
+      - "(1) Command: An ally within 10 Spaces moves 3 Spaces and makes an Attack."
+    lore: "A blindfolded angel with scales and a sword, which hears testimony and then executes the sentence."
+    tactics: "It chains the guilty and directs its allies."
+    habitat: ["Temple", "Court"]
+    art: "a stern blindfolded angel in white and gold robes holding a pair of brass scales and a long sword, chains of light floating around her"
+
+  - name: "Fallen Angel"
+    size: "Medium"
+    type: "Celestial"
+    level: 8
+    role: "Brute"
+    tier: "Boss"
+    hp: 84
+    pd: 19
+    ad: 16
+    pdr: 2
+    attributes: [5, 3, 2, 4]
+    saves: ["might", "charisma"]
+    movement: ["Fly 12"]
+    skills: ["Intimidation +12"]
+    senses: "Truesight 12"
+    languages: "All"
+    resistances: ["Radiant (Half)", "Umbral (Half)"]
+    condition_immunities: ["Frightened"]
+    features:
+      - "Twilight Blade: Its Attacks deal Radiant or Umbral damage, whichever the target resists less."
+    actions:
+      - "(1) Twilight Greatsword: Melee 2, 6 Slashing and +2 Radiant or Umbral."
+      - "(3) Wings of Ruin: Every creature within 4 Spaces makes an Agility Save. Failure: 7 Slashing and Prone; Success: half."
+    legendary:
+      - "(1) Strike: It makes a Twilight Greatsword Attack."
+      - "(1) Dark Flight: It flies 6 Spaces."
+    lap: 2
+    boss_points: 2
+    lore: "An angel who chose pride over obedience and now wanders the world, bitter and terrible."
+    tactics: "It fights like a storm, and sometimes it can be reasoned with."
+    habitat: ["Ruins", "Mountains"]
+    art: "a fallen angel with tattered black-and-white wings, one half of its face beautiful and the other cracked like stone, a greatsword of dusky light, a broken halo"
+
+  - name: "Seraph of the Burning Gate"
+    size: "Large"
+    type: "Celestial"
+    level: 9
+    role: "Artillery"
+    tier: "High"
+    hp: 74
+    pd: 18
+    ad: 18
+    mdr: 2
+    attributes: [3, 3, 3, 4]
+    saves: ["charisma", "agility"]
+    movement: ["Fly 16"]
+    senses: "Truesight 20"
+    languages: "All"
+    immunities: ["Radiant", "Fire"]
+    features:
+      - "Six Wings: Ranged Attacks against it have DisADV."
+    actions:
+      - "(1) Flame Sword: Melee 2, 6 Fire."
+      - "(3) Burning Gaze: 8 Space Line, Physical Save. Failure: 8 Radiant and Blinded; Success: half."
+      - "(2) Pillar of Fire: 2 Space Sphere within 20, Agility Save. Failure: 6 Fire and Burning."
+    lore: "A six-winged guardian wreathed in flame who stands at the gate of a paradise no mortal may enter."
+    tactics: "It holds the gate from the air, burning all who approach."
+    habitat: ["Sky", "Temple"]
+    art: "a towering six-winged seraph wreathed in white flames, wings covering its face and feet, a flaming sword, standing before a radiant golden gate"
+
+  - name: "Astral Stag"
+    size: "Large"
+    type: "Celestial"
+    level: 3
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 20
+    pd: 14
+    ad: 11
+    attributes: [3, 3, -1, 2]
+    saves: ["agility"]
+    speed: 10
+    languages: "Understands Celestial"
+    resistances: ["Radiant (Half)"]
+    features:
+      - "Starlit Leap: Once per turn, it teleports 4 Spaces."
+    actions:
+      - "(1) Antlers: Melee, 3 Piercing and +1 Radiant."
+    lore: "A stag of starlight that appears to those who have lost their way at night."
+    tactics: "It leaps in and out of the fight."
+    habitat: ["Forest", "Mountains"]
+    art: "a majestic stag made of deep blue night sky and twinkling stars, antlers like constellations, leaving a trail of stardust as it leaps"
+
+  - name: "Choir Angel"
+    size: "Medium"
+    type: "Celestial"
+    level: 5
+    role: "Support"
+    tier: "Low"
+    hp: 15
+    pd: 15
+    ad: 15
+    attributes: [0, 2, 1, 4]
+    saves: ["charisma"]
+    movement: ["Fly 10"]
+    languages: "All"
+    resistances: ["Radiant (Half)"]
+    features:
+      - "Hymn: Allies within 6 Spaces have ADV on Saves against being Frightened or Charmed."
+    actions:
+      - "(1) Note of Light: Ranged 10, 3 Radiant."
+      - "(2) Chorus: Allies within 6 Spaces regain 3 HP."
+    lore: "A lesser angel who sings the endless hymn; its voice mends wounds and breaks curses."
+    tactics: "It sings behind the line."
+    habitat: ["Temple", "Sky"]
+    art: "a youthful angel with small white wings and a simple white robe, singing with eyes closed, light flowing from its mouth like ribbons"
+
+  - name: "Archangel of the Dawn"
+    size: "Large"
+    type: "Celestial"
+    level: 10
+    role: "Leader"
+    tier: "Solo"
+    hp: 135
+    pd: 22
+    ad: 20
+    pdr: 3
+    mdr: 3
+    attributes: [5, 3, 4, 5]
+    saves: ["might", "charisma", "intelligence"]
+    movement: ["Fly 16"]
+    skills: ["Insight +13", "Intimidation +13"]
+    senses: "Truesight 30"
+    languages: "All"
+    immunities: ["Radiant"]
+    resistances: ["Fire (Half)", "Lightning (Half)"]
+    condition_immunities: ["Charmed", "Frightened", "Exhausted"]
+    features:
+      - "Dawn's Presence: Undead and Fiends within 10 Spaces have DisADV on Attacks and take 3 Radiant at the start of their turns."
+      - "Divine Awareness: It knows when it hears a lie."
+    actions:
+      - "(1) Dawnblade: Melee 2, 7 Slashing and +3 Radiant."
+      - "(4) Sunburst: 6 Space Sphere within 30, Physical Save. Failure: 10 Radiant and Blinded until the end of its next turn; Success: half."
+      - "(2) Heal: An ally within 10 Spaces regains 15 HP and ends one condition."
+    legendary:
+      - "(1) Strike: It makes a Dawnblade Attack."
+      - "(1) Radiant Step: It teleports 10 Spaces."
+      - "(2) Judgment: A creature within 20 Spaces makes a Charisma Save. Failure: 6 Radiant and Restrained."
+    lap: 4
+    boss_points: 3
+    lore: "The first of the dawn angels, who ends long nights and wars between the heavens and the pits."
+    tactics: "It burns the wicked, heals its allies and rarely fights alone."
+    habitat: ["Sky", "Temple"]
+    art: "a majestic archangel with four great wings of golden feathers, armor shining like the rising sun, a blazing sword raised, rays of dawn light behind it"
+
+  - name: "Pegasus"
+    size: "Large"
+    type: "Celestial"
+    level: 2
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 15
+    pd: 13
+    ad: 10
+    attributes: [3, 2, -2, 1]
+    saves: ["agility"]
+    speed: 8
+    movement: ["Fly 14"]
+    languages: "Understands Celestial and Common"
+    features:
+      - "Flyby: It doesn't provoke Opportunity Attacks when it flies out of reach."
+    actions:
+      - "(1) Hooves: Melee, 2 Bludgeoning."
+    lore: "A winged white horse, faithful mount of heroes who earn its trust."
+    tactics: "It kicks and soars away."
+    habitat: ["Sky", "Mountains"]
+    art: "a white winged horse with great feathered wings spread, rearing on a cloud-wreathed mountaintop, mane blowing in the wind"
+
+  - name: "Penitent Knight"
+    size: "Medium"
+    type: "Celestial"
+    level: 6
+    role: "Brute"
+    tier: "Mid"
+    hp: 34
+    pd: 16
+    ad: 13
+    pdr: 1
+    attributes: [4, 1, 0, 3]
+    saves: ["might"]
+    languages: "Celestial, Common"
+    resistances: ["Radiant (Half)", "Umbral (Half)"]
+    features:
+      - "Penance: It takes 1 Radiant each time it Hits a creature that didn't attack it."
+    actions:
+      - "(1) Chained Flail: Melee 2, 4 Bludgeoning and +1 Radiant."
+      - "(2) Smite: Melee, 4 Bludgeoning and +4 Radiant against a Fiend or Undead."
+    lore: "A knight returned from the afterlife to atone for a great sin, wearing the chains of it."
+    tactics: "It hunts the unholy."
+    habitat: ["Road", "Ruins"]
+    art: "a knight in battered white plate armor wrapped in heavy chains, a faint halo above a bowed helmet, swinging a chained flail glowing with holy light"

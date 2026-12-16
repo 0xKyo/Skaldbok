@@ -4,11 +4,17 @@ name: "DC20 Core"
 system: "dc20"
 version: "0.10"
 author: "The Dungeon Coach"
-description: "The DC20 RPG 0.10 Beta rulebook: its rules, spells, maneuvers, conditions, talents, ancestries, classes and equipment."
+description: "The DC20 RPG 0.10 Beta rulebook: its rules, spells, maneuvers, conditions, talents, ancestries, classes and equipment; and the Monster Starter Pack: its guide to building monsters and its example monsters."
 sources:
   - key: "rulebook"
     title: "DC20 RPG 0.10 Beta"
     short: "Rulebook"
     file: "References/dc20/en/DC20 RPG 0.10 Beta v1.0.pdf"
     pages: 231
+    page_offset: 0
+  - key: "starter"
+    title: "DC20 Monster Starter Pack"
+    short: "Monsters"
+    file: "References/dc20/en/DC20_Monster_Starter_Pack.pdf"
+    pages: 10
     page_offset: 0

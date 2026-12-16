@@ -1,0 +1,368 @@
+# Written by tools/dc20/monsters.py from tools/dc20/monsters/*.yaml: change those and run it again.
+monsters:
+  - name: "Bandit"
+    id: "bandit"
+    subtitle: "Medium Humanoid · Level 1 Skirmisher"
+    source: "starter"
+    page: 10
+    fields:
+      - label: "HP"
+        value: "10"
+      - label: "PD"
+        value: "10 (15/20)"
+      - label: "AD"
+        value: "9 (14/19)"
+      - label: "Attributes"
+        value: "MIG +0 · AGI +1 (+2) · CHA +0 · INT +0"
+      - label: "Attack"
+        value: "+4"
+      - label: "Save DC"
+        value: "14"
+      - label: "Speed"
+        value: "5 Spaces"
+      - label: "Action Points"
+        value: "4"
+      - label: "Skills"
+        value: "Stealth +3, Trickery +3"
+      - label: "Languages"
+        value: "1 Language of your choice"
+    description: "Outlaws of the roads: hungry, desperate and quick to run when the fight turns.\nFeatures\n• Impact: Their Attacks deal +1 damage on Heavy Hits.\nActions (4)\n• (1) Axe: Melee, 1 Slashing.\n• (2) Light Crossbow: Ranged 15/45, 2 Piercing.\nAttack Enhancements\n• (+1) Slow: Physical Save. Failure: Slowed 1 until the end of their next turn.\n• (+1) Power: +1 damage\nTactics\nThey shoot from cover first and close in with axes when the target is Slowed."
+    image: "images/monsters/bandit.png"
+    art: "a ragged highway bandit in a hood and mud-stained tunic, aiming a light crossbow, hatchet at the belt, cloth mask over the face, man-sized, storybook fantasy bestiary illustration, hand-painted watercolor and ink on textured paper, fine sepia ink linework, muted earthy palette of ochre, rust red, olive green and warm grey, soft washes, detailed and characterful, full body, plain white background with a soft painted vignette"
+    level: 1
+    size: "Medium"
+    type: "Humanoid"
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 10
+    pd: 10
+    ad: 9
+    pdr: 0
+    edr: 0
+    mdr: 0
+    might: 0
+    agility: 1
+    charisma: 0
+    intelligence: 0
+    combat_mastery: 1
+    attack: 4
+    save_dc: 14
+    speed: 5
+    ap: 4
+    lap: 0
+    boss_points: 0
+    languages: "1 Language of your choice"
+    tactics: "They shoot from cover first and close in with axes when the target is Slowed."
+    lore: "Outlaws of the roads: hungry, desperate and quick to run when the fight turns."
+    saves:
+      - "agility"
+    skills:
+      - "Stealth +3"
+      - "Trickery +3"
+    features:
+      - "Impact: Their Attacks deal +1 damage on Heavy Hits."
+    actions:
+      - "(1) Axe: Melee, 1 Slashing."
+      - "(2) Light Crossbow: Ranged 15/45, 2 Piercing."
+    enhancements:
+      - "(+1) Slow: Physical Save. Failure: Slowed 1 until the end of their next turn."
+      - "(+1) Power: +1 damage"
+    habitat:
+      - "Road"
+      - "Forest"
+  - name: "Skeleton"
+    id: "skeleton"
+    subtitle: "Medium Undead · Level 1 Skirmisher"
+    source: "starter"
+    page: 9
+    fields:
+      - label: "HP"
+        value: "8"
+      - label: "PD"
+        value: "12 (17/22)"
+      - label: "AD"
+        value: "7 (12/17)"
+      - label: "Attributes"
+        value: "MIG +2 · AGI +1 (+2) · CHA −1 · INT −2"
+      - label: "Attack"
+        value: "+4"
+      - label: "Save DC"
+        value: "14"
+      - label: "Speed"
+        value: "4 Spaces"
+      - label: "Action Points"
+        value: "4"
+      - label: "Resistances"
+        value: "Piercing (1), Slashing (1)"
+      - label: "Vulnerabilities"
+        value: "Bludgeoning (1), Radiant (1)"
+      - label: "Senses"
+        value: "Darkvision 10"
+      - label: "Languages"
+        value: "Understands any it knew in life, but can't speak"
+    description: "The bones of the dead, raised by a necromancer's will or a curse that never let them rest. They keep the drills of the soldiers they once were.\nFeatures\n• Bones: Arrows and blades slip between its ribs, but a hammer shatters it.\nActions (4)\n• (1) Sword: Melee, 2 Slashing.\n• (1) Bow: Ranged 10/30, 1 Piercing.\nTactics\nThey hold a line with swords while the archers among them shoot from behind; they never flee."
+    image: "images/monsters/skeleton.png"
+    art: "a skeleton warrior in a rusted dented helmet and tattered red tabard, notched sword raised, empty eye sockets, a broken round shield on its arm, bones yellowed with age, man-sized, storybook fantasy bestiary illustration, hand-painted watercolor and ink on textured paper, fine sepia ink linework, muted earthy palette of ochre, rust red, olive green and warm grey, soft washes, detailed and characterful, full body, plain white background with a soft painted vignette"
+    level: 1
+    size: "Medium"
+    type: "Undead"
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 8
+    pd: 12
+    ad: 7
+    pdr: 0
+    edr: 0
+    mdr: 0
+    might: 2
+    agility: 1
+    charisma: -1
+    intelligence: -2
+    combat_mastery: 1
+    attack: 4
+    save_dc: 14
+    speed: 4
+    ap: 4
+    lap: 0
+    boss_points: 0
+    senses: "Darkvision 10"
+    languages: "Understands any it knew in life, but can't speak"
+    tactics: "They hold a line with swords while the archers among them shoot from behind; they never flee."
+    lore: "The bones of the dead, raised by a necromancer's will or a curse that never let them rest. They keep the drills of the soldiers they once were."
+    saves:
+      - "agility"
+    resistances:
+      - "Piercing (1)"
+      - "Slashing (1)"
+    vulnerabilities:
+      - "Bludgeoning (1)"
+      - "Radiant (1)"
+    features:
+      - "Bones: Arrows and blades slip between its ribs, but a hammer shatters it."
+    actions:
+      - "(1) Sword: Melee, 2 Slashing."
+      - "(1) Bow: Ranged 10/30, 1 Piercing."
+    habitat:
+      - "Crypt"
+      - "Ruins"
+      - "Battlefield"
+  - name: "Wolf"
+    id: "wolf"
+    subtitle: "Medium Beast · Level 1 Lurker"
+    source: "starter"
+    page: 9
+    fields:
+      - label: "HP"
+        value: "11"
+      - label: "PD"
+        value: "11 (16/21)"
+      - label: "AD"
+        value: "7 (12/17)"
+      - label: "Attributes"
+        value: "MIG +2 · AGI +3 (+4) · CHA −1 · INT −2"
+      - label: "Attack"
+        value: "+4"
+      - label: "Save DC"
+        value: "14"
+      - label: "Speed"
+        value: "6 Spaces"
+      - label: "Action Points"
+        value: "4"
+      - label: "Skills"
+        value: "Awareness +5, Stealth +5"
+      - label: "Senses"
+        value: "Animal Senses"
+      - label: "Languages"
+        value: "None"
+    description: "Grey hunters of the forests and the snow. A pack follows its quarry for days and strikes when it stumbles.\nFeatures\n• Animal Senses: ADV on Awareness Checks using smell or hearing.\nActions (4)\n• (1) Bite or Claw: Melee, 1 Piercing or Slashing.\n• (2) Tear Apart: Melee Attack against a Prone Creature, 2 Piercing and target makes a Physical Save. Failure: It begins Bleeding.\nAttack Enhancements\n• (+1) Prone: Physical Save. Failure: It's knocked Prone.\nTactics\nThe pack surrounds one target, knocks it Prone, then tears it apart."
+    image: "images/monsters/wolf.png"
+    art: "a lean grey wolf stalking low with bared fangs and raised hackles, shaggy winter coat, amber eyes, one paw lifted mid-step, man-sized, storybook fantasy bestiary illustration, hand-painted watercolor and ink on textured paper, fine sepia ink linework, muted earthy palette of ochre, rust red, olive green and warm grey, soft washes, detailed and characterful, full body, plain white background with a soft painted vignette"
+    level: 1
+    size: "Medium"
+    type: "Beast"
+    role: "Lurker"
+    tier: "Mid"
+    hp: 11
+    pd: 11
+    ad: 7
+    pdr: 0
+    edr: 0
+    mdr: 0
+    might: 2
+    agility: 3
+    charisma: -1
+    intelligence: -2
+    combat_mastery: 1
+    attack: 4
+    save_dc: 14
+    speed: 6
+    ap: 4
+    lap: 0
+    boss_points: 0
+    senses: "Animal Senses"
+    languages: "None"
+    tactics: "The pack surrounds one target, knocks it Prone, then tears it apart."
+    lore: "Grey hunters of the forests and the snow. A pack follows its quarry for days and strikes when it stumbles."
+    saves:
+      - "agility"
+    skills:
+      - "Awareness +5"
+      - "Stealth +5"
+    features:
+      - "Animal Senses: ADV on Awareness Checks using smell or hearing."
+    actions:
+      - "(1) Bite or Claw: Melee, 1 Piercing or Slashing."
+      - "(2) Tear Apart: Melee Attack against a Prone Creature, 2 Piercing and target makes a Physical Save. Failure: It begins Bleeding."
+    enhancements:
+      - "(+1) Prone: Physical Save. Failure: It's knocked Prone."
+    habitat:
+      - "Forest"
+      - "Tundra"
+      - "Hills"
+  - name: "Bandit Captain"
+    id: "bandit-captain"
+    subtitle: "Medium Humanoid · Level 2 Leader"
+    source: "starter"
+    page: 10
+    fields:
+      - label: "HP"
+        value: "15"
+      - label: "PD"
+        value: "13 (18/23)"
+      - label: "AD"
+        value: "10 (15/20)"
+      - label: "Attributes"
+        value: "MIG +2 (+3) · AGI +2 · CHA +1 · INT +1"
+      - label: "Attack"
+        value: "+4"
+      - label: "Save DC"
+        value: "14"
+      - label: "Speed"
+        value: "5 Spaces"
+      - label: "Action Points"
+        value: "4"
+      - label: "Skills"
+        value: "Awareness +4, Stealth +4, Trickery +4"
+      - label: "Languages"
+        value: "1 Language of your choice"
+    description: "The one the bandits follow: the cleverest blade on the road, with a poisoned knife for anyone who argues.\nFeatures\n• Commander: Increase the range of your Help Action for allies Attacks to 10 Spaces instead of 1.\nActions (4)\n• (1) Knife: Melee, 1 Piercing. The first Knife Attack in an encounter gains ADV and +1 damage.\n• (1) Battle Axe: Melee, 2 Slashing, +1 damage on a Heavy Hit.\n• (1) Dart: Ranged 10/20, 1 Piercing.\nAttack Enhancements\n• (+2) Poison: Physical Save. Failure: The target is Poisoned for 1 Minute (DC10 Repeated Save).\nReactions\n• (1) Undermine: When missed by a Melee Attack, the Bandit Captain can force the attacker to make an Agility Save. Failure: The attacker is knocked Prone.\nTactics\nIt opens with a poisoned knife, then stands behind its bandits and helps their attacks from afar."
+    image: "images/monsters/bandit-captain.png"
+    art: "a scarred bandit captain in a hooded leather jerkin and patched red cloak, battle axe on the shoulder and a knife in the other hand, sly grin, belt of pouches and darts, man-sized, storybook fantasy bestiary illustration, hand-painted watercolor and ink on textured paper, fine sepia ink linework, muted earthy palette of ochre, rust red, olive green and warm grey, soft washes, detailed and characterful, full body, plain white background with a soft painted vignette"
+    level: 2
+    size: "Medium"
+    type: "Humanoid"
+    role: "Leader"
+    tier: "Mid"
+    hp: 15
+    pd: 13
+    ad: 10
+    pdr: 0
+    edr: 0
+    mdr: 0
+    might: 2
+    agility: 2
+    charisma: 1
+    intelligence: 1
+    combat_mastery: 1
+    attack: 4
+    save_dc: 14
+    speed: 5
+    ap: 4
+    lap: 0
+    boss_points: 0
+    languages: "1 Language of your choice"
+    tactics: "It opens with a poisoned knife, then stands behind its bandits and helps their attacks from afar."
+    lore: "The one the bandits follow: the cleverest blade on the road, with a poisoned knife for anyone who argues."
+    saves:
+      - "might"
+    skills:
+      - "Awareness +4"
+      - "Stealth +4"
+      - "Trickery +4"
+    features:
+      - "Commander: Increase the range of your Help Action for allies Attacks to 10 Spaces instead of 1."
+    actions:
+      - "(1) Knife: Melee, 1 Piercing. The first Knife Attack in an encounter gains ADV and +1 damage."
+      - "(1) Battle Axe: Melee, 2 Slashing, +1 damage on a Heavy Hit."
+      - "(1) Dart: Ranged 10/20, 1 Piercing."
+    enhancements:
+      - "(+2) Poison: Physical Save. Failure: The target is Poisoned for 1 Minute (DC10 Repeated Save)."
+    reactions:
+      - "(1) Undermine: When missed by a Melee Attack, the Bandit Captain can force the attacker to make an Agility Save. Failure: The attacker is knocked Prone."
+    habitat:
+      - "Road"
+      - "Forest"
+      - "Hills"
+  - name: "Brown Bear"
+    id: "brown-bear"
+    subtitle: "Large Beast · Level 2 Brute · High"
+    source: "starter"
+    page: 9
+    fields:
+      - label: "HP"
+        value: "20"
+      - label: "PD"
+        value: "11 (16/21)"
+      - label: "AD"
+        value: "8 (13/18)"
+      - label: "Attributes"
+        value: "MIG +3 (+4) · AGI +0 · CHA −2 · INT −1"
+      - label: "Attack"
+        value: "+4"
+      - label: "Save DC"
+        value: "14"
+      - label: "Speed"
+        value: "6 Spaces"
+      - label: "Action Points"
+        value: "4"
+      - label: "Skills"
+        value: "Awareness +5"
+      - label: "Senses"
+        value: "Keen Smell"
+      - label: "Languages"
+        value: "None"
+    description: "A great bear of the old woods, quick to anger when its cubs or its den are threatened.\nFeatures\n• Keen Smell: ADV on Awareness Checks using Smell.\n• Maul: When the Bear Heavy Hits a creature, the target makes a Might Save. Failure: The target is knocked back 1 Space. Failure 5: +1 Space.\nActions (4)\n• (1) Bite or Claw: Melee, 2 Slashing or Piercing.\n• (2) Swipe: 1 Space Arc, 1 Slashing.\nAttack Enhancements\n• (+1) Grapple: Physical Save against 1 target of an Attack. Failure: The target is Grappled.\n• (+1) Power: 1 Damage to a Bite or Claw Attack.\nTactics\nIt charges the nearest threat, grapples it and mauls; it swipes when it is surrounded."
+    image: "images/monsters/brown-bear.png"
+    art: "a massive brown bear rearing on its hind legs, claws spread, jaws open in a roar, thick shaggy fur matted with burrs, large creature, towering over a man, storybook fantasy bestiary illustration, hand-painted watercolor and ink on textured paper, fine sepia ink linework, muted earthy palette of ochre, rust red, olive green and warm grey, soft washes, detailed and characterful, full body, plain white background with a soft painted vignette"
+    level: 2
+    size: "Large"
+    type: "Beast"
+    role: "Brute"
+    tier: "High"
+    hp: 20
+    pd: 11
+    ad: 8
+    pdr: 0
+    edr: 0
+    mdr: 0
+    might: 3
+    agility: 0
+    charisma: -2
+    intelligence: -1
+    combat_mastery: 1
+    attack: 4
+    save_dc: 14
+    speed: 6
+    ap: 4
+    lap: 0
+    boss_points: 0
+    senses: "Keen Smell"
+    languages: "None"
+    tactics: "It charges the nearest threat, grapples it and mauls; it swipes when it is surrounded."
+    lore: "A great bear of the old woods, quick to anger when its cubs or its den are threatened."
+    saves:
+      - "might"
+    skills:
+      - "Awareness +5"
+    features:
+      - "Keen Smell: ADV on Awareness Checks using Smell."
+      - "Maul: When the Bear Heavy Hits a creature, the target makes a Might Save. Failure: The target is knocked back 1 Space. Failure 5: +1 Space."
+    actions:
+      - "(1) Bite or Claw: Melee, 2 Slashing or Piercing."
+      - "(2) Swipe: 1 Space Arc, 1 Slashing."
+    enhancements:
+      - "(+1) Grapple: Physical Save against 1 target of an Attack. Failure: The target is Grappled."
+      - "(+1) Power: 1 Damage to a Bite or Claw Attack."
+    habitat:
+      - "Forest"
+      - "Mountains"

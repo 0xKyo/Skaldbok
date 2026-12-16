@@ -1,0 +1,798 @@
+# Humanoids: outlaws, soldiers, cultists, mercenaries, and the goblin, orc, kobold, gnoll and lizard peoples who raid the borderlands.
+monsters:
+  - name: "Goblin Sneak"
+    size: "Small"
+    type: "Humanoid"
+    level: 1
+    role: "Skirmisher"
+    tier: "Low"
+    hp: 5
+    pd: 12
+    ad: 7
+    attributes: [-1, 3, -1, 0]
+    saves: ["agility"]
+    skills: ["Stealth +5", "Trickery +4"]
+    senses: "Darkvision 10"
+    languages: "Goblin, Common"
+    features:
+      - "Nimble Escape: It can take the Disengage or Hide Action for 1 AP less."
+      - "Cheap Shot: Its Attacks deal +1 damage against a creature that is Prone or Grappled."
+    actions:
+      - "(1) Rusty Knife: Melee, 1 Piercing."
+      - "(1) Sling: Ranged 10/30, 1 Bludgeoning."
+    lore: "A goblin of the hill tribes: greedy, cowardly alone and fearless in a crowd."
+    tactics: "It throws stones from hiding and stabs whoever falls down."
+    habitat: ["Hills", "Caves", "Forest"]
+    art: "a skinny green-grey goblin with huge pointed ears and a toothy grin, hunched in a patched hood, clutching a rusty knife, bare dirty feet"
+
+  - name: "Goblin Rabble"
+    size: "Small"
+    type: "Humanoid"
+    level: 1
+    role: "Brute"
+    tier: "Minion"
+    hp: 1
+    pd: 10
+    ad: 8
+    attributes: [0, 2, -1, -1]
+    saves: []
+    senses: "Darkvision 10"
+    languages: "Goblin"
+    features:
+      - "Mob: It deals +1 damage while 2 or more other Goblin Rabble are adjacent to its target."
+    actions:
+      - "(1) Club or Spear: Melee, 1 Bludgeoning or Piercing."
+    lore: "The screaming crowd of a goblin raid, armed with whatever they found."
+    tactics: "They rush the nearest creature all at once."
+    habitat: ["Hills", "Caves"]
+    art: "a ragged little goblin warrior screaming with a crude spiked club raised, mismatched scraps of armor, wild eyes and sharp yellow teeth"
+
+  - name: "Goblin Boss"
+    size: "Small"
+    type: "Humanoid"
+    level: 2
+    role: "Leader"
+    tier: "High"
+    hp: 18
+    pd: 14
+    ad: 9
+    attributes: [1, 3, 1, 0]
+    saves: ["agility"]
+    skills: ["Intimidation +5", "Stealth +4"]
+    senses: "Darkvision 10"
+    languages: "Goblin, Common"
+    features:
+      - "Shove the Rabble: When a goblin within 2 Spaces of it would be Hit, it can make that goblin take the Hit instead of itself (no AP)."
+      - "Shot Caller: When it gives the Help Action to a goblin, that goblin's next Attack deals +1 damage."
+    actions:
+      - "(1) Jagged Scimitar: Melee, 2 Slashing."
+      - "(1) Bark Orders: Two goblins within 10 Spaces move 2 Spaces each."
+    reactions:
+      - "(1) Cower Behind: When it is targeted by an Attack, a goblin adjacent to it becomes the target instead."
+    boss_points: 1
+    lore: "The biggest, meanest goblin of the tribe, who wears a dented helmet as a crown."
+    tactics: "It stays behind its rabble, barks orders and hides behind its own followers."
+    habitat: ["Hills", "Caves"]
+    art: "a stocky goblin chieftain in an oversized dented helmet with a feather, wearing a stolen fur cloak, jagged scimitar raised, shouting orders"
+
+  - name: "Kobold Trapper"
+    size: "Small"
+    type: "Humanoid"
+    level: 1
+    role: "Controller"
+    tier: "Low"
+    hp: 4
+    pd: 11
+    ad: 8
+    attributes: [-2, 2, 0, 2]
+    saves: ["intelligence"]
+    skills: ["Investigation +4", "Stealth +4"]
+    senses: "Darkvision 10"
+    languages: "Draconic, Common"
+    features:
+      - "Trapper: Before Combat it sets 2 traps in Spaces it chooses: a creature that enters one makes an Agility Save. Failure: 1 Piercing and it is Restrained (DC 14 Athletics)."
+      - "Sunlight Sensitivity: DisADV on Attacks and Awareness in sunlight."
+    actions:
+      - "(1) Javelin: Ranged 5/15, 1 Piercing."
+      - "(1) Pull the Rope: A creature Restrained by its trap is dragged 2 Spaces."
+    lore: "A scaly little trap-maker that worships dragons and fills every tunnel with snares and falling rocks."
+    tactics: "It lures enemies into its traps and throws javelins at whoever is caught."
+    habitat: ["Caves", "Mines"]
+    art: "a small reptilian kobold with rust-red scales and a dog-like snout, carrying coils of rope and a bundle of crude javelins, a bone talisman around its neck"
+
+  - name: "Cultist"
+    size: "Medium"
+    type: "Humanoid"
+    level: 1
+    role: "Support"
+    tier: "Low"
+    hp: 5
+    pd: 10
+    ad: 10
+    attributes: [0, 0, 2, 1]
+    saves: ["charisma"]
+    skills: ["Trickery +4", "Influence +4"]
+    languages: "Common"
+    features:
+      - "Fanatic: It has ADV on Saves against being Frightened or Charmed."
+      - "Dark Devotion: When it drops to 0 HP, one ally within 5 Spaces gains 2 Temp HP."
+    actions:
+      - "(1) Sacrificial Dagger: Melee, 1 Piercing."
+      - "(1) Unholy Word: Ranged 5, 1 Umbral."
+    lore: "A hooded follower of a forbidden god, sworn to give its blood for the coming of its master."
+    tactics: "Cultists surround their leader and die for it gladly."
+    habitat: ["City", "Ruins", "Temple"]
+    art: "a gaunt hooded cultist in a stained crimson robe, face hidden in shadow, a curved ritual dagger held high, painted sigils on its hands"
+
+  - name: "Town Guard"
+    size: "Medium"
+    type: "Humanoid"
+    level: 1
+    role: "Defender"
+    tier: "Mid"
+    hp: 9
+    pd: 14
+    ad: 8
+    pdr: 1
+    attributes: [2, 1, 0, 0]
+    saves: ["might"]
+    skills: ["Awareness +4", "Insight +4"]
+    languages: "Common"
+    features:
+      - "Shield Wall: Allies adjacent to it gain +1 PD."
+    actions:
+      - "(1) Spear: Melee 2, 1 Piercing."
+      - "(1) Light Crossbow: Ranged 15/45, 2 Piercing (costs 2 AP to reload after each shot)."
+    enhancements:
+      - "(+1) Pin: Physical Save. Failure: The target is Slowed 1 until the end of its next turn."
+    reactions:
+      - "(1) Halt!: When a creature moves out of its reach, it makes a Spear Attack against it."
+    lore: "A tired watchman in a dented helmet who wants nothing more than a quiet night."
+    tactics: "Guards form a line, hold the gate and call for help."
+    habitat: ["City", "Village"]
+    art: "a stout town guard in a padded gambeson and dented kettle helmet, holding a long spear and a round wooden shield painted with the town colors, lantern at the belt"
+
+  - name: "Orc Raider"
+    size: "Medium"
+    type: "Humanoid"
+    level: 2
+    role: "Brute"
+    tier: "Mid"
+    hp: 16
+    pd: 11
+    ad: 8
+    attributes: [3, 1, 0, -1]
+    saves: ["might"]
+    skills: ["Intimidation +4", "Athletics +5"]
+    senses: "Darkvision 10"
+    languages: "Orcish, Common"
+    features:
+      - "Aggressive: It can spend 1 AP to move up to its Speed toward an enemy it can see."
+      - "Death's Door: It doesn't fall at 0 HP; it fights on until it reaches -3 HP."
+    actions:
+      - "(1) Greataxe: Melee, 2 Slashing."
+      - "(1) Javelin: Ranged 5/15, 1 Piercing."
+    enhancements:
+      - "(+1) Brutal Swing: +1 damage."
+    lore: "A warrior of the orc clans who lives for the raid and the songs of it afterwards."
+    tactics: "It runs straight at the toughest-looking enemy and swings until one of them falls."
+    habitat: ["Hills", "Mountains", "Plains"]
+    art: "a muscular grey-green orc warrior with jutting tusks and a shaved head with a braided topknot, bone and fur armor, swinging a heavy greataxe"
+
+  - name: "Orc Warchanter"
+    size: "Medium"
+    type: "Humanoid"
+    level: 3
+    role: "Support"
+    tier: "Mid"
+    hp: 18
+    pd: 12
+    ad: 11
+    attributes: [2, 0, 3, 0]
+    saves: ["charisma"]
+    skills: ["Intimidation +6", "Influence +5"]
+    senses: "Darkvision 10"
+    languages: "Orcish, Common"
+    features:
+      - "Warsong: Orcs within 5 Spaces that can hear it deal +1 damage."
+      - "Inspire: Once per turn it can give a d6 Help Die to an orc within 10 Spaces for free."
+    actions:
+      - "(1) Spiked Staff: Melee, 2 Bludgeoning."
+      - "(2) Howl of Blood: Every enemy within 4 Spaces makes a Mental Save. Failure: It is Frightened of the nearest orc until the end of its next turn."
+    lore: "A singer of the orc clans whose drums and howls drive the warriors into a frenzy."
+    tactics: "It stays in the middle of the warband, singing, and howls when the enemy gets close."
+    habitat: ["Hills", "Mountains"]
+    art: "an orc shaman with ritual scars and red war paint, a drum hung at the hip, staff topped with a skull and feathers, mouth open in a howling chant"
+
+  - name: "Orc Warlord"
+    size: "Medium"
+    type: "Humanoid"
+    level: 5
+    role: "Leader"
+    tier: "Boss"
+    hp: 58
+    pd: 17
+    ad: 13
+    pdr: 1
+    attributes: [5, 1, 3, 1]
+    saves: ["might", "charisma"]
+    skills: ["Intimidation +8", "Athletics +8"]
+    senses: "Darkvision 10"
+    languages: "Orcish, Common, Goblin"
+    features:
+      - "Rampage: Each time it drops a creature to 0 HP, it can move 3 Spaces and make a Greatsword Attack for free."
+      - "Warlord's Presence: Orcs within 10 Spaces of it can't be Frightened."
+    actions:
+      - "(1) Greatsword: Melee, 4 Slashing."
+      - "(2) Sweeping Cut: 1 Space Arc, 3 Slashing to every creature in it."
+      - "(1) Challenge: A creature within 10 Spaces makes a Mental Save. Failure: It is Taunted by the warlord for 1 minute."
+    legendary:
+      - "(1) Command: An orc within 10 Spaces makes an Attack."
+      - "(1) Shrug: It ends one condition on itself."
+    lap: 2
+    boss_points: 1
+    lore: "The war-chief who united the clans by beating every one of their champions; its banner is the skulls of kings."
+    tactics: "It challenges the bravest enemy, cuts through the crowd and sends its warriors on the rest."
+    habitat: ["Hills", "Mountains", "Plains"]
+    art: "a towering scarred orc warlord in black iron plate covered with spikes and trophies, a huge two-handed greatsword, a banner of skulls on its back, roaring"
+
+  - name: "Gnoll Hunter"
+    size: "Medium"
+    type: "Humanoid"
+    level: 2
+    role: "Artillery"
+    tier: "Mid"
+    hp: 13
+    pd: 12
+    ad: 8
+    attributes: [1, 3, -1, -1]
+    saves: ["agility"]
+    skills: ["Survival +5", "Awareness +5"]
+    senses: "Darkvision 10, Keen Smell"
+    languages: "Gnoll"
+    features:
+      - "Rampage: When it drops a creature to 0 HP, it can move 2 Spaces and make a Bite Attack for free."
+    actions:
+      - "(1) Longbow: Ranged 15/45, 2 Piercing."
+      - "(1) Bite: Melee, 1 Piercing."
+    enhancements:
+      - "(+1) Hobbling Shot: Physical Save. Failure: Slowed 1 until the end of its next turn."
+    lore: "A hyena-headed raider of the badlands that laughs as it hunts."
+    tactics: "Gnolls slow their prey with arrows and run it down with the pack."
+    habitat: ["Badlands", "Plains", "Desert"]
+    art: "a lanky hyena-headed gnoll with spotted fur and a crest of black mane, drawing a crude longbow, necklace of teeth, cackling with tongue lolling"
+
+  - name: "Lizardfolk Ambusher"
+    size: "Medium"
+    type: "Humanoid"
+    level: 2
+    role: "Lurker"
+    tier: "Mid"
+    hp: 14
+    pd: 13
+    ad: 8
+    pdr: 1
+    attributes: [2, 2, -1, 0]
+    saves: ["might"]
+    speed: 5
+    movement: ["Swim 6"]
+    skills: ["Stealth +5", "Survival +4"]
+    languages: "Draconic"
+    features:
+      - "Hold Breath: It can stay underwater for 15 minutes."
+      - "Swamp Ambush: It has ADV on Attacks in the first round of Combat if it starts it underwater."
+    actions:
+      - "(1) Bone Club: Melee, 1 Bludgeoning."
+      - "(1) Bite: Melee, 1 Piercing."
+      - "(2) Drag Below: Melee, the target makes a Might Save. Failure: It is Grappled and pulled 2 Spaces into the water."
+    lore: "A cold-eyed reptile hunter of the marshes who sees strangers only as food or as trouble."
+    tactics: "It waits underwater and drags the first creature in."
+    habitat: ["Swamp", "River"]
+    art: "a lizardfolk warrior with green and bronze scales and a frilled crest, holding a bone-studded club and a shield made of a turtle shell, standing knee-deep in swamp water"
+
+  - name: "Highway Archer"
+    size: "Medium"
+    type: "Humanoid"
+    level: 2
+    role: "Artillery"
+    tier: "Low"
+    hp: 7
+    pd: 12
+    ad: 9
+    attributes: [0, 3, 0, 1]
+    saves: ["agility"]
+    skills: ["Stealth +5", "Awareness +4"]
+    languages: "Common"
+    features:
+      - "Sharpshooter: It ignores Half Cover."
+    actions:
+      - "(1) Longbow: Ranged 15/45, 1 Piercing."
+    enhancements:
+      - "(+1) Aimed: ADV on the Attack."
+      - "(+1) Power: +1 damage."
+    lore: "A poacher turned outlaw who would rather shoot a man from the trees than face him."
+    tactics: "It shoots from cover in the trees and never comes down."
+    habitat: ["Forest", "Road"]
+    art: "a lean outlaw archer in a green hood and leather bracers, drawing a longbow from behind a tree trunk, quiver of fletched arrows on the hip"
+
+  - name: "Mercenary Sellsword"
+    size: "Medium"
+    type: "Humanoid"
+    level: 3
+    role: "Brute"
+    tier: "Mid"
+    hp: 21
+    pd: 14
+    ad: 9
+    pdr: 1
+    attributes: [3, 1, 0, 0]
+    saves: ["might"]
+    skills: ["Athletics +6", "Intimidation +5"]
+    languages: "Common, one other"
+    features:
+      - "Paid in Full: While its employer is within 10 Spaces, it has ADV on Saves against being Frightened."
+      - "Professional: It deals +1 damage against a creature it Hit last turn."
+    actions:
+      - "(1) Bastard Sword: Melee, 2 Slashing."
+      - "(1) Shield Bash: Melee, 1 Bludgeoning and the target makes a Might Save. Failure: It is pushed 1 Space."
+    enhancements:
+      - "(+1) Heavy Blow: +1 damage."
+      - "(+1) Hamstring: Physical Save. Failure: Slowed 1 for 1 minute (DC 15 Repeated Save)."
+    lore: "A veteran soldier who sells its sword to whoever pays the most, and keeps its word as long as the coin lasts."
+    tactics: "It fights methodically, hamstringing the fast enemies first."
+    habitat: ["Road", "City", "Battlefield"]
+    art: "a battle-hardened mercenary in mismatched plate and chain, bastard sword over the shoulder, a scarred face with a short grey beard, heater shield with painted-over heraldry"
+
+  - name: "Crossbow Sergeant"
+    size: "Medium"
+    type: "Humanoid"
+    level: 3
+    role: "Leader"
+    tier: "Mid"
+    hp: 19
+    pd: 13
+    ad: 11
+    attributes: [1, 3, 2, 1]
+    saves: ["agility"]
+    skills: ["Awareness +5", "Intimidation +5"]
+    languages: "Common"
+    features:
+      - "Volley Command: When it takes the Help Action for a ranged ally's Attack, the Help reaches 10 Spaces and the Attack deals +1 damage."
+    actions:
+      - "(1) Heavy Crossbow: Ranged 15/45, 3 Piercing (reloading costs 1 AP)."
+      - "(1) Short Sword: Melee, 2 Piercing."
+      - "(1) Loose!: Every ally within 10 Spaces with a ranged weapon can make an Attack for free (once per round)."
+    lore: "The voice behind the wall of crossbows, who counts aloud and never misses the count."
+    tactics: "It keeps its archers in a line and fires on its command."
+    habitat: ["Castle", "Battlefield"]
+    art: "a stern sergeant in a brigandine and open-faced helmet, aiming a heavy crossbow with a winding crank at its belt, a red sash of rank across the chest"
+
+  - name: "Hedge Witch"
+    size: "Medium"
+    type: "Humanoid"
+    level: 3
+    role: "Controller"
+    tier: "Mid"
+    hp: 17
+    pd: 11
+    ad: 13
+    attributes: [-1, 1, 2, 3]
+    saves: ["intelligence", "charisma"]
+    skills: ["Medicine +6", "Survival +5", "Insight +5"]
+    languages: "Common, Sylvan"
+    features:
+      - "Poultice: Once per Combat it can spend 1 AP to heal an ally within 1 Space for 3 HP."
+      - "Familiar: A crow follows it; while the crow is alive, it can't be Surprised."
+    actions:
+      - "(1) Hex Bolt: Ranged 10, 2 Umbral."
+      - "(2) Thorny Tangle: Ranged 10, 2 Space Sphere, Agility Save. Failure: 1 Piercing and Restrained (DC 15)."
+      - "(2) Evil Eye: Ranged 10, Charisma Save. Failure: The target has DisADV on all Checks until the end of its next turn (Weakened)."
+    lore: "An old woman of the woods who knows every herb and every curse, and sells both."
+    tactics: "It entangles the warriors, curses the casters and lets its friends do the rest."
+    habitat: ["Forest", "Swamp", "Village"]
+    art: "an old hedge witch with wild grey hair woven with twigs, a patched shawl hung with herbs and charms, a crow on her shoulder, a gnarled walking stick glowing at the tip"
+
+  - name: "Assassin"
+    size: "Medium"
+    type: "Humanoid"
+    level: 4
+    role: "Lurker"
+    tier: "Mid"
+    hp: 18
+    pd: 15
+    ad: 10
+    attributes: [0, 3, 1, 2]
+    saves: ["agility", "intelligence"]
+    skills: ["Stealth +6", "Trickery +6", "Acrobatics +6"]
+    languages: "Common, Thieves' Cant"
+    features:
+      - "Assassinate: It deals +3 damage against a creature that hasn't acted yet in the Combat or that is Surprised."
+      - "Evasion: When it succeeds on an Agility Save against an area, it takes no damage."
+    actions:
+      - "(1) Poisoned Stiletto: Melee, 2 Piercing and the target makes a Physical Save. Failure: +2 Poison."
+      - "(1) Hand Crossbow: Ranged 6/20, 2 Piercing."
+      - "(1) Vanish: It takes the Hide Action and moves 2 Spaces."
+    lore: "A killer of the guilds who never fights fair and never fights twice."
+    tactics: "It strikes from hiding, vanishes, and strikes again; it flees when Bloodied."
+    habitat: ["City"]
+    art: "a slender assassin in close-fitting black leather and a deep cowl with a mask over the lower face, a thin stiletto in one hand and a small crossbow in the other, crouched on a rooftop"
+
+  - name: "Knight Errant"
+    size: "Medium"
+    type: "Humanoid"
+    level: 4
+    role: "Defender"
+    tier: "High"
+    hp: 30
+    pd: 17
+    ad: 10
+    pdr: 1
+    attributes: [3, 0, 2, 0]
+    saves: ["might", "charisma"]
+    skills: ["Athletics +6", "Influence +5"]
+    languages: "Common"
+    features:
+      - "Oath of Protection: When an ally within 1 Space is Hit, it can take the damage instead."
+      - "Mounted: On its warhorse its Speed is 8 and its Lance deals +2 damage after a 3 Space charge."
+    actions:
+      - "(1) Longsword: Melee, 3 Slashing."
+      - "(1) Lance: Melee 2, 3 Piercing."
+      - "(1) Shield Up: +2 PD until the start of its next turn."
+    reactions:
+      - "(1) Interpose: When a creature within 1 Space is targeted by an Attack, it moves into the way and becomes the target."
+    lore: "A wandering knight bound by vows it no longer quite remembers, seeking a worthy foe."
+    tactics: "It protects its charge and challenges the strongest enemy to fair combat."
+    habitat: ["Road", "Castle"]
+    art: "a knight errant in worn plate armor and a faded surcoat with a lion heraldry, a closed helm with a tattered plume, longsword and kite shield, standing proud"
+
+  - name: "War Priest"
+    size: "Medium"
+    type: "Humanoid"
+    level: 4
+    role: "Support"
+    tier: "Mid"
+    hp: 24
+    pd: 15
+    ad: 12
+    pdr: 1
+    attributes: [2, 0, 3, 1]
+    saves: ["charisma"]
+    skills: ["Medicine +6", "Insight +5"]
+    languages: "Common, Celestial"
+    features:
+      - "Blessing of Battle: Allies within 5 Spaces gain +1 to their Saves."
+    actions:
+      - "(1) Warhammer: Melee, 2 Bludgeoning and +1 Radiant."
+      - "(2) Mend Wounds: An ally within 5 Spaces regains 4 HP."
+      - "(2) Searing Light: Ranged 10, 3 Radiant; an Undead or Fiend target is also Dazed."
+    lore: "A priest of a war god who believes the righteous should be hard to kill, and heals with the same hand that smites."
+    tactics: "It stands behind the front line, healing, and smites anything undead first."
+    habitat: ["Temple", "Battlefield"]
+    art: "a broad war priest in a chain hauberk under a white tabard with a golden sun symbol, holding a heavy warhammer and a holy symbol that sheds light"
+
+  - name: "Pit Fighter"
+    size: "Medium"
+    type: "Humanoid"
+    level: 3
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 22
+    pd: 13
+    ad: 9
+    attributes: [3, 2, 1, -1]
+    saves: ["agility"]
+    skills: ["Athletics +6", "Acrobatics +5"]
+    languages: "Common"
+    features:
+      - "Showboat: When it Hits with a Heavy Hit, it can make the crowd roar: allies within 10 Spaces gain 1 Temp HP."
+    actions:
+      - "(1) Net: Ranged 3, Agility Save. Failure: The target is Restrained (DC 15)."
+      - "(1) Trident: Melee 2, 2 Piercing."
+    enhancements:
+      - "(+1) Trip: Physical Save. Failure: Prone."
+    lore: "A gladiator of the fighting pits who has won so long the crowd chants its name."
+    tactics: "Net first, then the trident."
+    habitat: ["City", "Arena"]
+    art: "a gladiator in a single bronze shoulder guard and leather kilt, holding a weighted net in one hand and a trident in the other, crowd-pleasing stance"
+
+  - name: "Bandit Lord"
+    size: "Medium"
+    type: "Humanoid"
+    level: 5
+    role: "Leader"
+    tier: "High"
+    hp: 44
+    pd: 17
+    ad: 13
+    attributes: [2, 4, 3, 2]
+    saves: ["agility", "charisma"]
+    skills: ["Trickery +8", "Influence +7", "Stealth +7"]
+    languages: "Common, Thieves' Cant"
+    features:
+      - "Commander: The range of its Help Action is 10 Spaces."
+      - "Dirty Fighting: Its Attacks deal +1 damage against a Prone, Grappled or Exposed creature."
+    actions:
+      - "(1) Rapier: Melee, 3 Piercing."
+      - "(1) Throwing Knives: Ranged 5/15, 2 Piercing to up to 2 targets."
+      - "(2) Smoke Bomb: 2 Space Sphere within 5 Spaces, Heavily Obscured for 1 round; it moves 3 Spaces."
+    reactions:
+      - "(1) Riposte: When missed by a Melee Attack, it makes a Rapier Attack against the attacker."
+    boss_points: 1
+    lore: "The self-crowned king of the forest roads, charming and ruthless, with a price on its head in three kingdoms."
+    tactics: "It duels with flair, throws smoke when things go wrong and always has an escape route."
+    habitat: ["Forest", "Road"]
+    art: "a dashing bandit lord in a feathered hat and long red coat over leather armor, rapier drawn with a flourish, belt of throwing knives, roguish smile and an eyepatch"
+
+  - name: "Inquisitor"
+    size: "Medium"
+    type: "Humanoid"
+    level: 5
+    role: "Controller"
+    tier: "Mid"
+    hp: 30
+    pd: 15
+    ad: 14
+    attributes: [1, 1, 4, 3]
+    saves: ["charisma", "intelligence"]
+    skills: ["Insight +8", "Investigation +7", "Intimidation +7"]
+    languages: "Common, Celestial"
+    condition_immunities: ["Charmed"]
+    features:
+      - "Witch Hunter: Its Attacks deal +1 damage against a creature that cast a Spell since its last turn."
+      - "Unbreakable Faith: ADV on Saves against Spells."
+    actions:
+      - "(1) Mace: Melee, 3 Bludgeoning."
+      - "(2) Silence the Heretic: Ranged 10, Mental Save. Failure: The target can't cast Spells until the end of its next turn."
+      - "(1) Brand: Ranged 10, 3 Radiant."
+    lore: "A grim hunter of witches and heretics who has burned the innocent with the guilty and sleeps well."
+    tactics: "It silences the spellcasters first and burns them."
+    habitat: ["City", "Temple"]
+    art: "a severe inquisitor in a wide-brimmed black hat and long dark coat with a silver holy symbol, iron mace in hand, branding iron hanging at the belt, cold stare"
+
+  - name: "Berserker"
+    size: "Medium"
+    type: "Humanoid"
+    level: 5
+    role: "Brute"
+    tier: "Mid"
+    hp: 38
+    pd: 13
+    ad: 11
+    attributes: [4, 2, 0, -1]
+    saves: ["might"]
+    skills: ["Athletics +8", "Intimidation +6"]
+    languages: "Common"
+    resistances: ["Bludgeoning (1)", "Piercing (1)", "Slashing (1)"]
+    features:
+      - "Rage: While Bloodied, it deals +2 damage and can't be Frightened."
+      - "Reckless: It can give itself ADV on an Attack; Attacks against it have ADV until its next turn."
+    actions:
+      - "(1) Twin Axes: Melee, 3 Slashing."
+      - "(2) Whirlwind: 1 Space Arc all around it, 3 Slashing to every creature."
+    lore: "A northern warrior who fights in a bearskin and a trance, feeling neither cold nor wounds."
+    tactics: "It wades into the thickest crowd and spins."
+    habitat: ["Tundra", "Coast"]
+    art: "a wild berserker wearing a bearskin with the head as a hood, bare chest covered in blue tattoos, a hand axe in each fist, foaming mouth and wide eyes"
+
+  - name: "Necromancer"
+    size: "Medium"
+    type: "Humanoid"
+    level: 6
+    role: "Artillery"
+    tier: "High"
+    hp: 40
+    pd: 14
+    ad: 15
+    mdr: 1
+    attributes: [-1, 1, 2, 4]
+    saves: ["intelligence"]
+    skills: ["Investigation +8", "Medicine +7"]
+    languages: "Common, Draconic, Infernal"
+    features:
+      - "Raise the Fallen: When a creature dies within 10 Spaces of it, it can spend 1 AP to raise it as a Skeleton (once per round)."
+      - "Bone Ward: It has 5 Temp HP at the start of Combat; they return when a Skeleton next to it is destroyed."
+    actions:
+      - "(1) Grave Bolt: Ranged 15, 4 Umbral."
+      - "(2) Withering Cloud: Ranged 10, 3 Space Sphere, Physical Save. Failure: 4 Umbral and it can't regain HP until the end of its next turn; Success: half."
+      - "(1) Command Dead: Every undead it controls moves 3 Spaces and makes an Attack."
+    lore: "A scholar of death who learned that corpses make loyal servants and better students."
+    tactics: "It hides behind its dead, raises every fallen creature and blasts from afar."
+    habitat: ["Crypt", "Ruins", "Tower"]
+    art: "a pale gaunt necromancer in black robes embroidered with silver runes, a staff topped with a horned skull, green ghostly light swirling around its hands"
+
+  - name: "Duelist of the Rose"
+    size: "Medium"
+    type: "Humanoid"
+    level: 6
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 33
+    pd: 18
+    ad: 12
+    attributes: [1, 4, 3, 1]
+    saves: ["agility"]
+    skills: ["Acrobatics +8", "Influence +7"]
+    languages: "Common, Elvish"
+    features:
+      - "Parry: It can spend 1 AP to give itself +3 PD against one Melee Attack it sees coming."
+      - "Footwork: After it makes an Attack, it can move 1 Space without provoking Opportunity Attacks."
+    actions:
+      - "(1) Rapier: Melee, 3 Piercing."
+      - "(2) Flurry: Two Rapier Attacks; if both Hit the same target, it is Exposed."
+    reactions:
+      - "(1) Riposte: When missed by a Melee Attack, it makes a Rapier Attack against the attacker."
+    lore: "A master fencer of a noble school whose duels are fought for honor, money and boredom."
+    tactics: "It isolates one fighter and fences, parrying and riposting."
+    habitat: ["City", "Court"]
+    art: "an elegant duelist in a slashed doublet of deep red with lace cuffs and a rose pinned at the chest, poised in a fencing stance with a slender rapier, a cloak swirling"
+
+  - name: "Bog Hag's Thrall"
+    size: "Medium"
+    type: "Humanoid"
+    level: 4
+    role: "Brute"
+    tier: "Minion"
+    hp: 3
+    pd: 11
+    ad: 7
+    attributes: [3, 0, -2, -2]
+    saves: []
+    languages: "Common (rarely)"
+    condition_immunities: ["Frightened"]
+    features:
+      - "Enthralled: It does whatever its mistress tells it, and feels no pain."
+    actions:
+      - "(1) Pitchfork: Melee 2, 3 Piercing."
+    lore: "A villager stolen into the bog and bound by a hag's spell, eyes empty, feet bare."
+    tactics: "Thralls walk straight at enemies without fear or cover."
+    habitat: ["Swamp"]
+    art: "a hollow-eyed enthralled villager covered in bog mud and weeds, holding a rusty pitchfork, mouth slack, a faint green glow in its pupils"
+
+  - name: "Warband Shaman"
+    size: "Medium"
+    type: "Humanoid"
+    level: 6
+    role: "Support"
+    tier: "Low"
+    hp: 17
+    pd: 13
+    ad: 14
+    attributes: [0, 1, 3, 3]
+    saves: ["charisma"]
+    skills: ["Medicine +7", "Survival +7"]
+    languages: "Orcish, Goblin, Common"
+    features:
+      - "Spirit Ward: Allies within 3 Spaces gain MDR 1."
+    actions:
+      - "(1) Spirit Lash: Ranged 10, 3 Psychic."
+      - "(2) Ancestral Blessing: Up to 3 allies within 10 Spaces regain 3 HP and gain ADV on their next Attack."
+    lore: "A bone-reader and spirit-talker of the raiding tribes, who speaks with the dead on behalf of the living."
+    tactics: "It stays far behind the warriors and blesses them."
+    habitat: ["Hills", "Plains"]
+    art: "a hunched tribal shaman wrapped in hides and feathers, face painted like a skull, shaking a rattle of bones over a smoking bowl of herbs"
+
+  - name: "Royal Champion"
+    size: "Medium"
+    type: "Humanoid"
+    level: 7
+    role: "Defender"
+    tier: "High"
+    hp: 62
+    pd: 20
+    ad: 14
+    pdr: 2
+    attributes: [4, 2, 3, 1]
+    saves: ["might", "charisma"]
+    skills: ["Athletics +9", "Insight +8"]
+    languages: "Common"
+    features:
+      - "Champion's Challenge: A creature it Hits is Taunted by it until the end of its next turn."
+      - "Indomitable (1/Combat): It succeeds on a Save it failed."
+    actions:
+      - "(1) Greatsword: Melee, 5 Slashing."
+      - "(2) Crushing Blow: Melee, 5 Slashing and the target makes a Might Save. Failure: It is knocked Prone and Dazed until the end of its next turn."
+    reactions:
+      - "(1) Guard the Crown: When a creature within 2 Spaces is targeted, it becomes the target instead and gains +2 PD against that Attack."
+    lore: "The sworn sword of a monarch, chosen in a tournament of a hundred knights."
+    tactics: "It stays beside whoever it protects and punishes anyone who attacks them."
+    habitat: ["Castle", "Court"]
+    art: "an imposing royal champion in gleaming gilded full plate with a crowned helm, a massive greatsword planted point-down before it, a royal blue cloak with gold trim"
+
+  - name: "Cult High Priest"
+    size: "Medium"
+    type: "Humanoid"
+    level: 7
+    role: "Leader"
+    tier: "Boss"
+    hp: 78
+    pd: 15
+    ad: 17
+    mdr: 2
+    attributes: [0, 1, 5, 4]
+    saves: ["charisma", "intelligence"]
+    skills: ["Influence +9", "Trickery +9", "Insight +8"]
+    languages: "Common, Abyssal, Infernal"
+    features:
+      - "Blood Pact: When an allied Cultist within 10 Spaces drops to 0 HP, the High Priest regains 4 HP."
+      - "Voice of the Dark God: Cultists within 10 Spaces have ADV on Attacks."
+    actions:
+      - "(1) Ritual Knife: Melee, 3 Piercing and +2 Umbral."
+      - "(2) Word of Ruin: Ranged 15, 3 Space Sphere, Mental Save. Failure: 5 Umbral and Frightened; Success: half."
+      - "(2) Dominate: Ranged 10, Charisma Save. Failure: The target is Charmed and attacks its nearest ally on its next turn."
+    legendary:
+      - "(1) Sacrifice: A Cultist within 5 Spaces dies; the High Priest gains 5 Temp HP."
+      - "(1) Dark Whisper: A creature within 10 Spaces makes a Mental Save. Failure: Dazed until the end of its next turn."
+    lap: 2
+    boss_points: 2
+    lore: "The voice of a sleeping god of ruin, who has promised the faithful a new world built on the ashes of this one."
+    tactics: "It dominates the strongest enemy, sacrifices its followers to survive and calls ruin on the rest."
+    habitat: ["Temple", "Ruins"]
+    art: "a towering high priest in black and crimson ceremonial robes with a tall horned headdress, a jagged obsidian knife raised over an altar, eyes glowing red under the hood"
+
+  - name: "Archmage"
+    size: "Medium"
+    type: "Humanoid"
+    level: 9
+    role: "Artillery"
+    tier: "Boss"
+    hp: 92
+    pd: 16
+    ad: 19
+    mdr: 2
+    attributes: [-1, 2, 3, 5]
+    saves: ["intelligence", "charisma"]
+    skills: ["Investigation +10", "Insight +9"]
+    languages: "Common and five others"
+    resistances: ["Psychic (Half)"]
+    features:
+      - "Spell Mirror (3/Day): When it is targeted by a Spell, it can turn it back on the caster."
+      - "Arcane Ward: It starts Combat with 10 Temp HP; at the start of each turn it regains 3 of them (up to 10)."
+    actions:
+      - "(1) Arcane Lance: Ranged 20, 5 Lightning."
+      - "(3) Meteor Shard: Ranged 20, 4 Space Sphere, Agility Save. Failure: 9 Fire and Burning; Success: half."
+      - "(2) Time Stop Lite: It takes 2 extra AP of actions at the end of this one (once per Combat)."
+      - "(1) Blink: It teleports 6 Spaces."
+    legendary:
+      - "(1) Counterspell: It ends a Spell being cast within 15 Spaces (Spell Duel, +9)."
+      - "(1) Blink: It teleports 6 Spaces."
+    lap: 2
+    boss_points: 2
+    lore: "A master of the high arts who has outlived its students and its enemies, and has no patience left for either."
+    tactics: "It blinks away from the warriors, burns the group in fire and counters every Spell."
+    habitat: ["Tower", "City"]
+    art: "an ancient archmage with a long white beard braided with silver rings, deep blue robes covered in shifting constellations, a crystal-topped staff, arcane circles glowing around it"
+
+  - name: "Warlord of the Iron Crown"
+    size: "Medium"
+    type: "Humanoid"
+    level: 10
+    role: "Leader"
+    tier: "Solo"
+    hp: 125
+    pd: 22
+    ad: 16
+    pdr: 3
+    attributes: [6, 2, 5, 3]
+    saves: ["might", "charisma"]
+    skills: ["Athletics +11", "Intimidation +11", "Insight +10"]
+    languages: "Common, Orcish, Giant"
+    condition_immunities: ["Frightened", "Charmed"]
+    features:
+      - "Iron Crown: Allies within 20 Spaces deal +1 damage and can't be Frightened."
+      - "Action Surge: Once per round it can spend 2 AP to take 3 AP of actions."
+      - "Unyielding: When it is Bloodied for the first time, it ends every condition on itself and regains 10 HP."
+    actions:
+      - "(1) Warblade: Melee 2, 7 Slashing."
+      - "(2) Sundering Strike: Melee 2, 7 Slashing and the target's armor gives no PD until it is repaired (a Long Rest)."
+      - "(2) Rally: Up to 4 allies within 20 Spaces move 3 Spaces and make an Attack."
+      - "(3) Earthsplitter: 6 Space Line, Agility Save. Failure: 9 Bludgeoning and Prone; Success: half."
+    legendary:
+      - "(1) Command: An ally within 20 Spaces makes an Attack."
+      - "(1) Warblade: It makes a Warblade Attack."
+      - "(2) Earthsplitter: It uses Earthsplitter."
+    lap: 4
+    boss_points: 3
+    lore: "A conqueror who has never lost a battle, wearing a crown forged from the swords of fallen kings."
+    tactics: "It splits the party with Earthsplitter, sunders the armor of the toughest and rallies its army every round."
+    habitat: ["Castle", "Battlefield"]
+    art: "a mighty conqueror in blackened iron full plate with a crown of fused sword blades, a huge notched warblade in both hands, a torn war banner behind it, smoke and embers"

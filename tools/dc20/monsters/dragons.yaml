@@ -1,0 +1,548 @@
+# Dragons and their kin: drakes, wyverns, wyrmlings and the great wyrms of the old world.
+monsters:
+  - name: "Hearth Drake"
+    size: "Small"
+    type: "Dragon"
+    level: 1
+    role: "Artillery"
+    tier: "Low"
+    hp: 5
+    pd: 12
+    ad: 9
+    attributes: [-1, 3, -2, 0]
+    saves: ["agility"]
+    movement: ["Fly 6"]
+    senses: "Darkvision 10"
+    languages: "Draconic"
+    resistances: ["Fire (Half)"]
+    features:
+      - "Ember Hoarder: It knows the location of every warm hearth within a mile."
+    actions:
+      - "(1) Bite: Melee, 1 Piercing."
+      - "(1) Spark Spit: Ranged 5, 1 Fire."
+    lore: "A cat-sized drake that nests in chimneys and steals sausages from smokehouses."
+    tactics: "It spits sparks from the rafters and flees if hurt."
+    habitat: ["Village", "Mountains"]
+    art: "a small red drake the size of a cat perched on a chimney, curled tail, tiny wings spread, a puff of smoke from its nostrils, mischievous yellow eyes"
+
+  - name: "Marsh Drake"
+    size: "Medium"
+    type: "Dragon"
+    level: 2
+    role: "Lurker"
+    tier: "Mid"
+    hp: 15
+    pd: 12
+    ad: 9
+    attributes: [2, 3, -2, -1]
+    saves: ["agility"]
+    movement: ["Swim 6"]
+    skills: ["Stealth +5"]
+    senses: "Darkvision 10"
+    languages: "Draconic"
+    resistances: ["Corrosion (Half)"]
+    features:
+      - "Hold Breath: It can stay underwater for 1 hour."
+    actions:
+      - "(1) Bite: Melee, 2 Piercing."
+      - "(2) Acid Spray: 3 Space Cone, Agility Save. Failure: 3 Corrosion; Success: half."
+    lore: "A wingless drake that lies in the reeds with only its nostrils above the water."
+    tactics: "It sprays acid from the water and drags someone under."
+    habitat: ["Swamp"]
+    art: "a wingless green-black marsh drake half submerged among reeds, crocodile-like snout dripping acid, dorsal spines covered in algae"
+
+  - name: "Wyrmling"
+    size: "Medium"
+    type: "Dragon"
+    level: 3
+    role: "Brute"
+    tier: "High"
+    hp: 30
+    pd: 15
+    ad: 11
+    pdr: 1
+    attributes: [3, 2, 0, 1]
+    saves: ["might", "agility"]
+    movement: ["Fly 8"]
+    senses: "Darkvision 12"
+    languages: "Draconic"
+    resistances: ["Fire (Half)"]
+    features:
+      - "Little Tyrant: While it has at least 1 ally within 6 Spaces, it has ADV on Intimidation Checks."
+    actions:
+      - "(1) Bite: Melee, 3 Piercing."
+      - "(1) Claw: Melee, 2 Slashing."
+      - "(2) Fire Breath: 3 Space Cone, Agility Save. Failure: 4 Fire; Success: half."
+    lore: "A young dragon only a few years out of the egg, already hungry for gold and praise."
+    tactics: "It breathes first, then fights from the air."
+    habitat: ["Mountains", "Caves"]
+    art: "a young red dragon the size of a large dog with oversized wings and paws, small horns, sitting proudly on a little pile of copper coins"
+
+  - name: "Wyvern"
+    size: "Large"
+    type: "Dragon"
+    level: 4
+    role: "Skirmisher"
+    tier: "High"
+    hp: 34
+    pd: 15
+    ad: 10
+    attributes: [3, 3, -3, -2]
+    saves: ["might"]
+    speed: 4
+    movement: ["Fly 12"]
+    senses: "Darkvision 12"
+    languages: "None"
+    features:
+      - "Flyby: It doesn't provoke Opportunity Attacks when it flies out of reach."
+    actions:
+      - "(1) Bite: Melee 2, 3 Piercing."
+      - "(1) Tail Stinger: Melee 2, 2 Piercing and the target makes a Physical Save. Failure: 3 Poison and Poisoned."
+      - "(2) Snatch and Fly: Melee, Might Save. Failure: Grappled and carried 12 Spaces into the air."
+    lore: "A two-legged winged reptile with a venomous tail, the terror of shepherds."
+    tactics: "It swoops, stings and carries off whoever is alone."
+    habitat: ["Mountains", "Hills"]
+    art: "a wyvern with leathery bat wings that double as front legs, a long neck and toothy head, a barbed scorpion-like tail stinger, diving from a cliff"
+
+  - name: "Frost Drake"
+    size: "Large"
+    type: "Dragon"
+    level: 4
+    role: "Controller"
+    tier: "Mid"
+    hp: 25
+    pd: 13
+    ad: 11
+    pdr: 1
+    attributes: [3, 2, 0, -1]
+    saves: ["might"]
+    movement: ["Burrow 3 (snow)"]
+    senses: "Darkvision 12"
+    languages: "Draconic"
+    immunities: ["Cold"]
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "Ice Walk: It ignores Difficult Terrain made of ice or snow."
+    actions:
+      - "(1) Bite: Melee, 3 Piercing."
+      - "(2) Frost Breath: 4 Space Cone, Physical Save. Failure: 4 Cold and Slowed 1 until the end of its next turn; Success: half."
+    lore: "A wingless drake with frosted scales that burrows through snowdrifts like a seal through water."
+    tactics: "It freezes the group, then picks off the slow."
+    habitat: ["Tundra", "Mountains"]
+    art: "a wingless white and pale blue drake with frost-covered scales and icicle spines, bursting out of a snowdrift with frosty breath"
+
+  - name: "Dragon Cultist Zealot"
+    size: "Medium"
+    type: "Humanoid"
+    level: 3
+    role: "Support"
+    tier: "Mid"
+    hp: 20
+    pd: 13
+    ad: 11
+    attributes: [1, 2, 0, 3]
+    saves: ["charisma"]
+    skills: ["Influence +5"]
+    languages: "Common, Draconic"
+    resistances: ["Fire (1)"]
+    features:
+      - "Fanatic: It has ADV on Saves against being Frightened."
+    actions:
+      - "(1) Scale Mace: Melee, 2 Bludgeoning."
+      - "(1) Draconic Blessing: An ally within 6 Spaces gains 3 temp HP and +1 to its next Attack."
+      - "(2) Dragon's Roar: Every enemy within 3 Spaces makes a Charisma Save. Failure: Frightened until the end of its next turn."
+    lore: "A worshipper of a great wyrm who wears scales as armor and dreams of becoming one."
+    tactics: "He frightens enemies and blesses the faithful."
+    habitat: ["Caves", "Mountains"]
+    art: "a fanatical cultist in a robe sewn with red dragon scales, a horned dragon-skull mask, raising a scale-covered mace and a burning censer"
+
+  - name: "Sea Drake"
+    size: "Large"
+    type: "Dragon"
+    level: 5
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 30
+    pd: 16
+    ad: 12
+    attributes: [3, 4, -1, 0]
+    saves: ["agility"]
+    speed: 3
+    movement: ["Swim 12", "Fly 8"]
+    senses: "Darkvision 12"
+    languages: "Draconic, Aquan"
+    resistances: ["Lightning (Half)"]
+    features:
+      - "Amphibious: It breathes air and water."
+    actions:
+      - "(1) Bite: Melee, 4 Piercing."
+      - "(2) Storm Breath: 5 Space Line, Agility Save. Failure: 5 Lightning; Success: half."
+      - "(1) Dive: It moves 6 Spaces underwater; Attacks from above have DisADV against it until its next turn."
+    lore: "A sleek blue-green drake that hunts flying fish and sailors with equal relish."
+    tactics: "It breathes from the waves, then dives out of reach."
+    habitat: ["Sea", "Coast"]
+    art: "a sleek sea drake with blue-green scales and fin-like wings leaping out of a wave, sparks of lightning crackling in its open mouth"
+
+  - name: "Ash Wyvern Matriarch"
+    size: "Huge"
+    type: "Dragon"
+    level: 6
+    role: "Brute"
+    tier: "High"
+    hp: 50
+    pd: 16
+    ad: 12
+    pdr: 1
+    attributes: [4, 2, -2, 0]
+    saves: ["might"]
+    speed: 4
+    movement: ["Fly 12"]
+    senses: "Darkvision 12"
+    languages: "None"
+    resistances: ["Fire (Half)"]
+    features:
+      - "Flyby: It doesn't provoke Opportunity Attacks when it flies out of reach."
+    actions:
+      - "(1) Bite: Melee 2, 4 Piercing."
+      - "(2) Venom Stinger: Melee 2, 4 Piercing and Physical Save. Failure: 4 Poison and Poisoned for 1 minute."
+      - "(2) Ash Storm: She beats her wings; every creature within 3 Spaces makes a Physical Save. Failure: Blinded until the end of its next turn."
+    lore: "The grey wyvern that leads her brood from the volcano's rim, older and smarter than any wyvern should be."
+    tactics: "She blinds attackers and stings the strongest."
+    habitat: ["Volcano", "Mountains"]
+    art: "a huge grey wyvern with ash-colored scales and smoldering wings, a long barbed tail, perched on a volcanic rim with ash raining down"
+
+  - name: "Young Fire Dragon"
+    size: "Large"
+    type: "Dragon"
+    level: 6
+    role: "Brute"
+    tier: "Boss"
+    hp: 64
+    pd: 19
+    ad: 14
+    pdr: 2
+    attributes: [5, 2, 1, 2]
+    saves: ["might", "charisma"]
+    movement: ["Fly 12"]
+    skills: ["Awareness +7", "Intimidation +8"]
+    senses: "Darkvision 20"
+    languages: "Common, Draconic"
+    immunities: ["Fire"]
+    features:
+      - "Frightful Presence: When it rolls Initiative, every enemy that can see it makes a Charisma Save. Failure: Frightened for 1 round."
+    actions:
+      - "(1) Bite: Melee 2, 5 Piercing and +1 Fire."
+      - "(1) Claw: Melee, 4 Slashing."
+      - "(3) Fire Breath (Recharge 5–6): 6 Space Cone, Agility Save. Failure: 7 Fire and Burning; Success: half."
+    legendary:
+      - "(1) Tail: It makes a Claw Attack with its tail (Melee 3)."
+      - "(1) Wing Beat: Every creature within 2 Spaces makes a Might Save. Failure: Prone."
+    lap: 2
+    boss_points: 2
+    lore: "A proud red dragon barely a century old, still building its hoard and its legend."
+    tactics: "It opens with its breath, then fights from the sky and taunts its foes."
+    habitat: ["Mountains", "Volcano"]
+    art: "a young red dragon with crimson scales and swept-back horns, wings spread wide, fire curling from its jaws, standing on a rocky ledge over a pile of gold"
+
+  - name: "Dragon Turtle Hatchling"
+    size: "Large"
+    type: "Dragon"
+    level: 5
+    role: "Defender"
+    tier: "High"
+    hp: 46
+    pd: 19
+    ad: 10
+    pdr: 2
+    attributes: [4, -1, -1, 0]
+    saves: ["might"]
+    speed: 3
+    movement: ["Swim 8"]
+    senses: "Darkvision 12"
+    languages: "Aquan"
+    resistances: ["Fire (Half)"]
+    features:
+      - "Shell: When it uses Withdraw, it gains PDR 4 until it emerges."
+    actions:
+      - "(1) Bite: Melee, 4 Piercing."
+      - "(2) Steam Breath: 4 Space Cone, Physical Save. Failure: 4 Fire; Success: half."
+      - "(1) Withdraw: It pulls into its shell (see Shell) and can't attack until it emerges (1 AP)."
+    lore: "A young dragon turtle, already the size of a rowboat, guarding the reef where it was born."
+    tactics: "It steams the boarding party and withdraws when hurt."
+    habitat: ["Sea", "Coast"]
+    art: "a young dragon turtle with a jagged green-bronze shell covered in barnacles and coral, a draconic head with a frilled crest, steam rising from its mouth"
+
+  - name: "Shadow Drake"
+    size: "Medium"
+    type: "Dragon"
+    level: 5
+    role: "Lurker"
+    tier: "Low"
+    hp: 15
+    pd: 17
+    ad: 13
+    attributes: [1, 4, 0, 0]
+    saves: ["agility"]
+    movement: ["Fly 10"]
+    skills: ["Stealth +9"]
+    senses: "Darkvision 20"
+    languages: "Draconic"
+    resistances: ["Umbral (Half)"]
+    vulnerabilities: ["Radiant (1)"]
+    features:
+      - "Shadow Blend: In Dim Light or darkness it can Hide as a free action."
+    actions:
+      - "(1) Bite: Melee, 4 Piercing and +1 Umbral if it was Hidden."
+    lore: "A drake that lives in the deep places, black as ink, appearing only as two violet eyes."
+    tactics: "It vanishes into darkness and bites from it."
+    habitat: ["Underground", "Caves"]
+    art: "a slender black drake made almost of shadow, wisps of darkness trailing from its wings, only two glowing violet eyes clearly visible"
+
+  - name: "Lindworm"
+    size: "Huge"
+    type: "Dragon"
+    level: 7
+    role: "Brute"
+    tier: "High"
+    hp: 60
+    pd: 17
+    ad: 13
+    pdr: 2
+    attributes: [4, 2, -1, 1]
+    saves: ["might"]
+    speed: 6
+    movement: ["Burrow 3"]
+    senses: "Darkvision 12, Tremorsense 10"
+    languages: "Draconic"
+    resistances: ["Poison (Half)"]
+    features:
+      - "Regrowth: It regains 3 HP at the start of its turn unless it took Fire or Radiant damage since its last turn."
+    actions:
+      - "(1) Bite: Melee 2, 5 Piercing and +2 Poison."
+      - "(2) Constrict: Melee, Might Save. Failure: Grappled and Restrained (DC 18); 4 Bludgeoning at the start of each of its turns."
+      - "(2) Venom Spray: 4 Space Cone, Physical Save. Failure: 5 Poison and Poisoned; Success: half."
+    lore: "A great wingless serpent-dragon with two front legs, said to grow in the earth beneath churches built on old sacred sites."
+    tactics: "It constricts the strongest and sprays poison on the rest."
+    habitat: ["Forest", "Hills"]
+    art: "a huge serpentine lindworm with two clawed forelegs and no wings, scales of dark green and gold, a horned head with a forked tongue, coiled around an old standing stone"
+
+  - name: "Storm Dragon"
+    size: "Huge"
+    type: "Dragon"
+    level: 8
+    role: "Artillery"
+    tier: "Boss"
+    hp: 84
+    pd: 20
+    ad: 16
+    pdr: 2
+    attributes: [4, 4, 2, 3]
+    saves: ["agility", "charisma"]
+    speed: 6
+    movement: ["Fly 16"]
+    skills: ["Awareness +9"]
+    senses: "Darkvision 20"
+    languages: "Common, Draconic, Auran"
+    immunities: ["Lightning"]
+    features:
+      - "Storm Wrapped: Ranged Attacks against it have DisADV while it is flying."
+    actions:
+      - "(1) Bite: Melee 2, 5 Piercing."
+      - "(3) Lightning Breath: 10 Space Line, Agility Save. Failure: 8 Lightning; Success: half."
+      - "(2) Call Lightning: Ranged 20, 2 Space Sphere, Agility Save. Failure: 6 Lightning."
+    legendary:
+      - "(1) Strike: It uses Call Lightning with half damage."
+      - "(1) Soar: It flies 8 Spaces."
+    lap: 2
+    boss_points: 2
+    lore: "A blue-scaled dragon that rides thunderheads and claims the sky above three kingdoms as its own."
+    tactics: "It stays in the air, calling lightning and breathing along lines of enemies."
+    habitat: ["Sky", "Mountains", "Coast"]
+    art: "a huge sapphire-blue dragon soaring through storm clouds, lightning crackling between its horns and along its wing membranes, rain streaming off its scales"
+
+  - name: "Forest Wyrm"
+    size: "Huge"
+    type: "Dragon"
+    level: 8
+    role: "Controller"
+    tier: "High"
+    hp: 66
+    pd: 17
+    ad: 15
+    pdr: 1
+    attributes: [4, 3, 3, 3]
+    saves: ["intelligence", "charisma"]
+    movement: ["Fly 12", "Climb 6"]
+    skills: ["Influence +9", "Stealth +8"]
+    senses: "Darkvision 20"
+    languages: "Common, Draconic, Sylvan"
+    immunities: ["Poison"]
+    condition_immunities: ["Poisoned"]
+    features:
+      - "Woodland Stride: It ignores Difficult Terrain made of plants."
+    actions:
+      - "(1) Bite: Melee 2, 5 Piercing."
+      - "(3) Poison Breath: 6 Space Cone, Physical Save. Failure: 7 Poison and Poisoned; Success: half."
+      - "(2) Honeyed Words: Ranged 10, Charisma Save. Failure: Charmed for 1 minute (DC 18 Repeated Save)."
+    lore: "A green dragon that rules a forest through flattery, lies and poison."
+    tactics: "It charms one of the group to fight for it, then poisons the rest."
+    habitat: ["Forest"]
+    art: "a huge emerald-green dragon coiled around ancient oak trunks, a crest of leaf-shaped frills, a sly smile, a cloud of green poison mist drifting from its nostrils"
+
+  - name: "Bone Dragon"
+    size: "Huge"
+    type: "Undead"
+    level: 9
+    role: "Brute"
+    tier: "Boss"
+    hp: 100
+    pd: 20
+    ad: 15
+    pdr: 2
+    attributes: [5, 2, 0, 2]
+    saves: ["might"]
+    movement: ["Fly 12"]
+    senses: "Darkvision 20"
+    languages: "Understands Draconic"
+    vulnerabilities: ["Radiant (2)", "Bludgeoning (1)"]
+    immunities: ["Poison", "Umbral"]
+    condition_immunities: ["Exhausted", "Frightened", "Poisoned"]
+    features:
+      - "Undead Fortitude: The first time it would drop to 0 HP, it drops to 1 HP instead, unless the damage was Radiant."
+    actions:
+      - "(1) Bite: Melee 2, 6 Piercing."
+      - "(1) Claw: Melee, 5 Slashing."
+      - "(3) Breath of the Grave: 6 Space Cone, Physical Save. Failure: 8 Umbral and can't regain HP until the end of its next turn; Success: half."
+    legendary:
+      - "(1) Claw: It makes a Claw Attack."
+      - "(2) Raise: A creature killed by it this combat rises as a Zombie under its control."
+    lap: 2
+    boss_points: 2
+    lore: "The skeleton of a great dragon raised by necromancers, its hoard and pride gone but not its hunger."
+    tactics: "It breathes on the healers and raises the fallen."
+    habitat: ["Ruins", "Mountains"]
+    art: "a huge skeletal dragon of yellowed bones held together by green necrotic light, tattered wing membranes, eye sockets burning with ghostly flame"
+
+  - name: "Elder Gold Wyrm"
+    size: "Gargantuan"
+    type: "Dragon"
+    level: 10
+    role: "Leader"
+    tier: "Solo"
+    hp: 135
+    pd: 21
+    ad: 19
+    pdr: 3
+    mdr: 2
+    attributes: [5, 2, 4, 5]
+    saves: ["might", "charisma", "intelligence"]
+    movement: ["Fly 16", "Swim 8"]
+    skills: ["Insight +12", "Influence +13", "Awareness +12"]
+    senses: "Truesight 20"
+    languages: "All languages"
+    immunities: ["Fire"]
+    condition_immunities: ["Charmed", "Frightened"]
+    features:
+      - "Ancient Wisdom: ADV on Saves against Spells."
+      - "Shape of the Sage: It can take the form of an old human scholar at will."
+    actions:
+      - "(1) Bite: Melee 3, 7 Piercing."
+      - "(1) Claw: Melee 2, 6 Slashing."
+      - "(4) Fire Breath (Recharge 5–6): 12 Space Cone, Agility Save. Failure: 10 Fire; Success: half."
+      - "(3) Weakening Breath (Recharge 5–6): 12 Space Cone, Might Save. Failure: Weakened and DisADV on Might Checks for 1 minute (DC 20 Repeated Save)."
+    legendary:
+      - "(1) Claw: It makes a Claw Attack."
+      - "(1) Wing Buffet: Every creature within 3 Spaces makes a Might Save. Failure: Prone and 4 Bludgeoning."
+      - "(2) Command: An ally within 20 Spaces takes an action of up to 2 AP."
+    lap: 4
+    boss_points: 3
+    lore: "An ancient golden dragon who has advised kings for a thousand years and will crush anyone who threatens the realm it loves."
+    tactics: "It tries to talk first; if forced to fight, it weakens the strongest and burns the rest."
+    habitat: ["Mountains", "Ruins"]
+    art: "a colossal ancient golden dragon with gleaming scales, long whiskers and a majestic frilled crest, wise amber eyes, wings spread over a mountain temple"
+
+  - name: "Ancient Black Wyrm"
+    size: "Gargantuan"
+    type: "Dragon"
+    level: 10
+    role: "Lurker"
+    tier: "Solo"
+    hp: 130
+    pd: 22
+    ad: 18
+    pdr: 3
+    attributes: [5, 4, 3, 3]
+    saves: ["might", "agility"]
+    movement: ["Fly 16", "Swim 12"]
+    skills: ["Stealth +13"]
+    senses: "Darkvision 30"
+    languages: "Common, Draconic"
+    immunities: ["Corrosion"]
+    features:
+      - "Swamp Lord: Within its lair, the area is Heavily Obscured by fog for everyone but it."
+      - "Amphibious: It breathes air and water."
+    actions:
+      - "(1) Bite: Melee 3, 7 Piercing and +2 Corrosion."
+      - "(1) Tail: Melee 3, 6 Bludgeoning."
+      - "(4) Acid Breath (Recharge 5–6): 12 Space Line, Agility Save. Failure: 10 Corrosion and armor gets -1 PD until repaired; Success: half."
+      - "(2) Drown: Melee 2 against a creature in water, Might Save. Failure: Grappled and dragged under."
+    legendary:
+      - "(1) Submerge: It moves 6 Spaces underwater."
+      - "(1) Tail: It makes a Tail Attack."
+      - "(2) Darkness: 5 Space Sphere of magical darkness within 20 for 1 minute."
+    lap: 4
+    boss_points: 3
+    lore: "The black dragon of the drowned kingdom, who flooded a whole city to make its swamp and dwells in its sunken palace."
+    tactics: "It strikes from fog and water and never fights in the open."
+    habitat: ["Swamp"]
+    art: "a colossal black dragon rising from murky swamp water, horns curving forward like a skull, acid dripping and smoking from its jaws, sunken ruins around it"
+
+  - name: "Kobold Drake Rider"
+    size: "Small"
+    type: "Humanoid"
+    level: 4
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 25
+    pd: 15
+    ad: 10
+    attributes: [1, 3, 0, 1]
+    saves: ["agility"]
+    movement: ["Fly 10 (on drake)"]
+    senses: "Darkvision 12"
+    languages: "Common, Draconic"
+    features:
+      - "Mounted: Rider and drake act together; if the drake is reduced to half HP, the rider falls."
+    actions:
+      - "(1) Lance: Melee, 3 Piercing."
+      - "(1) Drake Bite: Melee, 2 Piercing."
+      - "(2) Flyby: It moves its Speed and makes a Lance Attack without provoking Opportunity Attacks."
+    lore: "A tiny kobold on a red drake, shrieking battle songs as they dive."
+    tactics: "They hit and fly away."
+    habitat: ["Mountains", "Caves"]
+    art: "a small scaly kobold in oversized leather armor riding a red winged drake, holding a long lance, shrieking a war cry, goggles on its forehead"
+
+  - name: "Drakeblood Exile"
+    size: "Medium"
+    type: "Humanoid"
+    level: 7
+    role: "Brute"
+    tier: "Mid"
+    hp: 40
+    pd: 17
+    ad: 13
+    pdr: 1
+    attributes: [4, 1, 1, 2]
+    saves: ["might"]
+    skills: ["Athletics +8", "Intimidation +7"]
+    languages: "Common, Draconic"
+    resistances: ["Fire (Half)"]
+    features:
+      - "Draconic Hide: It has PDR 1 (included) and ADV on Saves against Fire effects."
+    actions:
+      - "(1) Greatsword: Melee, 5 Slashing."
+      - "(2) Fire Breath: 3 Space Cone, Agility Save. Failure: 5 Fire; Success: half."
+    lore: "A scaled warrior cast out of a dragon's court, selling his sword to anyone who can pay."
+    tactics: "He breathes on clusters and cleaves the rest."
+    habitat: ["City", "Road"]
+    art: "a tall scaled dragon-headed warrior in battered plate armor with a huge greatsword, a scar across his snout, embers glowing in his teeth"

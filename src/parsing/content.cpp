@@ -770,7 +770,7 @@ struct ContentStore::Loader {
                 e.canon = englishName(o, name);
                 e.sourceId = sourceFor(o, std::string(kindKey(k)) + " \"" + name + "\"");
                 pageInfo(o, e.sourceId, e.ref, e.pageNote);
-                if (const std::string image = jsonStr(o, "image"); !image.empty()) e.image = pk.dir + "/" + image;
+                if (const std::string image = jsonStr(o, "image"); !image.empty() && safeRelPath(image) && isFile(pk.dir + "/" + image)) e.image = pk.dir + "/" + image;   // (a picture not there yet: none)
                 // the caller (kin(), profession()...) rebuilds these from scratch next, exactly as it would for a new card
                 e.fields.clear();
                 e.props.clear();
@@ -788,7 +788,7 @@ struct ContentStore::Loader {
         e.title = name;
         e.canon = englishName(o, name);
         pageInfo(o, e.sourceId, e.ref, e.pageNote);
-        if (const std::string image = jsonStr(o, "image"); !image.empty()) e.image = pk.dir + "/" + image;
+        if (const std::string image = jsonStr(o, "image"); !image.empty() && safeRelPath(image) && isFile(pk.dir + "/" + image)) e.image = pk.dir + "/" + image;   // (a picture not there yet: none)
         fillCardTables(k, o, name, e);
         auto& v = st.entries_[static_cast<int>(k)];
         e.id = static_cast<int>(v.size()) + 1;

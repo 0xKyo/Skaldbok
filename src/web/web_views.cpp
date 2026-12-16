@@ -201,7 +201,10 @@ json publicCard(const ContentStore& cs, const Entry& e) {
             {"source", src && src->homebrew ? src->label : std::string()},
             {"editedBy", e.editedBy},                          // the pack whose house rule replaced this card ("" if none)
             {"pack", packNameOf(cs, e.key)},
-            {"homebrew", src && src->homebrew}};
+            {"homebrew", src && src->homebrew},
+            {"image", e.image.empty() ? json(nullptr) : json("/cards/" + e.key + "/image")},   // after the API prefix the page came in by
+            {"props", e.props},                                // a generic card's data (a DC20 monster's numbers, a class's...)
+            {"lists", e.lists}};
 }
 
 // --------------------------------------------------------------------------- Reference views (GM and players alike)

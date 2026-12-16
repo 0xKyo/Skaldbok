@@ -1,0 +1,629 @@
+# Undead: the restless dead, from the shambling corpse to the lich in its tower.
+monsters:
+  - name: "Zombie"
+    size: "Medium"
+    type: "Undead"
+    level: 1
+    role: "Brute"
+    tier: "Mid"
+    hp: 12
+    pd: 8
+    ad: 7
+    attributes: [2, -2, -3, -4]
+    saves: ["might"]
+    speed: 4
+    senses: "Darkvision 10"
+    languages: "None"
+    immunities: ["Poison"]
+    condition_immunities: ["Poisoned", "Exhausted"]
+    features:
+      - "Undead Fortitude: When it drops to 0 HP from damage that isn't Radiant or a Heavy Hit, it makes a Might Save (DC 10 + the damage). Success: It drops to 1 HP instead."
+    actions:
+      - "(1) Slam: Melee, 1 Bludgeoning and the target makes a Physical Save. Failure: It is Grappled."
+      - "(1) Bite: Melee against a Grappled creature, 2 Piercing."
+    lore: "A corpse pulled from its grave by dark magic, hungry and mindless."
+    tactics: "It grabs and bites, again and again, until someone breaks its head."
+    habitat: ["Graveyard", "Crypt", "Village"]
+    art: "a shambling zombie in rotting peasant clothes, grey-green skin sloughing off, jaw hanging loose, arms reaching forward with broken fingernails"
+
+  - name: "Creeping Hand"
+    size: "Tiny"
+    type: "Undead"
+    level: 1
+    role: "Skirmisher"
+    tier: "Minion"
+    hp: 1
+    pd: 12
+    ad: 8
+    attributes: [-2, 3, -3, -4]
+    saves: []
+    speed: 4
+    movement: ["Climb 4"]
+    senses: "Blindsight 6"
+    languages: "None"
+    immunities: ["Poison"]
+    features:
+      - "Hidden Hand: It has ADV on Stealth to hide under furniture or in clothing."
+    actions:
+      - "(1) Pinch and Strangle: Melee, 1 Bludgeoning."
+    lore: "The severed hand of a murderer, animated by the spite that drove it in life."
+    tactics: "Claws crawl up legs and go for the throat."
+    habitat: ["Crypt", "Tower"]
+    art: "a severed grey hand scuttling on its fingertips like a spider, bone visible at the wrist, a tarnished ring still on one finger"
+
+  - name: "Skeleton Archer"
+    size: "Medium"
+    type: "Undead"
+    level: 1
+    role: "Artillery"
+    tier: "Low"
+    hp: 5
+    pd: 11
+    ad: 7
+    attributes: [0, 2, -2, -2]
+    saves: ["agility"]
+    senses: "Darkvision 10"
+    languages: "Understands any it knew in life, but can't speak"
+    resistances: ["Piercing (1)", "Slashing (1)"]
+    vulnerabilities: ["Bludgeoning (1)", "Radiant (1)"]
+    features:
+      - "Unblinking: It can't be Surprised and doesn't need to see a target it shot last turn."
+    actions:
+      - "(1) Longbow: Ranged 15/45, 1 Piercing."
+    enhancements:
+      - "(+1) Volley: It shoots a second target within 1 Space of the first."
+    lore: "The bones of a dead bowman, still nocking arrows in the dark centuries after its war ended."
+    tactics: "Archers stand behind the sword skeletons and shoot without pause."
+    habitat: ["Crypt", "Ruins"]
+    art: "a skeleton archer in a rotted leather jerkin and a rusted cap, drawing a longbow with bony fingers, a quiver of black-fletched arrows, glowing pinpoint eyes"
+
+  - name: "Ghoul"
+    size: "Medium"
+    type: "Undead"
+    level: 2
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 14
+    pd: 13
+    ad: 8
+    attributes: [1, 3, -2, -1]
+    saves: ["agility"]
+    senses: "Darkvision 10"
+    languages: "Common"
+    immunities: ["Poison"]
+    condition_immunities: ["Charmed", "Poisoned"]
+    features:
+      - "Paralyzing Touch: A creature Hit by its Claws makes a Physical Save. Failure: It is Paralyzed until the end of its next turn (elves are immune)."
+    actions:
+      - "(1) Claws: Melee, 1 Slashing."
+      - "(1) Bite: Melee against a Paralyzed creature, 2 Piercing and the ghoul regains 1 HP."
+    lore: "A corpse-eater with long tongue and longer claws that haunts graveyards; a ghoul's touch locks the limbs stiff as death."
+    tactics: "Ghouls paralyze one victim and feast together."
+    habitat: ["Graveyard", "Crypt"]
+    art: "a lean hunched ghoul with grey mottled skin stretched over its bones, long black claws, a lolling tongue and sharp teeth, crouched over a broken coffin"
+
+  - name: "Restless Spirit"
+    size: "Medium"
+    type: "Undead"
+    level: 2
+    role: "Controller"
+    tier: "Low"
+    hp: 7
+    pd: 12
+    ad: 11
+    attributes: [-4, 2, 2, 0]
+    saves: ["charisma"]
+    speed: 0
+    movement: ["Fly 5", "Hover"]
+    senses: "Darkvision 10"
+    languages: "Any it knew in life"
+    resistances: ["Bludgeoning (Half)", "Piercing (Half)", "Slashing (Half)"]
+    immunities: ["Poison", "Cold"]
+    condition_immunities: ["Grappled", "Prone", "Restrained"]
+    features:
+      - "Incorporeal: It moves through creatures and objects (1 Corrosion if it ends its turn inside an object)."
+    actions:
+      - "(1) Chilling Touch: Melee, 1 Cold and the target makes a Physical Save. Failure: Slowed 1 until the end of its next turn."
+      - "(2) Wail of Grief: Every creature within 3 Spaces makes a Mental Save. Failure: It is Frightened until the end of its next turn."
+    lore: "The ghost of someone who died with unfinished business, bound to the place of its death."
+    tactics: "It wails to scatter the group and drifts through the walls."
+    habitat: ["Ruins", "Manor"]
+    art: "a translucent pale-blue ghost of a young woman in a flowing nightgown, hair drifting as if underwater, hollow sorrowful eyes, fading into mist below the waist"
+
+  - name: "Barrow Wight"
+    size: "Medium"
+    type: "Undead"
+    level: 3
+    role: "Leader"
+    tier: "High"
+    hp: 30
+    pd: 14
+    ad: 11
+    mdr: 1
+    attributes: [3, 1, 2, 1]
+    saves: ["might", "charisma"]
+    skills: ["Intimidation +6", "Stealth +5"]
+    senses: "Darkvision 20"
+    languages: "The languages it knew in life"
+    resistances: ["Cold (Half)"]
+    immunities: ["Poison"]
+    vulnerabilities: ["Radiant (1)"]
+    features:
+      - "Sunlight Hatred: In sunlight it has DisADV on Attacks."
+      - "Lord of the Barrow: Skeletons and Zombies within 10 Spaces deal +1 damage."
+    actions:
+      - "(1) Barrow Blade: Melee, 2 Slashing and +1 Umbral."
+      - "(2) Life Drain: Melee, 3 Umbral and the target's maximum HP drops by the same amount until a Long Rest; the wight regains that much HP."
+    lore: "A chieftain of an age forgotten, buried with its gold and its hatred under a mound of earth and stone."
+    tactics: "It sends its dead forward and drains the strongest living creature."
+    habitat: ["Barrow", "Hills"]
+    art: "a gaunt barrow wight in corroded bronze armor and a jeweled circlet, withered face with glowing cold eyes, an ancient leaf-shaped sword, grave goods glinting"
+
+  - name: "Shadow"
+    size: "Medium"
+    type: "Undead"
+    level: 3
+    role: "Lurker"
+    tier: "Mid"
+    hp: 16
+    pd: 14
+    ad: 9
+    attributes: [-4, 3, 1, -1]
+    saves: ["agility"]
+    skills: ["Stealth +7"]
+    senses: "Darkvision 20"
+    languages: "None"
+    resistances: ["Bludgeoning (Half)", "Piercing (Half)", "Slashing (Half)", "Cold (Half)"]
+    immunities: ["Poison", "Umbral"]
+    vulnerabilities: ["Radiant (1)"]
+    features:
+      - "Shadow Stealth: In Dim Light or darkness it can Hide for free."
+      - "Amorphous: It moves through gaps 1 inch wide."
+    actions:
+      - "(1) Strength Drain: Melee, 2 Umbral and the target makes a Physical Save. Failure: It is Weakened until a Short Rest (a second failure stacks to Weakened 2)."
+    lore: "A darkness that was once a person, peeled from its body and hungry for the strength of the living."
+    tactics: "It hides in the dark, drains and hides again."
+    habitat: ["Ruins", "Crypt", "Caves"]
+    art: "a humanoid shadow of pure darkness with long clawed fingers, faintly glowing white eyes, its edges smoking and dissolving into the surrounding gloom"
+
+  - name: "Bone Hound"
+    size: "Medium"
+    type: "Undead"
+    level: 3
+    role: "Skirmisher"
+    tier: "Low"
+    hp: 9
+    pd: 14
+    ad: 8
+    attributes: [2, 3, -2, -3]
+    saves: ["agility"]
+    speed: 7
+    senses: "Darkvision 10, Keen Smell"
+    languages: "None"
+    vulnerabilities: ["Bludgeoning (1)"]
+    immunities: ["Poison"]
+    features:
+      - "Rattling Pack: It has ADV on Attacks against a creature another Bone Hound is adjacent to."
+    actions:
+      - "(1) Bite: Melee, 2 Piercing."
+    enhancements:
+      - "(+1) Trip: Physical Save. Failure: Prone."
+    lore: "The skeletons of hunting dogs, raised to run beside a necromancer's horse."
+    tactics: "They knock enemies down and bite in a pack."
+    habitat: ["Crypt", "Road"]
+    art: "a skeletal hound running with jaws open, bones held together with dried sinew, ribcage rattling, a frayed collar still around its neck, eyes of greenish fire"
+
+  - name: "Plague Corpse"
+    size: "Medium"
+    type: "Undead"
+    level: 4
+    role: "Brute"
+    tier: "Minion"
+    hp: 3
+    pd: 9
+    ad: 7
+    attributes: [2, -2, -4, -4]
+    saves: []
+    speed: 4
+    languages: "None"
+    immunities: ["Poison"]
+    features:
+      - "Burst: When it drops to 0 HP, every creature within 1 Space makes a Physical Save. Failure: 2 Poison and Poisoned until the end of its next turn."
+    actions:
+      - "(1) Rotting Slam: Melee, 2 Bludgeoning."
+    lore: "Swollen dead of a plague village, full of foul gases and worse."
+    tactics: "They lurch toward the living and burst among them."
+    habitat: ["Village", "Graveyard"]
+    art: "a bloated plague corpse with swollen greenish skin covered in boils, sackcloth shroud torn open, a cloud of flies around it, staggering forward"
+
+  - name: "Mummy"
+    size: "Medium"
+    type: "Undead"
+    level: 4
+    role: "Brute"
+    tier: "Mid"
+    hp: 30
+    pd: 12
+    ad: 10
+    pdr: 1
+    attributes: [3, -1, 2, -1]
+    saves: ["might"]
+    speed: 4
+    senses: "Darkvision 10"
+    languages: "Languages it knew in life"
+    vulnerabilities: ["Fire (2)"]
+    immunities: ["Poison", "Umbral"]
+    condition_immunities: ["Charmed", "Frightened", "Poisoned"]
+    features:
+      - "Dreadful Glare: A creature that starts its turn within 6 Spaces and can see it makes a Mental Save. Failure: It is Frightened until the end of its turn."
+    actions:
+      - "(1) Rotting Fist: Melee, 2 Bludgeoning and the target makes a Physical Save. Failure: It is cursed with mummy rot: it can't regain HP and loses 2 HP after each Long Rest until it is cured."
+    lore: "An embalmed noble of an old desert kingdom, wrapped in linen and woken by tomb robbers."
+    tactics: "It glares, advances and rots whoever stands in front of it."
+    habitat: ["Tomb", "Desert"]
+    art: "an ancient mummy wrapped in yellowed linen bandages, a golden funeral collar and scarab amulet, one bony hand outstretched, sand pouring from its wraps"
+
+  - name: "Ghast"
+    size: "Medium"
+    type: "Undead"
+    level: 4
+    role: "Leader"
+    tier: "Mid"
+    hp: 24
+    pd: 14
+    ad: 10
+    attributes: [2, 3, 1, 1]
+    saves: ["agility"]
+    senses: "Darkvision 10"
+    languages: "Common"
+    resistances: ["Umbral (Half)"]
+    immunities: ["Poison"]
+    features:
+      - "Stench: A creature that starts its turn within 1 Space makes a Physical Save. Failure: It is Poisoned until the start of its next turn."
+      - "Pack Master: Ghouls within 10 Spaces have ADV on Attacks against Paralyzed creatures."
+    actions:
+      - "(1) Claws: Melee, 2 Slashing and the target makes a Physical Save. Failure: Paralyzed until the end of its next turn (elves too)."
+      - "(1) Bite: Melee, 3 Piercing."
+    lore: "The cunning master of a ghoul pack, its reek strong enough to make a soldier retch."
+    tactics: "It leads the ghouls from the middle, paralyzing whoever comes close."
+    habitat: ["Graveyard", "Crypt"]
+    art: "a ghast with a lean muscular grey body, longer claws than a ghoul, a cruel intelligent face with a wide fanged grin, wisps of green stench rising from it"
+
+  - name: "Headless Rider"
+    size: "Large"
+    type: "Undead"
+    level: 5
+    role: "Skirmisher"
+    tier: "High"
+    hp: 46
+    pd: 17
+    ad: 13
+    attributes: [4, 3, 3, 0]
+    saves: ["might", "charisma"]
+    speed: 10
+    skills: ["Intimidation +8"]
+    senses: "Blindsight 20"
+    languages: "None"
+    immunities: ["Poison"]
+    condition_immunities: ["Frightened", "Charmed"]
+    features:
+      - "Ride Down: It doesn't provoke Opportunity Attacks while mounted and it can move through the Spaces of Medium or smaller creatures (Agility Save or Prone)."
+      - "Hunted: At dusk it chooses one creature it can see; it has ADV on Attacks against that creature until dawn."
+    actions:
+      - "(1) Scythe: Melee 2, 4 Slashing."
+      - "(2) Flaming Head: Ranged 10, 2 Space Sphere, Agility Save. Failure: 4 Fire and Burning."
+    lore: "A rider without a head on a black horse that breathes smoke, hunting the road between two villages every autumn night."
+    tactics: "It rides through the group, throws its flaming head and hunts its marked victim."
+    habitat: ["Road", "Forest", "Village"]
+    art: "a headless horseman in a tattered black cloak on a smoke-breathing black stallion, holding up a grinning jack-o-lantern head trailing flames, a long scythe in the other hand"
+
+  - name: "Banshee"
+    size: "Medium"
+    type: "Undead"
+    level: 5
+    role: "Controller"
+    tier: "Mid"
+    hp: 26
+    pd: 15
+    ad: 15
+    attributes: [-4, 3, 4, 1]
+    saves: ["charisma"]
+    speed: 0
+    movement: ["Fly 8", "Hover"]
+    senses: "Darkvision 20"
+    languages: "Common, Elvish"
+    resistances: ["Bludgeoning (Half)", "Piercing (Half)", "Slashing (Half)", "Cold (Half)"]
+    immunities: ["Poison", "Umbral"]
+    features:
+      - "Incorporeal: It moves through creatures and objects."
+      - "Detect Life: It senses living creatures within 1 mile."
+    actions:
+      - "(1) Corrupting Touch: Melee, 3 Umbral."
+      - "(3) Keening Wail (1/Day): Every creature within 6 Spaces that can hear it makes a Mental Save. Failure: It drops to 0 HP (if Bloodied) or takes 6 Psychic; Success: 3 Psychic."
+      - "(1) Horrifying Visage: Ranged 10, Mental Save. Failure: Frightened for 1 minute (DC 17 Repeated Save)."
+    lore: "The ghost of a proud elf woman who betrayed her people, now forced to grieve forever."
+    tactics: "It frightens, waits until enemies are Bloodied, then wails."
+    habitat: ["Forest", "Ruins"]
+    art: "a wailing banshee with long white hair streaming upward, mouth stretched wide in a scream, elegant elven gown in tatters, pale translucent glowing form"
+
+  - name: "Draugr"
+    size: "Medium"
+    type: "Undead"
+    level: 5
+    role: "Defender"
+    tier: "Mid"
+    hp: 30
+    pd: 17
+    ad: 11
+    pdr: 1
+    attributes: [4, 0, 1, 0]
+    saves: ["might"]
+    senses: "Darkvision 10"
+    languages: "Old tongues of the north"
+    resistances: ["Cold (Half)"]
+    immunities: ["Poison"]
+    features:
+      - "Grave Cold: A creature that Hits it with a Melee Attack takes 1 Cold."
+      - "Unrelenting: It returns at 1 HP at the next nightfall unless its body is burned."
+    actions:
+      - "(1) Bearded Axe: Melee, 4 Slashing."
+      - "(1) Shield Shove: Melee, Might Save. Failure: Pushed 2 Spaces and Prone."
+    reactions:
+      - "(1) Shield Wall: When an adjacent ally is Hit, the ally takes half damage."
+    lore: "A drowned northern warrior risen from its mound, blue-skinned and swollen, guarding its ship-grave."
+    tactics: "Draugr hold a shield wall and push enemies into the icy water."
+    habitat: ["Barrow", "Coast", "Tundra"]
+    art: "a draugr warrior with blue-black frozen skin and frost in its beard, a rusted iron helmet with eye guards, round shield and bearded axe, seaweed hanging from its mail"
+
+  - name: "Vampire Spawn"
+    size: "Medium"
+    type: "Undead"
+    level: 6
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 32
+    pd: 17
+    ad: 12
+    attributes: [3, 4, 2, 1]
+    saves: ["agility"]
+    movement: ["Climb 5"]
+    skills: ["Stealth +8", "Awareness +7"]
+    senses: "Darkvision 20"
+    languages: "Common"
+    resistances: ["Umbral (Half)"]
+    vulnerabilities: ["Radiant (2)"]
+    features:
+      - "Regeneration: It regains 2 HP at the start of its turn unless it took Radiant damage or is in running water."
+      - "Spider Climb: It climbs walls and ceilings without a Check."
+      - "Sunlight Weakness: In sunlight it is Weakened and takes 4 Radiant each turn."
+    actions:
+      - "(1) Claws: Melee, 3 Slashing and the target makes a Physical Save. Failure: It is Grappled."
+      - "(1) Bite: Melee against a Grappled creature, 3 Piercing and it regains HP equal to the damage."
+    lore: "The servant-victim of a vampire, cursed with half its master's thirst and none of its freedom."
+    tactics: "It drops from the ceiling, grabs and drinks."
+    habitat: ["Manor", "Crypt", "City"]
+    art: "a pale vampire spawn in a torn noble shirt stained with blood, clinging to a wall like a spider, red eyes, elongated fangs, long dirty fingernails"
+
+  - name: "Wraith"
+    size: "Medium"
+    type: "Undead"
+    level: 6
+    role: "Lurker"
+    tier: "High"
+    hp: 44
+    pd: 16
+    ad: 15
+    mdr: 1
+    attributes: [-4, 3, 4, 2]
+    saves: ["charisma"]
+    speed: 0
+    movement: ["Fly 7", "Hover"]
+    senses: "Darkvision 20"
+    languages: "The languages it knew in life"
+    resistances: ["Bludgeoning (Half)", "Piercing (Half)", "Slashing (Half)", "Cold (Half)"]
+    immunities: ["Poison", "Umbral"]
+    features:
+      - "Incorporeal: It moves through creatures and objects."
+      - "Create Specter: A humanoid it kills rises as a Restless Spirit under its control at the start of its next turn."
+    actions:
+      - "(1) Life Drain: Melee, 4 Umbral; the target's maximum HP drops by that much until a Long Rest."
+      - "(2) Darkness Falls: The light within 6 Spaces goes out; every creature in it makes a Mental Save. Failure: Blinded until the end of its next turn."
+    lore: "A soul of pure hatred, left behind by a tyrant who refused to die."
+    tactics: "It puts out the lights and drains the living in the dark."
+    habitat: ["Ruins", "Crypt"]
+    art: "a towering wraith in a ragged black hooded shroud with nothing but darkness and two cold pinpoint eyes inside, skeletal hands with long fingers reaching out, wisps of shadow trailing"
+
+  - name: "Bone Colossus"
+    size: "Huge"
+    type: "Undead"
+    level: 7
+    role: "Brute"
+    tier: "High"
+    hp: 64
+    pd: 15
+    ad: 12
+    pdr: 2
+    attributes: [4, -1, -2, -3]
+    saves: ["might"]
+    speed: 6
+    senses: "Darkvision 10"
+    languages: "None"
+    vulnerabilities: ["Bludgeoning (1)", "Radiant (1)"]
+    immunities: ["Poison", "Psychic"]
+    condition_immunities: ["Frightened", "Charmed", "Exhausted"]
+    features:
+      - "Made of Many: When it takes damage, it can shed a Skeleton next to it (up to 3 times in a Combat)."
+    actions:
+      - "(1) Bone Fist: Melee 2, 5 Bludgeoning."
+      - "(2) Sweep: 2 Space Arc, 4 Bludgeoning to every creature in it and Prone (Might Save)."
+      - "(2) Grab and Absorb: Melee, Might Save. Failure: The target is Grappled, takes 3 Umbral at the start of each of its turns, and the colossus regains that much."
+    lore: "A giant made of a thousand skeletons fused together by a necromancer's ambition, clattering across battlefields to collect more."
+    tactics: "It sweeps the front line and absorbs anyone it grabs."
+    habitat: ["Battlefield", "Crypt"]
+    art: "a towering colossus made of hundreds of fused human skeletons, skulls forming its chest and shoulders, ribcages for hands, a crown of bones, dragging a broken siege chain"
+
+  - name: "Oathbroken Knight"
+    size: "Medium"
+    type: "Undead"
+    level: 8
+    role: "Defender"
+    tier: "Boss"
+    hp: 84
+    pd: 20
+    ad: 15
+    pdr: 2
+    mdr: 1
+    attributes: [5, 1, 4, 2]
+    saves: ["might", "charisma"]
+    skills: ["Intimidation +9", "Athletics +9"]
+    senses: "Darkvision 20"
+    languages: "Common, Abyssal"
+    immunities: ["Poison", "Umbral"]
+    condition_immunities: ["Frightened", "Poisoned", "Exhausted"]
+    features:
+      - "Unholy Aura: Undead within 10 Spaces have ADV on Saves and can't be turned."
+      - "Fallen Paladin: It can spend 2 AP to heal an undead ally within 5 Spaces for 6 HP."
+    actions:
+      - "(1) Cursed Longsword: Melee, 5 Slashing and +2 Umbral."
+      - "(3) Hellfire Orb (1/Combat): Ranged 20, 4 Space Sphere, Agility Save. Failure: 6 Fire and 4 Umbral; Success: half."
+      - "(1) Shield Bash: Melee, Might Save. Failure: Prone and Dazed until the end of its next turn."
+    legendary:
+      - "(1) Parry: +3 PD against one Attack."
+      - "(1) Cursed Blade: It makes a Cursed Longsword Attack."
+    lap: 2
+    boss_points: 1
+    reactions:
+      - "(1) Defy: When an undead ally within 5 Spaces drops to 0 HP, it drops to 1 HP instead."
+    lore: "A holy knight who broke its oath and was cursed to serve darkness in the same armor it once polished for the light."
+    tactics: "It holds the front with its undead, burns the back line with hellfire and never lets its servants fall."
+    habitat: ["Castle", "Crypt", "Battlefield"]
+    art: "a fallen knight in blackened ornate plate armor with rusted holy symbols, a skull face burning with red flame inside the helm, a black cloak and a cursed longsword dripping shadow"
+
+  - name: "Vampire Lord"
+    size: "Medium"
+    type: "Undead"
+    level: 9
+    role: "Leader"
+    tier: "Solo"
+    hp: 118
+    pd: 20
+    ad: 17
+    mdr: 2
+    attributes: [4, 4, 5, 3]
+    saves: ["agility", "charisma"]
+    movement: ["Climb 7"]
+    skills: ["Influence +10", "Stealth +10", "Insight +9"]
+    senses: "Darkvision 30"
+    languages: "Common and four others"
+    resistances: ["Umbral (Half)"]
+    vulnerabilities: ["Radiant (2)"]
+    features:
+      - "Regeneration: It regains 5 HP at the start of its turn unless it took Radiant damage or is in running water."
+      - "Mist Form: When it drops to 0 HP outside its coffin, it becomes mist and flees to its coffin."
+      - "Children of the Night (1/Day): It calls 2 Rat Swarms or 2 Giant Bats."
+    actions:
+      - "(1) Claws: Melee, 5 Slashing and the target makes a Physical Save. Failure: Grappled."
+      - "(1) Bite: Melee against a Grappled, Charmed or Restrained creature, 5 Piercing and +3 Umbral; it regains HP equal to the damage."
+      - "(2) Charm: Ranged 6, Charisma Save. Failure: The target is Charmed for 1 minute (DC 19 Repeated Save) and defends the vampire."
+      - "(2) Bat Form: It becomes a swarm of bats and flies 10 Spaces without provoking Opportunity Attacks."
+    legendary:
+      - "(1) Move: It moves its Speed without provoking Opportunity Attacks."
+      - "(1) Claws: It makes a Claws Attack."
+      - "(2) Bite: It makes a Bite Attack."
+    lap: 4
+    boss_points: 2
+    lore: "An undying noble who has ruled the valley from its castle for five hundred years, gracious host and monstrous predator."
+    tactics: "It charms the strongest guest to fight for it, drinks from the weakest and flees as mist when cornered."
+    habitat: ["Castle", "Manor"]
+    art: "an aristocratic vampire lord with slicked silver hair and a high-collared black and crimson cape, elegant pale face with red eyes and fangs, a jeweled goblet in one clawed hand"
+
+  - name: "Dread Lich"
+    size: "Medium"
+    type: "Undead"
+    level: 10
+    role: "Artillery"
+    tier: "Solo"
+    hp: 130
+    pd: 19
+    ad: 21
+    mdr: 3
+    attributes: [-1, 3, 4, 6]
+    saves: ["intelligence", "charisma"]
+    skills: ["Investigation +11", "Insight +10"]
+    senses: "Truesight 20"
+    languages: "Common and every language of magic"
+    resistances: ["Cold (Half)", "Lightning (Half)"]
+    immunities: ["Poison", "Umbral"]
+    condition_immunities: ["Charmed", "Frightened", "Paralyzed", "Poisoned", "Exhausted"]
+    features:
+      - "Phylactery: When it is destroyed, it returns in 1d10 days next to its phylactery unless that is found and destroyed."
+      - "Spell Turning: Spells that target only it have DisADV on their Spell Check."
+      - "Paralyzing Gaze: A creature that starts its turn within 6 Spaces and meets its gaze makes a Mental Save. Failure: Paralyzed until the end of its turn."
+    actions:
+      - "(1) Paralyzing Touch: Melee, 4 Cold and the target makes a Physical Save. Failure: Paralyzed until the end of its next turn."
+      - "(2) Ray of Unmaking: Ranged 20, 7 Umbral and the target can't regain HP until the end of its next turn."
+      - "(3) Storm of Souls: Ranged 20, 4 Space Sphere, Mental Save. Failure: 8 Umbral and Frightened; Success: half."
+      - "(2) Raise Legion: 4 Skeletons rise within 10 Spaces."
+    legendary:
+      - "(1) Cantrip: It makes a Ray of Unmaking Attack with 2 damage less."
+      - "(2) Disrupt Life: Every living creature within 4 Spaces makes a Physical Save. Failure: 5 Umbral."
+      - "(1) Frightening Gaze: A creature within 6 Spaces makes a Mental Save. Failure: Frightened."
+    lap: 4
+    boss_points: 3
+    lore: "A wizard who traded its life for eternity and its humanity for power, ruling from a tomb-tower over a land of dust."
+    tactics: "It raises a legion, rains souls on the group and paralyzes anyone who reaches it."
+    habitat: ["Tower", "Tomb"]
+    art: "an ancient lich with a cracked skull face and burning blue eyes, wearing rotted royal robes and a tarnished crown, a staff of black bone, glowing runes orbiting its skeletal hands"
+
+  - name: "Grave Swarm"
+    size: "Large"
+    type: "Undead"
+    level: 7
+    role: "Brute"
+    tier: "Low"
+    hp: 20
+    pd: 14
+    ad: 11
+    attributes: [2, 2, -3, -4]
+    saves: ["might"]
+    speed: 5
+    languages: "None"
+    resistances: ["Piercing (Half)", "Slashing (Half)"]
+    vulnerabilities: ["Bludgeoning (1)", "Radiant (1)"]
+    immunities: ["Poison"]
+    features:
+      - "Swarm: It can occupy other creatures' Spaces."
+      - "Pull Down: A creature that starts its turn in its Space makes a Might Save. Failure: Prone."
+    actions:
+      - "(1) Grasping Hands: Melee, 4 Bludgeoning to every creature in its Space."
+    lore: "A heaving mass of bones, skulls and grasping hands that crawls out of a mass grave when the moon is dark."
+    tactics: "It rolls over the group and drags them under."
+    habitat: ["Battlefield", "Graveyard"]
+    art: "a heaving tide of skulls, bones and grasping skeletal hands crawling over a battlefield, broken weapons and tattered banners tangled in it"
+
+  - name: "Bog Mummy"
+    size: "Medium"
+    type: "Undead"
+    level: 6
+    role: "Controller"
+    tier: "Low"
+    hp: 18
+    pd: 14
+    ad: 12
+    pdr: 1
+    attributes: [3, 0, 2, 0]
+    saves: ["might"]
+    speed: 4
+    movement: ["Swim 4"]
+    languages: "None"
+    vulnerabilities: ["Fire (1)"]
+    immunities: ["Poison"]
+    features:
+      - "Peat Body: It ignores Difficult Terrain of mud and water."
+    actions:
+      - "(1) Leathery Fist: Melee, 3 Bludgeoning."
+      - "(2) Bog Grip: Ranged 5, Agility Save. Failure: The target sinks into the mud: Restrained (DC 17) and takes 2 Bludgeoning at the start of its turns."
+    lore: "A sacrifice from a forgotten age preserved in the peat, leathery and dark, rising when the bog is drained."
+    tactics: "It pulls enemies into the mud and leaves them sinking."
+    habitat: ["Swamp"]
+    art: "a leathery brown bog body with a twisted rope still around its neck, dark tanned skin and red hair preserved, dripping peat water, rising out of a black bog"

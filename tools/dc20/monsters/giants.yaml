@@ -1,0 +1,427 @@
+# Giants and their kin: ogres, trolls, ettins, giants of hill, frost, fire, stone and storm.
+monsters:
+  - name: "Ogre Brute"
+    size: "Large"
+    type: "Giant"
+    level: 3
+    role: "Brute"
+    tier: "Mid"
+    hp: 22
+    pd: 12
+    ad: 8
+    attributes: [3, -1, -2, -1]
+    saves: ["might"]
+    skills: ["Athletics +5"]
+    senses: "Darkvision 10"
+    languages: "Common, Giant"
+    features:
+      - "Big Swing: Its Melee Attacks can hit 2 creatures adjacent to each other."
+    actions:
+      - "(1) Greatclub: Melee 2, 3 Bludgeoning."
+      - "(1) Javelin: Ranged 10, 2 Piercing."
+    lore: "A dim, greedy giant-kin that eats sheep whole and shepherds when it can."
+    tactics: "It smashes whatever is nearest and is easily tricked."
+    habitat: ["Hills", "Forest"]
+    art: "a hulking ogre with a pot belly, warty grey skin and a jutting underbite, wearing patched hides and carrying a tree-branch club, a sheep slung over its shoulder"
+
+  - name: "Ogre Cook"
+    size: "Large"
+    type: "Giant"
+    level: 4
+    role: "Support"
+    tier: "Mid"
+    hp: 25
+    pd: 12
+    ad: 10
+    attributes: [3, 0, 0, 1]
+    saves: ["might"]
+    senses: "Darkvision 10"
+    languages: "Common, Giant"
+    features:
+      - "Hearty Stew: At the start of combat, every ogre ally within 6 Spaces gains 3 temp HP."
+    actions:
+      - "(1) Ladle Smack: Melee, 3 Bludgeoning."
+      - "(2) Hurl Boiling Pot: Ranged 6, 2 Space Sphere, Agility Save. Failure: 4 Fire."
+      - "(1) Feed: An ally within 1 Space regains 3 HP."
+    lore: "The ogre clan's cook, enormous even among ogres, who thinks of everyone as an ingredient."
+    tactics: "She keeps the other ogres fed and fighting."
+    habitat: ["Hills", "Caves"]
+    art: "an enormous ogre cook in a stained apron with a giant ladle and a cauldron of boiling stew, bones and onions bobbing in it, rolled-up sleeves and a toothy grin"
+
+  - name: "Two-Headed Ettin"
+    size: "Large"
+    type: "Giant"
+    level: 5
+    role: "Brute"
+    tier: "High"
+    hp: 46
+    pd: 15
+    ad: 11
+    attributes: [4, 0, -2, -1]
+    saves: ["might"]
+    skills: ["Awareness +8"]
+    senses: "Darkvision 12"
+    languages: "Giant, Orc"
+    features:
+      - "Two Heads: It has ADV on Checks against being Surprised, Blinded, Charmed or Stunned."
+      - "Wakeful: One head is always awake."
+    actions:
+      - "(1) Battleaxe: Melee, 4 Slashing."
+      - "(1) Morningstar: Melee, 4 Piercing."
+      - "(2) Double Strike: It makes a Battleaxe and a Morningstar Attack against different targets."
+    lore: "A two-headed giant whose heads argue all day and agree on only one thing: food."
+    tactics: "It attacks two foes at once."
+    habitat: ["Hills", "Mountains"]
+    art: "a two-headed giant with one head bald and grumpy and the other shaggy and grinning, each arm holding a different weapon, crude furs and a bone necklace"
+
+  - name: "River Troll"
+    size: "Large"
+    type: "Giant"
+    level: 5
+    role: "Brute"
+    tier: "Mid"
+    hp: 32
+    pd: 14
+    ad: 10
+    attributes: [4, 1, -2, -1]
+    saves: ["might"]
+    movement: ["Swim 6"]
+    senses: "Darkvision 12, Keen Smell"
+    languages: "Giant"
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "Regeneration: It regains 4 HP at the start of its turn unless it took Fire or Corrosion damage since its last turn. It only dies if it starts its turn at 0 HP without regenerating."
+    actions:
+      - "(1) Claw: Melee 2, 4 Slashing."
+      - "(1) Bite: Melee, 3 Piercing."
+    lore: "A lanky green troll that lurks beneath fords, regrowing whatever is cut from it."
+    tactics: "It fights recklessly; only fire stops it."
+    habitat: ["River", "Swamp"]
+    art: "a lanky river troll with long arms, green mossy skin, a long hooked nose and lank weed-like hair, dripping river water, crouched under a stone bridge"
+
+  - name: "Hill Giant"
+    size: "Huge"
+    type: "Giant"
+    level: 6
+    role: "Brute"
+    tier: "High"
+    hp: 52
+    pd: 15
+    ad: 11
+    attributes: [4, -1, -2, -1]
+    saves: ["might"]
+    languages: "Giant"
+    features:
+      - "Lumbering: It can't take the Dodge action."
+    actions:
+      - "(1) Greatclub: Melee 2, 5 Bludgeoning."
+      - "(2) Rock Throw: Ranged 20, 5 Bludgeoning and Prone (Might Save)."
+      - "(2) Belly Flop: Every creature within 1 Space makes an Agility Save. Failure: 4 Bludgeoning and Prone."
+    lore: "A greedy, lazy giant that raids farms in winter and sleeps in barns."
+    tactics: "It throws rocks until enemies arrive, then smashes."
+    habitat: ["Hills"]
+    art: "a huge lumbering hill giant with a fat belly, a crude tunic of patched hides, a tree-trunk club, rosy cheeks and a dim greedy grin, chewing a whole ham"
+
+  - name: "Frost Giant Reaver"
+    size: "Huge"
+    type: "Giant"
+    level: 7
+    role: "Brute"
+    tier: "High"
+    hp: 62
+    pd: 17
+    ad: 12
+    pdr: 1
+    attributes: [4, 0, -1, 1]
+    saves: ["might"]
+    skills: ["Athletics +9", "Intimidation +7"]
+    languages: "Giant"
+    immunities: ["Cold"]
+    features:
+      - "Ice Walk: It ignores Difficult Terrain made of ice or snow."
+    actions:
+      - "(1) Greataxe: Melee 2, 5 Slashing."
+      - "(2) Hurl Ice Boulder: Ranged 20, 5 Bludgeoning and +2 Cold."
+      - "(2) Reaver's Cleave: Every creature within 2 Spaces makes an Agility Save. Failure: 5 Slashing."
+    lore: "A blue-skinned giant raider from the frozen north, who comes in longships the size of halls."
+    tactics: "It cleaves through the line and throws ice at stragglers."
+    habitat: ["Tundra", "Mountains", "Coast"]
+    art: "a huge frost giant with pale blue skin and a braided white beard rimmed with frost, wearing mail and furs, a massive double-bitted axe, breath steaming"
+
+  - name: "Fire Giant Smith"
+    size: "Huge"
+    type: "Giant"
+    level: 8
+    role: "Defender"
+    tier: "High"
+    hp: 66
+    pd: 19
+    ad: 13
+    pdr: 2
+    attributes: [4, -1, 2, 1]
+    saves: ["might", "intelligence"]
+    skills: ["Athletics +9"]
+    languages: "Giant"
+    immunities: ["Fire"]
+    features:
+      - "Forged Plate: Its armor gives it PDR 2 (included)."
+    actions:
+      - "(1) Forge Hammer: Melee 2, 5 Bludgeoning and +2 Fire."
+      - "(2) Molten Splash: 3 Space Cone, Agility Save. Failure: 5 Fire and Burning; Success: half."
+      - "(1) Heat Metal: Ranged 10, a creature in metal armor makes a Physical Save. Failure: 3 Fire and DisADV on Attacks until the end of its next turn."
+    lore: "A dark-skinned giant smith with a beard of flame, who forges weapons for warlords in exchange for slaves."
+    tactics: "It holds its forge and heats the armor of anyone who comes close."
+    habitat: ["Volcano", "Forge"]
+    art: "a huge fire giant smith with coal-black skin and a beard and hair of living flame, a leather apron over plate armor, an enormous forge hammer glowing red-hot"
+
+  - name: "Stone Giant Sculptor"
+    size: "Huge"
+    type: "Giant"
+    level: 7
+    role: "Artillery"
+    tier: "Mid"
+    hp: 42
+    pd: 18
+    ad: 13
+    pdr: 2
+    attributes: [4, 2, 1, 0]
+    saves: ["might"]
+    skills: ["Stealth +7"]
+    senses: "Darkvision 12"
+    languages: "Giant"
+    features:
+      - "Stone Camouflage: It has ADV on Stealth Checks in rocky terrain."
+    actions:
+      - "(1) Stone Maul: Melee 2, 5 Bludgeoning."
+      - "(2) Rock Throw: Ranged 30, 5 Bludgeoning and Prone (Might Save)."
+    reactions:
+      - "(1) Rock Catching: When a rock or projectile of Medium size or larger would Hit it, it catches it and takes no damage."
+    lore: "A grey, quiet giant of the deep mountains who carves cliffs into faces and dreams in stone."
+    tactics: "It throws rocks from the heights and rarely comes down."
+    habitat: ["Mountains", "Caves"]
+    art: "a tall lean stone giant with smooth grey skin marked like granite, a bald head and solemn expression, holding a chisel and a boulder before a half-carved cliff face"
+
+  - name: "Bog Troll"
+    size: "Large"
+    type: "Giant"
+    level: 6
+    role: "Lurker"
+    tier: "Mid"
+    hp: 34
+    pd: 15
+    ad: 11
+    attributes: [4, 2, -2, -2]
+    saves: ["might"]
+    movement: ["Swim 6"]
+    skills: ["Stealth +8"]
+    senses: "Darkvision 12, Keen Smell"
+    languages: "Giant"
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "Regeneration: It regains 4 HP at the start of its turn unless it took Fire or Corrosion damage since its last turn."
+      - "Swamp Ambush: In swamp water it can Hide as a free action."
+    actions:
+      - "(1) Claw: Melee 2, 4 Slashing."
+      - "(2) Drag Under: Melee 2, Might Save. Failure: Grappled and pulled underwater."
+    lore: "A troll covered in peat and leeches that waits in the bog for anyone foolish enough to take the shortcut."
+    tactics: "It drags a victim under and holds it there."
+    habitat: ["Swamp"]
+    art: "a hunched swamp troll covered in peat moss and leeches, long dripping claws, glowing yellow eyes rising out of the black water of a bog"
+
+  - name: "Cyclops Shepherd"
+    size: "Huge"
+    type: "Giant"
+    level: 6
+    role: "Brute"
+    tier: "Mid"
+    hp: 36
+    pd: 14
+    ad: 11
+    attributes: [4, 0, -1, 0]
+    saves: ["might"]
+    languages: "Giant"
+    features:
+      - "Poor Depth Perception: It has DisADV on Ranged Attacks against targets more than 10 Spaces away."
+    actions:
+      - "(1) Shepherd's Crook: Melee 2, 4 Bludgeoning and the target is pulled 2 Spaces."
+      - "(2) Boulder: Ranged 10, 5 Bludgeoning."
+    lore: "A one-eyed giant who keeps sheep on a lonely island and considers travelers part of the flock."
+    tactics: "It hooks victims closer and crushes them."
+    habitat: ["Coast", "Hills"]
+    art: "a huge one-eyed giant shepherd with a single large eye in the middle of his forehead, a rough wool tunic, a giant crook, sheep at his feet on a rocky island"
+
+  - name: "Troll Matriarch"
+    size: "Large"
+    type: "Giant"
+    level: 8
+    role: "Leader"
+    tier: "Boss"
+    hp: 84
+    pd: 18
+    ad: 14
+    pdr: 1
+    attributes: [5, 2, 0, 2]
+    saves: ["might", "charisma"]
+    skills: ["Intimidation +9"]
+    senses: "Darkvision 12, Keen Smell"
+    languages: "Giant, Common"
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "Regeneration: She regains 6 HP at the start of her turn unless she took Fire or Corrosion damage since her last turn."
+      - "Mother of Trolls: Troll allies within 10 Spaces regenerate 2 more HP."
+    actions:
+      - "(1) Claw: Melee 2, 5 Slashing."
+      - "(1) Bite: Melee, 5 Piercing."
+      - "(2) Hurl: She throws a Medium creature or troll ally she is Grappling 6 Spaces; it lands Prone and takes 4 Bludgeoning."
+    legendary:
+      - "(1) Claw: She makes a Claw Attack."
+      - "(1) Roar: Every troll ally within 10 Spaces moves 3 Spaces."
+    lap: 2
+    boss_points: 2
+    lore: "The ancient mother of a troll clan, scarred and enormous, whose children regrow quicker in her presence."
+    tactics: "She keeps her children close and throws them at the enemy."
+    habitat: ["Mountains", "Caves"]
+    art: "a massive ancient troll matriarch with a hunched back, long grey hair full of bones and trinkets, scars all over her green-grey hide, huge clawed hands"
+
+  - name: "Cloud Giant Noble"
+    size: "Huge"
+    type: "Giant"
+    level: 9
+    role: "Controller"
+    tier: "High"
+    hp: 76
+    pd: 18
+    ad: 17
+    pdr: 1
+    mdr: 1
+    attributes: [4, 1, 3, 4]
+    saves: ["might", "charisma"]
+    skills: ["Influence +9", "Insight +8"]
+    languages: "Common, Giant"
+    features:
+      - "Cloud Castle: In its home, it can walk on clouds as solid ground."
+    actions:
+      - "(1) Morningstar: Melee 2, 6 Piercing."
+      - "(2) Fog Cloud: 5 Space Sphere within 20, Heavily Obscured for 1 minute."
+      - "(2) Gust: 6 Space Line, Might Save. Failure: Pushed 6 Spaces and Prone."
+    lore: "A wealthy, bored giant who lives in a castle on the clouds and gambles with the fates of the people below."
+    tactics: "It hides in fog and blows enemies off the edges."
+    habitat: ["Sky", "Mountains"]
+    art: "a huge elegant cloud giant noble with pale skin and silver hair, wearing fine embroidered robes and jewelry, a morningstar, standing on a cloud castle balcony"
+
+  - name: "Storm Giant Oracle"
+    size: "Gargantuan"
+    type: "Giant"
+    level: 10
+    role: "Artillery"
+    tier: "Boss"
+    hp: 104
+    pd: 20
+    ad: 20
+    pdr: 2
+    mdr: 2
+    attributes: [5, 2, 4, 4]
+    saves: ["might", "intelligence"]
+    movement: ["Swim 10"]
+    skills: ["Insight +12", "Awareness +12"]
+    languages: "Common, Giant"
+    immunities: ["Lightning"]
+    resistances: ["Cold (Half)"]
+    features:
+      - "Amphibious: It breathes air and water."
+      - "Omens: At the start of combat, it learns the highest-damage action of each enemy."
+    actions:
+      - "(1) Greatsword: Melee 3, 7 Slashing."
+      - "(3) Lightning Strike: Ranged 30, 3 Space Sphere, Agility Save. Failure: 9 Lightning; Success: half."
+      - "(2) Thunderclap: Every creature within 4 Spaces makes a Physical Save. Failure: 6 Lightning and Deafened."
+    legendary:
+      - "(1) Strike: It makes a Greatsword Attack."
+      - "(2) Bolt: It uses Lightning Strike with half damage."
+    lap: 2
+    boss_points: 2
+    lore: "A solitary giant of the deep sea who reads the future in storms and sometimes acts to change it."
+    tactics: "It strikes from afar with lightning and duels only those worth it."
+    habitat: ["Sea", "Coast"]
+    art: "a gargantuan storm giant with sea-green skin and long white hair blowing in the wind, a coral crown and a huge greatsword, lightning gathering around his raised hand, waves crashing"
+
+  - name: "Horned Sorcerer-Ogre"
+    size: "Large"
+    type: "Giant"
+    level: 7
+    role: "Controller"
+    tier: "Mid"
+    hp: 40
+    pd: 16
+    ad: 15
+    attributes: [4, 1, 3, 3]
+    saves: ["intelligence", "charisma"]
+    skills: ["Trickery +8"]
+    senses: "Darkvision 12"
+    languages: "Common, Giant"
+    features:
+      - "Shapechanger: It can take the form of a Medium humanoid."
+      - "Regeneration: It regains 3 HP at the start of its turn unless it took Fire or Radiant damage."
+    actions:
+      - "(1) Glaive: Melee 2, 5 Slashing."
+      - "(2) Cone of Cold: 5 Space Cone, Physical Save. Failure: 6 Cold; Success: half."
+      - "(2) Sleep: Ranged 10, Charisma Save. Failure: Unconscious until it takes damage or someone uses 1 AP to wake it."
+    lore: "A blue-skinned, horned giant sorcerer of the eastern mountains who walks among people disguised as a merchant."
+    tactics: "It puts guards to sleep and freezes the rest."
+    habitat: ["City", "Mountains"]
+    art: "a tall blue-skinned horned ogre sorcerer with a single horn on its forehead, long black hair, fine robes and a glaive, a cold mist swirling from its open palm"
+
+  - name: "Giant Youngling"
+    size: "Large"
+    type: "Giant"
+    level: 2
+    role: "Brute"
+    tier: "Mid"
+    hp: 15
+    pd: 11
+    ad: 9
+    attributes: [3, 0, -2, 0]
+    saves: ["might"]
+    languages: "Giant"
+    features:
+      - "Tantrum: When it starts its turn Bloodied, it uses Stomp for free."
+    actions:
+      - "(1) Fist: Melee, 2 Bludgeoning."
+      - "(1) Stomp: Every creature within 1 Space makes an Agility Save. Failure: Prone."
+    lore: "A giant child, already as tall as a barn door, lost and cranky."
+    tactics: "It stamps and cries; perhaps its parents are near."
+    habitat: ["Hills", "Mountains"]
+    art: "a giant child as tall as a barn door wearing a simple smock, a crude wooden toy in one hand, tear-streaked face and a scowl, stomping a fence"
+
+  - name: "Giant Jarl of the Frozen Hall"
+    size: "Huge"
+    type: "Giant"
+    level: 10
+    role: "Leader"
+    tier: "Solo"
+    hp: 135
+    pd: 21
+    ad: 17
+    pdr: 3
+    attributes: [5, 1, 2, 4]
+    saves: ["might", "charisma"]
+    skills: ["Athletics +12", "Intimidation +12"]
+    languages: "Common, Giant"
+    immunities: ["Cold"]
+    condition_immunities: ["Frightened"]
+    features:
+      - "Jarl's Hall: Giant allies within 10 Spaces have +1 to Attacks."
+      - "Rune Armor: The first time each round a Spell targets it, the Spell has DisADV."
+    actions:
+      - "(1) Rune Axe: Melee 3, 7 Slashing and +1 Cold."
+      - "(2) Sweep: Every creature within 3 Spaces makes an Agility Save. Failure: 6 Slashing and Prone."
+      - "(3) Winter's Howl: Every enemy within 8 Spaces makes a Charisma Save. Failure: 6 Cold and Frightened; Success: half."
+    legendary:
+      - "(1) Axe: It makes a Rune Axe Attack."
+      - "(1) Command: A giant ally within 10 Spaces makes an Attack."
+      - "(2) Sweep: It uses Sweep."
+    lap: 4
+    boss_points: 3
+    lore: "The king of the frost giants, who sits in a hall of ice and dreams of an endless winter."
+    tactics: "He leads from the front, sweeping and howling while his warriors flank."
+    habitat: ["Tundra", "Mountains"]
+    art: "a massive frost giant king on a throne of ice, long frosted beard braided with gold rings, a crown of icicles, a huge rune-carved axe, wolves at his feet"

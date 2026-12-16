@@ -1,0 +1,742 @@
+# Monstrosities: the beasts of myth and folklore, unnatural hunters and cursed hybrids.
+monsters:
+  - name: "Bloodwing Swarm"
+    size: "Medium"
+    type: "Monstrosity"
+    level: 1
+    role: "Skirmisher"
+    tier: "Low"
+    hp: 5
+    pd: 13
+    ad: 7
+    attributes: [-2, 3, -4, -3]
+    saves: ["agility"]
+    speed: 1
+    movement: ["Fly 8"]
+    senses: "Darkvision 10"
+    languages: "None"
+    resistances: ["Bludgeoning (Half)", "Piercing (Half)", "Slashing (Half)"]
+    features:
+      - "Swarm: It occupies other creatures' Spaces."
+    actions:
+      - "(1) Blood Drain: Melee, 1 Piercing and the target is Bleeding."
+    lore: "A cloud of bat-winged mosquitoes the size of fists, each with a long sucking proboscis."
+    tactics: "It envelops a target and drinks."
+    habitat: ["Swamp", "Caves"]
+    art: "a swarm of fist-sized bat-winged mosquito creatures with long needle proboscises and bloated red bellies, buzzing over a marsh"
+
+  - name: "Harpy"
+    size: "Medium"
+    type: "Monstrosity"
+    level: 1
+    role: "Controller"
+    tier: "Mid"
+    hp: 10
+    pd: 12
+    ad: 10
+    attributes: [0, 2, -1, 3]
+    saves: ["charisma"]
+    speed: 2
+    movement: ["Fly 8"]
+    languages: "Common"
+    features:
+      - "Foul Stench: Creatures that start their turn within 1 Space of it have DisADV on Awareness Checks."
+    actions:
+      - "(1) Talons: Melee, 1 Slashing."
+      - "(2) Luring Song: Every creature within 10 Spaces makes a Charisma Save. Failure: Charmed; on its turn it moves toward the harpy by the safest path (DC 14 Repeated Save)."
+    lore: "A filthy bird-woman with a sweet, deadly song, nesting on sea cliffs above wrecked ships."
+    tactics: "It lures victims off cliffs and into pits."
+    habitat: ["Coast", "Mountains"]
+    art: "a harpy with the upper body of a wild-haired woman and the wings and talons of a vulture, singing from a crag above a shipwreck, feathers matted and ragged"
+
+  - name: "Cockatrice"
+    size: "Small"
+    type: "Monstrosity"
+    level: 2
+    role: "Controller"
+    tier: "Low"
+    hp: 7
+    pd: 12
+    ad: 8
+    attributes: [-1, 3, -4, -2]
+    saves: ["agility"]
+    speed: 4
+    movement: ["Fly 8"]
+    senses: "Darkvision 10"
+    languages: "None"
+    features:
+      - "Petrifying Bite: A creature Hit by its Bite makes a Physical Save. Failure: Restrained as it starts turning to stone; on a second failure at the end of its next turn, Petrified for 24 hours."
+    actions:
+      - "(1) Bite: Melee, 1 Piercing and Petrifying Bite."
+    lore: "A rooster with a serpent's tail whose peck turns flesh to stone."
+    tactics: "It pecks frantically and flees."
+    habitat: ["Hills", "Ruins"]
+    art: "a cockatrice with the body of a scruffy rooster, leathery bat wings and a scaly serpent tail, angry red comb, a stone-gray halo where its feathers turn to rock"
+
+  - name: "Giant Centipede"
+    size: "Medium"
+    type: "Monstrosity"
+    level: 1
+    role: "Lurker"
+    tier: "Mid"
+    hp: 10
+    pd: 13
+    ad: 7
+    attributes: [1, 3, -4, -3]
+    saves: ["agility"]
+    movement: ["Climb 5"]
+    senses: "Blindsight 6"
+    languages: "None"
+    features:
+      - "Spider Climb: It climbs walls and ceilings without a Check."
+    actions:
+      - "(1) Bite: Melee, 1 Piercing and the target makes a Physical Save. Failure: 2 Poison and Poisoned."
+    lore: "A man-long centipede that drops from cave ceilings onto torch-bearers."
+    tactics: "It bites the torch-bearer first."
+    habitat: ["Caves", "Underground"]
+    art: "a man-long giant centipede with glossy red-brown segments and countless legs, curling down from a cave ceiling, venomous pincers open"
+
+  - name: "Mimic Chest"
+    size: "Medium"
+    type: "Monstrosity"
+    level: 2
+    role: "Lurker"
+    tier: "High"
+    hp: 20
+    pd: 12
+    ad: 9
+    attributes: [3, 1, -2, -2]
+    saves: ["might"]
+    speed: 3
+    senses: "Darkvision 10"
+    languages: "None"
+    resistances: ["Corrosion (Half)"]
+    features:
+      - "False Appearance: While still, it is a treasure chest."
+      - "Adhesive: A creature that touches it is Grappled (DC 14)."
+    actions:
+      - "(1) Pseudopod: Melee, 2 Bludgeoning and Adhesive."
+      - "(1) Bite: Melee against a Grappled creature, 3 Piercing."
+    lore: "A shapeshifting predator that pretends to be treasure in places where treasure is expected."
+    tactics: "It waits for a greedy hand, then bites."
+    habitat: ["Dungeon", "Ruins"]
+    art: "a wooden treasure chest that is actually a monster, its lid opening into a toothy maw with a long purple tongue, wooden grain turning to flesh, coins spilling"
+
+  - name: "Hippogriff"
+    size: "Large"
+    type: "Monstrosity"
+    level: 2
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 15
+    pd: 13
+    ad: 9
+    attributes: [3, 2, -4, -1]
+    saves: ["agility"]
+    speed: 8
+    movement: ["Fly 12"]
+    skills: ["Awareness +5"]
+    languages: "None"
+    features:
+      - "Keen Sight: ADV on Awareness Checks that rely on sight."
+    actions:
+      - "(1) Beak: Melee, 2 Piercing."
+      - "(1) Claws: Melee, 2 Slashing."
+    lore: "Half eagle, half horse, a proud mount for anyone patient enough to tame one."
+    tactics: "It dives and pecks, then flies off."
+    habitat: ["Mountains", "Hills"]
+    art: "a hippogriff with the head, wings and forelegs of an eagle and the hindquarters of a chestnut horse, rearing on a mountain meadow"
+
+  - name: "Basilisk"
+    size: "Medium"
+    type: "Monstrosity"
+    level: 4
+    role: "Controller"
+    tier: "High"
+    hp: 36
+    pd: 14
+    ad: 10
+    pdr: 1
+    attributes: [3, -1, -3, -2]
+    saves: ["might"]
+    speed: 4
+    senses: "Darkvision 12"
+    languages: "None"
+    features:
+      - "Petrifying Gaze: A creature that starts its turn within 6 Spaces and can see its eyes makes a Physical Save (it can avert its eyes, gaining DisADV on Attacks against it). Failure: Restrained; on a second failure, Petrified."
+    actions:
+      - "(1) Bite: Melee, 3 Piercing and +2 Poison."
+    lore: "An eight-legged reptile whose gaze turns flesh to stone; its lair is full of statues."
+    tactics: "It lets its gaze do the work."
+    habitat: ["Caves", "Ruins", "Desert"]
+    art: "an eight-legged serpentine lizard with dull green scales, a crest of bony spikes and glowing yellow eyes, surrounded by stone statues of frightened adventurers"
+
+  - name: "Griffon"
+    size: "Large"
+    type: "Monstrosity"
+    level: 3
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 20
+    pd: 14
+    ad: 10
+    attributes: [3, 3, -3, -1]
+    saves: ["agility"]
+    speed: 6
+    movement: ["Fly 14"]
+    skills: ["Awareness +6"]
+    languages: "None"
+    features:
+      - "Keen Sight: ADV on Awareness Checks that rely on sight."
+    actions:
+      - "(1) Beak: Melee, 2 Piercing."
+      - "(1) Claws: Melee, 3 Slashing."
+      - "(2) Snatch: Melee, Might Save. Failure: Grappled and lifted 6 Spaces."
+    lore: "A lion with the head and wings of an eagle, hunter of horses and noble mount of knights."
+    tactics: "It snatches a rider and drops them from a height."
+    habitat: ["Mountains"]
+    art: "a majestic griffon with the head and wings of a golden eagle and the body of a lion, perched on a rock, wings half spread, tail flicking"
+
+  - name: "Manticore"
+    size: "Large"
+    type: "Monstrosity"
+    level: 4
+    role: "Artillery"
+    tier: "High"
+    hp: 35
+    pd: 14
+    ad: 11
+    attributes: [3, 3, -2, 0]
+    saves: ["agility"]
+    movement: ["Fly 10"]
+    senses: "Darkvision 12"
+    languages: "Common"
+    features:
+      - "Tail Spike Regrowth: It has 12 tail spikes; they regrow after a Long Rest."
+    actions:
+      - "(1) Claw: Melee, 3 Slashing."
+      - "(1) Tail Spike: Ranged 20, 3 Piercing."
+      - "(2) Spike Volley: Ranged 20, it makes 3 Tail Spike Attacks against different targets."
+    lore: "A lion with a man's face, bat wings and a tail of spikes, which taunts its prey before killing it."
+    tactics: "It stays airborne and showers spikes."
+    habitat: ["Mountains", "Desert"]
+    art: "a manticore with the body of a red lion, leathery bat wings, a grinning bearded human-like face with three rows of teeth, a tail bristling with iron spikes"
+
+  - name: "Owlcat"
+    size: "Medium"
+    type: "Monstrosity"
+    level: 2
+    role: "Lurker"
+    tier: "Low"
+    hp: 7
+    pd: 14
+    ad: 8
+    attributes: [1, 3, -3, -1]
+    saves: ["agility"]
+    movement: ["Fly 10", "Climb 6"]
+    skills: ["Stealth +5"]
+    senses: "Darkvision 20"
+    languages: "None"
+    features:
+      - "Silent Wings: It has ADV on Stealth Checks while flying."
+    actions:
+      - "(1) Talons: Melee, 2 Slashing; +2 if it was Hidden."
+    lore: "A cat with soft owl wings, silent as dusk, that hunts in old orchards."
+    tactics: "It drops silently from the night."
+    habitat: ["Forest", "Village"]
+    art: "a lynx-sized wildcat with tufted ears and soft brown owl wings folded on its back, perched on an apple branch at dusk with huge round amber eyes"
+
+  - name: "Chimera"
+    size: "Large"
+    type: "Monstrosity"
+    level: 6
+    role: "Brute"
+    tier: "High"
+    hp: 52
+    pd: 15
+    ad: 12
+    attributes: [4, 1, -3, 0]
+    saves: ["might"]
+    movement: ["Fly 12"]
+    senses: "Darkvision 12"
+    languages: "Understands Draconic"
+    features:
+      - "Three Heads: ADV on Checks against being Surprised."
+    actions:
+      - "(1) Lion Bite: Melee, 4 Piercing."
+      - "(1) Goat Horns: Melee, 4 Bludgeoning and pushed 1 Space."
+      - "(2) Dragon Fire: 3 Space Cone, Agility Save. Failure: 5 Fire; Success: half."
+    lore: "A beast with the heads of a lion, a goat and a dragon, born of some ancient sorcerer's cruelty."
+    tactics: "It breathes, then savages with all three heads."
+    habitat: ["Mountains", "Hills"]
+    art: "a chimera with a lion's body and head, a goat's head rising from its back, a dragon's head on its serpentine tail, leathery wings, fire flickering from the dragon mouth"
+
+  - name: "Stonebreath Bull"
+    size: "Large"
+    type: "Monstrosity"
+    level: 6
+    role: "Brute"
+    tier: "Mid"
+    hp: 36
+    pd: 17
+    ad: 11
+    pdr: 2
+    attributes: [4, 0, -4, -2]
+    saves: ["might"]
+    speed: 8
+    senses: "Darkvision 12"
+    languages: "None"
+    features:
+      - "Iron Hide: PDR 2 (included)."
+    actions:
+      - "(1) Gore: Melee, 4 Piercing."
+      - "(2) Petrifying Breath: 4 Space Cone, Physical Save. Failure: Restrained; a second failure: Petrified."
+      - "(2) Trample: It moves 8 Spaces through creatures, each makes an Agility Save. Failure: 4 Bludgeoning and Prone."
+    lore: "A bull of iron plates that breathes a green vapor turning flesh to stone."
+    tactics: "It breathes, then tramples the statues."
+    habitat: ["Plains", "Ruins"]
+    art: "a bull covered in overlapping iron plates like armor, horns of black iron, green petrifying vapor billowing from its nostrils"
+
+  - name: "Hydra"
+    size: "Huge"
+    type: "Monstrosity"
+    level: 7
+    role: "Brute"
+    tier: "Solo"
+    hp: 100
+    pd: 18
+    ad: 13
+    pdr: 1
+    attributes: [5, 1, -3, -1]
+    saves: ["might"]
+    movement: ["Swim 8"]
+    senses: "Darkvision 12"
+    languages: "None"
+    features:
+      - "Many Heads: It starts with 5 heads. When it takes 15 or more damage in one turn, a head dies. At the start of its turn, it grows 2 heads for each head lost since its last turn, unless it took Fire damage. It dies when all heads are gone."
+      - "Reactive Heads: It has 1 extra Reaction per head beyond 1."
+    actions:
+      - "(1) Bite: Melee 2, 5 Piercing."
+      - "(3) Frenzy: It makes one Bite Attack per head, spread among any targets in reach."
+    reactions:
+      - "(1) Snap: When a creature moves within its reach, it makes a Bite Attack against it."
+    legendary:
+      - "(1) Bite: It makes a Bite Attack."
+      - "(2) Thrash: Every creature within 2 Spaces makes an Agility Save. Failure: 4 Bludgeoning and Prone."
+    lap: 4
+    boss_points: 2
+    lore: "A many-headed serpent of the marshes; cut off a head and two grow back."
+    tactics: "It bites everything in reach; fire is the only answer."
+    habitat: ["Swamp", "Lake"]
+    art: "a huge hydra with five long serpentine necks and snarling reptilian heads, rising from a misty marsh, stumps of severed necks sprouting new heads"
+
+  - name: "Medusa"
+    size: "Medium"
+    type: "Monstrosity"
+    level: 6
+    role: "Controller"
+    tier: "High"
+    hp: 50
+    pd: 15
+    ad: 14
+    attributes: [1, 3, 2, 4]
+    saves: ["charisma", "agility"]
+    skills: ["Stealth +8", "Trickery +8"]
+    senses: "Darkvision 12"
+    languages: "Common"
+    features:
+      - "Petrifying Gaze: A creature that starts its turn within 6 Spaces and meets her eyes makes a Physical Save. Failure: Restrained; on a second failure, Petrified (the creature can avert its eyes, gaining DisADV on Attacks against her)."
+    actions:
+      - "(1) Snake Hair: Melee, 3 Piercing and +2 Poison."
+      - "(1) Longbow: Ranged 30, 4 Piercing and +1 Poison."
+    lore: "A cursed woman with snakes for hair, whose garden is full of statues of the men who came to kill her."
+    tactics: "She stays in the shadows of her garden, shooting from behind statues."
+    habitat: ["Ruins", "Island"]
+    art: "a medusa with a mane of hissing green snakes for hair, scaled skin and a serpent's eyes, holding a bow in a ruined garden full of stone statues"
+
+  - name: "Furrow Shark"
+    size: "Large"
+    type: "Monstrosity"
+    level: 5
+    role: "Brute"
+    tier: "Mid"
+    hp: 30
+    pd: 18
+    ad: 10
+    pdr: 2
+    attributes: [4, 1, -4, -3]
+    saves: ["might"]
+    movement: ["Burrow 8"]
+    senses: "Tremorsense 12"
+    languages: "None"
+    features:
+      - "Burst: When it emerges from the ground, every creature within 1 Space makes an Agility Save. Failure: Prone."
+    actions:
+      - "(1) Bite: Melee, 4 Piercing."
+      - "(2) Leap: It jumps 6 Spaces and lands; every creature in its landing Space or adjacent makes an Agility Save. Failure: 4 Bludgeoning and Prone."
+    lore: "A plated beast with a fin on its back that swims through farmland as a shark swims through the sea; farmers see the furrow before they see the teeth."
+    tactics: "It bursts up beneath the group and leaps on them."
+    habitat: ["Plains", "Hills"]
+    art: "a long low beast with overlapping slate-grey plates like a pangolin and a tall shark fin cutting a furrow through a ploughed field, a wide toothy mouth breaking the soil"
+
+  - name: "Sphinx of Riddles"
+    size: "Large"
+    type: "Monstrosity"
+    level: 8
+    role: "Controller"
+    tier: "Boss"
+    hp: 84
+    pd: 18
+    ad: 18
+    mdr: 2
+    attributes: [4, 2, 4, 4]
+    saves: ["intelligence", "charisma"]
+    movement: ["Fly 12"]
+    skills: ["Insight +12", "Influence +12"]
+    senses: "Truesight 12"
+    languages: "Common and ancient tongues"
+    features:
+      - "Riddle-Bound: It doesn't attack a creature that answered its riddle."
+      - "Inscrutable: It can't be Charmed and its thoughts can't be read."
+    actions:
+      - "(1) Claw: Melee, 5 Slashing."
+      - "(3) Roar: Every enemy within 10 Spaces makes a Charisma Save. Failure: 6 Psychic and Frightened; Success: half."
+      - "(2) Time Twist: Ranged 10, Mental Save. Failure: Stunned until the end of its next turn."
+    legendary:
+      - "(1) Claw: It makes a Claw Attack."
+      - "(1) Teleport: It teleports 10 Spaces."
+    lap: 2
+    boss_points: 2
+    lore: "A winged lion with a human face, guardian of ancient knowledge, that asks one riddle and devours those who fail it."
+    tactics: "It roars first and twists time around the strongest foe."
+    habitat: ["Desert", "Ruins"]
+    art: "a great sphinx with a lion's body, golden feathered wings and the calm face of a crowned woman, lying before desert ruins, ancient eyes judging"
+
+  - name: "Fetch Wolf"
+    size: "Large"
+    type: "Monstrosity"
+    level: 5
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 30
+    pd: 18
+    ad: 12
+    attributes: [3, 4, -2, -1]
+    saves: ["agility"]
+    speed: 9
+    senses: "Darkvision 12"
+    languages: "None"
+    features:
+      - "Blink: At the end of its turn, it teleports 3 Spaces to a Space it can see."
+    actions:
+      - "(1) Bite: Melee, 4 Piercing."
+      - "(2) Phase Pounce: It teleports next to a creature within 8 Spaces and makes a Bite Attack; the target makes a Might Save. Failure: Prone."
+    lore: "A wolf that hunts in two places at once; folk say seeing its double means death within the year."
+    tactics: "It blinks between targets and never stays still."
+    habitat: ["Forest", "Hills"]
+    art: "a large grey wolf with a blurred shimmering outline and faint afterimages trailing it, half-faded as if stepping between worlds, silver-violet eyes"
+
+  - name: "Field Mantis"
+    size: "Large"
+    type: "Monstrosity"
+    level: 3
+    role: "Lurker"
+    tier: "Mid"
+    hp: 20
+    pd: 15
+    ad: 10
+    pdr: 1
+    attributes: [3, 2, -4, -2]
+    saves: ["might"]
+    movement: ["Burrow 4"]
+    senses: "Darkvision 12, Tremorsense 12"
+    languages: "None"
+    features:
+      - "Ambusher: It has ADV on Attacks on the first round."
+    actions:
+      - "(1) Mandibles: Melee, 3 Slashing and Grappled (DC 15)."
+      - "(2) Acid Spray: 6 Space Line, Agility Save. Failure: 4 Corrosion; Success: half."
+    lore: "A horse-sized praying mantis that digs into wheat fields and waits, folded, for cattle or harvesters."
+    tactics: "It grabs someone and drags them into its tunnel."
+    habitat: ["Plains", "Fields"]
+    art: "a horse-sized pale green mantis rising out of a wheat field, raptorial forelegs raised, triangular head with huge eyes, acid dripping from its mandibles"
+
+  - name: "Gryphon Rider Knight"
+    size: "Medium"
+    type: "Humanoid"
+    level: 5
+    role: "Skirmisher"
+    tier: "High"
+    hp: 45
+    pd: 17
+    ad: 12
+    pdr: 1
+    attributes: [3, 4, 0, 1]
+    saves: ["agility"]
+    movement: ["Fly 14 (on griffon)"]
+    skills: ["Animal +8"]
+    languages: "Common"
+    features:
+      - "Mounted: Rider and griffon act together."
+    actions:
+      - "(1) Lance: Melee 2, 4 Piercing."
+      - "(1) Griffon Claws: Melee, 3 Slashing."
+      - "(2) Diving Strike: It flies 10 Spaces and makes a Lance Attack with ADV; the target makes a Might Save. Failure: Prone."
+    lore: "An elite rider of the mountain kingdom, patrolling the passes on a griffon."
+    tactics: "Hit-and-run from the sky."
+    habitat: ["Mountains"]
+    art: "an armored knight riding a golden griffon through the clouds, lance lowered, a long blue pennant streaming from it, helmet with eagle wings"
+
+  - name: "Lamia"
+    size: "Large"
+    type: "Monstrosity"
+    level: 5
+    role: "Controller"
+    tier: "Mid"
+    hp: 30
+    pd: 14
+    ad: 15
+    attributes: [3, 1, 2, 4]
+    saves: ["charisma"]
+    speed: 6
+    skills: ["Trickery +9", "Influence +9"]
+    senses: "Darkvision 12"
+    languages: "Common"
+    features:
+      - "Lingering Charm: A creature Charmed by her has DisADV on Saves against her Spells."
+    actions:
+      - "(1) Claws: Melee, 4 Slashing."
+      - "(2) Intoxicating Touch: Melee, Charisma Save. Failure: Charmed for 1 hour and DisADV on Mental Checks."
+      - "(2) Illusion: She shows an illusory place or creature within 20 Spaces; a creature that inspects it makes a DC 17 Insight Check to see through it."
+    lore: "A desert creature with a woman's torso and a lion's body, who lives in illusory palaces among the dunes."
+    tactics: "She charms a hero to defend her and hides behind illusions."
+    habitat: ["Desert", "Ruins"]
+    art: "a lamia with the upper body of a beautiful woman with golden jewelry and the lower body of a lioness, lounging in an illusory desert palace"
+
+  - name: "Minotaur"
+    size: "Large"
+    type: "Monstrosity"
+    level: 4
+    role: "Brute"
+    tier: "High"
+    hp: 36
+    pd: 14
+    ad: 10
+    attributes: [3, 0, -2, -1]
+    saves: ["might"]
+    senses: "Darkvision 12"
+    languages: "Abyssal"
+    features:
+      - "Labyrinthine Recall: It never gets lost."
+      - "Charge: If it moves 4 Spaces straight before Gore, the target is pushed 2 Spaces and Prone (Might Save)."
+    actions:
+      - "(1) Greataxe: Melee, 4 Slashing."
+      - "(1) Gore: Melee, 3 Piercing."
+    lore: "A bull-headed giant that hunts the halls of its maze."
+    tactics: "It charges from around corners."
+    habitat: ["Labyrinth", "Ruins"]
+    art: "a huge bull-headed minotaur with shaggy black fur, a ring in its nose and a notched greataxe, snorting steam in a dark stone labyrinth"
+
+  - name: "Corpse Creeper"
+    size: "Large"
+    type: "Monstrosity"
+    level: 3
+    role: "Controller"
+    tier: "Mid"
+    hp: 20
+    pd: 13
+    ad: 9
+    attributes: [3, 1, -4, -3]
+    saves: ["might"]
+    movement: ["Climb 4"]
+    senses: "Darkvision 12"
+    languages: "None"
+    features:
+      - "Spider Climb: It climbs walls and ceilings without a Check."
+    actions:
+      - "(1) Tentacles: Melee 2, Physical Save. Failure: 2 Poison and Paralyzed until the end of its next turn."
+      - "(1) Bite: Melee, 3 Piercing."
+    lore: "A pale, many-legged grub that cleans the bones of the dead in catacombs, and does not wait for them to be dead."
+    tactics: "It paralyzes one and drags it away."
+    habitat: ["Underground", "Sewer"]
+    art: "a large bloated pale grub with dozens of short legs and a ring of dripping feelers around a round sucker mouth, clinging to a catacomb wall among skulls"
+
+  - name: "Peryton"
+    size: "Medium"
+    type: "Monstrosity"
+    level: 3
+    role: "Skirmisher"
+    tier: "Low"
+    hp: 10
+    pd: 15
+    ad: 9
+    attributes: [3, 3, -3, -1]
+    saves: ["agility"]
+    movement: ["Fly 12"]
+    languages: "None"
+    features:
+      - "Dive Attack: If it flies 6 Spaces straight before Antlers, +2 damage."
+    actions:
+      - "(1) Antlers: Melee, 3 Piercing."
+    lore: "A stag with an eagle's wings and talons that casts the shadow of a man."
+    tactics: "It dives repeatedly and goes for the heart."
+    habitat: ["Mountains", "Forest"]
+    art: "a peryton with the head and antlers of a stag and the body and wings of a dark eagle, diving out of a dusk sky, its shadow shaped like a man"
+
+  - name: "Bandersnatch"
+    size: "Large"
+    type: "Monstrosity"
+    level: 7
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 40
+    pd: 19
+    ad: 13
+    attributes: [4, 4, -3, -1]
+    saves: ["agility"]
+    speed: 12
+    languages: "None"
+    features:
+      - "Long Neck: Its Bite reaches 3 Spaces."
+    actions:
+      - "(1) Bite: Melee 3, 5 Piercing."
+      - "(2) Snatch: Melee 3, Might Save. Failure: Grappled and pulled adjacent."
+    lore: "A long-necked, frumious beast of the deep woods; best shunned."
+    tactics: "It snatches from a distance and runs."
+    habitat: ["Forest"]
+    art: "a whimsical but frightening long-necked beast with a snapping crocodile beak, wild striped fur, tufted ears and skinny legs, bounding through a dark wood"
+
+  - name: "Rust Weevil"
+    size: "Medium"
+    type: "Monstrosity"
+    level: 3
+    role: "Controller"
+    tier: "Low"
+    hp: 10
+    pd: 14
+    ad: 8
+    attributes: [1, 3, -4, -2]
+    saves: ["agility"]
+    speed: 6
+    senses: "Darkvision 12"
+    languages: "None"
+    features:
+      - "Iron Scent: It can smell metal within 6 Spaces."
+    actions:
+      - "(1) Antennae: Melee, a nonmagical metal weapon or armor it touches corrodes: -1 to its Attacks or PD until repaired."
+      - "(1) Bite: Melee, 2 Piercing."
+    lore: "A dog-sized weevil with a long snout that bores into iron as other weevils bore into grain."
+    tactics: "It goes for the knight's armor first."
+    habitat: ["Underground", "Mines"]
+    art: "a dog-sized weevil beetle with a long curved snout and rust-red shell flecked like corroded iron, gnawing a hole through a knight's breastplate"
+
+  - name: "Behemoth of the Plains"
+    size: "Gargantuan"
+    type: "Monstrosity"
+    level: 9
+    role: "Brute"
+    tier: "Solo"
+    hp: 125
+    pd: 19
+    ad: 14
+    pdr: 3
+    attributes: [5, 0, -3, 0]
+    saves: ["might"]
+    speed: 8
+    senses: "Tremorsense 20"
+    languages: "None"
+    condition_immunities: ["Frightened", "Prone"]
+    features:
+      - "Unstoppable: It ignores Difficult Terrain and can't be pushed or pulled."
+      - "Siege Monster: It deals double damage to structures."
+    actions:
+      - "(1) Horn: Melee 3, 7 Piercing."
+      - "(3) Stampede: It moves 12 Spaces through creatures; each makes an Agility Save. Failure: 8 Bludgeoning and Prone; Success: half."
+      - "(2) Tail Sweep: 3 Space Arc, Agility Save. Failure: 5 Bludgeoning and pushed 3 Spaces."
+    legendary:
+      - "(1) Stomp: A creature within 2 Spaces makes an Agility Save. Failure: Prone."
+      - "(1) Horn: It makes a Horn Attack."
+      - "(2) Bellow: Every creature within 10 Spaces makes a Charisma Save. Failure: Frightened."
+    lap: 4
+    boss_points: 2
+    lore: "A beast the size of a hill that crosses the plains once a generation, flattening towns in its path."
+    tactics: "It stampedes again and again; it barely notices the party."
+    habitat: ["Plains"]
+    art: "a gargantuan horned beast like a cross between a rhinoceros and a mountain, grass and trees growing on its back, its footprints flattening a village"
+
+  - name: "Stone-Eater Worm"
+    size: "Gargantuan"
+    type: "Monstrosity"
+    level: 10
+    role: "Brute"
+    tier: "Boss"
+    hp: 105
+    pd: 19
+    ad: 14
+    pdr: 3
+    attributes: [5, -1, -4, -3]
+    saves: ["might"]
+    movement: ["Burrow 8"]
+    senses: "Tremorsense 30"
+    languages: "None"
+    features:
+      - "Tunneler: It leaves a 4 Space wide tunnel."
+    actions:
+      - "(1) Bite: Melee 2, 7 Piercing and the target makes an Agility Save. Failure: Swallowed (Restrained, Blinded, 4 Corrosion at the start of each of its turns; 15 damage to the worm from inside frees it)."
+      - "(2) Tail Stinger: Melee 3, 6 Piercing and Physical Save. Failure: 6 Poison."
+    legendary:
+      - "(1) Burrow: It burrows 6 Spaces."
+      - "(1) Sting: It makes a Tail Stinger Attack."
+    lap: 2
+    boss_points: 2
+    lore: "A grey, ringed worm as long as a river barge that eats its way through bedrock and miners alike."
+    tactics: "It swallows the strongest and stings the rest."
+    habitat: ["Underground", "Desert"]
+    art: "a gargantuan grey ringed worm with a stony hide erupting from rock, a huge round maw full of inward teeth, a venomous stinger at its tail, dust and debris raining"
+
+  - name: "Thunder Lizard"
+    size: "Huge"
+    type: "Monstrosity"
+    level: 8
+    role: "Brute"
+    tier: "High"
+    hp: 66
+    pd: 17
+    ad: 12
+    pdr: 2
+    attributes: [4, 1, -4, -2]
+    saves: ["might"]
+    speed: 10
+    languages: "None"
+    features:
+      - "Ground Shaker: Its steps make Difficult Terrain within 2 Spaces."
+    actions:
+      - "(1) Bite: Melee 2, 6 Piercing and Grappled."
+      - "(2) Shake: It thrashes a Grappled creature; 6 Bludgeoning and thrown 4 Spaces."
+    lore: "A giant meat-eating reptile from the lost valley, as tall as a watchtower."
+    tactics: "It bites, shakes and throws."
+    habitat: ["Jungle", "Lost valley"]
+    art: "a towering carnivorous lizard like a tyrant dinosaur with green-brown scales and feather tufts, roaring with a huge jaw of teeth in a jungle clearing"
+
+  - name: "Bog Hound"
+    size: "Medium"
+    type: "Monstrosity"
+    level: 1
+    role: "Skirmisher"
+    tier: "Minion"
+    hp: 1
+    pd: 12
+    ad: 7
+    attributes: [1, 3, -3, -2]
+    saves: []
+    speed: 7
+    senses: "Keen Smell"
+    languages: "None"
+    features:
+      - "Pack Tactics: ADV on Attacks against a creature that has an ally of the hound within 1 Space."
+    actions:
+      - "(1) Bite: Melee, 1 Piercing."
+    lore: "Hairless, long-legged dogs with eyes like candles, that run in packs on foggy nights."
+    tactics: "The pack surrounds a single traveler."
+    habitat: ["Swamp", "Moors"]
+    art: "a hairless gaunt dog with mottled grey skin, long legs and glowing candle-like eyes, howling on a foggy moor"

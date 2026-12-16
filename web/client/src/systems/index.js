@@ -7,6 +7,7 @@ import CharacterCreator from './dragonbane/CharacterCreator.vue';
 import SheetView from './dragonbane/SheetView.vue';
 import Dc20Creator from './dc20/CharacterCreator.vue';
 import Dc20Sheet from './dc20/SheetView.vue';
+import Dc20Monster from './dc20/MonsterBlock.vue';
 import UnsupportedSheet from './UnsupportedSheet.vue';
 
 export const DEFAULT_RULESET = 'dragonbane';
@@ -23,6 +24,8 @@ const systems = {
     creator: Dc20Creator,
     // "Dwarf Champion 1"
     describe: (c) => [c.ancestry, c.class, c.level].filter(Boolean).join(' '),
+    // the cards of the Reference it draws its own way (by the card's kind): a monster as a stat block
+    cards: { creature: Dc20Monster },
   },
 };
 
@@ -45,4 +48,9 @@ export function creatorFor(system) {
 export function describeCharacter(c) {
   if (c?.asleep || c?.unsupported) return c.systemName || c.system || '';      // of another system: which one
   return systems[rulesetOf(c)]?.describe?.(c) ?? '';
+}
+
+// How a card of the Reference is drawn when its system has a way of its own for its kind (a DC20 monster), else null: the generic card.
+export function cardViewFor(ruleset, kind) {
+  return systems[ruleset || DEFAULT_RULESET]?.cards?.[kind] ?? null;
 }

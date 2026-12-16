@@ -456,6 +456,14 @@ std::optional<WebResponse> WebApp::referenceApi(const std::string& sub, const We
         const auto ref = request.query.find("ref");
         return jsonResponse(200, linkTarget(cs, ref == request.query.end() ? std::string() : ref->second.substr(0, 120)));
     }
+    if (sub.size() > 13 && sub.starts_with("/cards/") && sub.ends_with("/image")) {   // a card's picture: /cards/<pack>/<kind>/<id>/image
+        const std::string key = sub.substr(7, sub.size() - 7 - 6);
+        const size_t a = key.find('/'), b = a == std::string::npos ? a : key.find('/', a + 1);
+        Kind k{};
+        if (b != std::string::npos && kindFromKey(key.substr(a + 1, b - a - 1), k))
+            if (const Entry* e = cs.entry(k, cs.idByKey(k, key)); e && !e->image.empty()) return pictureResponse(e->image);   // a path of the loaded content
+        return errorResponse(404, "No such picture");
+    }
     if (sub.starts_with("/content/")) {
         json out;
         if (!contentList(cs, sub.substr(9), queryText(), out)) return errorResponse(404, "Unknown content type.");

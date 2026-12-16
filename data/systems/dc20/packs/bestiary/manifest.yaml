@@ -1,0 +1,12 @@
+# Written by tools/dc20/monsters.py from tools/dc20/monsters/*.yaml: change those and run it again.
+format: 1
+id: "bestiary"
+name: "Skaldbok Bestiary"
+system: "dc20"
+version: "1.0"
+author: "Skaldbok"
+description: "Monsters for DC20 of levels 1 to 10, made with the Monster Starter Pack's rules (tools/dc20/monsters.py), each with a prompt for its picture."
+sources:
+  - key: "bestiary"
+    title: "Skaldbok Bestiary"
+    short: "Bestiary"

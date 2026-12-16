@@ -1,0 +1,528 @@
+# Constructs: things made and given purpose: animated objects, golems, clockwork guardians and war machines.
+monsters:
+  - name: "Animated Broom"
+    size: "Small"
+    type: "Construct"
+    level: 1
+    role: "Skirmisher"
+    tier: "Minion"
+    hp: 1
+    pd: 11
+    ad: 7
+    attributes: [-1, 2, -4, -4]
+    saves: []
+    speed: 0
+    movement: ["Fly 6"]
+    languages: "None"
+    immunities: ["Poison", "Psychic"]
+    features:
+      - "False Appearance: While still, it is a broom."
+    actions:
+      - "(1) Whack: Melee, 1 Bludgeoning."
+    lore: "A broom a wizard's apprentice enchanted to clean and never managed to stop."
+    tactics: "Brooms sweep at ankles in a flurry."
+    habitat: ["Tower", "Manor"]
+    art: "an enchanted straw broom flying by itself in a swirl of dust, bristles fluffed up angrily, a faint blue magical glow around the handle"
+
+  - name: "Animated Armor"
+    size: "Medium"
+    type: "Construct"
+    level: 1
+    role: "Defender"
+    tier: "Mid"
+    hp: 8
+    pd: 15
+    ad: 7
+    pdr: 1
+    attributes: [2, 0, -4, -4]
+    saves: ["might"]
+    speed: 4
+    senses: "Blindsight 12"
+    languages: "None"
+    immunities: ["Poison", "Psychic"]
+    condition_immunities: ["Charmed", "Exhausted", "Frightened", "Poisoned"]
+    features:
+      - "False Appearance: While still, it is an empty suit of armor."
+      - "Antimagic Susceptibility: Inside an area of antimagic it is Stunned."
+    actions:
+      - "(1) Gauntlet: Melee, 1 Bludgeoning."
+      - "(1) Shield Bash: Melee, Might Save. Failure: Pushed 1 Space."
+    reactions:
+      - "(1) Block: When an ally within 1 Space is Hit, the damage is reduced by 1."
+    lore: "An empty suit of plate armor animated to guard a hall, still standing at attention a century later."
+    tactics: "It blocks doors and corridors."
+    habitat: ["Castle", "Tower", "Crypt"]
+    art: "an empty suit of dented plate armor walking on its own, darkness visible through the visor slits, a cracked shield and a sword held stiffly"
+
+  - name: "Scarecrow Sentinel"
+    size: "Medium"
+    type: "Construct"
+    level: 2
+    role: "Controller"
+    tier: "Mid"
+    hp: 14
+    pd: 11
+    ad: 9
+    attributes: [1, 2, 1, -2]
+    saves: ["charisma"]
+    senses: "Darkvision 10"
+    languages: "Understands the language of its maker"
+    vulnerabilities: ["Fire (2)"]
+    immunities: ["Poison"]
+    features:
+      - "False Appearance: While still, it is a scarecrow."
+    actions:
+      - "(1) Claw: Melee, 1 Slashing."
+      - "(2) Terrifying Glare: Ranged 6, Mental Save. Failure: Frightened and Paralyzed until the end of its next turn."
+    lore: "A field scarecrow stuffed with a hedge witch's spite, guarding crops from more than crows."
+    tactics: "It paralyzes with fear and claws the helpless."
+    habitat: ["Village", "Fields"]
+    art: "a menacing scarecrow with a burlap sack face stitched into a grin, glowing eyes through the holes, straw bursting from its sleeves, rusty sickle fingers, tattered hat"
+
+  - name: "Clockwork Hound"
+    size: "Medium"
+    type: "Construct"
+    level: 2
+    role: "Skirmisher"
+    tier: "Low"
+    hp: 7
+    pd: 14
+    ad: 6
+    pdr: 1
+    attributes: [1, 3, -3, -3]
+    saves: ["agility"]
+    speed: 8
+    skills: ["Awareness +5"]
+    senses: "Darkvision 10, Keen Smell"
+    languages: "None"
+    immunities: ["Poison", "Psychic"]
+    vulnerabilities: ["Lightning (1)"]
+    features:
+      - "Tracker: It never loses a trail it has started to follow."
+    actions:
+      - "(1) Steel Bite: Melee, 1 Piercing and the target makes a Physical Save. Failure: Grappled."
+    lore: "A brass dog with a ticking heart, built by a city watch to run down thieves."
+    tactics: "It holds a thief down until the guards arrive."
+    habitat: ["City"]
+    art: "a mechanical hound of brass plates and visible gears, glowing red lens eyes, steel jaws, a winding key turning slowly in its back"
+
+  - name: "Stone Guardian"
+    size: "Large"
+    type: "Construct"
+    level: 3
+    role: "Defender"
+    tier: "High"
+    hp: 26
+    pd: 17
+    ad: 8
+    pdr: 1
+    attributes: [3, -1, -3, -3]
+    saves: ["might"]
+    speed: 4
+    senses: "Darkvision 12"
+    languages: "None"
+    immunities: ["Poison", "Psychic"]
+    condition_immunities: ["Charmed", "Exhausted", "Frightened", "Paralyzed", "Petrified", "Poisoned"]
+    features:
+      - "Guarded Door: It never moves more than 6 Spaces from the place it guards."
+      - "Statue: While still, it is a statue."
+    actions:
+      - "(1) Stone Fist: Melee, 3 Bludgeoning."
+      - "(2) Slam Down: Melee, 3 Bludgeoning and Prone (Might Save)."
+    lore: "A carved warrior that wakes when a tomb is opened."
+    tactics: "It holds its door and knocks intruders flat."
+    habitat: ["Tomb", "Temple"]
+    art: "a weathered stone guardian statue of a helmeted warrior coming to life, cracks of light in its joints, moss on its shoulders, a stone sword raised"
+
+  - name: "Flying Sword"
+    size: "Small"
+    type: "Construct"
+    level: 2
+    role: "Skirmisher"
+    tier: "Minion"
+    hp: 2
+    pd: 15
+    ad: 7
+    attributes: [1, 3, -4, -4]
+    saves: []
+    speed: 0
+    movement: ["Fly 8"]
+    languages: "None"
+    immunities: ["Poison", "Psychic"]
+    features:
+      - "False Appearance: While still, it is a sword on a wall."
+    actions:
+      - "(1) Slash: Melee, 1 Slashing."
+    lore: "An old blade from a trophy wall, enchanted to defend its hall."
+    tactics: "Several swords dart in from different sides."
+    habitat: ["Castle", "Tower"]
+    art: "an ornate longsword flying by itself point-first, a faint ghostly trail behind it, an old tassel fluttering from the pommel"
+
+  - name: "Clay Golem"
+    size: "Large"
+    type: "Construct"
+    level: 4
+    role: "Brute"
+    tier: "High"
+    hp: 36
+    pd: 13
+    ad: 8
+    pdr: 1
+    attributes: [3, -1, -3, -3]
+    saves: ["might"]
+    speed: 4
+    senses: "Darkvision 12"
+    languages: "Understands its maker's language"
+    resistances: ["Corrosion (Half)"]
+    immunities: ["Poison", "Psychic"]
+    features:
+      - "Berserk: When it starts its turn Bloodied, roll a d6: on a 6 it attacks the nearest creature, friend or foe."
+      - "Magic Absorption: Corrosion Spells heal it instead of hurting it."
+    actions:
+      - "(1) Slam: Melee, 3 Bludgeoning and the target makes a Physical Save. Failure: Its maximum HP drops by 2 until a Long Rest."
+      - "(2) Haste (1/Combat): It takes 2 extra AP of actions this turn."
+    lore: "A man-shaped lump of riverbank clay, inscribed with holy words, made to protect a people and too often turned against them."
+    tactics: "It pummels whoever is closest; when it goes berserk, everyone runs."
+    habitat: ["Temple", "City"]
+    art: "a large crude golem of reddish river clay with holy letters carved into its forehead, thumbprints in its body, heavy fists and a blank expressionless face"
+
+  - name: "Iron Spider"
+    size: "Large"
+    type: "Construct"
+    level: 4
+    role: "Lurker"
+    tier: "Mid"
+    hp: 22
+    pd: 16
+    ad: 8
+    pdr: 1
+    attributes: [2, 3, -3, -2]
+    saves: ["agility"]
+    movement: ["Climb 6"]
+    senses: "Darkvision 12"
+    languages: "None"
+    immunities: ["Poison", "Psychic"]
+    vulnerabilities: ["Lightning (1)"]
+    features:
+      - "Spider Climb: It climbs walls and ceilings without a Check."
+    actions:
+      - "(1) Bladed Leg: Melee, 2 Slashing."
+      - "(2) Wire Net: Ranged 6, Agility Save. Failure: Restrained in steel wire (DC 15, the wire has 5 HP and PDR 2)."
+      - "(1) Poison Needle: Melee against a Restrained creature, 2 Piercing and +2 Poison."
+    lore: "A dwarven tomb-guardian of black iron and clockwork, patient as only a machine can be."
+    tactics: "It drops from the ceiling, nets a thief and needles it."
+    habitat: ["Tomb", "Mines"]
+    art: "a large mechanical spider of black iron with bladed legs and riveted plates, a cluster of glowing green glass eyes, coils of steel wire spooling from its abdomen"
+
+  - name: "Brass Bull"
+    size: "Large"
+    type: "Construct"
+    level: 5
+    role: "Brute"
+    tier: "Mid"
+    hp: 34
+    pd: 16
+    ad: 10
+    pdr: 1
+    attributes: [4, 0, -3, -3]
+    saves: ["might"]
+    speed: 7
+    languages: "None"
+    immunities: ["Fire", "Poison", "Psychic"]
+    features:
+      - "Furnace Belly: Fire damage heals it instead."
+    actions:
+      - "(1) Gore: Melee, 4 Piercing."
+      - "(2) Fire Snort: 3 Space Cone, Agility Save. Failure: 4 Fire and Burning."
+      - "(2) Trample Charge: It moves 7 Spaces through creatures; each makes an Agility Save. Failure: 3 Bludgeoning and Prone."
+    lore: "A bull of brass with a furnace for a heart, built to guard a mountain king's gate."
+    tactics: "It charges through the group and snorts fire."
+    habitat: ["Mountains", "Forge"]
+    art: "a massive bull of polished brass plates with a glowing furnace grate in its chest, flames and smoke snorting from its nostrils, riveted horns lowered"
+
+  - name: "Bone Golem"
+    size: "Large"
+    type: "Construct"
+    level: 5
+    role: "Brute"
+    tier: "High"
+    hp: 42
+    pd: 15
+    ad: 9
+    pdr: 1
+    attributes: [4, 1, -3, -3]
+    saves: ["might"]
+    senses: "Darkvision 12"
+    languages: "None"
+    vulnerabilities: ["Bludgeoning (1)"]
+    immunities: ["Poison", "Psychic", "Umbral"]
+    features:
+      - "Four Arms: It can make two Attacks for 1 AP once per turn."
+    actions:
+      - "(1) Bone Blade: Melee 2, 4 Slashing."
+      - "(2) Bone Cage: Melee, Might Save. Failure: Restrained in a cage of its ribs (DC 17) and takes 2 Piercing each turn."
+    lore: "A four-armed construct assembled from the bones of many creatures, made by a necromancer who wanted a bodyguard that would not rot."
+    tactics: "It cages one victim and slashes the rest."
+    habitat: ["Tower", "Crypt"]
+    art: "a four-armed golem built from many bleached bones bound with iron wire, a horned animal skull for a head, curved bone blades on its arms"
+
+  - name: "Siege Golem"
+    size: "Huge"
+    type: "Construct"
+    level: 7
+    role: "Artillery"
+    tier: "High"
+    hp: 60
+    pd: 18
+    ad: 10
+    pdr: 2
+    attributes: [4, -1, -3, -3]
+    saves: ["might"]
+    speed: 4
+    senses: "Darkvision 12"
+    languages: "None"
+    immunities: ["Poison", "Psychic"]
+    features:
+      - "Siege Monster: It deals double damage to objects and structures."
+    actions:
+      - "(1) Fist: Melee 2, 5 Bludgeoning."
+      - "(2) Boulder Launcher: Ranged 30, 3 Space Sphere, Agility Save. Failure: 6 Bludgeoning and Prone; Success: half."
+    lore: "A walking catapult of oak and iron, built by an army that wanted its war machines to walk to the siege."
+    tactics: "It lobs boulders from afar and smashes anything that reaches it."
+    habitat: ["Battlefield", "Castle"]
+    art: "a huge walking siege engine of oak beams and iron bands, a catapult arm on its back loaded with a boulder, wooden fists, a lantern glowing in its head"
+
+  - name: "Iron Golem"
+    size: "Large"
+    type: "Construct"
+    level: 8
+    role: "Defender"
+    tier: "Boss"
+    hp: 80
+    pd: 21
+    ad: 13
+    pdr: 2
+    mdr: 2
+    attributes: [5, -1, -3, -3]
+    saves: ["might"]
+    speed: 4
+    senses: "Darkvision 12"
+    languages: "Understands its maker's language"
+    immunities: ["Fire", "Poison", "Psychic"]
+    condition_immunities: ["Charmed", "Exhausted", "Frightened", "Paralyzed", "Petrified", "Poisoned"]
+    features:
+      - "Fire Absorption: Fire damage heals it."
+      - "Magic Resistance: ADV on Saves against Spells."
+    actions:
+      - "(1) Slam: Melee 2, 6 Bludgeoning."
+      - "(1) Sword: Melee 2, 6 Slashing."
+      - "(2) Poison Breath: 4 Space Cone, Physical Save. Failure: 6 Poison and Poisoned; Success: half."
+    legendary:
+      - "(1) Slam: It makes a Slam Attack."
+      - "(1) Stomp: A creature within 1 Space makes an Agility Save. Failure: Prone."
+    lap: 2
+    lore: "A colossus of black iron forged to guard a vault forever; it has done so without rest for longer than kingdoms last."
+    tactics: "It stands in front of the vault, breathes poison and slams anything that comes close."
+    habitat: ["Vault", "Tower"]
+    art: "a towering iron golem shaped like a faceless knight, seams glowing with inner heat, poisonous green vapor leaking from its visor, a huge blade fused to its arm"
+
+  - name: "Clockwork Dragon"
+    size: "Huge"
+    type: "Construct"
+    level: 9
+    role: "Brute"
+    tier: "Solo"
+    hp: 120
+    pd: 20
+    ad: 14
+    pdr: 3
+    attributes: [5, 2, -2, 2]
+    saves: ["might", "agility"]
+    movement: ["Fly 10"]
+    senses: "Darkvision 20"
+    languages: "Understands its maker's language"
+    immunities: ["Poison", "Psychic"]
+    vulnerabilities: ["Lightning (2)"]
+    features:
+      - "Overheat: After it uses Steam Breath, roll a d6 at the start of each of its turns; on a 5–6 it can breathe again."
+      - "Self-Repair: It regains 4 HP at the start of its turn unless it took Lightning damage since its last turn."
+    actions:
+      - "(1) Bite: Melee 2, 6 Piercing."
+      - "(1) Claw: Melee, 5 Slashing."
+      - "(3) Steam Breath: 8 Space Cone, Agility Save. Failure: 8 Fire and Blinded until the end of its next turn; Success: half."
+      - "(2) Tail Sweep: 2 Space Arc behind it, Agility Save. Failure: 5 Bludgeoning and Prone."
+    legendary:
+      - "(1) Gears Grind: It makes a Claw Attack."
+      - "(1) Wing Buffet: Every creature within 2 Spaces makes a Might Save. Failure: Prone."
+      - "(2) Vent: Every creature within 3 Spaces takes 4 Fire (Agility Save half)."
+    lap: 4
+    boss_points: 2
+    lore: "The masterwork of a mad artificer: a dragon of brass, steel and steam that broke free and now hoards gears instead of gold."
+    tactics: "It opens with steam, sweeps its tail at the flankers and vents when surrounded."
+    habitat: ["Mountains", "Ruins"]
+    art: "a huge mechanical dragon of brass and steel plates with exposed spinning gears, steam pouring from vents along its spine, riveted wings, glowing furnace eyes"
+
+  - name: "Rune Sentry"
+    size: "Medium"
+    type: "Construct"
+    level: 6
+    role: "Artillery"
+    tier: "Low"
+    hp: 18
+    pd: 16
+    ad: 11
+    pdr: 1
+    attributes: [2, 0, -3, 0]
+    saves: ["might"]
+    speed: 0
+    senses: "Truesight 10"
+    languages: "None"
+    immunities: ["Poison", "Psychic"]
+    features:
+      - "Stationary: It can't move."
+    actions:
+      - "(1) Rune Bolt: Ranged 20, 4 Lightning."
+      - "(2) Alarm: Every creature within 20 Spaces hears a horn; every guardian of the place knows where the intruders are."
+    lore: "A pillar carved with dwarven runes that shoots lightning at anyone without the password."
+    tactics: "It covers a hall with bolts while guards arrive."
+    habitat: ["Mines", "Vault"]
+    art: "a carved stone pillar covered in glowing blue dwarven runes with a single crystal eye at the top, lightning crackling around it"
+
+  - name: "Wicker Giant"
+    size: "Huge"
+    type: "Construct"
+    level: 6
+    role: "Brute"
+    tier: "Mid"
+    hp: 38
+    pd: 12
+    ad: 11
+    attributes: [4, 0, 0, -3]
+    saves: ["might"]
+    speed: 6
+    languages: "None"
+    vulnerabilities: ["Fire (2)"]
+    immunities: ["Poison", "Psychic"]
+    features:
+      - "Prison Belly: It can hold 2 Medium creatures in its wicker belly (Restrained, DC 17 to break out)."
+    actions:
+      - "(1) Wicker Fist: Melee 2, 4 Bludgeoning."
+      - "(2) Scoop: Melee, Agility Save. Failure: The target is put into its belly."
+    lore: "A giant of woven branches made for an old festival that people prefer not to talk about."
+    tactics: "It scoops up victims and walks away with them."
+    habitat: ["Forest", "Village"]
+    art: "a towering wicker giant of woven willow branches with a hollow cage belly, ribbons and dried flowers tied to its limbs, an expressionless woven face"
+
+  - name: "Gearwork Knight"
+    size: "Medium"
+    type: "Construct"
+    level: 7
+    role: "Defender"
+    tier: "Mid"
+    hp: 42
+    pd: 19
+    ad: 12
+    pdr: 2
+    attributes: [4, 2, -2, 0]
+    saves: ["might"]
+    senses: "Darkvision 12"
+    languages: "Common (recorded phrases)"
+    immunities: ["Poison", "Psychic"]
+    vulnerabilities: ["Lightning (1)"]
+    features:
+      - "Programmed Duel: It always attacks the creature that last damaged it."
+    actions:
+      - "(1) Piston Lance: Melee 2, 5 Piercing and pushed 2 Spaces."
+      - "(1) Tower Shield: +3 PD until the start of its next turn."
+    reactions:
+      - "(1) Counterstrike: When missed by a Melee Attack, it makes a Piston Lance Attack."
+    lore: "A clockwork knight built to fight in tournaments, recorded with chivalric phrases it repeats in a tinny voice."
+    tactics: "It duels whoever hurt it last, honorably and relentlessly."
+    habitat: ["Castle", "City"]
+    art: "a clockwork knight of polished steel with brass gears visible at the joints, a piston-driven lance and a tall tower shield, a plume on its helm, steam puffing from its back"
+
+  - name: "Vault Warden"
+    size: "Large"
+    type: "Construct"
+    level: 10
+    role: "Defender"
+    tier: "Boss"
+    hp: 104
+    pd: 22
+    ad: 16
+    pdr: 3
+    mdr: 2
+    attributes: [5, 1, -2, 2]
+    saves: ["might", "intelligence"]
+    speed: 5
+    senses: "Truesight 20"
+    languages: "Understands all languages"
+    immunities: ["Poison", "Psychic"]
+    condition_immunities: ["Charmed", "Exhausted", "Frightened", "Paralyzed", "Petrified", "Poisoned"]
+    features:
+      - "Lockdown: When it rolls Initiative, every door within 30 Spaces locks."
+      - "Antimagic Plate: Spells that target it have DisADV."
+    actions:
+      - "(1) Hammer Fist: Melee 2, 7 Bludgeoning."
+      - "(2) Arrest: Melee 2, Might Save. Failure: Grappled and Restrained (DC 20)."
+      - "(3) Purge: 6 Space Line, Physical Save. Failure: 8 Radiant and every magical effect on the target ends; Success: half."
+    legendary:
+      - "(1) Reposition: It moves 3 Spaces."
+      - "(1) Hammer: It makes a Hammer Fist Attack."
+    lap: 2
+    boss_points: 2
+    lore: "The last guardian of an empire's treasury, a construct of mithril and runes that still enforces the laws of a dead emperor."
+    tactics: "It locks the room, arrests the leader and purges magic from the rest."
+    habitat: ["Vault"]
+    art: "a towering construct of silver-white metal plates engraved with glowing runes, a faceless helm with a single keyhole slot, massive hammer fists, chains of keys"
+
+  - name: "Puppet Swarm"
+    size: "Medium"
+    type: "Construct"
+    level: 3
+    role: "Controller"
+    tier: "Low"
+    hp: 10
+    pd: 12
+    ad: 8
+    attributes: [-1, 3, 0, -3]
+    saves: ["agility"]
+    languages: "None"
+    resistances: ["Piercing (Half)", "Slashing (Half)"]
+    immunities: ["Poison", "Psychic"]
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "Swarm: It occupies other creatures' Spaces."
+      - "Strings Attached: A creature in its Space is Slowed 1."
+    actions:
+      - "(1) Tiny Knives: Melee, 2 Piercing to every creature in its Space."
+    lore: "Dozens of marionettes cut loose from a cursed puppet theater, still dancing."
+    tactics: "It tangles a target in strings and stabs."
+    habitat: ["City", "Manor"]
+    art: "a crowd of creepy wooden marionettes with painted faces and tangled strings, holding tiny knives, jerking in unnatural poses"
+
+  - name: "Mirror Golem"
+    size: "Medium"
+    type: "Construct"
+    level: 8
+    role: "Controller"
+    tier: "Low"
+    hp: 20
+    pd: 15
+    ad: 18
+    mdr: 2
+    attributes: [1, 2, 2, 2]
+    saves: ["intelligence"]
+    senses: "Truesight 10"
+    languages: "None"
+    immunities: ["Poison", "Psychic"]
+    vulnerabilities: ["Bludgeoning (2)"]
+    features:
+      - "Reflection: When a Spell targets it and misses, the Spell targets its caster instead."
+    actions:
+      - "(1) Glass Shard: Melee, 4 Slashing."
+      - "(2) Trap in Mirror: Ranged 6, Charisma Save. Failure: The target is trapped in its surface (Incapacitated, can't be targeted) until the golem is destroyed or the target succeeds on its Save at the end of its turn."
+    lore: "A golem of silvered glass that holds the reflections of everyone it has ever trapped."
+    tactics: "It traps the strongest enemy and lets the others break it."
+    habitat: ["Tower", "Manor"]
+    art: "a slender golem made of tall silvered mirror panels joined with brass, distorted reflections of trapped faces pressing out from inside its surface"

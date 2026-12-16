@@ -1,0 +1,792 @@
+# Beasts: animals of the wild, giant and dire kin, swarms and beasts of burden gone feral.
+monsters:
+  - name: "Rat Swarm"
+    size: "Medium"
+    type: "Beast"
+    level: 1
+    role: "Skirmisher"
+    tier: "Low"
+    hp: 5
+    pd: 9
+    ad: 6
+    attributes: [-2, 2, -2, -3]
+    saves: ["agility"]
+    speed: 4
+    movement: ["Climb 4"]
+    skills: ["Stealth +4"]
+    senses: "Darkvision 5, Keen Smell"
+    languages: "None"
+    resistances: ["Piercing (Half)", "Slashing (Half)"]
+    vulnerabilities: ["Bludgeoning (1)", "Fire (1)"]
+    features:
+      - "Swarm: It can occupy another creature's Space and move through gaps 1 inch wide. It can't be Grappled, knocked Prone or Restrained."
+    actions:
+      - "(1) Bites: Melee, 1 Piercing to every creature in its Space."
+    enhancements:
+      - "(+1) Filth: Physical Save. Failure: The target is Poisoned until the end of its next turn."
+    lore: "Hundreds of starving rats pouring out of the sewers as one squealing, biting carpet."
+    tactics: "It flows into the Space of the weakest-looking creature and stays there, biting every turn."
+    habitat: ["Sewer", "City", "Cellar"]
+    art: "a writhing tide of dozens of brown sewer rats spilling over each other, glinting black eyes, bared yellow teeth, tails tangled together"
+
+  - name: "Wild Boar"
+    size: "Medium"
+    type: "Beast"
+    level: 1
+    role: "Brute"
+    tier: "Mid"
+    hp: 12
+    pd: 10
+    ad: 7
+    attributes: [3, 0, -2, -3]
+    saves: ["might"]
+    speed: 6
+    skills: ["Athletics +4"]
+    senses: "Keen Smell"
+    languages: "None"
+    features:
+      - "Relentless (1/Combat): When it drops to 0 HP, it drops to 1 HP instead."
+      - "Charge: If it moves at least 2 Spaces straight toward a target before a Tusk Attack, the Attack deals +1 damage."
+    actions:
+      - "(1) Tusk: Melee, 1 Slashing."
+    enhancements:
+      - "(+1) Bowl Over: Might Save. Failure: The target is knocked back 1 Space."
+    lore: "A bristling forest boar with a temper as sharp as its tusks; hunters fear its last charge more than its first."
+    tactics: "It charges every turn, backing off 2 Spaces between gores to charge again."
+    habitat: ["Forest", "Hills"]
+    art: "a bristling black wild boar mid-charge, head lowered with curved yellow tusks, coarse ridge of hair along its spine, clods of earth flying from its hooves"
+
+  - name: "Giant Bat"
+    size: "Medium"
+    type: "Beast"
+    level: 1
+    role: "Skirmisher"
+    tier: "Low"
+    hp: 5
+    pd: 12
+    ad: 7
+    attributes: [-1, 3, -2, -3]
+    saves: ["agility"]
+    speed: 2
+    movement: ["Fly 7"]
+    skills: ["Awareness +5"]
+    senses: "Blindsight 12 (echolocation)"
+    languages: "None"
+    features:
+      - "Flyby: It doesn't provoke Opportunity Attacks when it flies out of a creature's reach."
+      - "Echolocation: It can't use its Blindsight while Deafened."
+    actions:
+      - "(1) Bite: Melee, 1 Piercing."
+    enhancements:
+      - "(+1) Drain: The Bite deals +1 Piercing and the bat regains 1 HP."
+    lore: "A bat with the wingspan of a man that hunts the deep caves and the moonless nights."
+    tactics: "It swoops in, bites and flies off, never staying in reach."
+    habitat: ["Caves", "Ruins"]
+    art: "a giant bat with leathery wings spread wide, huge veined ears, a pug-like snout and needle fangs, swooping downward with claws on its wing tips"
+
+  - name: "Snapping Turtle"
+    size: "Medium"
+    type: "Beast"
+    level: 1
+    role: "Defender"
+    tier: "Mid"
+    hp: 8
+    pd: 15
+    ad: 6
+    pdr: 1
+    attributes: [2, -2, -2, -3]
+    saves: ["might"]
+    speed: 2
+    movement: ["Swim 5"]
+    senses: "None"
+    languages: "None"
+    features:
+      - "Shell: It can spend 1 AP to pull into its shell: +2 PD until the start of its next turn, but it can't attack."
+      - "Lock Jaw: A creature it Hits with Bite is Grappled; the Bite deals 1 Piercing again at the start of each of its turns while it holds on."
+    actions:
+      - "(1) Bite: Melee, 1 Piercing."
+    lore: "An old river turtle the size of a cart wheel; once it bites, it lets go only when it is dead."
+    tactics: "It waits in the shallows, bites the first leg that comes near, and hides in its shell."
+    habitat: ["River", "Swamp"]
+    art: "a huge snapping turtle with a moss-covered ridged shell, hooked beak open wide, scaly clawed legs and a long spiked tail, water dripping from it"
+
+  - name: "Hunting Hawk"
+    size: "Small"
+    type: "Beast"
+    level: 1
+    role: "Skirmisher"
+    tier: "Minion"
+    hp: 1
+    pd: 12
+    ad: 8
+    attributes: [-2, 3, -1, -3]
+    saves: ["agility"]
+    speed: 1
+    movement: ["Fly 8"]
+    skills: ["Awareness +5"]
+    senses: "Keen Sight"
+    languages: "None"
+    features:
+      - "Keen Sight: ADV on Awareness Checks that use sight."
+    actions:
+      - "(1) Talons: Melee, 1 Slashing. If it Hits the face of a creature, the creature is Exposed until the end of its next turn."
+    lore: "A trained hawk of a noble's hunt, or a wild one defending its nest."
+    tactics: "It dives at the eyes, then climbs out of reach."
+    habitat: ["Hills", "Plains", "Castle"]
+    art: "a hunting hawk diving with talons extended, wings swept back, a leather jess trailing from one leg, sharp hooked beak and fierce yellow eye"
+
+  - name: "Viper"
+    size: "Tiny"
+    type: "Beast"
+    level: 1
+    role: "Lurker"
+    tier: "Minion"
+    hp: 1
+    pd: 13
+    ad: 8
+    attributes: [-3, 3, -2, -4]
+    saves: ["agility"]
+    speed: 4
+    skills: ["Stealth +5"]
+    senses: "Blindsight 2"
+    languages: "None"
+    features:
+      - "Hidden Coil: It is Hidden in grass, sand or rubble until it attacks."
+    actions:
+      - "(1) Bite: Melee, 1 Piercing and the target makes a Physical Save. Failure: It is Poisoned for 1 minute (DC 14 Repeated Save)."
+    lore: "A thin brown snake that hides in the grass by the road; its venom fells a strong man for an hour."
+    tactics: "It strikes from hiding, then slithers away."
+    habitat: ["Plains", "Desert", "Ruins"]
+    art: "a coiled brown viper with a diamond-patterned back, head raised and mouth open showing curved fangs, forked tongue out, among dry grass"
+
+  - name: "Riding Horse Gone Wild"
+    size: "Large"
+    type: "Beast"
+    level: 1
+    role: "Brute"
+    tier: "Mid"
+    hp: 13
+    pd: 10
+    ad: 7
+    attributes: [3, 1, -2, -3]
+    saves: ["might"]
+    speed: 8
+    skills: ["Athletics +4"]
+    languages: "None"
+    features:
+      - "Panic: When it becomes Bloodied, it flees at full Speed on its next turn unless it is cornered."
+    actions:
+      - "(1) Hooves: Melee, 1 Bludgeoning."
+      - "(2) Trample: It moves through the Space of a Medium or smaller creature, which makes an Agility Save. Failure: 2 Bludgeoning and it is knocked Prone."
+    lore: "A warhorse whose rider fell long ago, now the leader of a feral herd that hates the smell of men."
+    tactics: "It tramples whoever comes between it and the herd, then runs."
+    habitat: ["Plains", "Hills"]
+    art: "a wild-eyed grey horse rearing with flailing hooves, a torn saddle still strapped to its back, long tangled mane and foam at its mouth"
+
+  - name: "Wolf Pup"
+    size: "Small"
+    type: "Beast"
+    level: 1
+    role: "Skirmisher"
+    tier: "Minion"
+    hp: 1
+    pd: 10
+    ad: 8
+    attributes: [0, 2, -1, -3]
+    saves: ["agility"]
+    speed: 6
+    skills: ["Awareness +4"]
+    senses: "Animal Senses"
+    languages: "None"
+    features:
+      - "Pack Tactics: It has ADV on Attacks against a creature that one of its allies is adjacent to."
+    actions:
+      - "(1) Bite: Melee, 1 Piercing."
+    lore: "Half-grown wolves that follow the pack and learn to kill by watching."
+    tactics: "They dart in when an adult wolf is already biting."
+    habitat: ["Forest", "Tundra"]
+    art: "a gangly half-grown grey wolf pup with oversized paws and ears, snarling with tiny fangs, fur still fluffy, tail held low"
+
+  - name: "Giant Spider"
+    size: "Large"
+    type: "Beast"
+    level: 2
+    role: "Lurker"
+    tier: "Mid"
+    hp: 15
+    pd: 13
+    ad: 7
+    attributes: [1, 3, -2, -2]
+    saves: ["agility"]
+    speed: 5
+    movement: ["Climb 5"]
+    skills: ["Stealth +5", "Awareness +4"]
+    senses: "Darkvision 10, Tremorsense 6 (on webs)"
+    languages: "None"
+    features:
+      - "Spider Climb: It climbs walls and ceilings without a Check."
+      - "Web Walker: It ignores the effects of webs."
+    actions:
+      - "(1) Bite: Melee, 1 Piercing and the target makes a Physical Save. Failure: +1 Poison and it is Impaired until the end of its next turn."
+      - "(2) Web: Ranged 6, the target makes an Agility Save. Failure: It is Restrained (DC 14 Athletics to escape; the web has 3 HP)."
+    lore: "A spider the size of a pony that strings its webs between the old trees and waits."
+    tactics: "It webs the strongest-looking creature, then bites the others from the ceiling."
+    habitat: ["Forest", "Caves", "Ruins"]
+    art: "a giant black hunting spider hanging from thick silk threads, bristly striped legs, cluster of glossy eyes, dripping fangs, cobwebs around it"
+
+  - name: "Dire Wolf"
+    size: "Large"
+    type: "Beast"
+    level: 2
+    role: "Brute"
+    tier: "High"
+    hp: 20
+    pd: 12
+    ad: 9
+    attributes: [3, 2, -1, -2]
+    saves: ["might"]
+    speed: 7
+    skills: ["Awareness +5", "Stealth +4"]
+    senses: "Animal Senses"
+    languages: "None"
+    features:
+      - "Animal Senses: ADV on Awareness Checks using smell or hearing."
+      - "Pack Leader: Wolves within 5 Spaces of it deal +1 damage against Prone creatures."
+    actions:
+      - "(1) Bite: Melee, 2 Piercing."
+      - "(2) Drag Down: Melee, 2 Piercing and the target makes a Might Save. Failure: It is knocked Prone and Grappled."
+    lore: "The great wolf of the old winters, big as a horse, that leads the packs out of the mountains in hard years."
+    tactics: "It drags one creature down and lets the pack finish it while it holds."
+    habitat: ["Forest", "Tundra", "Mountains"]
+    art: "an enormous shaggy dire wolf with a scarred muzzle and frost in its dark grey fur, massive jaws open in a growl, hackles raised along a broad back"
+
+  - name: "Crocodile"
+    size: "Large"
+    type: "Beast"
+    level: 2
+    role: "Lurker"
+    tier: "Mid"
+    hp: 17
+    pd: 13
+    ad: 7
+    pdr: 1
+    attributes: [3, 0, -2, -3]
+    saves: ["might"]
+    speed: 4
+    movement: ["Swim 6"]
+    skills: ["Stealth +5"]
+    languages: "None"
+    features:
+      - "Hold Breath: It can stay underwater for 30 minutes."
+      - "Death Roll: When it starts its turn Grappling a creature, it can spend 1 AP to roll: 2 Piercing to that creature."
+    actions:
+      - "(1) Bite: Melee, 1 Piercing and the target makes a Physical Save. Failure: It is Grappled."
+    enhancements:
+      - "(+1) Drag Under: A Grappled creature is pulled 2 Spaces into the water with it."
+    lore: "A river-lizard with an armored hide that lies still as a log in the brown water."
+    tactics: "It grapples whoever comes to drink and drags them under."
+    habitat: ["River", "Swamp"]
+    art: "a long crocodile half submerged with only ridged armored back and yellow eyes showing, jaws snapping open with rows of teeth, river water splashing"
+
+  - name: "Giant Eagle"
+    size: "Large"
+    type: "Beast"
+    level: 2
+    role: "Skirmisher"
+    tier: "Mid"
+    hp: 14
+    pd: 13
+    ad: 9
+    attributes: [2, 3, 0, -1]
+    saves: ["agility"]
+    speed: 2
+    movement: ["Fly 10"]
+    skills: ["Awareness +5"]
+    senses: "Keen Sight"
+    languages: "Understands Common, can't speak"
+    features:
+      - "Keen Sight: ADV on Awareness Checks that use sight."
+      - "Snatch: If it Hits a Small or smaller creature with Talons, it can carry it as it flies."
+    actions:
+      - "(1) Beak: Melee, 1 Piercing."
+      - "(1) Talons: Melee, 1 Slashing and the target makes a Physical Save. Failure: It is Grappled."
+    lore: "Proud eagles of the high peaks, older and wiser than any beast should be. Some keep ancient bargains with dwarves and men."
+    tactics: "It snatches the smallest foe and drops it from high up."
+    habitat: ["Mountains", "Cliffs"]
+    art: "a majestic giant golden eagle with a nine-foot wingspan, talons spread to grasp, intelligent amber eye, feathers ruffled by the wind"
+
+  - name: "Hornet Swarm"
+    size: "Medium"
+    type: "Beast"
+    level: 2
+    role: "Controller"
+    tier: "Low"
+    hp: 7
+    pd: 13
+    ad: 6
+    attributes: [-3, 3, -2, -4]
+    saves: ["agility"]
+    speed: 1
+    movement: ["Fly 6"]
+    senses: "Blindsight 2"
+    languages: "None"
+    resistances: ["Piercing (Half)", "Slashing (Half)"]
+    vulnerabilities: ["Fire (1)"]
+    features:
+      - "Swarm: It can occupy another creature's Space and can't be Grappled, knocked Prone or Restrained."
+      - "Maddening Buzz: Creatures in its Space have DisADV on Spell Checks."
+    actions:
+      - "(1) Stings: Melee, 1 Poison to every creature in its Space."
+    enhancements:
+      - "(+2) Swelling Venom: Physical Save. Failure: The target is Poisoned for 1 minute (DC 14 Repeated Save)."
+    lore: "An angry cloud of finger-long hornets from a nest as big as a barrel."
+    tactics: "It covers a spellcaster and does not let go."
+    habitat: ["Forest", "Plains"]
+    art: "a furious cloud of large yellow and black hornets swarming around a broken papery nest, stingers glinting, motion lines of buzzing wings"
+
+  - name: "Cave Bear"
+    size: "Large"
+    type: "Beast"
+    level: 3
+    role: "Brute"
+    tier: "High"
+    hp: 30
+    pd: 12
+    ad: 9
+    attributes: [3, 0, -2, -2]
+    saves: ["might"]
+    speed: 6
+    movement: ["Climb 3"]
+    skills: ["Awareness +5", "Athletics +6"]
+    senses: "Darkvision 10, Keen Smell"
+    languages: "None"
+    features:
+      - "Keen Smell: ADV on Awareness Checks using smell."
+      - "Enrage: Once it is Bloodied, its Attacks deal +1 damage."
+    actions:
+      - "(1) Claw: Melee, 3 Slashing."
+      - "(2) Bear Hug: Melee, 3 Bludgeoning and the target makes a Might Save. Failure: It is Grappled and Impaired while Grappled."
+    lore: "The old cave bear, bigger than any brown bear, that sleeps the winter away in the deep caves and wakes hungry."
+    tactics: "It hugs the closest creature and claws anyone who tries to pull it free."
+    habitat: ["Caves", "Mountains"]
+    art: "a colossal cave bear with a heavy brow and thick dark-brown fur, standing on hind legs in a cave mouth, huge clawed paws and a roaring maw"
+
+  - name: "Giant Constrictor Snake"
+    size: "Huge"
+    type: "Beast"
+    level: 3
+    role: "Controller"
+    tier: "Mid"
+    hp: 22
+    pd: 12
+    ad: 8
+    attributes: [3, 2, -2, -3]
+    saves: ["might"]
+    speed: 5
+    movement: ["Swim 5", "Climb 5"]
+    skills: ["Stealth +6"]
+    senses: "Blindsight 2"
+    languages: "None"
+    features:
+      - "Coils: It can Grapple up to 2 creatures at once. A creature it Grapples takes 2 Bludgeoning at the start of its turn."
+    actions:
+      - "(1) Bite: Melee 2, 2 Piercing."
+      - "(2) Constrict: Melee, 2 Bludgeoning and the target makes a Might Save. Failure: It is Grappled and Restrained."
+    lore: "A jungle serpent thick as a tree trunk that drops from the branches onto travelers."
+    tactics: "It wraps the biggest creature first, then bites the ones who try to help."
+    habitat: ["Jungle", "Swamp"]
+    art: "a huge green and brown patterned constrictor snake coiled around a tree trunk, head lowered with jaws open, muscular coils thick as a man's waist"
+
+  - name: "Giant Elk"
+    size: "Huge"
+    type: "Beast"
+    level: 3
+    role: "Brute"
+    tier: "Mid"
+    hp: 24
+    pd: 11
+    ad: 10
+    attributes: [3, 1, 0, -2]
+    saves: ["might"]
+    speed: 8
+    skills: ["Awareness +5"]
+    languages: "None"
+    features:
+      - "Antler Charge: If it moves at least 3 Spaces straight toward a target before Ram, the target is knocked back 2 Spaces on a Hit."
+    actions:
+      - "(1) Ram: Melee, 2 Bludgeoning."
+      - "(1) Hooves: Melee, 2 Bludgeoning against a Prone creature only, +1 damage."
+    lore: "The king of the deep woods, crowned with antlers wide as a cart; the old folk say it is the forest's own steed."
+    tactics: "It charges to scatter, then stamps on whoever fell."
+    habitat: ["Forest", "Tundra"]
+    art: "an immense elk with a vast crown of branching antlers hung with moss, shaggy neck mane, standing tall with steam rising from its nostrils"
+
+  - name: "Shark"
+    size: "Large"
+    type: "Beast"
+    level: 3
+    role: "Brute"
+    tier: "Mid"
+    hp: 20
+    pd: 13
+    ad: 8
+    attributes: [3, 2, -3, -4]
+    saves: ["might"]
+    speed: 0
+    movement: ["Swim 8"]
+    skills: ["Awareness +5"]
+    senses: "Blindsight 6 (underwater)"
+    languages: "None"
+    features:
+      - "Blood Frenzy: It has ADV on Attacks against a Bleeding creature."
+      - "Water Breathing: It can breathe only underwater."
+    actions:
+      - "(1) Bite: Melee, 2 Piercing and the target makes a Physical Save. Failure: It begins Bleeding."
+    lore: "The grey hunter of the deep water that follows ships for the scraps and the falling sailors."
+    tactics: "It circles until something bleeds, then it bites again and again."
+    habitat: ["Sea", "Coast"]
+    art: "a grey shark bursting upward through dark water with jaws gaping wide, rows of serrated teeth, scarred snout, dead black eye"
+
+  - name: "Sabertooth Cat"
+    size: "Large"
+    type: "Beast"
+    level: 4
+    role: "Lurker"
+    tier: "Mid"
+    hp: 24
+    pd: 14
+    ad: 9
+    attributes: [3, 3, -1, -2]
+    saves: ["agility"]
+    speed: 7
+    skills: ["Stealth +6", "Awareness +5"]
+    senses: "Darkvision 10"
+    languages: "None"
+    features:
+      - "Pounce: If it moves at least 3 Spaces toward a creature and Hits it with Claws on the same turn, the creature makes a Might Save. Failure: It is knocked Prone."
+      - "Ambusher: On the first round of Combat it has ADV on its Attacks."
+    actions:
+      - "(1) Claws: Melee, 2 Slashing."
+      - "(2) Saber Fangs: Melee against a Prone creature, 4 Piercing and it begins Bleeding."
+    lore: "A great cat of the frozen steppes with fangs like daggers; it kills with a single bite to the neck."
+    tactics: "Pounce, knock Prone, then the fangs."
+    habitat: ["Tundra", "Plains"]
+    art: "a powerful sabertooth cat crouched to pounce, long curved dagger-like fangs, tawny fur with faint stripes, muscles bunched in its shoulders"
+
+  - name: "Giant Scorpion"
+    size: "Large"
+    type: "Beast"
+    level: 4
+    role: "Brute"
+    tier: "High"
+    hp: 30
+    pd: 16
+    ad: 8
+    pdr: 1
+    attributes: [3, 1, -3, -4]
+    saves: ["might"]
+    speed: 5
+    senses: "Blindsight 6, Tremorsense 10"
+    languages: "None"
+    features:
+      - "Two Claws, One Sting: It can make 2 Claw Attacks with 1 AP once per turn."
+    actions:
+      - "(1) Claw: Melee, 2 Bludgeoning and the target makes a Might Save. Failure: It is Grappled (it can Grapple 2 creatures)."
+      - "(2) Sting: Melee, 3 Piercing and the target makes a Physical Save. Failure: +2 Poison and it is Poisoned for 1 minute (DC 15 Repeated Save)."
+    lore: "A desert scorpion the size of an ox, its tail curled high like a siege engine."
+    tactics: "It grabs with both claws, then stings what it holds."
+    habitat: ["Desert", "Badlands"]
+    art: "a giant sand-colored scorpion with heavy pincers raised and a segmented tail arched high, venom dripping from a barbed stinger, desert dust"
+
+  - name: "Mammoth"
+    size: "Huge"
+    type: "Beast"
+    level: 5
+    role: "Brute"
+    tier: "Boss"
+    hp: 60
+    pd: 16
+    ad: 13
+    pdr: 2
+    attributes: [5, 0, 0, -2]
+    saves: ["might"]
+    speed: 6
+    skills: ["Athletics +8", "Awareness +6"]
+    languages: "None"
+    features:
+      - "Trample: It can move through the Space of Medium or smaller creatures; each makes an Agility Save. Failure: 3 Bludgeoning and Prone."
+      - "Huge and Shaggy: Cold (Half) Resistance."
+    actions:
+      - "(1) Gore: Melee 2, 4 Piercing."
+      - "(2) Stomp: Melee against a Prone creature, 5 Bludgeoning."
+      - "(2) Trunk Toss: Melee 2, the target makes a Might Save. Failure: It is thrown 4 Spaces and takes 3 Bludgeoning."
+    legendary:
+      - "(1) Trumpet: Every creature within 6 Spaces makes a Mental Save. Failure: It is Frightened until the end of its next turn."
+      - "(1) Shrug Off: It ends one condition on itself."
+    lap: 2
+    lore: "The woolly giant of the ice plains, ancient as the glaciers, worshipped by the tribes that follow its herds."
+    tactics: "It tramples a line through the group, tosses the archers and trumpets when it is surrounded."
+    habitat: ["Tundra"]
+    art: "a towering woolly mammoth with long curving tusks and a shaggy red-brown coat, trunk raised trumpeting, snow sticking to its fur"
+
+  - name: "Giant Octopus"
+    size: "Large"
+    type: "Beast"
+    level: 5
+    role: "Controller"
+    tier: "Mid"
+    hp: 28
+    pd: 14
+    ad: 12
+    attributes: [3, 3, 0, 0]
+    saves: ["agility"]
+    speed: 2
+    movement: ["Swim 6"]
+    skills: ["Stealth +8"]
+    senses: "Darkvision 10"
+    languages: "None"
+    features:
+      - "Camouflage: It is Hidden while still against stone or seabed."
+      - "Eight Arms: It can Grapple up to 4 creatures at once."
+      - "Ink Cloud (1/Combat): It fills a 3 Space radius around it with ink (Heavily Obscured) and swims 6 Spaces."
+    actions:
+      - "(1) Tentacle: Melee 3, 3 Bludgeoning and the target makes a Might Save. Failure: It is Grappled."
+      - "(2) Squeeze: Every creature it Grapples takes 3 Bludgeoning."
+    lore: "A clever octopus of the deep reefs whose arms reach from the water to pluck sailors off the deck."
+    tactics: "It grabs as many as it can and squeezes; when it is Bloodied, it inks and flees."
+    habitat: ["Sea", "Coast"]
+    art: "a giant reddish octopus rising from dark water, long tentacles curling with rows of suckers, one wrapped around a broken oar, intelligent golden eyes"
+
+  - name: "Giant Vulture Flock"
+    size: "Large"
+    type: "Beast"
+    level: 5
+    role: "Skirmisher"
+    tier: "Low"
+    hp: 15
+    pd: 14
+    ad: 10
+    attributes: [1, 4, -2, -2]
+    saves: ["agility"]
+    speed: 2
+    movement: ["Fly 8"]
+    skills: ["Awareness +7"]
+    languages: "None"
+    resistances: ["Piercing (Half)", "Slashing (Half)"]
+    features:
+      - "Swarm: It can occupy another creature's Space."
+      - "Carrion Sense: It always knows where every Bloodied creature within 20 Spaces is, and has ADV on Attacks against them."
+    actions:
+      - "(1) Rending Beaks: Melee, 3 Slashing to every creature in its Space."
+    lore: "Bald-necked carrion birds that circle a battlefield days before it happens."
+    tactics: "It goes for the wounded, wherever they are."
+    habitat: ["Desert", "Badlands", "Battlefield"]
+    art: "a flock of large ragged vultures with bald red necks descending in a spiral, black wings outstretched, hooked beaks open, feathers falling"
+
+  - name: "Rhinoceros"
+    size: "Large"
+    type: "Beast"
+    level: 6
+    role: "Brute"
+    tier: "Mid"
+    hp: 36
+    pd: 17
+    ad: 10
+    pdr: 1
+    attributes: [4, 0, -2, -3]
+    saves: ["might"]
+    speed: 7
+    languages: "None"
+    features:
+      - "Charge: If it moves at least 3 Spaces straight toward a target before Horn, the Attack deals +2 damage and the target makes a Might Save. Failure: It is knocked Prone."
+      - "Poor Eyesight: It has DisADV on Awareness Checks that use sight beyond 6 Spaces."
+    actions:
+      - "(1) Horn: Melee, 4 Piercing."
+      - "(1) Stomp: Melee against a Prone creature, 3 Bludgeoning."
+    lore: "A grey armored beast of the savanna that charges anything it cannot see clearly; it cannot see much."
+    tactics: "Charge, stomp, back off, charge again."
+    habitat: ["Plains", "Savanna"]
+    art: "a massive grey rhinoceros charging head-down, thick folded armor-like hide, long front horn, dust cloud behind it, small angry eyes"
+
+  - name: "Bear of the Long Night"
+    size: "Huge"
+    type: "Beast"
+    level: 6
+    role: "Brute"
+    tier: "Boss"
+    hp: 62
+    pd: 17
+    ad: 13
+    pdr: 1
+    attributes: [5, 1, 0, -1]
+    saves: ["might"]
+    speed: 7
+    skills: ["Awareness +8", "Athletics +9"]
+    senses: "Darkvision 20, Keen Smell"
+    languages: "None"
+    resistances: ["Cold (Half)"]
+    features:
+      - "Rampage: Each round its Claw damage increases by +1 (up to +3)."
+      - "Winter Fur: It ignores Difficult Terrain made of snow or ice."
+    actions:
+      - "(1) Claw: Melee 2, 4 Slashing."
+      - "(2) Rend: Two Claw Attacks against the same target; if both Hit, it begins Bleeding."
+    legendary:
+      - "(1) Roar: Every creature within 5 Spaces makes a Mental Save. Failure: Intimidated until the end of its next turn."
+      - "(1) Swat: A Claw Attack against a creature that just moved within its reach."
+    lap: 2
+    boss_points: 1
+    lore: "A white bear as big as a longhouse, said to wake only when the sun does not rise; the northern tribes leave it their winter's first kill."
+    tactics: "It rends the closest creature every turn and swats anyone who tries to slip past it."
+    habitat: ["Tundra", "Mountains"]
+    art: "a gigantic white bear with frost-crusted fur and black claws, breath steaming in the cold, scars across its muzzle, standing over a snowy ridge"
+
+  - name: "Giant Ant Soldier"
+    size: "Medium"
+    type: "Beast"
+    level: 4
+    role: "Defender"
+    tier: "Minion"
+    hp: 3
+    pd: 14
+    ad: 8
+    attributes: [3, 1, -3, -4]
+    saves: ["might"]
+    speed: 6
+    movement: ["Climb 6"]
+    senses: "Tremorsense 6"
+    languages: "None"
+    features:
+      - "Hive Mind: When an ally ant within 6 Spaces is Hit, it can move 2 Spaces toward the attacker for free."
+    actions:
+      - "(1) Mandibles: Melee, 2 Slashing."
+      - "(2) Acid Spray: Ranged 3, 3 Corrosion."
+    lore: "Dog-sized soldier ants of a colony that has burrowed under a whole valley."
+    tactics: "They come in dozens and surround whoever hurts one of them."
+    habitat: ["Plains", "Caves"]
+    art: "a giant red soldier ant with oversized serrated mandibles, glossy segmented armor, antennae twitching, rearing up on its back legs"
+
+  - name: "Ant Queen"
+    size: "Huge"
+    type: "Beast"
+    level: 7
+    role: "Leader"
+    tier: "Boss"
+    hp: 80
+    pd: 15
+    ad: 13
+    pdr: 2
+    attributes: [4, -1, 3, 0]
+    saves: ["might", "charisma"]
+    speed: 2
+    senses: "Tremorsense 20"
+    languages: "None"
+    features:
+      - "Brood Call: At the start of each round, 2 Giant Ant Soldiers come out of the tunnels next to her (up to 8 at once)."
+      - "Swollen: She can't take the Move Action except to turn in place."
+    actions:
+      - "(1) Bite: Melee 2, 4 Piercing."
+      - "(2) Acid Spit: Ranged 10, 3 Space Sphere, Agility Save. Failure: 5 Corrosion; Success: half."
+      - "(1) Pheromones: All ants within 20 Spaces gain ADV on their next Attack."
+    legendary:
+      - "(1) Defend Me: An ant within 10 Spaces moves up to 3 Spaces and attacks."
+      - "(2) Spit Again: She uses Acid Spit."
+    lap: 2
+    lore: "The swollen mother of the colony, bloated with eggs in the deepest chamber, whose scent commands ten thousand ants."
+    tactics: "She never fights alone: she spits acid and sends wave after wave of soldiers."
+    habitat: ["Caves", "Underground"]
+    art: "an enormous bloated ant queen with a pale swollen egg-sac abdomen, small glossy armored head with heavy mandibles, attended by worker ants in a waxy chamber"
+
+  - name: "Thunderbird Roc"
+    size: "Gargantuan"
+    type: "Beast"
+    level: 9
+    role: "Brute"
+    tier: "Solo"
+    hp: 120
+    pd: 18
+    ad: 15
+    pdr: 2
+    attributes: [5, 3, 1, -1]
+    saves: ["might", "agility"]
+    speed: 3
+    movement: ["Fly 16"]
+    skills: ["Awareness +10"]
+    senses: "Keen Sight"
+    languages: "None"
+    resistances: ["Lightning (Half)"]
+    features:
+      - "Storm Wings: Lightning crackles in its feathers: a creature that Hits it with a Melee Attack takes 2 Lightning."
+      - "Seize: It can carry a Huge or smaller creature it Grapples while it flies."
+    actions:
+      - "(1) Beak: Melee 2, 6 Piercing."
+      - "(1) Talons: Melee, 5 Slashing and the target makes a Might Save. Failure: It is Grappled."
+      - "(3) Thunderclap: Every creature within 4 Spaces makes a Might Save. Failure: 6 Lightning, Deafened and knocked back 3 Spaces; Success: half."
+      - "(2) Drop: It lets go of a Grappled creature from up high: it takes fall damage and lands Prone."
+    legendary:
+      - "(1) Wingbeat: Every creature within 3 Spaces makes a Might Save. Failure: It is knocked Prone."
+      - "(1) Rise: It flies up to half its Speed without provoking Opportunity Attacks."
+      - "(2) Snatch: It makes a Talons Attack."
+    lap: 4
+    boss_points: 2
+    lore: "A bird so large that its shadow darkens whole villages, carrying storms under its wings; it nests on peaks no one has climbed."
+    tactics: "It seizes the strongest creature, flies up, drops it, and thunders at the rest."
+    habitat: ["Mountains", "Sky"]
+    art: "a colossal storm-colored roc with lightning crackling through its blue-grey feathers, wings spanning a whole hillside, a cow-sized boulder clutched in its talons"
+
+  - name: "Leviathan Eel"
+    size: "Gargantuan"
+    type: "Beast"
+    level: 8
+    role: "Lurker"
+    tier: "High"
+    hp: 66
+    pd: 17
+    ad: 13
+    pdr: 2
+    attributes: [4, 4, -2, -3]
+    saves: ["agility"]
+    speed: 0
+    movement: ["Swim 12"]
+    skills: ["Stealth +9"]
+    senses: "Blindsight 12 (underwater)"
+    languages: "None"
+    features:
+      - "Shock Skin: A creature that touches it or Hits it with a Melee Attack takes 2 Lightning."
+      - "Deep Dweller: It can't leave the water."
+    actions:
+      - "(1) Bite: Melee 3, 5 Piercing."
+      - "(2) Discharge: Every creature in the water within 6 Spaces makes a Physical Save. Failure: 5 Lightning and Stunned 1 until the end of its next turn."
+      - "(2) Swallow: Melee against a Medium or smaller creature it Hit with Bite this turn, Physical Save. Failure: It is swallowed (Blinded, Restrained, 4 Corrosion at the start of its turns)."
+    lore: "A black eel as long as a river barge that lights the depths with pale sparks; whole crews have vanished over its lair."
+    tactics: "It stuns a boatload with Discharge, then swallows whoever fell into the water."
+    habitat: ["Sea", "Lake"]
+    art: "a monstrous black eel coiling through dark water, pale blue sparks crackling along its slick skin, gaping jaw with needle teeth, glowing white eyes"
+
+  - name: "Great Stag of the Hunt"
+    size: "Huge"
+    type: "Beast"
+    level: 10
+    role: "Skirmisher"
+    tier: "High"
+    hp: 78
+    pd: 20
+    ad: 16
+    attributes: [4, 5, 3, 1]
+    saves: ["agility", "charisma"]
+    speed: 12
+    skills: ["Awareness +11", "Stealth +10"]
+    senses: "Truesight 6"
+    languages: "Understands all languages, can't speak"
+    condition_immunities: ["Charmed", "Frightened"]
+    features:
+      - "Uncatchable: It doesn't provoke Opportunity Attacks and can move through the Spaces of other creatures."
+      - "Quarry's Curse: A creature that kills it is Doomed 1 until its next Long Rest."
+    actions:
+      - "(1) Antlers: Melee 2, 6 Piercing."
+      - "(2) Leap and Strike: It jumps 8 Spaces and makes an Antlers Attack with ADV at the end."
+      - "(2) Bound Away: It moves twice its Speed and becomes Invisible until the start of its next turn."
+    lore: "The silver stag that every king has hunted and none has caught; where it runs, the forest folds to hide it."
+    tactics: "It strikes, bounds away, and strikes again from another side."
+    habitat: ["Forest"]
+    art: "a towering silver-white stag with impossibly wide branching antlers glowing faintly, lean and graceful, leaping with leaves and mist swirling around its hooves"
