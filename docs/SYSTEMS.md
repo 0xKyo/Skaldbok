@@ -126,6 +126,13 @@ Las **aventuras** tampoco son de ningún sistema (`docs/ADVENTURES.md`): cada si
 
 Las palabras del programa en cada idioma son comunes (`data/i18n/<idioma>/strings.yaml`); un sistema solo agrega o cambia las suyas.
 
+## DC20
+
+`data/systems/dc20/` lo escribe `tools/dc20/build.py` a partir del libro (DC20 RPG 0.10 Beta, solo en inglés; ver `tools/README.md`): sus
+reglas en siete capítulos de la pestaña Reglas, y en su Core las cartas de hechizos, maniobras, estados, talentos, ancestrías, clases,
+habilidades, oficios, armas, armaduras, escudos y focos. Todas son cartas genéricas (`loader: card`). Todavía no tiene criaturas, ni hoja
+ni creador de personajes: se puede elegir y consultar, y sus personajes se ven con la hoja genérica.
+
 ## Lo que todavía es de Dragonbane
 
 Partes del programa que siguen pensadas para Dragonbane y que un segundo sistema tendrá que generalizar cuando las necesite:

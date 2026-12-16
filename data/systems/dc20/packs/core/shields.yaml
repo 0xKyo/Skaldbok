@@ -1,0 +1,56 @@
+shields:
+  - name: "Buckler"
+    source: "rulebook"
+    subtitle: "Light Shields"
+    fields:
+      - label: "PD"
+        value: "1"
+      - label: "Properties"
+        value: "Grasp"
+    page: 140
+  - name: "Round Shield"
+    source: "rulebook"
+    subtitle: "Light Shields"
+    fields:
+      - label: "AD"
+        value: "1"
+      - label: "Properties"
+        value: "Toss"
+    page: 140
+  - name: "Heater Shield"
+    source: "rulebook"
+    subtitle: "Light Shields"
+    fields:
+      - label: "PD"
+        value: "1"
+      - label: "AD"
+        value: "1"
+    page: 140
+  - name: "Kite Shield"
+    source: "rulebook"
+    subtitle: "Heavy Shields"
+    fields:
+      - label: "PD"
+        value: "1"
+      - label: "AD"
+        value: "2"
+      - label: "Speed"
+        value: "-1"
+      - label: "Agility"
+        value: "DisADV"
+      - label: "Properties"
+        value: "Mounted"
+    page: 140
+  - name: "Tower Shield"
+    source: "rulebook"
+    subtitle: "Heavy Shields"
+    fields:
+      - label: "PD"
+        value: "2"
+      - label: "AD"
+        value: "2"
+      - label: "Speed"
+        value: "-1"
+      - label: "Agility"
+        value: "DisADV"
+    page: 140

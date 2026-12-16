@@ -1,0 +1,113 @@
+focuses:
+  - name: "Orb"
+    source: "rulebook"
+    subtitle: "One-Handed"
+    fields:
+      - label: "Properties"
+        value: "Channeling"
+    page: 138
+  - name: "Ceremonial Dagger"
+    source: "rulebook"
+    subtitle: "One-Handed"
+    fields:
+      - label: "Properties"
+        value: "Close Quarters"
+    page: 138
+  - name: "Crystal"
+    source: "rulebook"
+    subtitle: "One-Handed"
+    fields:
+      - label: "Properties"
+        value: "Vicious"
+    page: 138
+  - name: "Totem"
+    source: "rulebook"
+    subtitle: "One-Handed"
+    fields:
+      - label: "Properties"
+        value: "Protective"
+    page: 138
+  - name: "Holy Medallion"
+    source: "rulebook"
+    subtitle: "One-Handed"
+    fields:
+      - label: "Properties"
+        value: "Warded"
+    page: 138
+  - name: "Relic"
+    source: "rulebook"
+    subtitle: "One-Handed"
+    fields:
+      - label: "Properties"
+        value: "Warded"
+    page: 138
+  - name: "Wand"
+    source: "rulebook"
+    subtitle: "One-Handed"
+    fields:
+      - label: "Properties"
+        value: "Long-Ranged"
+    page: 138
+  - name: "Rod"
+    source: "rulebook"
+    subtitle: "One-Handed"
+    fields:
+      - label: "Properties"
+        value: "Reach"
+    page: 138
+  - name: "Poppet"
+    source: "rulebook"
+    subtitle: "One-Handed"
+    fields:
+      - label: "Properties"
+        value: "Muffled"
+    page: 138
+  - name: "Ritual Bell"
+    source: "rulebook"
+    subtitle: "One-Handed"
+    fields:
+      - label: "Properties"
+        value: "Reactive"
+    page: 138
+  - name: "Mage Staff"
+    source: "rulebook"
+    subtitle: "Two-Handed"
+    fields:
+      - label: "Properties"
+        value: "Powerful, Two-Handed"
+    page: 138
+  - name: "Twin Crystals"
+    source: "rulebook"
+    subtitle: "Two-Handed"
+    fields:
+      - label: "Properties"
+        value: "Powerful, Two-Handed"
+    page: 138
+  - name: "Grimoire"
+    source: "rulebook"
+    subtitle: "Two-Handed"
+    fields:
+      - label: "Properties"
+        value: "Channeling, Vicious, Two-Handed"
+    page: 138
+  - name: "Tarot Deck"
+    source: "rulebook"
+    subtitle: "Two-Handed"
+    fields:
+      - label: "Properties"
+        value: "Channeling, Vicious, Two-Handed"
+    page: 138
+  - name: "Censer"
+    source: "rulebook"
+    subtitle: "Two-Handed"
+    fields:
+      - label: "Properties"
+        value: "Protective, Warded, Two-Handed"
+    page: 138
+  - name: "Magical Instrument"
+    source: "rulebook"
+    subtitle: "Two-Handed"
+    fields:
+      - label: "Properties"
+        value: "Long-Ranged, Reactive, Two-Handed"
+    page: 138

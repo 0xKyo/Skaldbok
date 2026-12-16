@@ -1,0 +1,73 @@
+skills:
+  - name: "Athletics"
+    source: "rulebook"
+    subtitle: "Might Skill"
+    description: "Athletics covers activities that involve physical prowess, such as climbing, swimming, and jumping in difficult circumstances, or participating in a Grapple.\nClimbing: Attempting to climb a sheer or slippery surface, or cling to one.\nSwimming: Attempting to swim in treacherous waters, or a viscous liquid.\nJumping: Attempting to jump a distance that exceeds your Jump Distance.\nGrappling: Attempting to Grapple another creature, or avoiding being Grappled by one."
+    page: 13
+    attribute: "might"
+  - name: "Intimidation"
+    source: "rulebook"
+    subtitle: "Might Skill"
+    description: "Intimidation covers attempts to influence a creature’s behavior using threats, hostile actions, and physical violence.\nThreaten Violence: Attempting to scare someone to do something... “or else”.\nForceful Command: Attempting to boss someone around with your intimidating strength."
+    page: 13
+    attribute: "might"
+  - name: "Acrobatics"
+    source: "rulebook"
+    subtitle: "Agility Skill"
+    description: "Acrobatics covers activities that require flexibility, nimbleness, and balance.\nBalance: Attempting to maintain your balance in tricky situations, such as walking across a slippery surface, staying upright on a rocking boat, or balancing on a tightrope.\nJumping: Attempting to jump a distance that exceeds your Jump Distance.\nStunts: Attempting to perform a stunt that requires flexibility or being nimble, such as aerial maneuvers, dives, rolls, somersaults, or flips."
+    page: 13
+    attribute: "agility"
+  - name: "Trickery"
+    source: "rulebook"
+    subtitle: "Agility Skill"
+    description: "Trickery covers non-verbal means of deceiving others, such as pickpocketing things, concealing an object on your person, or other forms of physical deception.\nSleight of Hand: Attempting to pocket something from another person, or plant something on them.\nForgery: Attempting to create fake documents that appear to be legitimate.\nConceal Object: Attempting to manipulate or hide an object somewhere out of sight. This could be in your hand, up your sleeve, on a person, or in another object.\nTraps: Attempting to deploy or disarm a trap (or similar device) with steady hands."
+    page: 13
+    attribute: "agility"
+  - name: "Stealth"
+    source: "rulebook"
+    subtitle: "Agility Skill"
+    description: "Stealth covers attempts to avoid being seen or heard by other creatures, such as sneaking about or hiding behind cover. These Checks occur during the moment of possible discovery when a creature might be heard or seen.\nSneaking: Attempting to move about quietly to avoid being noticed by other creatures.\nHiding: Attempting to Hide from a creature so that they can’t see you."
+    page: 13
+    attribute: "agility"
+  - name: "Investigation"
+    source: "rulebook"
+    subtitle: "Intelligence Skill"
+    description: "Investigation covers using your senses to search for and discover things that are not readily observable. You look for clues and then make deductions on those clues to try and discern the locations of things or how they work (finding hidden objects, secret doors, or weak points in structures). It also covers the process of researching information through various texts.\nSearching & Discovery: Attempting to find something that is not able to be seen from afar, then deduce how it works (such as traps).\nAnalysis & Research: Attempting to pour through scrolls, manuscripts, or books for information and hidden knowledge."
+    page: 13
+    attribute: "intelligence"
+  - name: "Medicine"
+    source: "rulebook"
+    subtitle: "Intelligence Skill"
+    description: "Medicine covers activities that involve medical knowledge and application, such as treating a wounded creature, diagnosing an illness, or identifying a cure to an ailment.\nTreat Wound: Attempting to mend or stabilize a wounded creature.\nDiagnose Cause: Attempting to discern the cause or cure of a poison, disease, or injury.\nForensics: Attempting to determine the cause or time of a creature’s death."
+    page: 13
+    attribute: "intelligence"
+  - name: "Survival"
+    source: "rulebook"
+    subtitle: "Intelligence Skill"
+    description: "Survival covers the activities required to survive in the wilderness, such as tracking quarry, foraging for food and water, and navigating through uncharted territory.\nTracking & Foraging: Attempting to find the location of a creature, food, or water in the area.\nHunting: Attempting to harvest materials from slain creatures, extracting poisons, removing carapaces, skinning pelts, etc.\nNavigation: Attempting to navigate through uncharted territory. Here are examples of how using Survival can help you navigate:\n• Determine which paths lead to the chosen destination.\n• Avoid natural hazards in the area (such as quicksand).\n• Identify evidence of any creatures that inhabit the area.\n• Predict the weather within the area for the next 24 hours."
+    page: 14
+    attribute: "intelligence"
+  - name: "Animal"
+    source: "rulebook"
+    subtitle: "Charisma Skill"
+    description: "Animal covers interactions such as corralling, training, calming, and gauging the intention of Beasts.\nCalming: Attempting to soothe a startled Beast or make it feel safe.\nCommunicate: Attempting to train, domesticate, or command a wild Beast."
+    page: 14
+    attribute: "charisma"
+  - name: "Insight"
+    source: "rulebook"
+    subtitle: "Charisma Skill"
+    description: "Insight governs your ability to discern intentions. This could be from observing a creature’s body language, facial cues, and mannerisms. Alternatively, Insight can represent a gut feeling or intuition about a situation.\nDiscern Intent: Attempting to determine if a creature’s behavior is reflective of it being truthful, deceptive, or hiding something.\nEvaluate Threat: Attempting to see if a threat from a creature is a bluff or real."
+    page: 14
+    attribute: "charisma"
+  - name: "Influence"
+    source: "rulebook"
+    subtitle: "Charisma Skill"
+    description: "Influence covers your attempts to manipulate a creature’s behavior using compelling arguments based on truth, halftruths, lies, or some combination in between.\nConvince: Attempting to get people to do what you want with truth or lies.\nMislead: Attempting to make false claims, accusations, or promises that you don’t intend to keep.\nInspire: Attempting to give a speech to a person or group to encourage them.\nNegotiate: Attempting to socially barter for peace or hostility between factions."
+    page: 14
+    attribute: "charisma"
+  - name: "Awareness"
+    source: "rulebook"
+    subtitle: "Prime Skill"
+    description: "Awareness governs your ability to detect the presence of other creatures or objects using your sight, hearing, smell, or other senses. You can attempt to detect a creature that’s visible, making noise, giving off a distinct smell, or otherwise causing a disturbance in the environment (such as causing the ground to shake, the water to ripple, or the air to blow).\nSee: Attempting to spot something easy to miss, such as miscreants hiding in the shadows of any alley or candlelight under a closed secret door.\nHear: Attempting to listen to a conversation through a closed door, around a corner, or under an open window.\nSmell: Attempting to smell an odd or recognizable scent on a creature or somewhere nearby."
+    page: 14
+    attribute: "prime"

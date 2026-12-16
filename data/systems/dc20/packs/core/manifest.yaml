@@ -1,0 +1,14 @@
+format: 1
+id: "core"
+name: "DC20 Core"
+system: "dc20"
+version: "0.10"
+author: "The Dungeon Coach"
+description: "The DC20 RPG 0.10 Beta rulebook: its rules, spells, maneuvers, conditions, talents, ancestries, classes and equipment."
+sources:
+  - key: "rulebook"
+    title: "DC20 RPG 0.10 Beta"
+    short: "Rulebook"
+    file: "References/dc20/en/DC20 RPG 0.10 Beta v1.0.pdf"
+    pages: 231
+    page_offset: 0

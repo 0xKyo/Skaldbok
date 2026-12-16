@@ -1,0 +1,78 @@
+armor:
+  - name: "Defensive (Light Armor)"
+    source: "rulebook"
+    subtitle: "Light Armor"
+    fields:
+      - label: "PD"
+        value: "1"
+      - label: "AD"
+        value: "1"
+    page: 139
+  - name: "Deflecting (Light Armor)"
+    source: "rulebook"
+    subtitle: "Light Armor"
+    fields:
+      - label: "PD"
+        value: "2"
+    page: 139
+  - name: "Fortified (Light Armor)"
+    source: "rulebook"
+    subtitle: "Light Armor"
+    fields:
+      - label: "AD"
+        value: "2"
+    page: 139
+  - name: "Defensive (Heavy Armor)"
+    source: "rulebook"
+    subtitle: "Heavy Armor"
+    fields:
+      - label: "PD"
+        value: "1"
+      - label: "AD"
+        value: "1"
+      - label: "PDR"
+        value: "Half"
+      - label: "Speed"
+        value: "-1"
+      - label: ""
+        value: "DisADV"
+    page: 139
+  - name: "Deflecting (Heavy Armor)"
+    source: "rulebook"
+    subtitle: "Heavy Armor"
+    fields:
+      - label: "PD"
+        value: "2"
+      - label: "PDR"
+        value: "Half"
+      - label: "Speed"
+        value: "-1"
+      - label: ""
+        value: "DisADV"
+    page: 139
+  - name: "Fortified (Heavy Armor)"
+    source: "rulebook"
+    subtitle: "Heavy Armor"
+    fields:
+      - label: "AD"
+        value: "2"
+      - label: "PDR"
+        value: "Half"
+      - label: "Speed"
+        value: "-1"
+      - label: ""
+        value: "DisADV"
+    page: 139
+  - name: "Highly Defensive (Heavy Armor)"
+    source: "rulebook"
+    subtitle: "Heavy Armor"
+    fields:
+      - label: "PD"
+        value: "2"
+      - label: "AD"
+        value: "2"
+      - label: "Speed"
+        value: "-1"
+      - label: ""
+        value: "DisADV"
+    page: 139

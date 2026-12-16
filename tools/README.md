@@ -106,3 +106,27 @@ their soft edges (PNG or JPEG, small).
 Things worth knowing: the 15 chapter-opening drop caps are pictures (their letters are in `DROP_CAPS`); `dice` of a table that the extractor could not read is taken from its last roll (the Fort Malus
 table has no dice because it stops at 7). Creatures printed inside a sidebar whose name is not in Core (the viper of the Dead Eyes
 Cave) keep their stat line in the text.
+
+## DC20 (`dc20/`)
+
+```
+python tools/dc20/build.py       # writes data/systems/dc20/ (system.yaml, rules.yaml, packs/core/): safe to rerun
+```
+
+Reads `References/dc20/en/DC20 RPG 0.10 Beta v1.0.pdf` (pages 9–224; the intro and the changelog are left out). The license of DC20
+allows its text in the data; the PDF itself is never committed. English only: there is no official Spanish edition.
+
+* `pdftree.py` turns the PDF into a stream of pieces (`head` with its level, `text`, `bullet`, `box`, `table`) by the book's fonts: Griffon
+  for the headings (their size is their level), FreightSans for the body, the boxes in their own fonts, the tables found by their columns.
+* `build.py` makes the data from that stream:
+  * **cards** (`packs/core/`): spells, maneuvers, conditions, talents, ancestries, classes, skills, trades, and from the equipment tables
+    weapons (one per name of a row: *Sickle, Hand Axe* are two), armor, shields and spell focuses. Their first lines (*Source:*, *Cost:*...)
+    are `fields`; a class's tables go to `tables.yaml` and its text places them (`{{table: Barbarian Class Table}}`);
+  * **rules** (`rules.yaml`): seven chapters of the Rules tab, each with `layout: groups`. A section of the book (a heading of level 1
+    or 2) is a rule, its smaller headings are its `sections`; the tabs are the book's groups of sections (`TABS`). What is a card is not
+    repeated here;
+  * **links**: "see “Prone” on page 132" becomes `[[Prone]]`; one to a heading that is not a rule goes to the rule it is in
+    (`[[Grapple|Offensive Actions]]`), and one that goes nowhere is plain text.
+
+Check it with the content test (`DC20 loads ... without a warning`) and the index of the PDF: every title of the index is a rule, a
+section, a tab or a card, or a line of a class's text (the headings that only group others have no text of their own).

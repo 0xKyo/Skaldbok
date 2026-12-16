@@ -1270,6 +1270,31 @@ int main(int argc, char** argv) {
               "a pack made for another system (one that says none is the default's) is not loaded, and says why");
         check(packSystem(root + "/user/test-pack") == "testgame" && packSystem(root + "/user/dragon-pack") == kDefaultSystem, "what a pack says it is for");
 
+        // DC20, as tools/dc20/build.py writes it from its rulebook: every card of the book and its rules, with nothing the loader refuses
+        GameSystem dc20;
+        if (findSystem(dataDir, "dc20", dc20) && dc20.id == "dc20") {
+            ContentStore d;
+            d.load({PackSpec{dc20.coreDir(), true, true}});
+            const PackInfo* p = d.pack("core");
+            check(d.systemId() == "dc20" && d.ruleset() == "dc20" && p && p->loaded, "DC20 loads, its Core pack too");
+            std::string warnings;
+            if (p)
+                for (const std::string& w : p->warnings) warnings += "\n    " + w;
+            check(p && p->warnings.empty(), "DC20's Core loads without a warning" + warnings);
+            Kind spell = Kind::Kin, maneuver = Kind::Kin, condition = Kind::Kin, people = Kind::Kin, klass = Kind::Kin;
+            check(kindFromKey("spell", spell) && kindFromKey("maneuver", maneuver) && kindFromKey("condition", condition) && kindFromKey("ancestry", people) &&
+                      kindFromKey("class", klass) && !kindActive(Kind::Kin) && !kindActive(Kind::Monster),
+                  "DC20's categories are its own (no kin, no creatures yet)");
+            const Entry* fireBolt = d.findByName(spell, "Fire Bolt");
+            bool cost = false;
+            if (fireBolt)
+                for (const Field& f : fireBolt->fields) cost |= f.label == "Cost" && f.value == "1 AP";
+            check(fireBolt && cost && fireBolt->key == "core/spell/fire-bolt" && !fireBolt->body.empty(), "a spell of DC20 is a card with its fields (Cost: 1 AP) and text");
+            check(d.findByName(condition, "Prone") || d.findByName(condition, "Paralyzed"), "the conditions are cards");
+            check(d.findByName(klass, "Wizard") && d.findByName(people, "Dwarf") && d.findByName(maneuver, "Heroic Bash"), "classes, ancestries and maneuvers are cards");
+            check(p && p->counts[static_cast<int>(spell)] >= 100 && p->rules >= 250, "all of the book: " + std::to_string(p ? p->rules : 0) + " rules");
+        }
+
         core.load({PackSpec{coreDir, true, true}});                                   // (back to Dragonbane for what follows)
         check(kindActive(Kind::Kin) && core.systemId() == "dragonbane", "loading Dragonbane again brings its categories back");
     }
