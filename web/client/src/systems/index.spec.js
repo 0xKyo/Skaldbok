@@ -25,6 +25,14 @@ describe('game systems', () => {
     expect(describeCharacter({ ruleset: 'dc20', kin: 'Human' })).toBe('');
   });
 
+  it('a character of the system that is not running waits: the stand-in, and the list says of which system it is', () => {
+    expect(sheetFor({ ruleset: 'dragonbane', asleep: true })).toBe(UnsupportedSheet);
+    expect(describeCharacter({ ruleset: 'dragonbane', asleep: true, systemName: 'Dragonbane', kin: 'Human' })).toBe('Dragonbane');
+    const w = mount(UnsupportedSheet, { props: { me: { name: 'Brenna', asleep: true, system: 'dragonbane', systemName: 'Dragonbane', running: { id: 'dc20', name: 'DC20' } } } });
+    expect(w.find('[data-test="asleep"]').text()).toContain('Dragonbane');
+    expect(w.text()).toContain('DC20');
+  });
+
   it('the stand-in shows who the character is and why the rest is not there', () => {
     const w = mount(UnsupportedSheet, { props: { me: { name: 'Visitor', nickname: 'V', player: 'Ana', system: 'dc20', message: 'No sheet.' } } });
     expect(w.text()).toContain('Visitor');

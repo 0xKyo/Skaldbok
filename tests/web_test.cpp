@@ -481,8 +481,6 @@ void chat() {
         const std::string inCampaign = json({{"campaign", campaignId}}).dump();
         check(campaignMade.status == 201 && body(campaignMade)["name"] == "The Misty Vale" && body(campaignMade)["characters"].empty() && body(get(app, "/api/gm/campaigns", gmTok))["campaigns"].size() == 1,
               "a campaign is made with its name");
-        check(body(campaignMade)["system"] == "dragonbane" && body(get(app, "/api/gm/campaigns", gmTok))["campaigns"][0]["system"] == "dragonbane",
-              "a campaign says which game system it is played in");
         const std::string brennaId = byName(app, "Brenna")->id, garmanderId = byName(app, "Garmander")->id;
         const json assigned = body(get(app, "/api/gm/campaigns/" + campaignId, gmTok, "10.0.0.1", "PUT", json({{"characters", json::array({brennaId, garmanderId, brennaId})}}).dump()));
         check(assigned["campaigns"][0]["characters"].size() == 2 && assigned["campaigns"][0]["characters"][0] == brennaId && assigned["campaigns"][0]["name"] == "The Misty Vale", "characters are assigned to it, once each");
@@ -932,6 +930,54 @@ void gameSystems() {
           "a new character is made for the system that runs, and its file says so");
 }
 
+// The GM switches the game system from the page: everything is read again for it, and the characters of the other one wait in their campaigns.
+void switchingSystems() {
+    Env e = makeEnv("switch");
+    test::write(e.data + "/systems/othergame/system.yaml",
+                "id: othergame\nname: Other Game\nruleset: othergame\ncategories:\n  - {key: ancestry, file: ancestries, title: Ancestries, loader: card}\n");
+    test::write(e.data + "/systems/othergame/packs/core/manifest.yaml", "format: 1\nid: core\nname: Other Core\nsystem: othergame\n");
+    test::write(e.data + "/systems/othergame/packs/core/ancestries.yaml", "ancestries:\n  - name: Gnomish\n    description: Small and clever.\n");
+    WebApp app(e.config);
+    const std::string gmTok = app.access().gmToken();
+    const std::string brenna = tokenOf(app, "Brenna");
+
+    const json systems = body(get(app, "/api/gm/systems", gmTok));
+    check(systems["active"] == "dragonbane" && systems["systems"].size() == 2 && systems["systems"][0]["sheet"] == true && systems["systems"][1]["sheet"] == false,
+          "the GM sees the systems installed, which runs, and which have a sheet");
+    check(get(app, "/api/gm/systems", brenna).status != 200 && get(app, "/api/gm/system", brenna, "10.0.0.1", "PUT", R"({"id": "othergame"})").status != 200,
+          "only the GM picks the system");
+    check(get(app, "/api/gm/system", gmTok, "10.0.0.1", "PUT", R"({"id": "nowhere"})").status == 404 && app.system().id == "dragonbane", "a system that is not installed is refused");
+
+    const WebResponse made = get(app, "/api/gm/campaigns", gmTok, "10.0.0.1", "POST", R"({"name": "Both"})");
+    const std::string campaign = body(made)["id"].get<std::string>();
+
+    const WebResponse switched = get(app, "/api/gm/system", gmTok, "10.0.0.1", "PUT", R"({"id": "othergame"})");
+    check(switched.status == 200 && body(switched)["active"] == "othergame" && app.system().id == "othergame" &&
+              readText(e.prefs + "/settings.yaml").find("othergame") != std::string::npos,
+          "switching: the settings say the new one, and the server runs it at once");
+    const json content = body(get(app, "/api/content", brenna));
+    check(content["system"]["id"] == "othergame" && content["types"].size() == 1 && content["types"][0]["id"] == "ancestries" && content["types"][0]["count"] == 1,
+          "the Reference is the other system's now");
+
+    const json me = body(get(app, "/api/me", brenna));
+    check(me["asleep"] == true && me["systemName"] == "Dragonbane" && me["running"]["name"] == "Other Game" && !me.contains("hp"),
+          "a Dragonbane player still signs in: the page says the table is playing another system");
+    check(get(app, "/api/me", brenna, "10.0.0.1", "PATCH", R"({"set": {"notes": "x"}})").status == 409, "and the sheet waits: nothing is changed meanwhile");
+    json listed;
+    for (const json& c : body(get(app, "/api/gm/characters", gmTok))["characters"])
+        if (c["name"] == "Brenna") listed = c;
+    check(listed["asleep"] == true && listed["systemName"] == "Dragonbane" && !listed.contains("kin"), "the GM's list marks it as of the other system");
+    check(body(get(app, "/api/gm/characters", gmTok))["system"]["id"] == "othergame", "and a new character would be of the one that runs");
+    bool campaignThere = false;
+    for (const json& c : body(get(app, "/api/gm/campaigns", gmTok))["campaigns"]) campaignThere = campaignThere || c["id"] == campaign;
+    check(campaignThere, "campaigns are of no system: they are there whichever runs");
+
+    check(get(app, "/api/gm/system", gmTok, "10.0.0.1", "PUT", R"({"id": "dragonbane"})").status == 200 && app.system().id == "dragonbane", "and back");
+    const json again = body(get(app, "/api/me", brenna));
+    check(!again.contains("asleep") && again.contains("hp") && body(get(app, "/api/content", brenna))["types"][0]["id"] == "spells",
+          "its sheet and its Reference are back as they were");
+}
+
 void guessing() {
     Env e = makeEnv("guess");
     e.config.maxFailures = 5;
@@ -1098,6 +1144,7 @@ int main() {
     liveUpdates();
     tokens();
     gameSystems();
+    switchingSystems();
     guessing();
     staticClient();
     overHttp();

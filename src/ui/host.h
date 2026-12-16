@@ -33,6 +33,8 @@ public:
     virtual SDL_Window* window() = 0;
 
     virtual void contentChanged() = 0;                   // after packs changed: read everything again
+    // Runs another game system (an id of data/systems): saved in the settings, so the web server switches too. False when it is not installed.
+    virtual bool switchSystem(const std::string& id) = 0;
     virtual void notify(const std::string& text) = 0;    // a short message at the bottom
 };
 

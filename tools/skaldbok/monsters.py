@@ -12,7 +12,7 @@ from .build import ROOT, Context
 from .pdfio import Line, Span, clean, join_lines, norm_key
 from .sections import Section, body_text
 
-IMAGE_DIR = ROOT / "data" / "packs" / "core" / "images"      # the Core pack owns its creature art
+IMAGE_DIR = ROOT / "data" / "systems" / "dragonbane" / "packs" / "core" / "images"      # the Core pack owns its creature art
 STAT_LABELS = {
     "ferocity", "size", "movement", "mov", "armor", "typical armor", "hp", "wp", "skills", "skill",
     "typical weapon", "typical weapons", "weapons", "weapon", "damage bonus", "damage bonus str",

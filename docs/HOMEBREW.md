@@ -123,7 +123,7 @@ escribir. El número impreso en la página se deduce de la cabecera del libro (e
 key: adventure
 title: "…"
 short: Adventure
-file: References/MistyValeAdventure.pdf
+file: References/dragonbane/en/AdventureMistyVale.pdf
 pages: 120
 page_offset: 2
 first_numbered_page: 5
@@ -559,7 +559,7 @@ Cuando se lee el contenido en ese idioma, la traducción se **superpone** al arc
 * Una aventura (`adventure.yaml`) se traduce igual: `title` y `chapters`, cada capítulo y sección emparejados por `id`, con su `title` y
   su `body`. Los dibujos de la aventura que llevan palabras (mapas con nombres, cabeceras de capítulo) pueden tener su versión en
   `i18n/<idioma>/images/...`, con la misma ruta que el inglés; los que no la tienen se muestran como están.
-* Las palabras del programa (botones, mensajes) no están en los packs: van en `data/systems/dragonbane/i18n/<idioma>/strings.yaml`
+* Las palabras del programa (botones, mensajes) no están en los packs: van en `data/i18n/<idioma>/strings.yaml` (las de todos los sistemas) y `data/systems/<sistema>/i18n/<idioma>/strings.yaml` (las propias de un sistema)
   (`"English text": "traducción"`) y, en la web, en `web/client/src/locales/<idioma>.js`.
 
 Idiomas disponibles: inglés (`en`) y español (`es`). Core y El Valle Brumoso traen la traducción completa de los libros en español

@@ -23,7 +23,9 @@ export function rulesetOf(thing) {
   return thing?.ruleset || thing?.system || DEFAULT_RULESET;
 }
 
+// (a character of a system that is not running now waits: the stand-in says so)
 export function sheetFor(thing) {
+  if (thing?.asleep || thing?.unsupported) return UnsupportedSheet;
   return systems[rulesetOf(thing)]?.sheet ?? UnsupportedSheet;
 }
 
@@ -33,5 +35,6 @@ export function creatorFor(system) {
 }
 
 export function describeCharacter(c) {
+  if (c?.asleep || c?.unsupported) return c.systemName || c.system || '';      // of another system: which one
   return systems[rulesetOf(c)]?.describe?.(c) ?? '';
 }

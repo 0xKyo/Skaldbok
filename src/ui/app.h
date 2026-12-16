@@ -36,8 +36,10 @@ public:
     SDL_Window* window() override { return window_; }
     void contentChanged() override { reloadRequested_ = true; }
     void notify(const std::string& text) override;
+    bool switchSystem(const std::string& id) override;
 
 private:
+    bool useSystem(const std::string& id);    // opens the system's Core, its packs and its words (nothing saved)
     void loadContent();
     void reloadContent();
     void setupStyle();
@@ -50,6 +52,7 @@ private:
     std::unique_ptr<PackManager> packs_;
     double nextPoll_ = 0;
     double nextPackPoll_ = 0;
+    double nextSettingsPoll_ = 0;
     std::string packSig_;                     // packSignature() of what is loaded now
     std::string pendingSig_;                  // a newer one seen once: it is loaded when it holds still for a look (a save may be in progress)
     bool reloadFromDisk_ = false;             // the pending reload comes from edited files, not from the app itself

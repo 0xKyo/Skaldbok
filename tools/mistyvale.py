@@ -1,4 +1,4 @@
-"""Parses the Misty Vale adventure (References/MistyValeAdventure.pdf) into a content pack: data/systems/dragonbane/packs/mistyvale/.
+"""Parses the Misty Vale adventure (References/dragonbane/en/AdventureMistyVale.pdf) into a content pack: data/systems/dragonbane/packs/mistyvale/.
 
 What it writes (all YAML):
   manifest.yaml    the pack and the PDF it comes from (page links)

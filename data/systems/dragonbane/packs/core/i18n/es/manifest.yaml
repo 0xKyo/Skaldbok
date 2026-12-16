@@ -5,10 +5,10 @@ description: "Los libros de Dragonbane: sus reglas y tablas generales (la aventu
 sources:
   - title: "Dragonbane: Libro de reglas"
     short: Reglas
-    file: References/es/DragonbaneRulebook.pdf
+    file: References/dragonbane/es/DragonbaneRulebook.pdf
   - title: "Dragonbane: Bestiario"
     short: Bestiario
-    file: References/es/DragonbaneBestiary.pdf
+    file: References/dragonbane/es/DragonbaneBestiary.pdf
   - title: "Aventura de Dragonbane: El Valle Brumoso"
     short: Aventura
-    file: References/es/AdventureMistyVale.pdf
+    file: References/dragonbane/es/AdventureMistyVale.pdf

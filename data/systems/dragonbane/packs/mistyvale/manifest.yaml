@@ -8,7 +8,7 @@ sources:
   - key: adventure
     title: "Dragonbane Adventure: The Misty Vale"
     short: Adventure
-    file: References/MistyValeAdventure.pdf
+    file: References/dragonbane/en/AdventureMistyVale.pdf
     pages: 120
     page_offset: 2
     first_numbered_page: 5

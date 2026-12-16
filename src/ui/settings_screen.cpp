@@ -84,6 +84,18 @@ void SettingsScreen::draw() {
         ImGui::SameLine();
         ImGui::TextColored(kGrey, "%s", tr("Also the players' pages, unless a player picks another.").c_str());
     }
+    {
+        // the game system that runs: its rules, its Reference and its packs (the web page's selector does the same)
+        const std::vector<GameSystem> systems = listSystems(host_.paths().dataDir);
+        ImGui::SetNextItemWidth(U(180));
+        if (ImGui::BeginCombo((tr("Game system") + "###system").c_str(), host_.paths().system.name.c_str())) {
+            for (const GameSystem& s : systems)
+                if (ImGui::Selectable(s.name.c_str(), s.id == host_.paths().system.id) && s.id != host_.paths().system.id) host_.switchSystem(s.id);
+            ImGui::EndCombo();
+        }
+        ImGui::SameLine();
+        ImGui::TextColored(kGrey, "%s", tr("Characters of the other system wait in their campaigns until it runs again.").c_str());
+    }
     ImGui::Spacing();
     bigText(tr("Content packs").c_str(), 1.15f, kGold);
     packs_.draw();

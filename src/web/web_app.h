@@ -95,6 +95,12 @@ private:
     void reloadContentIfChanged();
     // The game system the settings name: (re)opens its packs and its words when it is not the one running. False when there is none.
     bool useSystem(const std::string& id);
+    // The game systems installed (data/systems), for the GM's selector, and the name of one by its id (the id when it is not installed).
+    json systemList() const;
+    std::string systemName(const std::string& id) const;
+    // A character plays in the system that runs, or sleeps: one of another system stays in its campaigns and its player still opens the link,
+    // but its sheet is not worked out nor changed until that system runs again.
+    bool awake(const CharacterFile& c) const { return c.system == system_.id; }
     // The content in the language of the request being answered (i18n::current()): the English one, or its translation, read the first
     // time it is asked for. The English one (content_) is what the rules work with; this one is what is shown.
     const ContentStore& shown();

@@ -65,6 +65,8 @@ const tabs = computed(() => [
 async function loadCharacterList() {
   const data = await apiGet('/gm/characters', props.token);
   characters.value = (data.characters ?? []).sort((a, b) => a.name.localeCompare(b.name));
+  // the game system was switched (here, or from another window): everything on this page is the other one's now
+  if (data.system && system.value && data.system.id !== system.value.id) window.location.reload();
   if (data.system) system.value = data.system;
 }
 

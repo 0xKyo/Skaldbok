@@ -16,11 +16,11 @@ SCHEMA = Path(__file__).with_name("schema.sql")
 ROOT = Path(__file__).resolve().parent.parent.parent
 
 SOURCES = [
-    dict(key="rulebook", title="Dragonbane Core Rules", file="References/Dragonbane_Rulebook.pdf",
+    dict(key="rulebook", title="Dragonbane Core Rules", file="References/dragonbane/en/DragonbaneRulebook.pdf",
          drop_caps=RULEBOOK_DROP_CAPS, table_pages=(9, 126), page_offset=4),
-    dict(key="bestiary", title="Dragonbane Bestiary", file="References/Dragonbane_Bestiary.pdf",
+    dict(key="bestiary", title="Dragonbane Bestiary", file="References/dragonbane/en/DragonbaneBestiary.pdf",
          drop_caps=None, table_pages=(9, 150), page_offset=4),
-    dict(key="adventure", title="Dragonbane Adventure: The Misty Vale", file="References/MistyValeAdventure.pdf",
+    dict(key="adventure", title="Dragonbane Adventure: The Misty Vale", file="References/dragonbane/en/AdventureMistyVale.pdf",
          drop_caps=None, table_pages=(5, 118), page_offset=2),
 ]
 

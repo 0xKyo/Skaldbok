@@ -579,4 +579,8 @@ export default {
   // ---- game systems (systems/index.js)
   'This program has no character sheet for this game system.': 'Este programa no tiene hoja de personaje para este sistema de juego.',
   '(unnamed)': '(sin nombre)',
+  'Game system': 'Sistema de juego',
+  'Could not switch the game system.': 'No se pudo cambiar el sistema de juego.',
+  '{name} is a character of {system}.': '{name} es un personaje de {system}.',
+  'The table is playing {running} now. The sheet comes back when the GM switches to {system}.': 'La mesa está jugando {running} ahora. La hoja vuelve cuando el máster cambie a {system}.',
 };

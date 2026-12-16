@@ -1,7 +1,7 @@
 // Languages. English is the language of the data and of the program: every id, key and saved file is in English, and a pack can
 // carry a translation of its files next to them (<pack>/i18n/<lang>/<file>.yaml, docs/HOMEBREW.md) that is laid over the English
 // when the content is read in that language. The program's own words (labels, messages) are translated by a catalog,
-// in the game system's folder, data/systems/<id>/i18n/<lang>/strings.yaml: "English text": "translation".
+// in data/i18n/<lang>/strings.yaml (the program's, for every system) and data/systems/<id>/i18n/<lang>/strings*.yaml (the system's own): "English text": "translation".
 #pragma once
 
 #include <functional>

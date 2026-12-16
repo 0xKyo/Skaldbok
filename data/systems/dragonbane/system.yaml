@@ -10,7 +10,7 @@ ruleset: dragonbane
 # come first). Each one:
 #   key     what saved files and content keys call one ("<pack>/spell/<id>")
 #   file    its data file in a pack (spells.yaml), and the word a rule's "see" uses for the whole category
-#   title   all of them, in English (the program's words translate it: data/systems/<id>/i18n/<lang>/strings.yaml)
+#   title   all of them, in English (the program's words translate it: data/i18n/<lang>/strings.yaml)
 #   loader  how the program reads it: one of the readers it has for this system's kinds (spell, ability, skill, kin, profession,
 #           weapon, armor, gear, table, creature), or `card` for any other category: a name, a text, fields, and the rest as data
 #   intro   the title of the Rules page that shows only its intro (optional)

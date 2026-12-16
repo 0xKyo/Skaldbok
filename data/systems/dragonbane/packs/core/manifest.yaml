@@ -8,21 +8,21 @@ sources:
   - key: rulebook
     title: Dragonbane Core Rules
     short: Rulebook
-    file: References/Dragonbane_Rulebook.pdf
+    file: References/dragonbane/en/DragonbaneRulebook.pdf
     pages: 132
     page_offset: 4
     first_numbered_page: 9
   - key: bestiary
     title: Dragonbane Bestiary
     short: Bestiary
-    file: References/Dragonbane_Bestiary.pdf
+    file: References/dragonbane/en/DragonbaneBestiary.pdf
     pages: 156
     page_offset: 4
     first_numbered_page: 9
   - key: adventure
     title: "Dragonbane Adventure: The Misty Vale"
     short: Adventure
-    file: References/MistyValeAdventure.pdf
+    file: References/dragonbane/en/AdventureMistyVale.pdf
     pages: 120
     page_offset: 2
     first_numbered_page: 5

@@ -497,3 +497,12 @@
 "That pack cannot be removed.": "Ese pack no se puede quitar."
 "That pack is not installed.": "Ese pack no está instalado."
 "Could not delete the folder: {0}": "No se pudo borrar la carpeta: {0}"
+# game systems
+"Game system": "Sistema de juego"
+"Characters of the other system wait in their campaigns until it runs again.": "Los personajes del otro sistema esperan en sus campañas hasta que vuelva a usarse."
+"This program has no character sheet for this game system.": "Este programa no tiene hoja de personaje para este sistema de juego."
+"This character belongs to another game system. The table is playing another one now.": "Este personaje es de otro sistema de juego. La mesa está jugando otro ahora."
+"This character belongs to another game system: switch to it to change the sheet.": "Este personaje es de otro sistema de juego: cambiá a ese sistema para modificar la hoja."
+"There is no such game system.": "No existe ese sistema de juego."
+"Could not save the settings.": "No se pudieron guardar los ajustes."
+"made for another game system ({0})": "hecho para otro sistema de juego ({0})"

@@ -29,7 +29,7 @@ struct SourceInfo {
     bool book = false;       // one of the PDF books
     bool homebrew = false;
     unsigned color = 0;      // 0xRRGGBB
-    std::string file;        // books: the PDF, relative to the project root (References/Dragonbane_Rulebook.pdf)
+    std::string file;        // books: the PDF, relative to the project root (References/dragonbane/en/DragonbaneRulebook.pdf)
     int pages = 0;           // books: physical pages of the PDF
     std::vector<int> printedPages;   // books: the number printed on each physical page (index = page - 1), 0 = none
 };

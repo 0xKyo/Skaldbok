@@ -149,13 +149,22 @@ void loadCatalogs(const std::string& systemDir) {
     catalogs().clear();
     for (const std::string& lang : languages()) {
         if (lang == kDefault) continue;
-        const std::string dir = fs::withoutTrailingSlash(systemDir) + "/i18n/" + lang;
+        // the program's words, the same for every game system (data/i18n), then the system's own, which may say some differently
+        const std::string sys = fs::withoutTrailingSlash(systemDir);                          // <data>/systems/<id>
+        const auto parent = [](const std::string& p) { const size_t at = p.find_last_of("/\\"); return at == std::string::npos ? std::string() : p.substr(0, at); };
+        const std::string data = parent(parent(sys));
+        const std::string shared = data.empty() ? std::string() : data + "/i18n/" + lang;
         Catalog cat;
-        std::vector<std::string> files = fs::listDir(dir);
-        std::ranges::sort(files);
-        for (const std::string& f : files) {
-            if (!f.starts_with("strings") || !f.ends_with(".yaml")) continue;
-            const auto root = jsonLoad(dir + "/" + f);
+        std::vector<std::string> paths;
+        for (const std::string& dir : {shared, sys + "/i18n/" + lang}) {
+            if (dir.empty()) continue;
+            std::vector<std::string> files = fs::listDir(dir);
+            std::ranges::sort(files);
+            for (const std::string& f : files)
+                if (f.starts_with("strings") && f.ends_with(".yaml")) paths.push_back(dir + "/" + f);
+        }
+        for (const std::string& path : paths) {
+            const auto root = jsonLoad(path);
             if (!root) continue;
             for (auto it = root->begin(); it != root->end(); ++it) {
                 if (!it.value().is_string()) continue;
@@ -165,7 +174,7 @@ void loadCatalogs(const std::string& systemDir) {
                     t.value = value;
                     cat.templates.push_back(std::move(t));
                 } else {
-                    cat.exact[it.key()] = value;
+                    cat.exact[it.key()] = value;            // (a later file says it its way)
                 }
             }
         }

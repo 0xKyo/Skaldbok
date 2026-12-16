@@ -6,6 +6,7 @@ import ChatView from './components/ChatView.vue';
 import GmView from './components/GmView.vue';
 import BackupMenu from './components/BackupMenu.vue';
 import LangSwitch from './components/LangSwitch.vue';
+import SystemSwitch from './components/SystemSwitch.vue';
 import NavButtons from './components/NavButtons.vue';
 import ReferenceView from './components/ReferenceView.vue';
 import { sheetFor } from './systems/index.js';
@@ -77,6 +78,8 @@ async function refresh() {
   if (!token.value) return;
   try {
     const [mine, thread] = await Promise.all([apiGet('/me', token.value), apiGet('/chat', token.value).catch(() => null)]);
+    // the GM switched the game system: the sheet and the Reference are the other one's now (the address keeps the link)
+    if (me.value?.running?.id && mine?.running?.id && me.value.running.id !== mine.running.id) return window.location.reload();
     me.value = mine;
     if (thread) chat.value = thread; // an older server has no chat: the rest still works
     if (!reference.items.length) reference.load().catch(() => {});
@@ -136,6 +139,7 @@ document.title = 'Skaldbok';                         // the tab is always called
       <span class="wordmark">Skaldbok <small class="ver">0.8</small></span>
       <NavButtons />
       <div id="gm-tabs" class="gm-tabs"></div>
+      <SystemSwitch :token="gmToken" />
       <LangSwitch />
       <BackupMenu :token="gmToken" />
       <span class="live"><span class="dot"></span>{{ t('GM') }}</span>

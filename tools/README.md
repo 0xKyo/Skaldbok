@@ -7,7 +7,7 @@
 > so nothing here is needed to run the app (and the scripts do not write `rules.json`). **Do not run `build_db.py` / `export_packs.py` on
 > an existing `data/`**: they regenerate `data/systems/dragonbane/packs/core/` (with the old header in `rules.json`), overwriting what is edited by hand now.
 
-One-off converter: reads the three PDFs in `References/` and writes
+One-off converter: reads the three PDFs in `References/dragonbane/en/` and writes
 
 * `data/skaldbok.db` (SQLite): the books themselves — page text, headings, every table, full-text index;
 * `data/systems/dragonbane/packs/core/`: the **Core content pack** (JSON + `images/` with the creature art).
@@ -73,7 +73,7 @@ Beyond copying the typed tables it adds what the character creator needs and the
 python tools/mistyvale.py        # writes data/systems/dragonbane/packs/mistyvale/ (safe to rerun: it only writes that folder)
 ```
 
-Reads `References/MistyValeAdventure.pdf` with the same library as the rest (`tools/skaldbok`) and writes a pack the app can validate
+Reads `References/dragonbane/en/AdventureMistyVale.pdf` with the same library as the rest (`tools/skaldbok`) and writes a pack the app can validate
 (`build/release/pack_check data/systems/dragonbane/packs/mistyvale --data data`):
 
 * `manifest.yaml`: the pack and the PDF it comes from (so a `page` can open the original);

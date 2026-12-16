@@ -159,6 +159,23 @@ bool WebApp::useSystem(const std::string& id) {
     return true;
 }
 
+json WebApp::systemList() const {
+    json list = json::array();
+    for (const GameSystem& s : listSystems(config_.dataDir)) {
+        const SheetModule* module = sheetModuleFor(s.id);
+        list.push_back({{"id", s.id}, {"name", s.name}, {"ruleset", s.ruleset}, {"sheet", module != nullptr}, {"creator", module && module->hasCreator()},
+                        {"active", s.id == system_.id}});
+    }
+    return list;
+}
+
+std::string WebApp::systemName(const std::string& id) const {
+    if (id == system_.id) return system_.name;
+    for (const GameSystem& s : listSystems(config_.dataDir))
+        if (s.id == id) return s.name;
+    return id;
+}
+
 void WebApp::reloadContentIfChanged() {
     Settings settings;
     settings.open(config_.prefsDir + "/settings.yaml");
@@ -186,7 +203,7 @@ const ContentStore& WebApp::shown() {
 
 bool WebApp::upkeep(const std::string& id) {
     const CharacterFile* c = characters_.find(id);
-    if (!c) return false;
+    if (!c || !awake(*c)) return false;                  // (its rules work with its own system's content)
     const SheetModule* module = sheetModuleFor(c->system);
     if (!module) return false;
     const json set = module->upkeep(*c, content_);
@@ -196,23 +213,33 @@ bool WebApp::upkeep(const std::string& id) {
 
 json WebApp::sheetView(const CharacterFile& c, bool asGm) {
     json view = json::object();
-    if (const SheetModule* module = sheetModuleFor(c.system)) view = module->sheetView(c, content_, shown(), asGm);
+    const SheetModule* module = sheetModuleFor(c.system);
+    if (module && awake(c)) view = module->sheetView(c, content_, shown(), asGm);
     else view = unsupportedSheetView(c, shown());
+    if (module && !awake(c)) {                             // of a system that is not running: it waits for it
+        view["asleep"] = true;
+        view["message"] = i18n::tr(shown().language(), "This character belongs to another game system. The table is playing another one now.");
+    }
     view["system"] = c.system;
+    view["systemName"] = systemName(c.system);
+    view["running"] = {{"id", system_.id}, {"name", system_.name}};
     view["ruleset"] = rulesetOf(c.system);                 // which sheet the page draws it with (web/client/src/systems)
     return view;
 }
 
 json WebApp::sheetSummary(const CharacterFile& c) {
     json summary = json::object();
-    if (const SheetModule* module = sheetModuleFor(c.system)) summary = module->summary(c, content_, shown());
+    const SheetModule* module = sheetModuleFor(c.system);
+    if (module && awake(c)) summary = module->summary(c, content_, shown());
     summary["id"] = c.id;
     summary["name"] = c.name.empty() ? c.id : c.name;
     summary["player"] = c.player;
     summary["system"] = c.system;
     summary["ruleset"] = rulesetOf(c.system);
+    summary["systemName"] = systemName(c.system);
     summary["link"] = access_.linkFor(c.id);
-    if (!sheetModuleFor(c.system)) summary["unsupported"] = true;
+    if (!module) summary["unsupported"] = true;
+    else if (!awake(c)) summary["asleep"] = true;
     return summary;
 }
 
@@ -381,6 +408,7 @@ WebResponse WebApp::editSheet(const WebRequest& request, const std::string& char
     json body;
     if (!jsonParse(request.body, body, nullptr) || !body.is_object() || !body.contains("set")) return errorResponse(400, "Send {\"set\": {...}} with the fields to change.");
     const CharacterFile* before = characters_.find(characterId);
+    if (before && sheetModuleFor(before->system) && !awake(*before)) return errorResponse(409, "This character belongs to another game system: switch to it to change the sheet.");
     const SheetModule* module = before ? sheetModuleFor(before->system) : nullptr;
     // a page in another language sends the names as it shows them: the file keeps them in English
     const json set = module ? module->keepSet(body["set"], content_, shown()) : body["set"];
@@ -461,6 +489,23 @@ WebResponse WebApp::gmApi(const WebRequest& request, long long now) {
     const std::string sub = request.path.size() > 4 ? request.path.substr(4) : std::string();
     const bool reading = request.method == "GET" || request.method == "HEAD";
 
+    // ---- the game system that runs: the GM picks it, and everything is read again for it (the pages see "system" change and reload) ----
+    if (sub == "/gm/systems" && reading) return jsonResponse(200, {{"systems", systemList()}, {"active", system_.id}});
+    if (sub == "/gm/system" && request.method == "PUT") {
+        json body;
+        bodyObject(request, body, true);
+        const std::string id = trimmed(jsonStr(body, "id"));
+        bool known = false;
+        for (const GameSystem& s : listSystems(config_.dataDir)) known = known || s.id == id;
+        if (!known) return errorResponse(404, "There is no such game system.");
+        Settings settings;                                          // read now: the app may have written it since
+        settings.open(config_.prefsDir + "/settings.yaml");
+        settings.system = id;
+        if (!settings.save()) return errorResponse(500, "Could not save the settings.");
+        refreshedAt_ = -1;
+        refresh(now);                                               // (reads the settings again: the system, its packs, its words)
+        return jsonResponse(200, {{"systems", systemList()}, {"active", system_.id}});
+    }
     if (sub == "/gm/me") return jsonResponse(200, {{"ok", true}, {"gmLink", access_.gmLink()}});
 
     // ---- the character creator of the game system that runs: what each step offers, and a check of the choices so far ----
@@ -771,7 +816,7 @@ WebResponse WebApp::gmApi(const WebRequest& request, long long now) {
             // and the game system that runs: what "New character" makes, and with which creator
             const SheetModule* module = sheetModuleFor(system_.id);
             const json running = {{"id", system_.id}, {"name", system_.name}, {"ruleset", rulesetOf(system_.id)}, {"creator", module && module->hasCreator()}};
-            return jsonResponse(200, {{"characters", list}, {"system", running}});
+            return jsonResponse(200, {{"characters", list}, {"system", running}, {"systems", systemList()}});
         }
         if (request.method == "POST") {
             json body;

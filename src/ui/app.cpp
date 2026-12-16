@@ -45,9 +45,7 @@ App::App(SDL_Window* window, SDL_Renderer* renderer, Paths paths) : window_(wind
         SDL_CreateDirectory(paths_.userPacksDir().c_str());
         settings_.open(prefDir + "settings.yaml");
     }
-    findSystem(paths_.dataDir, settings_.system, paths_.system);       // (main() made sure there is at least one)
-    packs_ = std::make_unique<PackManager>(paths_.coreDir(), paths_.userPacksDir());
-    i18n::loadCatalogs(paths_.system.dir);
+    useSystem(settings_.system);                           // (main() made sure there is at least one)
     i18n::setCurrent(settings_.language);                  // the GM's language: this window's, and the web pages' until a player picks one
 
     setupStyle();
@@ -55,7 +53,26 @@ App::App(SDL_Window* window, SDL_Renderer* renderer, Paths paths) : window_(wind
     screen_ = std::make_unique<SettingsScreen>(*this);
 }
 
-App::~App() { screen_.reset(); }                           // (stops the web server before the rest of the members go)
+App::~App() { screen_.reset(); }
+
+bool App::useSystem(const std::string& id) {
+    GameSystem found;
+    if (!findSystem(paths_.dataDir, id, found)) return false;
+    paths_.system = found;
+    packs_ = std::make_unique<PackManager>(paths_.coreDir(), paths_.userPacksDir());
+    i18n::loadCatalogs(paths_.system.dir);
+    return true;
+}
+
+bool App::switchSystem(const std::string& id) {
+    if (id == paths_.system.id) return true;
+    if (!useSystem(id) || paths_.system.id != id) return false;
+    settings_.system = id;
+    settings_.save();                                      // the web server reads it on its next look at the settings, and switches too
+    loadContent();
+    notify(tr("Game system") + ": " + paths_.system.name);
+    return true;
+}                           // (stops the web server before the rest of the members go)
 
 void App::loadContent() {
     const std::vector<PackSpec> specs = packs_->specs(settings_.disabledPacks());
@@ -89,6 +106,17 @@ bool App::pollExternal() {
     if (now < nextPoll_) return false;
     nextPoll_ = now + 0.3;
     bool any = false;
+    if (now >= nextSettingsPoll_ && !paths_.prefDir.empty()) {   // the GM switched the game system from the web page: this window follows
+        nextSettingsPoll_ = now + 1.0;
+        Settings onDisk;
+        onDisk.open(paths_.prefDir + "settings.yaml");
+        if (onDisk.system != settings_.system && onDisk.system != paths_.system.id && useSystem(onDisk.system)) {
+            settings_.system = paths_.system.id;
+            loadContent();
+            notify(tr("Game system") + ": " + paths_.system.name);
+            any = true;
+        }
+    }
     if (now >= nextPackPoll_) {                                    // a pack's files were edited: read them again once the edit is over
         nextPackPoll_ = now + 0.6;
         const std::string sig = packSignature(packs_->specs(settings_.disabledPacks()));

@@ -18,6 +18,8 @@ pantalla del máster, homebrew, aventuras) es común y no sabe de reglas.
 Lo que no tiene sistema propio funciona igual: un personaje de un sistema sin hoja se lista y su jugador ve quién es (la hoja genérica,
 `UnsupportedSheet.vue`), pero no se edita.
 
+Los PDF originales van aparte, en `References/<id>/<idioma>/` (no se suben al repositorio).
+
 ## La carpeta del sistema
 
 ```
@@ -48,7 +50,7 @@ reference: [ancestries, classes, spells, skills]
 
 * **key**: cómo se llama una carta de la categoría en las claves (`core/ancestry/elf`) y en los archivos guardados.
 * **file**: su archivo en un pack (`ancestries.yaml`) y la palabra con que un `see` de las reglas nombra la categoría entera.
-* **title**: el título en inglés; se traduce con `i18n/<lang>/strings.yaml` del sistema.
+* **title**: el título en inglés; se traduce con `data/i18n/<lang>/strings.yaml` (palabras del programa, comunes) o con el `i18n/<lang>/strings.yaml` del sistema.
 * **loader**: cómo se lee. Los lectores de Dragonbane (`spell`, `ability`, `skill`, `kin`, `profession`, `weapon`, `armor`, `gear`,
   `table`, `creature`) solo sirven para la categoría que tiene esa misma clave. Para cualquier otra, `card`: un nombre, `subtitle`,
   `description`, `fields` (lista de `{name, value}`), y el resto de claves como datos (escalares en `props`, listas en `lists`), que la
@@ -107,10 +109,20 @@ Dragonbane: mirar `systems/dragonbane/` como ejemplo.
 
 ## Cambiar de sistema
 
-* **App de escritorio**: `system: dc20` en `settings.yaml` (no hay todavía selector en la interfaz).
-* **Servidor web**: lee la misma configuración; al cambiarla vuelve a cargar el contenido.
+Se juega **un sistema a la vez**, y se cambia en cualquier momento:
 
-Personajes y campañas de otro sistema no se borran ni se tocan: quedan en su carpeta y vuelven a verse al volver a ese sistema.
+* **Página del máster**: el selector de sistema de la cabecera (aparece cuando hay más de uno instalado). `PUT /api/gm/system` con `{id}`
+  lo guarda en `settings.yaml`, el servidor vuelve a leer todo para ese sistema (Core, packs, palabras) y la página se recarga. `GET
+  /api/gm/systems` da la lista (`{systems: [{id, name, ruleset, sheet, creator, active}], active}`).
+* **App de escritorio**: el desplegable *Game system* de Settings. Las dos se siguen entre sí: lo que cambia una lo ve la otra en un segundo.
+* **Jugadores**: su página nota el cambio (`running` en `GET /api/me`) y se recarga sola.
+
+**Las campañas no son de ningún sistema**: una campaña sigue ahí con cualquiera, y puede tener personajes de los dos. Un personaje es de su
+sistema (`system` en su archivo). Mientras corre otro, el personaje **espera**: sigue en sus campañas, en la lista del máster (con el nombre
+de su sistema) y su jugador puede entrar, pero la página le dice que la mesa está jugando otro sistema (`asleep: true`, `systemName`,
+`running`) y su hoja no se calcula ni se puede cambiar (409). Al volver a su sistema está exactamente como estaba.
+
+Las palabras del programa en cada idioma son comunes (`data/i18n/<idioma>/strings.yaml`); un sistema solo agrega o cambia las suyas.
 
 ## Lo que todavía es de Dragonbane
 

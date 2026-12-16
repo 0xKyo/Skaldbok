@@ -41,6 +41,13 @@ int main(int argc, char** argv) {
     const std::string coreDir = dataDir + "/systems/dragonbane/packs/core";
     const std::string example = test::sourceDir() + "/docs/examples/frostmarch-tales";
 
+    // ------------------------------------------------------------------------ the program's words: the same for every system (data/i18n)
+    i18n::loadCatalogs(systemDirOf(coreDir));
+    check(i18n::tr("es", "Game system") == "Sistema de juego" && i18n::tr("es", "Could not save the settings.") == "No se pudieron guardar los ajustes.",
+          "the program's words are read from data/i18n, whichever system runs");
+    check(test::exists(dataDir + "/i18n/es/strings.yaml") && !test::exists(dataDir + "/systems/dragonbane/i18n/es/strings.yaml"),
+          "and they are not a system's: a system's folder only says its own differently");
+
     // ------------------------------------------------------------------------ the built-in pack: Core, its items and its system files
     ContentStore core;
     core.load({PackSpec{coreDir, true, true}});
@@ -109,7 +116,7 @@ int main(int argc, char** argv) {
         check(books == 3, "three book sources");
         const int rulebook = core.bookId("rulebook");
         const SourceInfo* rb = core.source(rulebook);
-        check(rb && rb->packId == "core" && rb->file.ends_with("Dragonbane_Rulebook.pdf") && core.pageCount(rulebook) == 132,
+        check(rb && rb->packId == "core" && rb->file.ends_with("DragonbaneRulebook.pdf") && core.pageCount(rulebook) == 132,
               "the books are declared by Core: their PDF and page count");
         check(core.printedPage(rulebook, 9) == 5 && core.printedPage(rulebook, 1) == 0 && core.printedPage(rulebook, 999) == 0,
               "printed page numbers: page 9 is printed 5, a cover page has none");

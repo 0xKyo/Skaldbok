@@ -25,12 +25,13 @@ public:
     WebSettings web;
     // The GM's language ("en", "es"): the desktop app's, and the web pages' until a player picks another in their browser.
     std::string language = "en";
-    // The game system that runs (parsing/systems.h): the id of a folder of data/systems. Both the app and the web server read it; a change
-    // takes effect the next time they start.
+    // The game system that runs (parsing/systems.h): the id of a folder of data/systems. The app and the web server both pick it (Settings in
+    // the app, the selector of the GM's page) and both follow the other when it changes.
     std::string system = "dragonbane";
 
 private:
     std::string file_;
+    mutable std::string systemSeen_;                     // the system the file said when it was last read or written
     std::set<std::string> disabledPacks_;
 };
 
