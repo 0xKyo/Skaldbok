@@ -581,6 +581,8 @@ export default {
   '(unnamed)': '(sin nombre)',
   'Game system': 'Sistema de juego',
   'Could not switch the game system.': 'No se pudo cambiar el sistema de juego.',
+  '{system} has no stat block for this creature yet.': '{system} todavía no tiene ficha para esta criatura.',
+  'The stat block of {system}’s {name}.': 'La ficha de {name} de {system}.',
   '{name} is a character of {system}.': '{name} es un personaje de {system}.',
   'The table is playing {running} now. The sheet comes back when the GM switches to {system}.': 'La mesa está jugando {running} ahora. La hoja vuelve cuando el máster cambie a {system}.',
 };

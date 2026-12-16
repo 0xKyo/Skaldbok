@@ -1,6 +1,8 @@
-// The adventures the GM can read: a pack that has an adventure.yaml (docs/WEB.md, tools/mistyvale.py makes one from a book). The book's own
-// packs live in the game system's folder, <data>/systems/<system>/packs/<id> (`systemDir` below), the user's in <prefs>/packs/<id>; one in the user's folder wins over a book's of the same id. Nothing here
-// is part of the content store: the adventure is a document that is read, its creatures and tables point at what the store already has.
+// The adventures the GM can read: a folder with an adventure.yaml (docs/ADVENTURES.md). An adventure is of no game system: the books' are in
+// <data>/adventures/<id>, the user's in <prefs>/packs/<id> (one of the user's wins over a book's of the same id), and a game system may still
+// bring one of its own in <data>/systems/<system>/packs/<id> (`systemDir` below is the running system's folder). Nothing here is part of the
+// content store: the adventure is a document that is read. Its NPCs and monsters are its cast (cast.yaml): who they are, and the stat block
+// each system gives them; the one that runs shows its own, or the profile alone when it has none.
 #pragma once
 
 #include <string>
@@ -13,7 +15,10 @@ namespace gm {
 // {"adventures": [{id, name, title, chapters}]}, by name.
 json adventureList(const std::string& systemDir, const std::string& prefsDir);
 
-// {"id", "name", "title", "chapters": [...nodes...], "tables": {name: {title, dice, columns, rows}}, "creatures": {key: {name, kind}}}; null when there is no such adventure.
+// {"id", "name", "title", "chapters": [...nodes...], "tables": {name: {title, dice, columns, rows}}, "creatures": {ref: creature}, "notes"}; null when
+// there is no such adventure. A node names a creature by its id in the cast ("hardy"), or by the key of a creature of the content (an adventure
+// written before there was a cast). Each creature: {name, kind, key (of the running system's stat block, or null), match ("cast": the cast
+// says which; "name": a creature of the system with its name), profile ({name, kind, category, description, image}: when the cast has it)}.
 json adventureDetail(const std::string& systemDir, const std::string& prefsDir, const std::string& id, const ContentStore& content);
 
 // The file of a picture of an adventure ("images/maps/outskirt.jpg", inside the pack's images folder); "" when the path is not one of those or

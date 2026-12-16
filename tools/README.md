@@ -71,7 +71,12 @@ Beyond copying the typed tables it adds what the character creator needs and the
 
 ```
 python tools/mistyvale.py        # writes data/systems/dragonbane/packs/mistyvale/ (safe to rerun: it only writes that folder)
+python tools/split_adventure.py  # then splits it: the adventure, of no system (data/adventures/mistyvale), and Dragonbane's stat blocks
 ```
+
+An adventure is of no game system (`docs/ADVENTURES.md`): `split_adventure.py` moves the document, its tables, pictures and texts to
+`data/adventures/mistyvale/`, writes its cast (`cast.yaml`: every NPC and monster the nodes name, with the stat block Dragonbane gives it) and
+leaves in the Dragonbane pack only the stat blocks and their pictures. It runs once, on the pack as `mistyvale.py` writes it.
 
 Reads `References/dragonbane/en/AdventureMistyVale.pdf` with the same library as the rest (`tools/skaldbok`) and writes a pack the app can validate
 (`build/release/pack_check data/systems/dragonbane/packs/mistyvale --data data`):

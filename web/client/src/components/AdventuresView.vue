@@ -139,6 +139,8 @@ function blocks(text) {
   return out;
 }
 
+// a node names its creatures by their id in the adventure's cast (or, in an older adventure, by the key of a stat block): the server says
+// who each one is and which stat block the system that runs gives it ({name, kind, key, match, profile})
 const creaturesOf = (n) => (n.creatures ?? []).map((k) => ({ key: k, name: adventure.value?.creatures?.[k]?.name ?? k.split('/').pop() }));
 const tableOf = (n) => (n.table ? adventure.value?.tables?.[n.table] ?? null : null);
 // the pictures of a node (maps, portraits, illustrations), in the order the pack gives them
@@ -170,7 +172,7 @@ const noteText = ref('');
 const noteStatus = ref('');           // '', 'Saving…', 'Saved', or what went wrong
 let noteTimer = null;
 let noteNode = '';                    // the node the text being edited belongs to
-const creatureDetail = ref({});       // key -> the creature as the Reference has it, or null while it loads / when there is none
+const creatureDetail = ref({});       // a creature the nodes name -> its stat block as the Reference has it (or its profile alone), null while it loads
 
 // the chain of nodes from the chapter down to a node (the node included)
 function chainOf(id) {
@@ -216,13 +218,21 @@ async function pickNpc(row, manual = false) {
   noteText.value = notes.value[row.node.id] ?? '';
   noteStatus.value = '';
   npcOpen.value = true;
-  for (const key of row.node.creatures ?? []) {
-    if (key in creatureDetail.value) continue;
-    creatureDetail.value = { ...creatureDetail.value, [key]: null };
+  for (const ref of row.node.creatures ?? []) {
+    if (ref in creatureDetail.value) continue;
+    const who = adventure.value?.creatures?.[ref] ?? {};
+    // the system that runs has no stat block for it: who it is, from the adventure's cast
+    const alone = { name: who.name ?? ref.split('/').pop(), blocks: [], attacks: [], abilities: [], profile: who.profile ?? null, noStats: true };
+    if (!who.key) {
+      creatureDetail.value = { ...creatureDetail.value, [ref]: alone };
+      continue;
+    }
+    creatureDetail.value = { ...creatureDetail.value, [ref]: null };
     try {
-      creatureDetail.value = { ...creatureDetail.value, [key]: await apiGet(`/gm/creatures/${encodeURIComponent(key)}`, props.token) };
+      const stats = await apiGet(`/gm/creatures/${encodeURIComponent(who.key)}`, props.token);
+      creatureDetail.value = { ...creatureDetail.value, [ref]: { ...stats, profile: who.profile ?? null, match: who.match } };
     } catch {
-      creatureDetail.value = { ...creatureDetail.value, [key]: null };
+      creatureDetail.value = { ...creatureDetail.value, [ref]: alone };
     }
   }
 }
@@ -415,6 +425,13 @@ if (nav) {
           <p v-if="creatureDetail[key] === null" class="muted">…</p>
           <template v-if="creatureDetail[key]">
             <h3>{{ creatureDetail[key].name }}</h3>
+            <p v-if="creatureDetail[key].noStats" class="muted no-stats" data-test="no-stats">{{ t('{system} has no stat block for this creature yet.', { system: adventure.system?.name ?? '' }) }}</p>
+            <p v-else-if="creatureDetail[key].match === 'name'" class="muted" data-test="stats-by-name">{{ t('The stat block of {system}’s {name}.', { system: adventure.system?.name ?? '', name: creatureDetail[key].name }) }}</p>
+            <template v-if="creatureDetail[key].noStats && creatureDetail[key].profile">
+              <AdventurePicture v-if="creatureDetail[key].profile.image && !picturesOf(npcSelected.node).length" :token="token" :adventure="chosen" :file="creatureDetail[key].profile.image" :alt="creatureDetail[key].name" />
+              <p v-if="creatureDetail[key].profile.category" class="muted">{{ creatureDetail[key].profile.category }}</p>
+              <p v-if="creatureDetail[key].profile.description" data-test="profile-description">{{ creatureDetail[key].profile.description }}</p>
+            </template>
             <div v-for="(block, bi) in creatureDetail[key].blocks" :key="bi" class="stat-block">
               <h4 v-if="block.variant">{{ block.variant }}</h4>
               <table class="fields-table"><tbody><tr v-for="f in block.fields" :key="f.label"><th>{{ f.label }}</th><td>{{ f.value }}</td></tr></tbody></table>

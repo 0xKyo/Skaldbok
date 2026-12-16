@@ -9,7 +9,12 @@ let saved;                     // the notes the server holds
 
 const misty = {
   id: 'mistyvale', name: 'Dragonbane: The Misty Vale', title: 'The Misty Vale',
-  creatures: { 'core/monster/adventure-hardy': { name: 'Hardy', kind: 'npc' } },
+  system: { id: 'dragonbane', name: 'Dragonbane' },
+  // the cast: Hardy has Dragonbane's stat block; the Ghost has none in the system that runs, only who it is
+  creatures: {
+    hardy: { name: 'Hardy', kind: 'npc', key: 'core/monster/adventure-hardy', match: 'cast', profile: { name: 'Hardy', kind: 'npc', category: 'Outskirt', description: 'A war veteran.', image: '' } },
+    ghost: { name: 'The Ghost', kind: 'monster', key: null, profile: { name: 'The Ghost', kind: 'monster', category: 'Crypt', description: 'A pale shape that wails at night.', image: '' } },
+  },
   tables: { 'Outskirt: Random Events': { title: 'Outskirt: Random Events', dice: 'D6', columns: ['EVENT'], rows: [{ roll: '1', cells: ['A storm'] }, { roll: '2', cells: ['Nothing'] }] } },
   chapters: [
     { id: 'intro', title: 'Introduction', number: 1, kind: 'chapter', page: 5, body: 'Welcome to the book. Ask Hardy about Outskirt, and visit the South Gate.', sections: [
@@ -18,11 +23,14 @@ const misty = {
     { id: 'outskirt', title: 'Outskirt', number: 3, kind: 'chapter', page: 16, keywords: ['Outskirt'], body: 'A village.', sections: [
       { id: 'outskirt/locations', title: 'Locations', kind: 'section', page: 21, sections: [
         { id: 'outskirt/locations/2a-south-gate', title: 'South Gate', number: '2a', kind: 'location', page: 21, keywords: ['South Gate'], images: ['images/maps/south-gate.jpg'], body: 'A wooden gate.\n✦Guards: Two villagers watch it.\n✦Gate: It is barred at night.', sections: [
-          { id: 'outskirt/locations/2a-south-gate/hardy', title: 'Hardy', kind: 'npc', page: 21, keywords: ['Hardy'], images: ['images/people/hardy.png'], body: 'A war veteran. He guards the South Gate.', creatures: ['core/monster/adventure-hardy'] },
+          { id: 'outskirt/locations/2a-south-gate/hardy', title: 'Hardy', kind: 'npc', page: 21, keywords: ['Hardy'], images: ['images/people/hardy.png'], body: 'A war veteran. He guards the South Gate.', creatures: ['hardy'] },
           { id: 'outskirt/locations/2a-south-gate/stubborn', title: 'Stubborn Players', kind: 'sidebar', page: 21, body: 'Let them wander.' },
         ] },
       ] },
       { id: 'outskirt/random-events', title: 'Random Events', kind: 'table', page: 18, table: 'Outskirt: Random Events' },
+    ] },
+    { id: 'crypt', title: 'The Crypt', number: 4, kind: 'chapter', page: 40, body: 'Dark.', sections: [
+      { id: 'crypt/ghost', title: 'The Ghost', kind: 'monster', page: 41, body: 'It haunts the crypt.', creatures: ['ghost'] },
     ] },
   ],
 };
@@ -61,7 +69,7 @@ describe('AdventuresView', () => {
   it('offers the loaded adventures in a dropdown and opens the first', async () => {
     const w = await mountIt();
     expect(w.findAll('[data-test=adventure-pick] option').map((o) => o.text())).toEqual(['Dragonbane: The Misty Vale', 'Another Tale']);
-    expect(w.findAll('[data-test=outline-item]').map((i) => i.text())).toEqual(['1.Introduction', '3.Outskirt']);
+    expect(w.findAll('[data-test=outline-item]').map((i) => i.text())).toEqual(['1.Introduction', '3.Outskirt', '4.The Crypt']);
     expect(w.get('[data-test=page]').text()).toContain('Welcome to the book.');
   });
 
@@ -122,6 +130,19 @@ describe('AdventuresView', () => {
     expect(page.get('[data-test=npc-stats]').text()).toContain('Movement');
     expect(page.get('[data-test=npc-stats]').text()).toContain('Broadsword');
     expect(page.get('[data-test=npc-stats]').text()).toContain('Veteran');
+  });
+
+  it('a creature the system that runs has no stat block for shows who it is, from the adventure\'s cast', async () => {
+    const w = await mountIt();
+    await w.get('[data-test=tab-npcs]').trigger('click');
+    await w.get('[data-test=npc-monsters]').setValue(true);
+    const ghost = w.findAll('[data-test=npc-row]').find((r) => r.text().startsWith('The Ghost'));
+    await ghost.trigger('click');
+    await flushPromises();
+    const stats = w.get('[data-test=npc-stats]');
+    expect(stats.get('[data-test=no-stats]').text()).toContain('Dragonbane');
+    expect(stats.get('[data-test=profile-description]').text()).toBe('A pale shape that wails at night.');
+    expect(calls.some((c) => c.startsWith('/gm/creatures/'))).toBe(false);
   });
 
   it('the NPCs can be searched, monsters can be added, and one can be opened in the story', async () => {

@@ -3,7 +3,7 @@ name: "Dragonbane: The Misty Vale"
 system: dragonbane
 version: "1.0.0"
 author: Free League
-description: "The Misty Vale adventure, parsed from the PDF: its chapters, locations, NPCs, monsters, sidebars, maps and tables."
+description: "The NPCs and monsters of The Misty Vale for Dragonbane: their stat blocks. The adventure itself is in data/adventures/mistyvale."
 sources:
   - key: adventure
     title: "Dragonbane Adventure: The Misty Vale"

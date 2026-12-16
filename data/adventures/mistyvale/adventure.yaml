@@ -200,14 +200,14 @@ chapters:
             page: 15
             body: LOC_CHAPTER_OPENING_SCENE_THE_AMBUSH_SCOUTS_BODY
             creatures:
-              - core/monster/adventure-scouts
+              - scouts
           - id: opening-scene/the-ambush/the-worg-rider-2
             title: LOC_CHAPTER_OPENING_SCENE_THE_AMBUSH_THE_WORG_RIDER_2
             kind: monster
             page: 15
             body: LOC_CHAPTER_OPENING_SCENE_THE_AMBUSH_THE_WORG_RIDER_2_BODY
             creatures:
-              - core/monster/adventure-the-worg-rider
+              - the-worg-rider
       - id: opening-scene/drakmar-pass
         title: LOC_CHAPTER_OPENING_SCENE_DRAKMAR_PASS
         kind: map
@@ -316,7 +316,7 @@ chapters:
                 page: 21
                 body: LOC_CHAPTER_OUTSKIRT_LOCATIONS_2A_SOUTH_GATE_ARMED_VILLAGERS_BODY
                 creatures:
-                  - core/monster/adventure-armed-villagers
+                  - armed-villagers
                 keywords:
                   - Armed Villagers
                 images:
@@ -332,7 +332,7 @@ chapters:
                 page: 21
                 body: LOC_CHAPTER_OUTSKIRT_LOCATIONS_2A_SOUTH_GATE_HARDY_BODY
                 creatures:
-                  - mistyvale/monster/hardy
+                  - hardy
                 keywords:
                   - Hardy
                 images:
@@ -367,7 +367,7 @@ chapters:
                 page_end: 23
                 body: LOC_CHAPTER_OUTSKIRT_LOCATIONS_4_THE_THREE_STAGS_VAGNHILD_BODY
                 creatures:
-                  - mistyvale/monster/vagnhild
+                  - vagnhild
                 keywords:
                   - Vagnhild
                 images:
@@ -383,7 +383,7 @@ chapters:
                 page: 23
                 body: LOC_CHAPTER_OUTSKIRT_LOCATIONS_4_THE_THREE_STAGS_LEANARA_ANNABELLA_BODY
                 creatures:
-                  - mistyvale/monster/leanara-annabella
+                  - leanara-annabella
                 keywords:
                   - Leanara/Annabella
                   - Annabella
@@ -401,7 +401,7 @@ chapters:
                 page: 23
                 body: LOC_CHAPTER_OUTSKIRT_LOCATIONS_4_THE_THREE_STAGS_QUASIMUND_BODY
                 creatures:
-                  - mistyvale/monster/quasimund
+                  - quasimund
                 keywords:
                   - Quasimund
                 images:
@@ -412,7 +412,7 @@ chapters:
                 page: 24
                 body: LOC_CHAPTER_OUTSKIRT_LOCATIONS_4_THE_THREE_STAGS_QUASIMUNDS_SCUM_BODY
                 creatures:
-                  - core/monster/adventure-quasimund-s-scum
+                  - quasimund-s-scum
                 keywords:
                   - Quasimund’s Scum
                 images:
@@ -423,7 +423,7 @@ chapters:
                 page: 24
                 body: LOC_CHAPTER_OUTSKIRT_LOCATIONS_4_THE_THREE_STAGS_ALFILIA_SHADOWLEAF_BODY
                 creatures:
-                  - mistyvale/monster/alfilia-shadowleaf
+                  - alfilia-shadowleaf
                 sections:
                   - id: outskirt/locations/4-the-three-stags/alfilia-shadowleaf/what-alfilia-knows
                     title: LOC_CHAPTER_OUTSKIRT_LOCATIONS_4_THE_THREE_STAGS_ALFILIA_SHADOWLEAF_2
@@ -441,7 +441,7 @@ chapters:
                 page: 24
                 body: LOC_CHAPTER_OUTSKIRT_LOCATIONS_4_THE_THREE_STAGS_DEMONIC_BATS_BODY
                 creatures:
-                  - core/monster/adventure-demonic-bats
+                  - demonic-bats
             keywords:
               - The Three Stags
               - Three Stags
@@ -458,7 +458,7 @@ chapters:
                 page: 25
                 body: LOC_CHAPTER_OUTSKIRT_LOCATIONS_5_MASTER_ULVARS_MASTER_ULVAR_BODY
                 creatures:
-                  - mistyvale/monster/master-ulvar
+                  - master-ulvar
                 keywords:
                   - Master Ulvar
                   - Ulvar
@@ -475,7 +475,7 @@ chapters:
                 page: 25
                 body: LOC_CHAPTER_OUTSKIRT_LOCATIONS_5_MASTER_ULVARS_JORY_BODY
                 creatures:
-                  - mistyvale/monster/jory
+                  - jory
                 keywords:
                   - Jory
                 images:
@@ -495,7 +495,7 @@ chapters:
                 page: 26
                 body: LOC_CHAPTER_OUTSKIRT_LOCATIONS_6_SMITHY_OKALD_BODY
                 creatures:
-                  - mistyvale/monster/okald
+                  - okald
                 keywords:
                   - Okald
                 images:
@@ -506,7 +506,7 @@ chapters:
                 page: 26
                 body: LOC_CHAPTER_OUTSKIRT_LOCATIONS_6_SMITHY_BADINOR_BODY
                 creatures:
-                  - mistyvale/monster/badinor
+                  - badinor
                 keywords:
                   - Badinor
                 images:
@@ -524,7 +524,7 @@ chapters:
                 page: 27
                 body: LOC_CHAPTER_OUTSKIRT_LOCATIONS_7_THE_MILL_SEMOLINA_CHUBBYCHEEKS_BODY
                 creatures:
-                  - mistyvale/monster/semolina-chubbycheeks
+                  - semolina-chubbycheeks
                 keywords:
                   - Semolina Chubbycheeks
                   - Semolina
@@ -541,7 +541,7 @@ chapters:
                 page: 27
                 body: LOC_CHAPTER_OUTSKIRT_LOCATIONS_7_THE_MILL_BARYTON_CHUBBYCHEEKS_BODY
                 creatures:
-                  - mistyvale/monster/baryton-chubbycheeks
+                  - baryton-chubbycheeks
                 keywords:
                   - Baryton Chubbycheeks
                   - Baryton
@@ -566,7 +566,7 @@ chapters:
                 page: 28
                 body: LOC_CHAPTER_OUTSKIRT_LOCATIONS_9_DRANATHS_HUT_DRANATH_BODY
                 creatures:
-                  - mistyvale/monster/dranath
+                  - dranath
                 keywords:
                   - Dranath
                 images:
@@ -744,7 +744,7 @@ chapters:
                 page_end: 39
                 body: LOC_CHAPTER_RIDDERMOUND_LOCATIONS_5_SERVANTS_CRYPT_GRUB_BODY
                 creatures:
-                  - mistyvale/monster/grub
+                  - grub
                 keywords:
                   - Grub
                 images:
@@ -780,7 +780,7 @@ chapters:
                 page: 39
                 body: LOC_CHAPTER_RIDDERMOUND_LOCATIONS_8_THE_LADYS_HALL_THE_LADY_BODY
                 creatures:
-                  - core/monster/adventure-the-lady
+                  - the-lady
                 keywords:
                   - The Lady
                   - Lady
@@ -802,7 +802,7 @@ chapters:
                 page: 40
                 body: LOC_CHAPTER_RIDDERMOUND_LOCATIONS_9_TOMB_OF_THE_DRAGON_KNIGHT_THE_WI_BODY
                 creatures:
-                  - core/monster/adventure-the-wight
+                  - the-wight
                 images:
                   - images/people/riddermound-locations-9-tomb-of-the-dragon-knight-the-wight.jpg
     keywords:
@@ -843,7 +843,7 @@ chapters:
             page: 43
             body: LOC_CHAPTER_BOTHILDS_LODE_THE_SITUATION_THE_WHITE_DEATH_BODY
             creatures:
-              - core/monster/adventure-the-white-death
+              - the-white-death
             keywords:
               - The White Death
               - White Death
@@ -892,7 +892,7 @@ chapters:
                 page: 45
                 body: LOC_CHAPTER_BOTHILDS_LODE_LOCATIONS_3_BOTHILDS_SQUARE_THE_GOBLINS_BODY
                 creatures:
-                  - core/monster/adventure-the-goblins
+                  - the-goblins
             keywords:
               - Bothild’s Square
           - id: bothilds-lode/locations/4-cart-stalls
@@ -914,7 +914,7 @@ chapters:
                 kind: monster
                 page: 45
                 creatures:
-                  - core/monster/adventure-worgs
+                  - worgs
           - id: bothilds-lode/locations/6-the-garrison
             title: LOC_CHAPTER_BOTHILDS_LODE_LOCATIONS_6_THE_GARRISON
             number: "6"
@@ -940,7 +940,7 @@ chapters:
                 page: 46
                 body: LOC_CHAPTER_BOTHILDS_LODE_LOCATIONS_8_THE_GLIMMERSHAFT_BOTHILDS_GHOS_BODY
                 creatures:
-                  - core/monster/adventure-bothild-s-ghost
+                  - bothild-s-ghost
                 keywords:
                   - Bothild’s Ghost
                 images:
@@ -981,7 +981,7 @@ chapters:
                 page: 48
                 body: LOC_CHAPTER_BOTHILDS_LODE_LOCATIONS_11_FORGE_MALAD_K_BODY
                 creatures:
-                  - mistyvale/monster/malad-k
+                  - malad-k
                 keywords:
                   - "Maladûk"
                 images:
@@ -996,7 +996,7 @@ chapters:
                 kind: npc
                 page: 48
                 creatures:
-                  - core/monster/adventure-officers
+                  - officers
               - id: bothilds-lode/locations/11-forge/meeting-malad-k
                 title: LOC_CHAPTER_BOTHILDS_LODE_LOCATIONS_11_FORGE_MEETING_MALAD_K
                 kind: section
@@ -1042,7 +1042,7 @@ chapters:
             page: 50
             body: LOC_CHAPTER_TEMPLE_OF_THE_PURPLE_FLAME_THE_SITUATION_DEMON_CULTISTS_BODY
             creatures:
-              - core/monster/adventure-demon-cultists
+              - demon-cultists
             images:
               - images/people/temple-of-the-purple-flame-the-situation-demon-cultists.jpg
           - id: temple-of-the-purple-flame/the-situation/murderous-briars
@@ -1051,7 +1051,7 @@ chapters:
             page: 51
             body: LOC_CHAPTER_TEMPLE_OF_THE_PURPLE_FLAME_THE_SITUATION_MURDEROUS_BRIAR_BODY
             creatures:
-              - core/monster/adventure-murderous-briars
+              - murderous-briars
             keywords:
               - Murderous Briars
           - id: temple-of-the-purple-flame/the-situation/continued
@@ -1069,7 +1069,7 @@ chapters:
         kind: section
         page: 50
         creatures:
-          - core/monster/adventure-demon-cultists
+          - demon-cultists
         sections:
           - id: temple-of-the-purple-flame/locations/1-outside-the-temple
             title: LOC_CHAPTER_TEMPLE_OF_THE_PURPLE_FLAME_LOCATIONS_1_OUTSIDE_THE_TEMPL
@@ -1104,7 +1104,7 @@ chapters:
                 page: 52
                 body: LOC_CHAPTER_TEMPLE_OF_THE_PURPLE_FLAME_LOCATIONS_4_HERB_GARDEN_HAFAR_BODY
                 creatures:
-                  - mistyvale/monster/hafarmal
+                  - hafarmal
                 keywords:
                   - Hafarmal
                 images:
@@ -1148,7 +1148,7 @@ chapters:
                 page: 55
                 body: LOC_CHAPTER_TEMPLE_OF_THE_PURPLE_FLAME_LOCATIONS_7_SACRIFICIAL_PIT_S_BODY
                 creatures:
-                  - core/monster/adventure-skeletons
+                  - skeletons
           - id: temple-of-the-purple-flame/locations/8-vaulted-hall
             title: LOC_CHAPTER_TEMPLE_OF_THE_PURPLE_FLAME_LOCATIONS_8_VAULTED_HALL
             number: "8"
@@ -1162,7 +1162,7 @@ chapters:
                 page: 55
                 body: LOC_CHAPTER_TEMPLE_OF_THE_PURPLE_FLAME_LOCATIONS_8_VAULTED_HALL_MANT_BODY
                 creatures:
-                  - core/monster/adventure-manticore
+                  - manticore
           - id: temple-of-the-purple-flame/locations/9-crossroads
             title: LOC_CHAPTER_TEMPLE_OF_THE_PURPLE_FLAME_LOCATIONS_9_CROSSROADS
             number: "9"
@@ -1188,7 +1188,7 @@ chapters:
                 page: 56
                 body: LOC_CHAPTER_TEMPLE_OF_THE_PURPLE_FLAME_LOCATIONS_11_THE_PORTAL_TWIST_BODY
                 creatures:
-                  - core/monster/adventure-twisted-cultists
+                  - twisted-cultists
                 images:
                   - images/people/temple-of-the-purple-flame-locations-11-the-portal-twisted-cultists.jpg
               - id: temple-of-the-purple-flame/locations/11-the-portal/continued
@@ -1271,7 +1271,7 @@ chapters:
                 page: 59
                 body: LOC_CHAPTER_TOWER_OF_SIGHS_LOCATIONS_1_THE_ISLAND_AND_THE_BANDIT_CAM_BODY_3
                 creatures:
-                  - core/monster/adventure-bandits
+                  - bandits
                 images:
                   - images/people/tower-of-sighs-locations-1-the-island-and-the-bandit-camp-bandits.jpg
               - id: tower-of-sighs/locations/1-the-island-and-the-bandit-camp/ursic-one-ear
@@ -1280,7 +1280,7 @@ chapters:
                 page: 59
                 body: LOC_CHAPTER_TOWER_OF_SIGHS_LOCATIONS_1_THE_ISLAND_AND_THE_BANDIT_CAM_BODY_4
                 creatures:
-                  - mistyvale/monster/ursic-one-ear
+                  - ursic-one-ear
                 keywords:
                   - Ursic One-Ear
                   - Ursic
@@ -1302,7 +1302,7 @@ chapters:
                 page: 60
                 body: LOC_CHAPTER_TOWER_OF_SIGHS_LOCATIONS_2_TOWER_OF_SIGHS_GLAM_GLAM_THE_BODY
                 creatures:
-                  - core/monster/adventure-glam-glam-the-giant
+                  - glam-glam-the-giant
                 keywords:
                   - Glam-Glam the Giant
                   - Glam-Glam
@@ -1409,7 +1409,7 @@ chapters:
                 page: 65
                 body: LOC_CHAPTER_ORACLE_CAVE_LOCATIONS_6_UNDERGROUND_LAKE_THE_EEL_BEAST_BODY
                 creatures:
-                  - core/monster/adventure-the-eel-beast
+                  - the-eel-beast
                 keywords:
                   - The Eel Beast
                   - Eel Beast
@@ -1436,7 +1436,7 @@ chapters:
                 kind: monster
                 page: 66
                 creatures:
-                  - core/monster/adventure-spiderlings
+                  - spiderlings
               - id: oracle-cave/locations/8-the-spiderlings-lair/continued
                 title: LOC_CHAPTER_ORACLE_CAVE_LOCATIONS_8_THE_SPIDERLINGS_LAIR_CONTINUED
                 kind: text
@@ -1455,7 +1455,7 @@ chapters:
                 page: 66
                 body: LOC_CHAPTER_ORACLE_CAVE_LOCATIONS_9_THE_OFFSPRINGS_LAIR_THE_SHE_SPID_BODY
                 creatures:
-                  - core/monster/adventure-the-she-spider-s-offspring
+                  - the-she-spider-s-offspring
                 keywords:
                   - The She-Spider’s Offspring
                   - She-Spider’s Offspring
@@ -1465,7 +1465,7 @@ chapters:
                 page: 66
                 body: LOC_CHAPTER_ORACLE_CAVE_LOCATIONS_9_THE_OFFSPRINGS_LAIR_THE_SURVIVIN_BODY
                 creatures:
-                  - core/monster/adventure-the-surviving-brigand
+                  - the-surviving-brigand
                 keywords:
                   - The Surviving Brigand
                   - Surviving Brigand
@@ -1483,7 +1483,7 @@ chapters:
                 page: 67
                 body: LOC_CHAPTER_ORACLE_CAVE_LOCATIONS_10_THE_SHE_SPIDERS_LAIR_THE_SHE_SP_BODY
                 creatures:
-                  - core/monster/adventure-the-she-spider-saak-shal
+                  - the-she-spider-saak-shal
                 keywords:
                   - The She-Spider Saak’shal
                   - She-Spider Saak’shal
@@ -1499,7 +1499,7 @@ chapters:
                 page: 67
                 body: LOC_CHAPTER_ORACLE_CAVE_LOCATIONS_10_THE_SHE_SPIDERS_LAIR_RORIC_BODY
                 creatures:
-                  - mistyvale/monster/roric
+                  - roric
                 keywords:
                   - Roric
                 images:
@@ -1526,7 +1526,7 @@ chapters:
                 page: 68
                 body: LOC_CHAPTER_ORACLE_CAVE_LOCATIONS_12_THE_KEEP_AGRA_BODY
                 creatures:
-                  - mistyvale/monster/agra
+                  - agra
                 keywords:
                   - Agra
                 images:
@@ -1536,7 +1536,7 @@ chapters:
                 kind: npc
                 page: 68
                 creatures:
-                  - core/monster/adventure-orc-warriors
+                  - orc-warriors
                 keywords:
                   - Orc Warriors
     keywords:
@@ -1594,7 +1594,7 @@ chapters:
                 page: 71
                 body: LOC_CHAPTER_TROLLS_SPIRE_LOCATIONS_2_HALLWAY_AMBROSIUS_THE_TOAD_BODY
                 creatures:
-                  - core/monster/adventure-ambrosius-the-toad
+                  - ambrosius-the-toad
                 keywords:
                   - Ambrosius the Toad
                 images:
@@ -1648,7 +1648,7 @@ chapters:
                 page_end: 73
                 body: LOC_CHAPTER_TROLLS_SPIRE_LOCATIONS_5_HARGAS_LABORATORY_HARGA_BODY
                 creatures:
-                  - mistyvale/monster/harga
+                  - harga
                 keywords:
                   - Harga
                 images:
@@ -1679,7 +1679,7 @@ chapters:
                 page: 74
                 body: LOC_CHAPTER_TROLLS_SPIRE_LOCATIONS_6_THE_HARPIES_NEST_THISTLE_PRICKL_BODY
                 creatures:
-                  - core/monster/adventure-thistle-prickle-and-thorn
+                  - thistle-prickle-and-thorn
                 keywords:
                   - Thistle, Prickle, and Thorn
                   - and Thorn
@@ -1710,7 +1710,7 @@ chapters:
                 kind: npc
                 page: 75
                 creatures:
-                  - core/monster/adventure-undead-guardians
+                  - undead-guardians
                 keywords:
                   - Undead Guardians
               - id: trolls-spire/locations/8-crypt/continued
@@ -1802,7 +1802,7 @@ chapters:
                 page: 78
                 body: LOC_CHAPTER_DEAD_EYES_CAVE_LOCATIONS_4_CULTIST_CAMP_DEMON_CULTISTS_BODY
                 creatures:
-                  - core/monster/adventure-demon-cultists-2
+                  - demon-cultists-2
                 images:
                   - images/people/dead-eyes-cave-locations-4-cultist-camp-demon-cultists.jpg
           - id: dead-eyes-cave/locations/5-gunhills-camp
@@ -1818,7 +1818,7 @@ chapters:
                 page: 79
                 body: LOC_CHAPTER_DEAD_EYES_CAVE_LOCATIONS_5_GUNHILLS_CAMP_GUNHILL_BODY
                 creatures:
-                  - mistyvale/monster/gunhill
+                  - gunhill
                 keywords:
                   - Gunhill
                 images:
@@ -1844,7 +1844,7 @@ chapters:
                 page: 80
                 body: LOC_CHAPTER_DEAD_EYES_CAVE_LOCATIONS_6_THE_BASILISKS_LAIR_THE_BASILI_BODY
                 creatures:
-                  - core/monster/adventure-the-basilisk
+                  - the-basilisk
               - id: dead-eyes-cave/locations/6-the-basilisks-lair/continued
                 title: LOC_CHAPTER_DEAD_EYES_CAVE_LOCATIONS_6_THE_BASILISKS_LAIR_CONTINUED
                 kind: text
@@ -1905,7 +1905,7 @@ chapters:
                 page: 82
                 body: LOC_CHAPTER_FORT_MALUS_LOCATIONS_1_SURROUNDING_AREA_OSSIAR_BODY
                 creatures:
-                  - mistyvale/monster/ossiar
+                  - ossiar
                 keywords:
                   - Ossiar
                 images:
@@ -1929,7 +1929,7 @@ chapters:
                 page: 84
                 body: LOC_CHAPTER_FORT_MALUS_LOCATIONS_2_THE_WALL_THE_ADVENTURERS_BODY
                 creatures:
-                  - core/monster/adventure-the-adventurers
+                  - the-adventurers
                 images:
                   - images/people/fort-malus-locations-2-the-wall-the-adventurers.jpg
           - id: fort-malus/locations/attack
@@ -1979,7 +1979,7 @@ chapters:
                 page: 85
                 body: LOC_CHAPTER_FORT_MALUS_LOCATIONS_7_ILIELS_CELL_ILIEL_BODY
                 creatures:
-                  - mistyvale/monster/iliel
+                  - iliel
                 keywords:
                   - Iliel
                 images:
@@ -2007,7 +2007,7 @@ chapters:
                 page: 86
                 body: LOC_CHAPTER_FORT_MALUS_LOCATIONS_9_THE_KEEP_THE_DRAGON_KNIGHTS_BODY
                 creatures:
-                  - core/monster/adventure-the-dragon-knights
+                  - the-dragon-knights
                 images:
                   - images/people/fort-malus-locations-9-the-keep-the-dragon-knights.jpg
               - id: fort-malus/locations/9-the-keep/continued
@@ -2038,7 +2038,7 @@ chapters:
                 page: 87
                 body: LOC_CHAPTER_FORT_MALUS_LOCATIONS_10_CELLAR_ROTLAUG_BODY
                 creatures:
-                  - core/monster/adventure-rotlaug
+                  - rotlaug
                 keywords:
                   - Rotlaug
               - id: fort-malus/locations/10-cellar/rotlaugs-revenge
@@ -2110,7 +2110,7 @@ chapters:
                 page: 90
                 body: LOC_CHAPTER_THE_VILLAGE_OF_THE_DAY_BEFORE_LOCATIONS_2_THE_EVENT_HORI_BODY_3
                 creatures:
-                  - mistyvale/monster/canutus-boetii
+                  - canutus-boetii
                 keywords:
                   - Canutus Boetii
                   - Canutus
@@ -2167,7 +2167,7 @@ chapters:
                 page: 92
                 body: LOC_CHAPTER_THE_VILLAGE_OF_THE_DAY_BEFORE_LOCATIONS_5_THE_BLAZING_BR_BODY_4
                 creatures:
-                  - mistyvale/monster/ukka
+                  - ukka
                 keywords:
                   - Ukka
                 images:
@@ -2178,7 +2178,7 @@ chapters:
                 page: 92
                 body: LOC_CHAPTER_THE_VILLAGE_OF_THE_DAY_BEFORE_LOCATIONS_5_THE_BLAZING_BR_BODY_5
                 creatures:
-                  - mistyvale/monster/thorendil
+                  - thorendil
                 keywords:
                   - Thorendil
                 images:
@@ -2233,7 +2233,7 @@ chapters:
                 page: 93
                 body: LOC_CHAPTER_THE_VILLAGE_OF_THE_DAY_BEFORE_LOCATIONS_9_THE_TOWER_GORM_BODY
                 creatures:
-                  - core/monster/adventure-gorm
+                  - gorm
                 keywords:
                   - Gorm
                 images:
@@ -2293,7 +2293,7 @@ chapters:
                 page_end: 95
                 body: LOC_CHAPTER_THE_VILLAGE_OF_THE_DAY_BEFORE_LOCATIONS_11_THE_TOWER_ROO_BODY_5
                 creatures:
-                  - mistyvale/monster/kato-the-curious
+                  - kato-the-curious
                 keywords:
                   - Kato the Curious
                   - Kato
@@ -2302,7 +2302,7 @@ chapters:
                 kind: monster
                 page: 96
                 creatures:
-                  - core/monster/adventure-the-demon-ix
+                  - the-demon-ix
                 keywords:
                   - The Demon Ix
                   - Demon Ix
@@ -2353,7 +2353,7 @@ chapters:
             page: 98
             body: LOC_CHAPTER_ROADS_END_INN_THE_SITUATION_BONE_SHAMBLER_BODY
             creatures:
-              - core/monster/adventure-bone-shambler
+              - bone-shambler
             keywords:
               - Bone Shambler
           - id: roads-end-inn/the-situation/continued
@@ -2383,7 +2383,7 @@ chapters:
                 kind: npc
                 page: 98
                 creatures:
-                  - mistyvale/monster/helemi
+                  - helemi
                 keywords:
                   - Helemi
               - id: roads-end-inn/locations/1-dining-room/antelia
@@ -2392,7 +2392,7 @@ chapters:
                 page: 98
                 body: LOC_CHAPTER_ROADS_END_INN_LOCATIONS_1_DINING_ROOM_ANTELIA_BODY
                 creatures:
-                  - mistyvale/monster/antelia
+                  - antelia
                 keywords:
                   - Antelia
               - id: roads-end-inn/locations/1-dining-room/grunn-and-edda
@@ -2401,7 +2401,7 @@ chapters:
                 page: 98
                 body: LOC_CHAPTER_ROADS_END_INN_LOCATIONS_1_DINING_ROOM_GRUNN_AND_EDDA_BODY
                 creatures:
-                  - mistyvale/monster/grunn-and-edda
+                  - grunn-and-edda
                 keywords:
                   - Grunn and Edda
                   - Grunn
@@ -2412,7 +2412,7 @@ chapters:
                 page: 98
                 body: LOC_CHAPTER_ROADS_END_INN_LOCATIONS_1_DINING_ROOM_STIG_STONEHILT_BODY
                 creatures:
-                  - mistyvale/monster/stig-stonehilt
+                  - stig-stonehilt
                 keywords:
                   - Stig Stonehilt
                   - Stig
@@ -2485,7 +2485,7 @@ chapters:
                 page: 102
                 body: LOC_CHAPTER_ROADS_END_INN_LOCATIONS_9_RITUAL_CHAMBER_STARE_BODY
                 creatures:
-                  - core/monster/adventure-stare
+                  - stare
                 keywords:
                   - Stare
               - id: roads-end-inn/locations/9-ritual-chamber/continued
@@ -2508,7 +2508,7 @@ chapters:
                 page: 103
                 body: LOC_CHAPTER_ROADS_END_INN_LOCATIONS_10_GRAVEYARD_WITCH_HOUND_BODY
                 creatures:
-                  - core/monster/adventure-witch-hound
+                  - witch-hound
                 images:
                   - images/people/roads-end-inn-locations-10-graveyard-witch-hound.jpg
           - id: roads-end-inn/locations/aftermath
@@ -2578,7 +2578,7 @@ chapters:
                 page: 107
                 body: LOC_CHAPTER_THE_ISLE_OF_MIST_LOCATIONS_1_THE_TOWER_OF_SACRIFICE_VERK_BODY
                 creatures:
-                  - core/monster/adventure-verkon-s-ghost
+                  - verkon-s-ghost
                 keywords:
                   - Verkon’s Ghost
                 images:
@@ -2617,7 +2617,7 @@ chapters:
                 page: 107
                 body: LOC_CHAPTER_THE_ISLE_OF_MIST_LOCATIONS_3_THE_DEMON_CHAMBER_THE_DEMON_BODY
                 creatures:
-                  - core/monster/adventure-the-demon-akrae
+                  - the-demon-akrae
                 keywords:
                   - The Demon Akrae
                   - Demon Akrae
@@ -2643,7 +2643,7 @@ chapters:
                 page: 109
                 body: LOC_CHAPTER_THE_ISLE_OF_MIST_LOCATIONS_4_GHOST_ROOM_CADALS_GHOST_BODY
                 creatures:
-                  - mistyvale/monster/cadal-s-ghost
+                  - cadal-s-ghost
                 keywords:
                   - Cadal’s Ghost
                   - Cadal
@@ -2676,7 +2676,7 @@ chapters:
                 page: 109
                 body: LOC_CHAPTER_THE_ISLE_OF_MIST_LOCATIONS_7_OKVIDS_DEN_OKVID_THE_TROLL_BODY
                 creatures:
-                  - core/monster/adventure-okvid-the-troll
+                  - okvid-the-troll
                 sections:
                   - id: the-isle-of-mist/locations/7-okvids-den/okvid-the-troll/toothache
                     title: LOC_CHAPTER_THE_ISLE_OF_MIST_LOCATIONS_7_OKVIDS_DEN_OKVID_THE_TROLL_2
@@ -2696,7 +2696,7 @@ chapters:
             page: 110
             body: LOC_CHAPTER_THE_ISLE_OF_MIST_LOCATIONS_UNDEAD_GUARDS_BODY
             creatures:
-              - core/monster/adventure-undead-guards
+              - undead-guards
           - id: the-isle-of-mist/locations/continued
             title: LOC_CHAPTER_THE_ISLE_OF_MIST_LOCATIONS_CONTINUED
             kind: text
@@ -2735,7 +2735,7 @@ chapters:
                 page: 112
                 body: LOC_CHAPTER_THE_ISLE_OF_MIST_LOCATIONS_10_CELLS_KRETSCHA_BODY
                 creatures:
-                  - mistyvale/monster/kretscha
+                  - kretscha
                 keywords:
                   - Kretscha
                 images:
@@ -2746,7 +2746,7 @@ chapters:
                 page: 112
                 body: LOC_CHAPTER_THE_ISLE_OF_MIST_LOCATIONS_10_CELLS_EMRYS_BODY
                 creatures:
-                  - mistyvale/monster/emrys
+                  - emrys
                 keywords:
                   - Emrys
                 images:
@@ -2763,14 +2763,14 @@ chapters:
                 kind: npc
                 page: 113
                 creatures:
-                  - core/monster/adventure-undead
+                  - undead
               - id: the-isle-of-mist/locations/11-the-skeletal-guard/tuviel
                 title: LOC_CHAPTER_THE_ISLE_OF_MIST_LOCATIONS_11_THE_SKELETAL_GUARD_TUVIEL
                 kind: npc
                 page: 113
                 body: LOC_CHAPTER_THE_ISLE_OF_MIST_LOCATIONS_11_THE_SKELETAL_GUARD_TUVIEL_BODY
                 creatures:
-                  - mistyvale/monster/tuviel
+                  - tuviel
                 keywords:
                   - Tuviel
             keywords:
@@ -2800,7 +2800,7 @@ chapters:
                 page: 114
                 body: LOC_CHAPTER_THE_ISLE_OF_MIST_LOCATIONS_13_CIRCULAR_HALL_KHAA_THE_FIR_BODY
                 creatures:
-                  - core/monster/adventure-khaa-the-fire-demon
+                  - khaa-the-fire-demon
                 keywords:
                   - Khaa the Fire Demon
                   - Khaa
@@ -2842,7 +2842,7 @@ chapters:
                 page: 115
                 body: LOC_CHAPTER_THE_ISLE_OF_MIST_LOCATIONS_16_SKELETON_TRAP_SKELETONS_BODY
                 creatures:
-                  - core/monster/adventure-skeletons-2
+                  - skeletons-2
           - id: the-isle-of-mist/locations/17-mirror-chamber
             title: LOC_CHAPTER_THE_ISLE_OF_MIST_LOCATIONS_17_MIRROR_CHAMBER
             number: "17"
@@ -2874,7 +2874,7 @@ chapters:
                 page: 117
                 body: LOC_CHAPTER_THE_ISLE_OF_MIST_LOCATIONS_20_MAUSOLEUM_AZRAHEL_KOTH_BODY
                 creatures:
-                  - core/monster/adventure-azrahel-koth
+                  - azrahel-koth
                 keywords:
                   - Azrahel Koth
               - id: the-isle-of-mist/locations/20-mausoleum/continued
@@ -2893,7 +2893,7 @@ chapters:
                 page: 116
                 body: LOC_CHAPTER_THE_ISLE_OF_MIST_LOCATIONS_20_MAUSOLEUM_VAMPIRE_BATS_BODY
                 creatures:
-                  - core/monster/adventure-vampire-bats
+                  - vampire-bats
                 keywords:
                   - Vampire Bats
       - id: the-isle-of-mist/conclusion

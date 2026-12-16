@@ -642,8 +642,10 @@ WebResponse WebApp::gmApi(const WebRequest& request, long long now) {
         return pictureResponse(adventureImagePath(system_.dir, config_.prefsDir, id, asked == request.query.end() ? std::string() : asked->second));
     }
     if (sub.starts_with("/gm/adventures/") && reading) {
-        const json adventure = adventureDetail(system_.dir, config_.prefsDir, sub.substr(15), shown());
-        return adventure.is_null() ? errorResponse(404, "There is no such adventure.") : jsonResponse(200, adventure);
+        json adventure = adventureDetail(system_.dir, config_.prefsDir, sub.substr(15), shown());
+        if (adventure.is_null()) return errorResponse(404, "There is no such adventure.");
+        adventure["system"] = {{"id", system_.id}, {"name", system_.name}};      // whose stat blocks its creatures come with
+        return jsonResponse(200, adventure);
     }
 
     // ---- the adventures the GM writes (Homebrew › Adventure): each is a pack of its own that the Adventures tab reads like the book's ----
@@ -673,7 +675,7 @@ WebResponse WebApp::gmApi(const WebRequest& request, long long now) {
         if (action.empty() && request.method == "PUT") {
             json body;
             if (!bodyObject(request, body)) return errorResponse(400, "Send the adventure as JSON.");
-            const HomebrewResult saved = saveAdventure(config_.prefsDir, id, body);
+            const HomebrewResult saved = saveAdventure(config_.prefsDir, id, body, &content_);
             if (saved.status >= 300) return errorResponse(saved.status, saved.error);
             changedPacks();
             return jsonResponse(200, saved.body);

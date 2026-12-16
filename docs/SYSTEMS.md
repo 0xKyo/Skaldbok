@@ -122,6 +122,8 @@ sistema (`system` en su archivo). Mientras corre otro, el personaje **espera**: 
 de su sistema) y su jugador puede entrar, pero la página le dice que la mesa está jugando otro sistema (`asleep: true`, `systemName`,
 `running`) y su hoja no se calcula ni se puede cambiar (409). Al volver a su sistema está exactamente como estaba.
 
+Las **aventuras** tampoco son de ningún sistema (`docs/ADVENTURES.md`): cada sistema da a sus PNJ y monstruos sus propias fichas.
+
 Las palabras del programa en cada idioma son comunes (`data/i18n/<idioma>/strings.yaml`); un sistema solo agrega o cambia las suyas.
 
 ## Lo que todavía es de Dragonbane

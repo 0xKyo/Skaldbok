@@ -1,7 +1,9 @@
 #include "web/web_adventures.h"
 
 #include <algorithm>
+#include <map>
 #include <set>
+#include <vector>
 
 #include <SDL3/SDL.h>
 
@@ -16,22 +18,31 @@ namespace {
 // A file of the adventure in the language of the request (its translation laid over it, i18n.h).
 std::optional<json> load(const std::string& dir, const std::string& file) { return i18n::loadLocalized(dir, file, i18n::current()); }
 
-// An adventure of the game system that runs: one the user made for another system is not offered (its creatures are not loaded).
-bool isAdventure(const std::string& dir) { return fs::isFile(dir + "/adventure.yaml") && packSystem(dir) == activeSystem(); }
+// An adventure: a folder with an adventure.yaml. It is of no game system (its cast says what each one plays its creatures with).
+bool isAdventure(const std::string& dir) { return fs::isFile(dir + "/adventure.yaml"); }
 
-// The folder of the adventure with that id (the user's wins), or "".
+// Where adventures are, in the order the first of an id wins: the user's, the books', the running system's own.
+std::vector<std::string> roots(const std::string& systemDir, const std::string& prefsDir) {
+    const std::string sys = fs::withoutTrailingSlash(systemDir);                    // <data>/systems/<id>
+    const auto parent = [](const std::string& p) { const size_t at = p.find_last_of("/\\"); return at == std::string::npos ? std::string() : p.substr(0, at); };
+    const std::string data = parent(parent(sys));
+    std::vector<std::string> out = {fs::withoutTrailingSlash(prefsDir) + "/packs/"};
+    if (!data.empty()) out.push_back(data + "/adventures/");
+    out.push_back(sys + "/packs/");
+    return out;
+}
+
+// The folder of the adventure with that id, or "".
 std::string adventureDir(const std::string& systemDir, const std::string& prefsDir, const std::string& id) {
     if (!fs::safeId(id)) return std::string();
-    for (const std::string& root : {fs::withoutTrailingSlash(prefsDir) + "/packs/", fs::withoutTrailingSlash(systemDir) + "/packs/"}) {
-        const std::string dir = root + id;
-        if (isAdventure(dir)) return dir;
-    }
+    for (const std::string& root : roots(systemDir, prefsDir))
+        if (isAdventure(root + id)) return root + id;
     return std::string();
 }
 
 std::set<std::string> adventureIds(const std::string& systemDir, const std::string& prefsDir) {
     std::set<std::string> ids;
-    for (const std::string& root : {fs::withoutTrailingSlash(prefsDir) + "/packs/", fs::withoutTrailingSlash(systemDir) + "/packs/"})
+    for (const std::string& root : roots(systemDir, prefsDir))
         for (const std::string& f : fs::listDir(root))
             if (fs::safeId(f) && isAdventure(root + f)) ids.insert(f);
     return ids;
@@ -59,6 +70,65 @@ void collect(const json& nodes, std::set<std::string>& creatures, std::set<std::
         if (const std::string t = jsonStr(n, "table"); !t.empty()) tables.insert(t);
         if (const json* s = jsonFind(n, "sections"); s && s->is_array()) collect(*s, creatures, tables);
     }
+}
+
+// One of the adventure's cast: who it is, in the language of the request, its name in English (to find a creature of the system that has
+// it), and the stat block each system gives it.
+struct CastMember {
+    std::string id, name, english, kind, category, description, image;
+    json stats = json::object();
+};
+
+std::map<std::string, CastMember> readCast(const std::string& dir) {
+    std::map<std::string, CastMember> cast;
+    const auto shown = load(dir, "cast.yaml");
+    const auto english = i18n::loadLocalized(dir, "cast.yaml", i18n::kDefault);
+    if (!shown || !shown->is_object()) return cast;
+    const json* list = jsonFind(*shown, "cast");
+    const json* listEn = english && english->is_object() ? jsonFind(*english, "cast") : nullptr;
+    if (!list || !list->is_array()) return cast;
+    for (size_t i = 0; i < list->size(); ++i) {
+        const json& o = (*list)[i];
+        if (!o.is_object() || jsonStr(o, "id").empty()) continue;
+        CastMember c;
+        c.id = jsonStr(o, "id");
+        c.name = jsonStr(o, "name", c.id);
+        c.english = listEn && listEn->is_array() && i < listEn->size() ? jsonStr((*listEn)[i], "name", c.name) : c.name;
+        c.kind = jsonStr(o, "kind");
+        c.category = jsonStr(o, "category");
+        c.description = jsonStr(o, "description");
+        c.image = jsonStr(o, "image");
+        if (const json* st = jsonFind(o, "stats"); st && st->is_object()) c.stats = *st;
+        cast[c.id] = std::move(c);
+    }
+    return cast;
+}
+
+// What the running system shows for a creature a node names (see adventureDetail in the header).
+json castCreature(const std::string& ref, const std::map<std::string, CastMember>& cast, const ContentStore& content) {
+    const CastMember* member = nullptr;
+    if (const auto it = cast.find(ref); it != cast.end()) member = &it->second;
+    else
+        for (const auto& [id, c] : cast)                                  // (named by the key of one of its stat blocks)
+            for (auto s = c.stats.begin(); s != c.stats.end() && !member; ++s)
+                if (s.value().is_string() && s.value().get<std::string>() == ref) member = &c;
+    std::string key;
+    if (member && member->stats.contains(activeSystem()) && member->stats[activeSystem()].is_string()) key = member->stats[activeSystem()].get<std::string>();
+    else if (!member) key = ref;                                          // a key of the content, from before there was a cast
+    const Monster* found = nullptr;
+    std::string match = "cast";
+    for (const Monster& m : content.monsters())
+        if (!key.empty() && m.key == key) { found = &m; break; }
+    if (!found && member) {                                               // the system has none named for it: one of its own with that name
+        for (const Monster& m : content.monsters())
+            if (lowerCopy(m.canon.empty() ? m.name : m.canon) == lowerCopy(member->english)) { found = &m; match = "name"; break; }
+    }
+    json out = {{"name", found ? found->name : member ? member->name : ref.substr(ref.find_last_of('/') + 1)},
+                {"kind", found ? found->kind : member ? member->kind : std::string()},
+                {"key", found ? json(found->key) : json(nullptr)}};
+    if (found) out["match"] = match;
+    if (member) out["profile"] = {{"name", member->name}, {"kind", member->kind}, {"category", member->category}, {"description", member->description}, {"image", member->image}};
+    return out;
 }
 
 }  // namespace
@@ -104,9 +174,9 @@ json adventureDetail(const std::string& systemDir, const std::string& prefsDir, 
                 tables[asked] = out;
             }
 
+    const std::map<std::string, CastMember> cast = readCast(dir);
     json creatures = json::object();
-    for (const Monster& m : content.monsters())
-        if (creatureKeys.count(m.key)) creatures[m.key] = {{"name", m.name}, {"kind", m.kind}};
+    for (const std::string& ref : creatureKeys) creatures[ref] = castCreature(ref, cast, content);
 
     const std::string title = jsonStr(*root, "title", id);
     return {{"id", id}, {"name", packName(dir, title)}, {"title", title}, {"chapters", nodes}, {"tables", tables}, {"creatures", creatures}, {"notes", adventureNotes(prefsDir, id)}};

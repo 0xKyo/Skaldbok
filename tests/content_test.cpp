@@ -1177,8 +1177,8 @@ int main(int argc, char** argv) {
         check(weapons && weapons->prop("attribute").empty() && weapons->list("attributes") == std::vector<std::string>{"strength", "agility"}, "a skill of several attributes lists them and has none of its own");
 
         // the adventure: every part of the translation is a part of the English book, the English ids untouched
-        const std::string vale = dataDir + "/systems/dragonbane/packs/mistyvale";
-        if (test::exists(vale + "/i18n/es/adventure.yaml")) {
+        const std::string vale = dataDir + "/adventures/mistyvale";
+        if (test::exists(vale + "/adventure.yaml")) {
             const auto en = i18n::loadLocalized(vale, "adventure.yaml", "en"), sp = i18n::loadLocalized(vale, "adventure.yaml", "es");
             check(en && sp && (*sp)["title"] == "El Valle Brumoso" && (*en)["title"] == "The Misty Vale", "the adventure's title in each language");
             std::set<std::string> enIds, spIds;
@@ -1192,6 +1192,33 @@ int main(int argc, char** argv) {
             walk((*sp)["chapters"], spIds);
             check(enIds == spIds && enIds.size() > 300, "the Spanish adventure has the same parts, with the same ids, as the English");
             check((*sp)["chapters"][0]["page"] == (*en)["chapters"][0]["page"], "and keeps the English page numbers");
+
+            // the adventure is of no system: its nodes name its cast, and the cast says which of Dragonbane's creatures plays each one
+            const auto cast = i18n::loadLocalized(vale, "cast.yaml", "en"), castEs = i18n::loadLocalized(vale, "cast.yaml", "es");
+            std::set<std::string> castIds, named;
+            std::vector<std::string> statKeys;
+            if (cast)
+                for (const json& c : (*cast)["cast"]) {
+                    castIds.insert(c.value("id", ""));
+                    if (c.contains("stats") && c["stats"].contains("dragonbane")) statKeys.push_back(c["stats"]["dragonbane"].get<std::string>());
+                }
+            std::function<void(const json&)> creaturesOf = [&](const json& nodes) {
+                for (const json& n : nodes) {
+                    if (n.contains("creatures"))
+                        for (const json& k : n["creatures"]) named.insert(k.get<std::string>());
+                    if (n.contains("sections")) creaturesOf(n["sections"]);
+                }
+            };
+            creaturesOf((*en)["chapters"]);
+            check(cast && castIds.size() > 50 && std::ranges::includes(castIds, named), "every creature the adventure names is one of its cast");
+            check(castEs && (*castEs)["cast"][0]["name"] != (*cast)["cast"][0]["name"] && !(*cast)["cast"][0]["name"].get<std::string>().starts_with("LOC_"),
+                  "the cast has its words in each language");
+            check(packSystem(vale) == kAnySystem && !test::exists(vale + "/creatures.yaml"), "the adventure says it is of no system, and has no stat blocks of its own");
+            ContentStore withVale;
+            withVale.load({PackSpec{coreDir, true, true}, PackSpec{dataDir + "/systems/dragonbane/packs/mistyvale", false, true}});
+            int missing = 0;
+            for (const std::string& k : statKeys) missing += std::ranges::none_of(withVale.monsters(), [&](const Monster& m) { return m.key == k; });
+            check(statKeys.size() == castIds.size() && missing == 0, "Dragonbane has the stat block the cast names for each one: " + std::to_string(missing) + " missing");
         }
     }
 

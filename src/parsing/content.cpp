@@ -1927,7 +1927,10 @@ void ContentStore::load(const std::vector<PackSpec>& specs, const std::string& l
             packs_.push_back(std::move(pk));
             continue;
         }
-        if (!spec.core && (pk.system.empty() ? std::string(kDefaultSystem) : pk.system) != systemId_) {
+        // a pack for another system is not read; one of no system is, and so is one with nothing a system reads (an adventure the GM wrote
+        // before adventures were of no system: only its adventure.yaml)
+        const bool hasData = std::ranges::any_of(packDataFiles(), [&](const std::string& f) { return isFile(spec.dir + "/" + f + ".yaml"); });
+        if (!spec.core && pk.system != kAnySystem && (pk.system.empty() ? std::string(kDefaultSystem) : pk.system) != systemId_ && hasData) {
             pk.error = "made for another game system (" + (pk.system.empty() ? std::string(kDefaultSystem) : pk.system) + ")";
             packs_.push_back(std::move(pk));
             continue;

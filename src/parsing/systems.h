@@ -13,6 +13,9 @@ namespace gm {
 
 // What a file that names no system was made for: everything written before there was more than one.
 inline constexpr const char* kDefaultSystem = "dragonbane";
+// What a pack of no game system says it is for (`system: any`): an adventure, whose NPCs each system plays with stat blocks of its own.
+// It loads whichever runs.
+inline constexpr const char* kAnySystem = "any";
 
 // One category of cards of a system (system.yaml's "categories"; see game/model.h, Kind).
 struct CategoryDef {

@@ -129,8 +129,9 @@ src/systems/dragonbane/               (its character sheet, creator and rules; w
    skaldbok_web  (C++ server + Vue 3 page)  ── the data, for the GM and the players in a browser
 ```
 
-1. **Data**: `data/systems/dragonbane` and its `packs/core` (the app no longer reads any database). One game system runs at a time
-   (`system` in the settings; Dragonbane by default): `docs/SYSTEMS.md` says how another one is added. It comes from your copy of the books; `tools/`
+1. **Data**: `data/systems/<system>` with its `packs/core` (the app no longer reads any database), `data/adventures` (adventures, of no game
+   system: `docs/ADVENTURES.md`) and `data/i18n` (the program's words). One game system runs at a time, and the GM switches it from the web
+   page's header (or the app's Settings): `docs/SYSTEMS.md` says how another one is added. It comes from your copy of the books; `tools/`
    keeps the Python scripts the data was first extracted with (see `tools/README.md`).
 2. **App on Windows** (Visual Studio with the C++ workload). The simplest is `Build.bat`, which compiles the Vue client (if Node is installed)
    and then the C++ release (`Build.bat --test` also runs the tests, `--clean` starts from scratch). Or by hand:

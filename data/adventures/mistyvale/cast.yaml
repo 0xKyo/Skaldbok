@@ -1,0 +1,570 @@
+# The adventure's NPCs and monsters, of no game system (docs/ADVENTURES.md): who they are, and the stat block each system gives
+# them (stats: {system: the key of a creature of that system's content}). A system with none shows the profile alone.
+cast:
+  - id: scouts
+    name: LOC_CREATURE_ADVENTURE_SCOUTS
+    kind: npc
+    category: LOC_CATEGORY_OPENING_SCENE
+    description: LOC_CREATURE_ADVENTURE_SCOUTS_DESC
+    stats:
+      dragonbane: core/monster/adventure-scouts
+  - id: the-worg-rider
+    name: LOC_CREATURE_ADVENTURE_THE_WORG_RIDER
+    category: LOC_CATEGORY_OPENING_SCENE
+    description: LOC_CREATURE_ADVENTURE_THE_WORG_RIDER_DESC
+    stats:
+      dragonbane: core/monster/adventure-the-worg-rider
+  - id: armed-villagers
+    name: LOC_CREATURE_ADVENTURE_ARMED_VILLAGERS
+    kind: npc
+    category: LOC_CATEGORY_OUTSKIRT
+    description: LOC_CREATURE_ADVENTURE_ARMED_VILLAGERS_DESC
+    image: images/cast/armed-villagers-111.jpg
+    stats:
+      dragonbane: core/monster/adventure-armed-villagers
+  - id: hardy
+    name: LOC_CREATURE_HARDY
+    kind: npc
+    category: LOC_CATEGORY_OUTSKIRT
+    description: LOC_CREATURE_HARDY_DESC
+    image: images/people/outskirt-locations-2a-south-gate-hardy.jpg
+    stats:
+      dragonbane: mistyvale/monster/hardy
+  - id: vagnhild
+    name: LOC_CREATURE_VAGNHILD
+    kind: npc
+    category: LOC_CATEGORY_OUTSKIRT
+    description: LOC_CREATURE_VAGNHILD_DESC
+    image: images/people/outskirt-locations-4-the-three-stags-vagnhild.jpg
+    stats:
+      dragonbane: mistyvale/monster/vagnhild
+  - id: leanara-annabella
+    name: LOC_CREATURE_LEANARA_ANNABELLA
+    kind: npc
+    category: LOC_CATEGORY_OUTSKIRT
+    description: LOC_CREATURE_LEANARA_ANNABELLA_DESC
+    image: images/people/outskirt-locations-4-the-three-stags-leanara-annabella.jpg
+    stats:
+      dragonbane: mistyvale/monster/leanara-annabella
+  - id: quasimund
+    name: LOC_CREATURE_QUASIMUND
+    kind: npc
+    category: LOC_CATEGORY_OUTSKIRT
+    description: LOC_CREATURE_QUASIMUND_DESC
+    image: images/people/outskirt-locations-4-the-three-stags-quasimund.jpg
+    stats:
+      dragonbane: mistyvale/monster/quasimund
+  - id: quasimund-s-scum
+    name: LOC_CREATURE_ADVENTURE_QUASIMUND_S_SCUM
+    kind: npc
+    category: LOC_CATEGORY_OUTSKIRT
+    description: LOC_CREATURE_ADVENTURE_QUASIMUND_S_SCUM_DESC
+    image: images/cast/quasimund-s-scum-116.jpg
+    stats:
+      dragonbane: core/monster/adventure-quasimund-s-scum
+  - id: alfilia-shadowleaf
+    name: LOC_CREATURE_ALFILIA_SHADOWLEAF
+    kind: npc
+    category: LOC_CATEGORY_OUTSKIRT
+    description: LOC_CREATURE_ALFILIA_SHADOWLEAF_DESC
+    image: images/people/outskirt-locations-4-the-three-stags-alfilia-shadowleaf.jpg
+    stats:
+      dragonbane: mistyvale/monster/alfilia-shadowleaf
+  - id: demonic-bats
+    name: LOC_CREATURE_ADVENTURE_DEMONIC_BATS
+    category: LOC_CATEGORY_OUTSKIRT
+    description: LOC_CREATURE_ADVENTURE_DEMONIC_BATS_DESC
+    stats:
+      dragonbane: core/monster/adventure-demonic-bats
+  - id: master-ulvar
+    name: LOC_CREATURE_MASTER_ULVAR
+    kind: npc
+    category: LOC_CATEGORY_OUTSKIRT
+    description: LOC_CREATURE_MASTER_ULVAR_DESC
+    image: images/people/outskirt-locations-5-master-ulvars-master-ulvar.jpg
+    stats:
+      dragonbane: mistyvale/monster/master-ulvar
+  - id: jory
+    name: LOC_CREATURE_JORY
+    kind: npc
+    category: LOC_CATEGORY_OUTSKIRT
+    description: LOC_CREATURE_JORY_DESC
+    image: images/people/outskirt-locations-5-master-ulvars-jory.jpg
+    stats:
+      dragonbane: mistyvale/monster/jory
+  - id: okald
+    name: LOC_CREATURE_OKALD
+    kind: npc
+    category: LOC_CATEGORY_OUTSKIRT
+    description: LOC_CREATURE_OKALD_DESC
+    image: images/people/outskirt-locations-6-smithy-okald.jpg
+    stats:
+      dragonbane: mistyvale/monster/okald
+  - id: badinor
+    name: LOC_CREATURE_BADINOR
+    kind: npc
+    category: LOC_CATEGORY_OUTSKIRT
+    description: LOC_CREATURE_BADINOR_DESC
+    image: images/people/outskirt-locations-6-smithy-badinor.jpg
+    stats:
+      dragonbane: mistyvale/monster/badinor
+  - id: semolina-chubbycheeks
+    name: LOC_CREATURE_SEMOLINA_CHUBBYCHEEKS
+    kind: npc
+    category: LOC_CATEGORY_OUTSKIRT
+    description: LOC_CREATURE_SEMOLINA_CHUBBYCHEEKS_DESC
+    image: images/people/outskirt-locations-7-the-mill-semolina-chubbycheeks.jpg
+    stats:
+      dragonbane: mistyvale/monster/semolina-chubbycheeks
+  - id: baryton-chubbycheeks
+    name: LOC_CREATURE_BARYTON_CHUBBYCHEEKS
+    kind: npc
+    category: LOC_CATEGORY_OUTSKIRT
+    description: LOC_CREATURE_BARYTON_CHUBBYCHEEKS_DESC
+    image: images/people/outskirt-locations-7-the-mill-baryton-chubbycheeks.jpg
+    stats:
+      dragonbane: mistyvale/monster/baryton-chubbycheeks
+  - id: dranath
+    name: LOC_CREATURE_DRANATH
+    kind: npc
+    category: LOC_CATEGORY_OUTSKIRT
+    description: LOC_CREATURE_DRANATH_DESC
+    image: images/people/outskirt-locations-9-dranaths-hut-dranath.jpg
+    stats:
+      dragonbane: mistyvale/monster/dranath
+  - id: grub
+    name: LOC_CREATURE_GRUB
+    kind: npc
+    category: LOC_CATEGORY_RIDDERMOUND
+    description: LOC_CREATURE_GRUB_DESC
+    image: images/people/riddermound-locations-5-servants-crypt-grub.jpg
+    stats:
+      dragonbane: mistyvale/monster/grub
+  - id: the-lady
+    name: LOC_CREATURE_ADVENTURE_THE_LADY
+    category: LOC_CATEGORY_RIDDERMOUND
+    description: LOC_CREATURE_ADVENTURE_THE_LADY_DESC
+    image: images/cast/the-lady-127.jpg
+    stats:
+      dragonbane: core/monster/adventure-the-lady
+  - id: the-wight
+    name: LOC_CREATURE_ADVENTURE_THE_WIGHT
+    category: LOC_CATEGORY_RIDDERMOUND
+    description: LOC_CREATURE_ADVENTURE_THE_WIGHT_DESC
+    stats:
+      dragonbane: core/monster/adventure-the-wight
+  - id: the-white-death
+    name: LOC_CREATURE_ADVENTURE_THE_WHITE_DEATH
+    category: LOC_CATEGORY_BOTHILD_S_LODE
+    description: LOC_CREATURE_ADVENTURE_THE_WHITE_DEATH_DESC
+    stats:
+      dragonbane: core/monster/adventure-the-white-death
+  - id: the-goblins
+    name: LOC_CREATURE_ADVENTURE_THE_GOBLINS
+    kind: npc
+    category: LOC_CATEGORY_BOTHILD_S_LODE
+    description: LOC_CREATURE_ADVENTURE_THE_GOBLINS_DESC
+    stats:
+      dragonbane: core/monster/adventure-the-goblins
+  - id: worgs
+    name: LOC_CREATURE_ADVENTURE_WORGS
+    category: LOC_CATEGORY_BOTHILD_S_LODE
+    stats:
+      dragonbane: core/monster/adventure-worgs
+  - id: bothild-s-ghost
+    name: LOC_CREATURE_ADVENTURE_BOTHILD_S_GHOST
+    category: LOC_CATEGORY_BOTHILD_S_LODE
+    description: LOC_CREATURE_ADVENTURE_BOTHILD_S_GHOST_DESC
+    stats:
+      dragonbane: core/monster/adventure-bothild-s-ghost
+  - id: malad-k
+    name: LOC_CREATURE_MALAD_K
+    kind: npc
+    category: LOC_CATEGORY_BOTHILD_S_LODE
+    description: LOC_CREATURE_MALAD_K_DESC
+    image: images/malad-k-133.jpg
+    stats:
+      dragonbane: mistyvale/monster/malad-k
+  - id: officers
+    name: LOC_CREATURE_ADVENTURE_OFFICERS
+    kind: npc
+    category: LOC_CATEGORY_BOTHILD_S_LODE
+    stats:
+      dragonbane: core/monster/adventure-officers
+  - id: demon-cultists
+    name: LOC_CREATURE_ADVENTURE_DEMON_CULTISTS
+    kind: npc
+    category: LOC_CATEGORY_TEMPLE_OF_THE_PURPLE_FLAME
+    description: LOC_CREATURE_ADVENTURE_DEMON_CULTISTS_DESC
+    image: images/cast/demon-cultists-135.jpg
+    stats:
+      dragonbane: core/monster/adventure-demon-cultists
+  - id: murderous-briars
+    name: LOC_CREATURE_ADVENTURE_MURDEROUS_BRIARS
+    category: LOC_CATEGORY_TEMPLE_OF_THE_PURPLE_FLAME
+    description: LOC_CREATURE_ADVENTURE_MURDEROUS_BRIARS_DESC
+    stats:
+      dragonbane: core/monster/adventure-murderous-briars
+  - id: hafarmal
+    name: LOC_CREATURE_HAFARMAL
+    kind: npc
+    category: LOC_CATEGORY_TEMPLE_OF_THE_PURPLE_FLAME
+    description: LOC_CREATURE_HAFARMAL_DESC
+    image: images/people/temple-of-the-purple-flame-locations-4-herb-garden-hafarmal.jpg
+    stats:
+      dragonbane: mistyvale/monster/hafarmal
+  - id: skeletons
+    name: LOC_CREATURE_ADVENTURE_SKELETONS
+    kind: npc
+    category: LOC_CATEGORY_TEMPLE_OF_THE_PURPLE_FLAME
+    description: LOC_CREATURE_ADVENTURE_SKELETONS_DESC
+    stats:
+      dragonbane: core/monster/adventure-skeletons
+  - id: manticore
+    name: LOC_CREATURE_ADVENTURE_MANTICORE
+    category: LOC_CATEGORY_TEMPLE_OF_THE_PURPLE_FLAME
+    description: LOC_CREATURE_ADVENTURE_MANTICORE_DESC
+    stats:
+      dragonbane: core/monster/adventure-manticore
+  - id: twisted-cultists
+    name: LOC_CREATURE_ADVENTURE_TWISTED_CULTISTS
+    kind: npc
+    category: LOC_CATEGORY_TEMPLE_OF_THE_PURPLE_FLAME
+    description: LOC_CREATURE_ADVENTURE_TWISTED_CULTISTS_DESC
+    stats:
+      dragonbane: core/monster/adventure-twisted-cultists
+  - id: bandits
+    name: LOC_CREATURE_ADVENTURE_BANDITS
+    kind: npc
+    category: LOC_CATEGORY_TOWER_OF_SIGHS
+    description: LOC_CREATURE_ADVENTURE_BANDITS_DESC
+    stats:
+      dragonbane: core/monster/adventure-bandits
+  - id: ursic-one-ear
+    name: LOC_CREATURE_URSIC_ONE_EAR
+    kind: npc
+    category: LOC_CATEGORY_TOWER_OF_SIGHS
+    description: LOC_CREATURE_URSIC_ONE_EAR_DESC
+    image: images/people/tower-of-sighs-locations-1-the-island-and-the-bandit-camp-ursic-one-ear.jpg
+    stats:
+      dragonbane: mistyvale/monster/ursic-one-ear
+  - id: glam-glam-the-giant
+    name: LOC_CREATURE_ADVENTURE_GLAM_GLAM_THE_GIANT
+    category: LOC_CATEGORY_TOWER_OF_SIGHS
+    description: LOC_CREATURE_ADVENTURE_GLAM_GLAM_THE_GIANT_DESC
+    stats:
+      dragonbane: core/monster/adventure-glam-glam-the-giant
+  - id: the-eel-beast
+    name: LOC_CREATURE_ADVENTURE_THE_EEL_BEAST
+    category: LOC_CATEGORY_ORACLE_CAVE
+    description: LOC_CREATURE_ADVENTURE_THE_EEL_BEAST_DESC
+    stats:
+      dragonbane: core/monster/adventure-the-eel-beast
+  - id: spiderlings
+    name: LOC_CREATURE_ADVENTURE_SPIDERLINGS
+    category: LOC_CATEGORY_ORACLE_CAVE
+    stats:
+      dragonbane: core/monster/adventure-spiderlings
+  - id: the-she-spider-s-offspring
+    name: LOC_CREATURE_ADVENTURE_THE_SHE_SPIDER_S_OFFSPRING
+    category: LOC_CATEGORY_ORACLE_CAVE
+    description: LOC_CREATURE_ADVENTURE_THE_SHE_SPIDER_S_OFFSPRING_DESC
+    stats:
+      dragonbane: core/monster/adventure-the-she-spider-s-offspring
+  - id: the-surviving-brigand
+    name: LOC_CREATURE_ADVENTURE_THE_SURVIVING_BRIGAND
+    kind: npc
+    category: LOC_CATEGORY_ORACLE_CAVE
+    description: LOC_CREATURE_ADVENTURE_THE_SURVIVING_BRIGAND_DESC
+    stats:
+      dragonbane: core/monster/adventure-the-surviving-brigand
+  - id: the-she-spider-saak-shal
+    name: LOC_CREATURE_ADVENTURE_THE_SHE_SPIDER_SAAK_SHAL
+    category: LOC_CATEGORY_ORACLE_CAVE
+    description: LOC_CREATURE_ADVENTURE_THE_SHE_SPIDER_SAAK_SHAL_DESC
+    stats:
+      dragonbane: core/monster/adventure-the-she-spider-saak-shal
+  - id: roric
+    name: LOC_CREATURE_RORIC
+    kind: npc
+    category: LOC_CATEGORY_ORACLE_CAVE
+    description: LOC_CREATURE_RORIC_DESC
+    image: images/people/oracle-cave-locations-10-the-she-spiders-lair-roric.jpg
+    stats:
+      dragonbane: mistyvale/monster/roric
+  - id: agra
+    name: LOC_CREATURE_AGRA
+    kind: npc
+    category: LOC_CATEGORY_ORACLE_CAVE
+    description: LOC_CREATURE_AGRA_DESC
+    image: images/people/oracle-cave-locations-12-the-keep-agra.jpg
+    stats:
+      dragonbane: mistyvale/monster/agra
+  - id: orc-warriors
+    name: LOC_CREATURE_ADVENTURE_ORC_WARRIORS
+    kind: npc
+    category: LOC_CATEGORY_ORACLE_CAVE
+    stats:
+      dragonbane: core/monster/adventure-orc-warriors
+  - id: ambrosius-the-toad
+    name: LOC_CREATURE_ADVENTURE_AMBROSIUS_THE_TOAD
+    category: LOC_CATEGORY_TROLL_S_SPIRE
+    description: LOC_CREATURE_ADVENTURE_AMBROSIUS_THE_TOAD_DESC
+    image: images/cast/ambrosius-the-toad-152.png
+    stats:
+      dragonbane: core/monster/adventure-ambrosius-the-toad
+  - id: harga
+    name: LOC_CREATURE_HARGA
+    kind: npc
+    category: LOC_CATEGORY_TROLL_S_SPIRE
+    description: LOC_CREATURE_HARGA_DESC
+    image: images/harga-153.jpg
+    stats:
+      dragonbane: mistyvale/monster/harga
+  - id: thistle-prickle-and-thorn
+    name: LOC_CREATURE_ADVENTURE_THISTLE_PRICKLE_AND_THORN
+    category: LOC_CATEGORY_TROLL_S_SPIRE
+    description: LOC_CREATURE_ADVENTURE_THISTLE_PRICKLE_AND_THORN_DESC
+    stats:
+      dragonbane: core/monster/adventure-thistle-prickle-and-thorn
+  - id: undead-guardians
+    name: LOC_CREATURE_ADVENTURE_UNDEAD_GUARDIANS
+    kind: npc
+    category: LOC_CATEGORY_TROLL_S_SPIRE
+    stats:
+      dragonbane: core/monster/adventure-undead-guardians
+  - id: demon-cultists-2
+    name: LOC_CREATURE_ADVENTURE_DEMON_CULTISTS_2
+    kind: npc
+    category: LOC_CATEGORY_DEAD_EYES_CAVE
+    description: LOC_CREATURE_ADVENTURE_DEMON_CULTISTS_2_DESC
+    image: images/cast/demon-cultists-156.jpg
+    stats:
+      dragonbane: core/monster/adventure-demon-cultists-2
+  - id: gunhill
+    name: LOC_CREATURE_GUNHILL
+    kind: npc
+    category: LOC_CATEGORY_DEAD_EYES_CAVE
+    description: LOC_CREATURE_GUNHILL_DESC
+    image: images/people/dead-eyes-cave-locations-5-gunhills-camp-gunhill.jpg
+    stats:
+      dragonbane: mistyvale/monster/gunhill
+  - id: the-basilisk
+    name: LOC_CREATURE_ADVENTURE_THE_BASILISK
+    category: LOC_CATEGORY_DEAD_EYES_CAVE
+    description: LOC_CREATURE_ADVENTURE_THE_BASILISK_DESC
+    stats:
+      dragonbane: core/monster/adventure-the-basilisk
+  - id: ossiar
+    name: LOC_CREATURE_OSSIAR
+    kind: npc
+    category: LOC_CATEGORY_FORT_MALUS
+    description: LOC_CREATURE_OSSIAR_DESC
+    image: images/people/fort-malus-locations-1-surrounding-area-ossiar.jpg
+    stats:
+      dragonbane: mistyvale/monster/ossiar
+  - id: the-adventurers
+    name: LOC_CREATURE_ADVENTURE_THE_ADVENTURERS
+    kind: npc
+    category: LOC_CATEGORY_FORT_MALUS
+    description: LOC_CREATURE_ADVENTURE_THE_ADVENTURERS_DESC
+    image: images/cast/the-adventurers-160.jpg
+    stats:
+      dragonbane: core/monster/adventure-the-adventurers
+  - id: iliel
+    name: LOC_CREATURE_ILIEL
+    kind: npc
+    category: LOC_CATEGORY_FORT_MALUS
+    description: LOC_CREATURE_ILIEL_DESC
+    image: images/people/fort-malus-locations-7-iliels-cell-iliel.jpg
+    stats:
+      dragonbane: mistyvale/monster/iliel
+  - id: the-dragon-knights
+    name: LOC_CREATURE_ADVENTURE_THE_DRAGON_KNIGHTS
+    kind: npc
+    category: LOC_CATEGORY_FORT_MALUS
+    description: LOC_CREATURE_ADVENTURE_THE_DRAGON_KNIGHTS_DESC
+    stats:
+      dragonbane: core/monster/adventure-the-dragon-knights
+  - id: rotlaug
+    name: LOC_CREATURE_ADVENTURE_ROTLAUG
+    category: LOC_CATEGORY_FORT_MALUS
+    description: LOC_CREATURE_ADVENTURE_ROTLAUG_DESC
+    stats:
+      dragonbane: core/monster/adventure-rotlaug
+  - id: canutus-boetii
+    name: LOC_CREATURE_CANUTUS_BOETII
+    kind: npc
+    category: LOC_CATEGORY_THE_VILLAGE_OF_THE_DAY_BEFORE
+    description: LOC_CREATURE_CANUTUS_BOETII_DESC
+    image: images/canutus-boetii-164.jpg
+    stats:
+      dragonbane: mistyvale/monster/canutus-boetii
+  - id: ukka
+    name: LOC_CREATURE_UKKA
+    kind: npc
+    category: LOC_CATEGORY_THE_VILLAGE_OF_THE_DAY_BEFORE
+    description: LOC_CREATURE_UKKA_DESC
+    image: images/ukka-165.jpg
+    stats:
+      dragonbane: mistyvale/monster/ukka
+  - id: thorendil
+    name: LOC_CREATURE_THORENDIL
+    kind: npc
+    category: LOC_CATEGORY_THE_VILLAGE_OF_THE_DAY_BEFORE
+    description: LOC_CREATURE_THORENDIL_DESC
+    image: images/people/the-village-of-the-day-before-locations-5-the-blazing-breath-thorendil.jpg
+    stats:
+      dragonbane: mistyvale/monster/thorendil
+  - id: gorm
+    name: LOC_CREATURE_ADVENTURE_GORM
+    category: LOC_CATEGORY_THE_VILLAGE_OF_THE_DAY_BEFORE
+    description: LOC_CREATURE_ADVENTURE_GORM_DESC
+    stats:
+      dragonbane: core/monster/adventure-gorm
+  - id: kato-the-curious
+    name: LOC_CREATURE_KATO_THE_CURIOUS
+    kind: npc
+    category: LOC_CATEGORY_THE_VILLAGE_OF_THE_DAY_BEFORE
+    description: LOC_CREATURE_KATO_THE_CURIOUS_DESC
+    stats:
+      dragonbane: mistyvale/monster/kato-the-curious
+  - id: the-demon-ix
+    name: LOC_CREATURE_ADVENTURE_THE_DEMON_IX
+    category: LOC_CATEGORY_THE_VILLAGE_OF_THE_DAY_BEFORE
+    stats:
+      dragonbane: core/monster/adventure-the-demon-ix
+  - id: bone-shambler
+    name: LOC_CREATURE_ADVENTURE_BONE_SHAMBLER
+    category: LOC_CATEGORY_ROAD_S_END_INN
+    description: LOC_CREATURE_ADVENTURE_BONE_SHAMBLER_DESC
+    stats:
+      dragonbane: core/monster/adventure-bone-shambler
+  - id: helemi
+    name: LOC_CREATURE_HELEMI
+    kind: npc
+    category: LOC_CATEGORY_ROAD_S_END_INN
+    stats:
+      dragonbane: mistyvale/monster/helemi
+  - id: antelia
+    name: LOC_CREATURE_ANTELIA
+    kind: npc
+    category: LOC_CATEGORY_ROAD_S_END_INN
+    description: LOC_CREATURE_ANTELIA_DESC
+    stats:
+      dragonbane: mistyvale/monster/antelia
+  - id: grunn-and-edda
+    name: LOC_CREATURE_GRUNN_AND_EDDA
+    kind: npc
+    category: LOC_CATEGORY_ROAD_S_END_INN
+    description: LOC_CREATURE_GRUNN_AND_EDDA_DESC
+    stats:
+      dragonbane: mistyvale/monster/grunn-and-edda
+  - id: stig-stonehilt
+    name: LOC_CREATURE_STIG_STONEHILT
+    kind: npc
+    category: LOC_CATEGORY_ROAD_S_END_INN
+    description: LOC_CREATURE_STIG_STONEHILT_DESC
+    stats:
+      dragonbane: mistyvale/monster/stig-stonehilt
+  - id: stare
+    name: LOC_CREATURE_ADVENTURE_STARE
+    category: LOC_CATEGORY_ROAD_S_END_INN
+    description: LOC_CREATURE_ADVENTURE_STARE_DESC
+    stats:
+      dragonbane: core/monster/adventure-stare
+  - id: witch-hound
+    name: LOC_CREATURE_ADVENTURE_WITCH_HOUND
+    category: LOC_CATEGORY_ROAD_S_END_INN
+    description: LOC_CREATURE_ADVENTURE_WITCH_HOUND_DESC
+    image: images/cast/witch-hound-176.jpg
+    stats:
+      dragonbane: core/monster/adventure-witch-hound
+  - id: verkon-s-ghost
+    name: LOC_CREATURE_ADVENTURE_VERKON_S_GHOST
+    category: LOC_CATEGORY_THE_ISLE_OF_MIST
+    description: LOC_CREATURE_ADVENTURE_VERKON_S_GHOST_DESC
+    stats:
+      dragonbane: core/monster/adventure-verkon-s-ghost
+  - id: the-demon-akrae
+    name: LOC_CREATURE_ADVENTURE_THE_DEMON_AKRAE
+    category: LOC_CATEGORY_THE_ISLE_OF_MIST
+    description: LOC_CREATURE_ADVENTURE_THE_DEMON_AKRAE_DESC
+    stats:
+      dragonbane: core/monster/adventure-the-demon-akrae
+  - id: cadal-s-ghost
+    name: LOC_CREATURE_CADAL_S_GHOST
+    kind: npc
+    category: LOC_CATEGORY_THE_ISLE_OF_MIST
+    description: LOC_CREATURE_CADAL_S_GHOST_DESC
+    image: images/cadal-s-ghost-179.jpg
+    stats:
+      dragonbane: mistyvale/monster/cadal-s-ghost
+  - id: okvid-the-troll
+    name: LOC_CREATURE_ADVENTURE_OKVID_THE_TROLL
+    category: LOC_CATEGORY_THE_ISLE_OF_MIST
+    description: LOC_CREATURE_ADVENTURE_OKVID_THE_TROLL_DESC
+    image: images/cast/okvid-the-troll-180.jpg
+    stats:
+      dragonbane: core/monster/adventure-okvid-the-troll
+  - id: undead-guards
+    name: LOC_CREATURE_ADVENTURE_UNDEAD_GUARDS
+    kind: npc
+    category: LOC_CATEGORY_THE_ISLE_OF_MIST
+    description: LOC_CREATURE_ADVENTURE_UNDEAD_GUARDS_DESC
+    stats:
+      dragonbane: core/monster/adventure-undead-guards
+  - id: kretscha
+    name: LOC_CREATURE_KRETSCHA
+    kind: npc
+    category: LOC_CATEGORY_THE_ISLE_OF_MIST
+    description: LOC_CREATURE_KRETSCHA_DESC
+    image: images/people/the-isle-of-mist-locations-10-cells-kretscha.jpg
+    stats:
+      dragonbane: mistyvale/monster/kretscha
+  - id: emrys
+    name: LOC_CREATURE_EMRYS
+    kind: npc
+    category: LOC_CATEGORY_THE_ISLE_OF_MIST
+    description: LOC_CREATURE_EMRYS_DESC
+    image: images/people/the-isle-of-mist-locations-10-cells-emrys.jpg
+    stats:
+      dragonbane: mistyvale/monster/emrys
+  - id: undead
+    name: LOC_CREATURE_ADVENTURE_UNDEAD
+    kind: npc
+    category: LOC_CATEGORY_THE_ISLE_OF_MIST
+    stats:
+      dragonbane: core/monster/adventure-undead
+  - id: tuviel
+    name: LOC_CREATURE_TUVIEL
+    kind: npc
+    category: LOC_CATEGORY_THE_ISLE_OF_MIST
+    description: LOC_CREATURE_TUVIEL_DESC
+    stats:
+      dragonbane: mistyvale/monster/tuviel
+  - id: khaa-the-fire-demon
+    name: LOC_CREATURE_ADVENTURE_KHAA_THE_FIRE_DEMON
+    category: LOC_CATEGORY_THE_ISLE_OF_MIST
+    description: LOC_CREATURE_ADVENTURE_KHAA_THE_FIRE_DEMON_DESC
+    stats:
+      dragonbane: core/monster/adventure-khaa-the-fire-demon
+  - id: skeletons-2
+    name: LOC_CREATURE_ADVENTURE_SKELETONS_2
+    kind: npc
+    category: LOC_CATEGORY_THE_ISLE_OF_MIST
+    description: LOC_CREATURE_ADVENTURE_SKELETONS_2_DESC
+    stats:
+      dragonbane: core/monster/adventure-skeletons-2
+  - id: azrahel-koth
+    name: LOC_CREATURE_ADVENTURE_AZRAHEL_KOTH
+    category: LOC_CATEGORY_THE_ISLE_OF_MIST
+    description: LOC_CREATURE_ADVENTURE_AZRAHEL_KOTH_DESC
+    stats:
+      dragonbane: core/monster/adventure-azrahel-koth
+  - id: vampire-bats
+    name: LOC_CREATURE_ADVENTURE_VAMPIRE_BATS
+    category: LOC_CATEGORY_THE_ISLE_OF_MIST
+    description: LOC_CREATURE_ADVENTURE_VAMPIRE_BATS_DESC
+    stats:
+      dragonbane: core/monster/adventure-vampire-bats

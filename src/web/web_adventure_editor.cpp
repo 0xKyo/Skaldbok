@@ -1,6 +1,7 @@
 #include "web/web_adventure_editor.h"
 
 #include <algorithm>
+#include <map>
 #include <set>
 
 #include <SDL3/SDL.h>
@@ -158,7 +159,7 @@ HomebrewResult createAdventure(const std::string& prefsDir, const std::string& t
     for (int n = 2; n < 1000 && (id == "core" || isDirectory(packsRoot(prefsDir) + id)); ++n) id = base + "-" + std::to_string(n);
     const std::string dir = packsRoot(prefsDir) + id;
     SDL_CreateDirectory(dir.c_str());
-    const json manifest = {{"format", 1}, {"id", id}, {"name", clean}, {"version", "1"}, {"description", "An adventure made on the GM page."}, {"system", activeSystem()}};
+    const json manifest = {{"format", 1}, {"id", id}, {"name", clean}, {"version", "1"}, {"description", "An adventure made on the GM page."}, {"system", kAnySystem}};
     if (!fs::writeFile(dir + "/manifest.yaml", manifest.dump(2)) || !fs::writeFile(dir + "/adventure.yaml", json({{"title", clean}, {"chapters", json::array()}}).dump(2)))
         return failure(500, "Could not create the adventure.");
     HomebrewResult r;
@@ -176,7 +177,50 @@ json readAdventure(const std::string& prefsDir, const std::string& id) {
     return {{"id", id}, {"title", jsonStr(*root, "title", id)}, {"chapters", chapters && chapters->is_array() ? *chapters : json::array()}};
 }
 
-HomebrewResult saveAdventure(const std::string& prefsDir, const std::string& id, const json& body) {
+namespace {
+
+void namedCreatures(const json& nodes, std::set<std::string>& out) {
+    for (const json& n : nodes) {
+        if (!n.is_object()) continue;
+        if (const json* c = jsonFind(n, "creatures"); c && c->is_array())
+            for (const json& k : *c)
+                if (k.is_string()) out.insert(k.get<std::string>());
+        if (const json* s = jsonFind(n, "sections"); s && s->is_array()) namedCreatures(*s, out);
+    }
+}
+
+// The cast of the adventure after a save: the creatures its nodes name, each with who it is and its stat block in each system (the running
+// one's from `content`, the others' as they were). One the nodes no longer name goes.
+json castAfterSave(const std::string& dir, const json& chapters, const ContentStore* content) {
+    std::set<std::string> named;
+    namedCreatures(chapters, named);
+    std::map<std::string, json> old;
+    if (const auto root = jsonLoad(dir + "/cast.yaml"); root && root->is_object())
+        if (const json* list = jsonFind(*root, "cast"); list && list->is_array())
+            for (const json& c : *list)
+                if (c.is_object() && !jsonStr(c, "id").empty()) old[jsonStr(c, "id")] = c;
+    json cast = json::array();
+    for (const std::string& ref : named) {
+        json c = old.count(ref) ? old[ref] : json({{"id", ref}});
+        if (content)
+            for (const Monster& m : content->monsters())
+                if (m.key == ref) {
+                    c["name"] = m.canon.empty() ? m.name : m.canon;
+                    if (!m.kind.empty()) c["kind"] = m.kind;
+                    if (!m.category.empty()) c["category"] = m.category;
+                    if (!m.description.empty()) c["description"] = m.description;
+                    if (!c.contains("stats") || !c["stats"].is_object()) c["stats"] = json::object();
+                    c["stats"][activeSystem()] = ref;
+                    break;
+                }
+        if (c.contains("name")) cast.push_back(std::move(c));             // (a key nobody has: nothing to say of it)
+    }
+    return cast;
+}
+
+}  // namespace
+
+HomebrewResult saveAdventure(const std::string& prefsDir, const std::string& id, const json& body, const ContentStore* content) {
     const std::string dir = adventureDir(prefsDir, id);
     if (dir.empty()) return failure(404, "There is no such adventure.");
     if (!body.is_object()) return failure(400, "Send the adventure as JSON.");
@@ -198,6 +242,13 @@ HomebrewResult saveAdventure(const std::string& prefsDir, const std::string& id,
     root["title"] = trimmed(title);
     root["chapters"] = clean;
     if (!fs::writeFile(dir + "/adventure.yaml", root.dump(2))) return failure(500, "Could not save the adventure.");
+    const json cast = castAfterSave(dir, clean, content);
+    if (!cast.empty() || fs::isFile(dir + "/cast.yaml")) fs::writeFile(dir + "/cast.yaml", json({{"cast", cast}}).dump(2));
+    // an adventure is of no game system: one made before says so from now on
+    if (auto manifest = jsonLoad(dir + "/manifest.yaml"); manifest && manifest->is_object() && jsonStr(*manifest, "system") != kAnySystem) {
+        (*manifest)["system"] = kAnySystem;
+        fs::writeFile(dir + "/manifest.yaml", manifest->dump(2));
+    }
     // the pack is called like the adventure
     if (auto manifest = jsonLoad(dir + "/manifest.yaml"); manifest && manifest->is_object() && jsonStr(*manifest, "name") != trimmed(title)) {
         (*manifest)["name"] = trimmed(title);

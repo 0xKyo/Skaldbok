@@ -18,6 +18,7 @@ Copy-Item "$root\build\release\skaldbok_web.exe" $out
 if (Test-Path "$root\web\client\dist\index.html") { Copy-Item "$root\web\client\dist" "$out\web" -Recurse }
 else { Write-Warning 'web\client\dist is missing: the package will not include the players'' page (cd web; npm install; npm run build).' }
 Copy-Item "$root\data\systems" "$out\data\systems" -Recurse
+Copy-Item "$root\data\adventures" "$out\data\adventures" -Recurse  # the books' adventures, of no game system
 Copy-Item "$root\data\i18n" "$out\data\i18n" -Recurse            # the program's words in each language, the same for every system
 Copy-Item "$root\docs" "$out\docs" -Recurse
 Copy-Item "$root\README.md" $out

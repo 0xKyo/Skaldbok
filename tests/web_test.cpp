@@ -934,7 +934,16 @@ void gameSystems() {
 void switchingSystems() {
     Env e = makeEnv("switch");
     test::write(e.data + "/systems/othergame/system.yaml",
-                "id: othergame\nname: Other Game\nruleset: othergame\ncategories:\n  - {key: ancestry, file: ancestries, title: Ancestries, loader: card}\n");
+                "id: othergame\nname: Other Game\nruleset: othergame\ncategories:\n  - {key: ancestry, file: ancestries, title: Ancestries, loader: card}\n"
+                "  - {key: monster, file: creatures, title: Creatures, loader: creature}\n");
+    test::write(e.data + "/systems/othergame/packs/core/creatures.yaml", "creatures:\n  - name: Wolf\n    kind: animal\n    statblocks:\n      - fields:\n          HP: 12\n");
+    // an adventure of no system: its cast says who each creature is, and the stat block Dragonbane gives the boss
+    test::write(e.data + "/adventures/vale/manifest.yaml", "id: vale\nname: The Vale\nsystem: any\n");
+    test::write(e.data + "/adventures/vale/adventure.yaml",
+                "title: The Vale\nchapters:\n  - id: one\n    title: First\n    kind: chapter\n    creatures:\n      - boss\n      - wolf\n      - core/monster/bestiary-secret-boss\n");
+    test::write(e.data + "/adventures/vale/cast.yaml",
+                "cast:\n  - id: boss\n    name: The Boss\n    kind: monster\n    description: Big.\n    image: images/boss.png\n    stats:\n      dragonbane: core/monster/bestiary-secret-boss\n"
+                "  - id: wolf\n    name: Wolf\n    kind: animal\n");
     test::write(e.data + "/systems/othergame/packs/core/manifest.yaml", "format: 1\nid: core\nname: Other Core\nsystem: othergame\n");
     test::write(e.data + "/systems/othergame/packs/core/ancestries.yaml", "ancestries:\n  - name: Gnomish\n    description: Small and clever.\n");
     WebApp app(e.config);
@@ -948,6 +957,15 @@ void switchingSystems() {
           "only the GM picks the system");
     check(get(app, "/api/gm/system", gmTok, "10.0.0.1", "PUT", R"({"id": "nowhere"})").status == 404 && app.system().id == "dragonbane", "a system that is not installed is refused");
 
+    const json valeHere = body(get(app, "/api/gm/adventures/vale", gmTok))["creatures"];
+    check(valeHere["boss"]["key"] == "core/monster/bestiary-secret-boss" && valeHere["boss"]["match"] == "cast" && valeHere["boss"]["name"] == "Secret Boss" &&
+              valeHere["boss"]["profile"]["image"] == "images/boss.png",
+          "in Dragonbane the boss of an adventure of no system has the stat block its cast gives it");
+    check(valeHere["wolf"]["key"].is_null() && valeHere["wolf"]["profile"]["name"] == "Wolf" && valeHere["wolf"]["name"] == "Wolf",
+          "a creature the system has no stat block for is shown by its profile");
+    check(valeHere["core/monster/bestiary-secret-boss"]["key"] == "core/monster/bestiary-secret-boss" && valeHere["core/monster/bestiary-secret-boss"]["profile"]["name"] == "The Boss",
+          "a node that names a stat block (an adventure from before the cast) finds who it is in the cast");
+
     const WebResponse made = get(app, "/api/gm/campaigns", gmTok, "10.0.0.1", "POST", R"({"name": "Both"})");
     const std::string campaign = body(made)["id"].get<std::string>();
 
@@ -956,7 +974,7 @@ void switchingSystems() {
               readText(e.prefs + "/settings.yaml").find("othergame") != std::string::npos,
           "switching: the settings say the new one, and the server runs it at once");
     const json content = body(get(app, "/api/content", brenna));
-    check(content["system"]["id"] == "othergame" && content["types"].size() == 1 && content["types"][0]["id"] == "ancestries" && content["types"][0]["count"] == 1,
+    check(content["system"]["id"] == "othergame" && content["types"].size() == 2 && content["types"][0]["id"] == "ancestries" && content["types"][0]["count"] == 1,
           "the Reference is the other system's now");
 
     const json me = body(get(app, "/api/me", brenna));
@@ -968,6 +986,12 @@ void switchingSystems() {
         if (c["name"] == "Brenna") listed = c;
     check(listed["asleep"] == true && listed["systemName"] == "Dragonbane" && !listed.contains("kin"), "the GM's list marks it as of the other system");
     check(body(get(app, "/api/gm/characters", gmTok))["system"]["id"] == "othergame", "and a new character would be of the one that runs");
+    bool valeThere = false;
+    for (const json& a : body(get(app, "/api/gm/adventures", gmTok))["adventures"]) valeThere = valeThere || a["id"] == "vale";
+    const json valeThere2 = body(get(app, "/api/gm/adventures/vale", gmTok))["creatures"];
+    check(valeThere && valeThere2["boss"]["key"].is_null() && valeThere2["boss"]["profile"]["description"] == "Big." && valeThere2["boss"]["name"] == "The Boss",
+          "the adventure is there with the other system: the boss, who has no stat block in it, by its profile");
+    check(valeThere2["wolf"]["key"] == "core/monster/wolf" && valeThere2["wolf"]["match"] == "name", "and the wolf by the other system's own Wolf");
     bool campaignThere = false;
     for (const json& c : body(get(app, "/api/gm/campaigns", gmTok))["campaigns"]) campaignThere = campaignThere || c["id"] == campaign;
     check(campaignThere, "campaigns are of no system: they are there whichever runs");
