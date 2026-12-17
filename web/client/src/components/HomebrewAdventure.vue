@@ -330,7 +330,7 @@ function dropCreature(key) {
 <style scoped>
 .adv { display: flex; flex-direction: column; gap: 10px; }
 .adv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 8px 12px; }
-.adv-top select, .adv input, .adv textarea { font: inherit; color: var(--ink); padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fbf6e6; }
+.adv-top select, .adv input, .adv textarea { font: inherit; color: var(--ink); padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); }
 .adv textarea { width: 100%; box-sizing: border-box; resize: vertical; }
 .adv label { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); }
 .adv-edit label { flex-direction: column; align-items: stretch; gap: 4px; }
@@ -344,7 +344,7 @@ function dropCreature(key) {
 .orow { text-align: left; background: none; border: 0; border-left: 3px solid transparent; padding: 5px 8px; font: inherit; font-size: 0.9rem; color: var(--ink); cursor: pointer; }
 .orow.chapter { font-weight: 700; }
 .orow:hover { background: var(--parchment); }
-.orow.active { background: #e8f0fe; border-left-color: var(--green-dark); }
+.orow.active { background: var(--active-bg); border-left-color: var(--green-dark); }
 .num { margin-right: 4px; color: var(--muted); }
 .add { align-self: flex-start; margin-top: 6px; }
 .adv-edit { display: flex; flex-direction: column; gap: 10px; padding: 12px; }

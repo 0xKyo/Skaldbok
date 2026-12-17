@@ -2,11 +2,15 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { apiGet } from '../api.js';
 import { locale, t } from '../i18n.js';
+import AddItem from './AddItem.vue';
 import DataTable from './DataTable.vue';
+import ItemActions from './ItemActions.vue';
+import ItemEditor from './ItemEditor.vue';
 import NpcCreator from './NpcCreator.vue';
 import PinButton from './PinButton.vue';
 import RuleText from './RuleText.vue';
 import IntroBlocks from './IntroBlocks.vue';
+import { originLabel } from '../lib/origin.js';
 import TextBlocks from './TextBlocks.vue';
 import { tablesMarkedIn, unplacedTables } from '../lib/ruletables.js';
 import { cardViewFor } from '../systems/index.js';
@@ -18,7 +22,42 @@ const props = defineProps({
   gmPrefix: { type: String, default: '' },   // '/gm' when used in GM view, '' for player
   hideTabs: { type: Boolean, default: false }, // GM sidebar already picks the category
 });
-const emit = defineEmits(['follow-key', 'seen']);
+const emit = defineEmits(['follow-key', 'seen', 'changed']);
+
+// ---- the GM's changes: edit, copy, remove and add (the players only read) ----
+const canEdit = computed(() => props.gmPrefix === '/gm');
+const editing = ref(null);     // {key}: writing over it; {draft}: making a new one; null: reading
+const chapterKey = ref('');    // the rule of the chapter open: what a new rule of it hangs from
+const chapterEdited = ref(false);
+// the category itself was removed or restored: there may be no page to show any more
+async function chapterChanged() {
+  emit('changed');
+  summary.value = await apiGet(`${props.gmPrefix}/content`, props.token);
+  if (summary.value.rules?.some((r) => r.key === type.value)) await load();
+  else { entries.value = []; selected.value = null; intro.value = null; chapterKey.value = ''; }
+}
+// the kinds Dragonbane has a form of its own for
+const FORMS = ['spells', 'abilities', 'skills', 'kin', 'professions', 'weapons', 'armor', 'gear'];
+function newDraft() {
+  if (props.mode === 'rules') {
+    return { kind: 'rule', parent: chapterKey.value, tab: grouped.value ? groupNames.value[groupTab.value] : '' };
+  }
+  const kind = summary.value?.types?.find((x) => x.id === type.value)?.kind;
+  const own = summary.value?.system?.ruleset === 'dragonbane' && FORMS.includes(type.value);
+  return { kind, section: own ? type.value : '' };
+}
+const canAdd = computed(() => canEdit.value && !isIntroOnly.value && (props.mode === 'rules' ? !!chapterKey.value : !!summary.value?.types?.some((x) => x.id === type.value && x.kind)));
+const keyOfItem = (e) => (isIntroOnly.value ? `intro/${summary.value?.types?.find((x) => x.id === type.value)?.kind}` : e.key);
+async function changed(key) {
+  editing.value = null;
+  const keep = key ?? selected.value?.key ?? null;
+  emit('changed');
+  try {
+    summary.value = await apiGet(`${props.gmPrefix}/content`, props.token);
+  } catch { /* the list says what is wrong */ }
+  pendingKey = keep;
+  await load();
+}
 
 const summary = ref(null);
 const type = ref(props.jumpTo?.type ?? (props.mode === 'rules' ? '' : 'spells'));
@@ -74,7 +113,7 @@ const paragraphs = computed(() =>
 );
 const selectedSections = computed(() => selected.value?.sections ?? []);
 
-const byTitle = (a, b) => (a.title ?? '').localeCompare(b.title ?? '', locale(), { sensitivity: 'base' });
+const byTitle = (a, b) => (a.title ?? '').localeCompare(b.title ?? '', locale(), { sensitivity: 'base', numeric: true });   // (Step 2 before Step 10)
 const shownEntries = computed(() => {
   const tabList = grouped.value ? entries.value.filter((e) => e.tab === groupNames.value[groupTab.value]) : entries.value;
   return grouped.value ? [...tabList].sort(byTitle) : tabList;      // (the entries of a category and of a chapter are already in their order: see load)
@@ -109,6 +148,8 @@ async function load() {
   selected.value = null;
   intro.value = null;
   layout.value = '';
+  chapterKey.value = '';
+  editing.value = null;
   groupTab.value = 0;
   tab.value = 0;
   row.value = null;
@@ -122,12 +163,13 @@ async function load() {
       res = await apiGet(`${props.gmPrefix}/content/${type.value}`, props.token);
       const introData = res.intro;
       const sects = [];
+      const flags = { edited: introData?.edited };
       const all = introData?.tables ?? [];
       const unplaced = unplacedTables([introData?.body, ...(introData?.sections ?? []).map((s) => s.body)], all);
-      if (introData?.body) sects.push({ key: '__body__', title: currentChapter.value.title, body: introData.body, sections: [], tables: [...tablesMarkedIn(introData.body, all), ...unplaced] });
+      if (introData?.body) sects.push({ key: '__body__', title: currentChapter.value.title, body: introData.body, sections: [], tables: [...tablesMarkedIn(introData.body, all), ...unplaced], ...flags });
       for (let i = 0; i < (introData?.sections?.length ?? 0); i++) {
         const s = introData.sections[i];
-        sects.push({ key: `__sec__${i}`, title: s.title, canon: s.canon, body: s.body, sections: [], tables: tablesMarkedIn(s.body, all) });
+        sects.push({ key: `__sec__${i}`, title: s.title, canon: s.canon, body: s.body, sections: [], tables: tablesMarkedIn(s.body, all), ...flags });
       }
       entries.value = sects;
       if (entries.value.length) {
@@ -143,6 +185,8 @@ async function load() {
       entries.value = res.layout || raw.some((e) => e.step) ? raw : [...raw].sort(byTitle);
       intro.value = res.intro ?? null;
       layout.value = res.layout ?? '';
+      chapterKey.value = res.rootKey ?? '';
+      chapterEdited.value = !!res.intro?.edited;
       if (entries.value.length) {
         selected.value = pendingKey
           ? (entries.value.find((e) => e.key === pendingKey || e.title?.toLowerCase() === pendingKey || e.canon?.toLowerCase() === pendingKey) ?? firstOf(entries.value))
@@ -277,6 +321,18 @@ watch(
 
     <p v-if="error" class="error">{{ error }}</p>
 
+    <div v-if="canEdit" class="gm-bar">
+      <button v-if="canAdd && !editing" type="button" class="gm-btn" data-test="item-add" @click="editing = { draft: newDraft() }">+ {{ t('Add') }}</button>
+      <button v-if="mode !== 'rules' && showInlineIntro && intro.key && !editing" type="button" class="gm-btn" data-test="intro-edit" @click="editing = { key: intro.key }">{{ t('Edit intro') }}</button>
+      <span v-if="chapterKey && !editing" class="chapter-tools" data-test="chapter-tools">
+        <span class="muted">{{ t('This category') }}:</span>
+        <ItemActions :token="token" :item-key="chapterKey" :edited="chapterEdited" :copy="false" @edit="editing = { key: chapterKey }" @changed="chapterChanged" />
+      </span>
+      <ItemActions v-if="tabbed && activeEntry && !editing" :token="token" :item-key="activeEntry.key" :edited="activeEntry.edited" :copy="false" @edit="editing = { key: activeEntry.key }" @changed="changed()" />
+    </div>
+    <ItemEditor v-if="editing?.key" :key="editing.key" :token="token" :item-key="editing.key" @saved="changed" @cancel="editing = null" />
+    <AddItem v-else-if="editing?.draft" :token="token" :draft="editing.draft" @saved="changed" @cancel="editing = null" />
+
     <!-- inline intro for abilities / professions: full width above list and detail -->
     <div v-if="showInlineIntro" class="inline-intro panel">
       <IntroBlocks :intro="intro" @follow="followLink" />
@@ -312,7 +368,7 @@ watch(
     </template>
 
     <!-- list + detail layout -->
-    <div v-else class="rules-layout" :class="{ 'detail-open': showDetail }">
+    <div v-else v-show="!editing" class="rules-layout" :class="{ 'detail-open': showDetail }">
 
       <!-- left: the list -->
       <nav class="rules-list" :aria-label="t('Entries')">
@@ -325,7 +381,8 @@ watch(
           @click="selected = e"
         >
           <span class="rules-row-name">{{ e.step ? `${e.step}. ${e.name ?? e.title}` : (e.name ?? e.title) }}</span>
-          <span v-if="e.subtitle" class="rules-row-sub">{{ e.subtitle }}</span>
+          <span v-if="e.homebrew" class="rules-row-hb" data-test="row-homebrew">{{ t('Homebrew') }}</span>
+          <span v-if="e.subtitle && e.kind !== 'class'" class="rules-row-sub">{{ e.subtitle }}</span>
         </button>
       </nav>
 
@@ -337,8 +394,11 @@ watch(
           <h2 class="rules-detail-name">{{ selected.step ? `${selected.step}. ${selected.name ?? selected.title}` : (selected.name ?? selected.title) }}</h2>
           <div class="chips" style="margin-top: 4px;">
             <PinButton :snapshot="pinSelected" />
-            <span v-if="selected.pack" class="chip" :class="{ homebrew: selected.homebrew }" data-test="source-chip">{{ t('Source') }} · {{ selected.pack }}</span>
+            <span class="chip" :class="{ homebrew: selected.homebrew }" data-test="source-chip">{{ originLabel(selected) }}</span>
+            <span v-if="selected.edited" class="chip homebrew" data-test="edited-chip">{{ t('Edited') }}</span>
             <span v-if="selected.subtitle" class="chip">{{ selected.subtitle }}</span>
+            <ItemActions v-if="canEdit && selected.key && selected.found !== false" :token="token" :item-key="keyOfItem(selected)" :edited="selected.edited" :copy="!isIntroOnly"
+              @edit="editing = { key: keyOfItem(selected) }" @copy="editing = { draft: { ...newDraft(), section: '', from: selected.key } }" @changed="changed()" />
           </div>
         </div>
 
@@ -372,6 +432,13 @@ watch(
 
 <style scoped>
 .rules-root { display: flex; flex-direction: column; gap: 10px; }
+
+.gm-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.gm-bar:empty { display: none; }
+.gm-btn { font: inherit; font-size: 0.82rem; font-weight: 600; padding: 3px 14px; border: 1px solid var(--green-dark); border-radius: 20px; background: none; color: var(--green-dark); cursor: pointer; }
+.gm-btn:hover { background: var(--green-dark); color: var(--on-accent); }
+.chapter-tools { display: inline-flex; gap: 6px; align-items: center; font-size: 0.78rem; margin-left: auto; }
+.rules-row-hb { font-size: 0.65rem; font-style: italic; opacity: 0.75; margin-left: auto; padding-left: 6px; }
 
 .rules-bar { display: flex; flex-direction: column; gap: 8px; }
 
@@ -431,8 +498,8 @@ watch(
 }
 .rules-row:last-child { border-bottom: 0; }
 .rules-row:hover { background: var(--parchment); }
-.rules-row.active { background: var(--green-dark); color: #f3ead2; }
-.rules-row.active .rules-row-sub { color: rgba(243, 234, 210, 0.7); }
+.rules-row.active { background: var(--green-dark); color: var(--on-accent); }
+.rules-row.active .rules-row-sub { color: var(--on-accent-soft); }
 
 .rules-row-name { font-weight: 600; }
 .rules-row-sub { font-size: 0.8rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; }

@@ -402,15 +402,15 @@ const iconOf = (item) => (item.kind === 'pin' ? ICONS[item.pin.type] ?? '📌' :
 
 <style scoped>
 .board-slot { height: 0; }
-.board-full { position: relative; display: flex; flex-direction: column; background: #efe6cf; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.board-full { position: relative; display: flex; flex-direction: column; background: var(--board-bg); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .board-full.full { position: fixed; inset: 0; z-index: 8000; height: auto; border: 0; border-radius: 0; }
 .board-error { padding: 4px 16px; margin: 0; }
 .canvas {
   position: relative; overflow: hidden; flex: 1; min-height: 0; touch-action: none; outline: none; user-select: none;
-  background-color: #efe6cf; background-image: radial-gradient(circle, rgba(90, 70, 40, 0.28) 1.2px, transparent 1.4px);
+  background-color: var(--board-bg); background-image: radial-gradient(circle, rgba(90, 70, 40, 0.28) 1.2px, transparent 1.4px);
   cursor: grab;
 }
-.canvas.closed { background-color: #e6dfd0; }
+.canvas.closed { background-color: var(--board-closed); }
 .canvas:active { cursor: grabbing; }
 .world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
 .links { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 0; }
@@ -419,36 +419,36 @@ const iconOf = (item) => (item.kind === 'pin' ? ICONS[item.pin.type] ?? '📌' :
 .stroke.temp { stroke-dasharray: 6 5; }
 .link.selected .stroke { stroke: var(--red); stroke-width: 3.4; }
 .head { fill: var(--green-dark); }
-.label { font-size: 13px; fill: var(--ink); paint-order: stroke; stroke: #efe6cf; stroke-width: 4px; }
+.label { font-size: 13px; fill: var(--ink); paint-order: stroke; stroke: var(--board-bg); stroke-width: 4px; }
 
 .toolbar { position: absolute; z-index: 5000; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; pointer-events: none; }
 .toolbar > * { pointer-events: auto; }
-.tool-group { display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; background: rgba(251, 246, 230, 0.94); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
+.tool-group { display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; background: var(--field-veil-2); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
 .tool { padding: 3px 12px; border: 1px solid var(--green-dark); border-radius: 18px; background: none; color: var(--green-dark); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-.tool:hover:not(:disabled) { background: var(--green-dark); color: #f3ead2; }
+.tool:hover:not(:disabled) { background: var(--green-dark); color: var(--on-accent); }
 .tool:disabled { opacity: 0.4; cursor: default; }
 .tool.round { padding: 3px 9px; }
-.tool.danger { border-color: var(--danger, #c0392b); color: var(--danger, #c0392b); }
-.tool.danger:hover { background: var(--danger, #c0392b); color: #fff; }
+.tool.danger { border-color: var(--danger); color: var(--danger); }
+.tool.danger:hover { background: var(--danger); color: #fff; }
 .dot { width: 18px; height: 18px; padding: 0; border: 1px solid rgba(0, 0, 0, 0.3); border-radius: 50%; cursor: pointer; }
 .dot.green, .item.note.green .item-head { background: #cfe5c4; }
 .dot.blue, .item.note.blue .item-head { background: #c6dcee; }
 .dot.pink, .item.note.pink .item-head { background: #f1cdd8; }
 .dot.yellow, .item.note.yellow .item-head { background: #f3e08f; }
 .label-input { font: inherit; font-size: 0.82rem; padding: 2px 8px; border: 1px solid var(--line); border-radius: 12px; background: #fff; width: 150px; }
-.status, .session-chip { font-size: 0.78rem; color: var(--muted); background: rgba(251, 246, 230, 0.92); border-radius: 12px; padding: 2px 10px; }
+.status, .session-chip { font-size: 0.78rem; color: var(--muted); background: var(--field-veil); border-radius: 12px; padding: 2px 10px; }
 .session-chip { color: var(--green-dark); font-weight: 600; border: 1px solid var(--line); }
 .session-chip.none, .session-chip.closed { color: var(--brown); }
 
-.item { position: absolute; display: flex; flex-direction: column; border: 1px solid rgba(60, 45, 20, 0.45); border-radius: 8px; background: #fbf6e6; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+.item { position: absolute; display: flex; flex-direction: column; border: 1px solid rgba(60, 45, 20, 0.45); border-radius: 8px; background: var(--field); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
 .item.selected { outline: 2px solid var(--red); outline-offset: 1px; }
-.item-head { display: flex; align-items: center; gap: 6px; padding: 3px 4px 3px 9px; border-radius: 7px 7px 0 0; background: #e3d6b3; cursor: move; touch-action: none; min-height: 24px; }
+.item-head { display: flex; align-items: center; gap: 6px; padding: 3px 4px 3px 9px; border-radius: 7px 7px 0 0; background: var(--item-head); cursor: move; touch-action: none; min-height: 24px; }
 .item-head.fixed { cursor: default; }
 .title { flex: 1; min-width: 0; font-size: 0.78rem; font-weight: 700; color: var(--green-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .close, .send { border: 0; background: none; font-size: 1.1rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 0 5px; }
-.close:hover { color: var(--danger, #c0392b); }
+.close:hover { color: var(--danger); }
 .send { font-size: 0.95rem; font-weight: 700; color: var(--green-dark); }
-.send:hover:not(:disabled) { background: var(--green-dark); color: #f3ead2; border-radius: 8px; }
+.send:hover:not(:disabled) { background: var(--green-dark); color: var(--on-accent); border-radius: 8px; }
 .send:disabled { opacity: 0.3; cursor: default; }
 .item-body { flex: 1; min-height: 0; overflow: auto; padding: 8px 10px; cursor: auto; user-select: text; touch-action: pan-y; }
 .item.image .item-body { padding: 0; overflow: hidden; background: #fff; }
@@ -459,9 +459,9 @@ const iconOf = (item) => (item.kind === 'pin' ? ICONS[item.pin.type] ?? '📌' :
 .item.note.white { background: #fff; }
 .item.note .item-body { padding: 0; }
 .note-text { width: 100%; height: 100%; box-sizing: border-box; border: 0; background: transparent; resize: none; padding: 8px 10px; font: inherit; font-size: 0.9rem; color: var(--ink); outline: none; }
-.link-handle { position: absolute; right: -14px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%; background: var(--green-dark); color: #f3ead2; font-size: 0.8rem; display: none; align-items: center; justify-content: center; cursor: crosshair; touch-action: none; user-select: none; }
+.link-handle { position: absolute; right: -14px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%; background: var(--green-dark); color: var(--on-accent); font-size: 0.8rem; display: none; align-items: center; justify-content: center; cursor: crosshair; touch-action: none; user-select: none; }
 .item:hover .link-handle, .item.selected .link-handle { display: flex; }
 .resize { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; touch-action: none; background: linear-gradient(135deg, transparent 50%, rgba(60, 45, 20, 0.45) 50%, rgba(60, 45, 20, 0.45) 60%, transparent 60%, transparent 72%, rgba(60, 45, 20, 0.45) 72%, rgba(60, 45, 20, 0.45) 82%, transparent 82%); }
 .empty { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); text-align: center; color: var(--muted); max-width: 420px; pointer-events: none; line-height: 1.5; }
-.error { color: var(--danger, #c0392b); }
+.error { color: var(--danger); }
 </style>

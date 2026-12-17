@@ -71,6 +71,14 @@ bool safeId(std::string_view id) {
     return !id.empty() && id.size() <= 64 && std::ranges::all_of(id, [](unsigned char c) { return std::isalnum(c) || c == '-' || c == '_'; });
 }
 
+std::string imageExtension(std::string_view b) {
+    if (b.starts_with("\x89PNG\r\n\x1a\n")) return "png";
+    if (b.size() >= 3 && static_cast<unsigned char>(b[0]) == 0xFF && static_cast<unsigned char>(b[1]) == 0xD8 && static_cast<unsigned char>(b[2]) == 0xFF) return "jpg";
+    if (b.starts_with("GIF87a") || b.starts_with("GIF89a")) return "gif";
+    if (b.size() >= 12 && b.starts_with("RIFF") && b.substr(8, 4) == "WEBP") return "webp";
+    return {};
+}
+
 }  // namespace gm::fs
 
 namespace gm {

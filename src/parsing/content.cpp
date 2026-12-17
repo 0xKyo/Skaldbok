@@ -1795,6 +1795,9 @@ void ContentStore::clear() {
     rules_.clear();
     ruleByKey_.clear();
     tablesOfRule_.clear();
+    changed_.clear();
+    removed_.clear();
+    added_.clear();
     if (index_) sqlite3_close(index_);
     index_ = nullptr;
 }
@@ -1931,7 +1934,8 @@ void ContentStore::load(const std::vector<PackSpec>& specs, const std::string& l
         }
         // a pack for another system is not read; one of no system is, and so is one with nothing a system reads (an adventure the GM wrote
         // before adventures were of no system: only its adventure.yaml)
-        const bool hasData = std::ranges::any_of(packDataFiles(), [&](const std::string& f) { return isFile(spec.dir + "/" + f + ".yaml"); });
+        const bool hasData = isFile(spec.dir + "/changes.yaml") ||                       // (changes to the Rules are one system's)
+                             std::ranges::any_of(packDataFiles(), [&](const std::string& f) { return isFile(spec.dir + "/" + f + ".yaml"); });
         if (!spec.core && pk.system != kAnySystem && (pk.system.empty() ? std::string(kDefaultSystem) : pk.system) != systemId_ && hasData) {
             pk.error = "made for another game system (" + (pk.system.empty() ? std::string(kDefaultSystem) : pk.system) + ")";
             packs_.push_back(std::move(pk));
@@ -1974,6 +1978,7 @@ void ContentStore::load(const std::vector<PackSpec>& specs, const std::string& l
         }
         packs_.push_back(std::move(pk));
     }
+    addAndRemove();
     extractKeywords();
     // A translated text may still link to a keyword by its English word ("[[boon]]"): the English content's keywords point at the same
     // places here (rules, entries and sections are read in the same order, so their handles are the same).
@@ -1989,6 +1994,7 @@ void ContentStore::load(const std::vector<PackSpec>& specs, const std::string& l
         }
     placeTables();
     resolveLinks();
+    applyEdits();
     checkRuleLinks();
     buildIndex();
 }

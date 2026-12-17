@@ -29,6 +29,7 @@ include(cmake/Dependencies.cmake)
 # only this; nothing in here may include from src/ui or src/web.
 add_library(gm_core STATIC
   src/parsing/content.cpp
+  src/parsing/changes.cpp
   src/parsing/i18n.cpp
   src/parsing/packs.cpp
   src/parsing/systems.cpp
@@ -42,7 +43,6 @@ add_library(gm_core STATIC
   src/game/changelog.cpp
   src/game/sheet_edit.cpp
   src/game/web_link.cpp
-  src/game/messages.cpp
   # the game systems' rules (src/systems/<id>/, listed in registry.cpp); their web halves are in gm_web
   src/systems/registry.cpp
   src/systems/dragonbane/character.cpp
@@ -119,6 +119,7 @@ add_library(gm_web STATIC
   src/web/web_adventure_editor.cpp
   src/web/web_backup.cpp
   src/web/web_homebrew.cpp
+  src/web/web_changes.cpp
   src/web/web_app.cpp
   src/web/web_server.cpp
 )
@@ -152,7 +153,7 @@ endif()
 
 # ---- tests (no window) -------------------------------------------------------------------------------------
 enable_testing()
-foreach(t content_test character_test encounter_test messages_test sheet_test)
+foreach(t content_test character_test encounter_test sheet_test)
   add_executable(${t} tests/${t}.cpp)
   target_link_libraries(${t} PRIVATE gm_core)
   if(MSVC)
@@ -168,7 +169,6 @@ foreach(t web_test dc20_test)
 endforeach()
 add_test(NAME web COMMAND web_test)
 add_test(NAME dc20 COMMAND dc20_test)
-add_test(NAME messages COMMAND messages_test)
 add_test(NAME sheet COMMAND sheet_test)
 add_test(NAME content COMMAND content_test)
 add_test(NAME characters COMMAND character_test)

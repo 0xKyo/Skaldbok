@@ -14,12 +14,12 @@ afterEach(() => {
 
 describe('t', () => {
   it('gives the English back in English, with its marks filled', () => {
-    expect(t('Chat ({n})', { n: 3 })).toBe('Chat (3)');
+    expect(t('Error {n}', { n: 3 })).toBe('Error 3');
   });
 
   it('translates into the language picked, and keeps what the dictionary lacks in English', () => {
     lang.value = 'es';
-    expect(t('Chat ({n})', { n: 3 })).toBe(es['Chat ({n})'].replace('{n}', '3'));
+    expect(t('Error {n}', { n: 3 })).toBe(es['Error {n}'].replace('{n}', '3'));
     expect(t('Something nobody translated')).toBe('Something nobody translated');
   });
 

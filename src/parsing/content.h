@@ -201,6 +201,11 @@ public:
 
     int count(Kind k) const;
 
+    // The GM's changes to the Rules (changes.cpp): what they added or edited (by key), and what they removed (key -> its title).
+    bool isAdded(const std::string& key) const { return added_.count(key) > 0; }
+    bool isEdited(const std::string& key) const { return changed_.count(key) > 0 && !isAdded(key); }
+    const std::map<std::string, std::string>& removed() const { return removed_; }
+
 private:
     struct Loader;
     friend struct Loader;
@@ -211,6 +216,9 @@ private:
     void extractKeywords();
     void placeTables();
     void checkRuleLinks();
+    void addAndRemove();
+    void applyEdits();
+    int homebrewSource(PackInfo& pk);
 
     std::string lang_ = "en";
     std::string systemId_, systemName_, ruleset_;
@@ -233,6 +241,9 @@ private:
     std::map<std::string, std::pair<std::string, std::string>> idNames_;      // a card's "id" -> its name as shown and in English (what a reference by id becomes)
     std::map<std::string, int> ruleByKey_;
     std::map<int, std::vector<int>> tablesOfRule_;
+    std::map<std::string, json> changed_;
+    std::map<std::string, std::string> removed_;
+    std::set<std::string> added_;
     mutable sqlite3* index_ = nullptr;
 };
 

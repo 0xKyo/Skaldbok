@@ -10,11 +10,12 @@ import HomebrewEntries from './HomebrewEntries.vue';
 
 const props = defineProps({
   token: { type: String, required: true },
+  only: { type: String, default: '' },     // just this kind's form (the Rules' "Add"), with no choice of kinds or packs
 });
 
 const sections = ref([]);
 const pack = ref({ id: 'homebrew', name: 'Homebrew' });
-const kind = ref('creatures');
+const kind = ref(props.only || 'creatures');
 const nameDraft = ref('Homebrew');
 const status = ref('');
 const pending = ref(null);                // making a name for a field of another form: {from, key, form, openIndex, name}; after it we go back
@@ -134,13 +135,13 @@ async function rename() {
 
 <template>
   <section class="homebrew" data-test="homebrew">
-    <form class="pack panel" data-test="pack-form" @submit.prevent="rename">
+    <form v-if="!only" class="pack panel" data-test="pack-form" @submit.prevent="rename">
       <label>{{ t('Pack') }} <input v-model="nameDraft" maxlength="40" :aria-label="t('Pack name')" data-test="pack-name" /></label>
       <button type="submit" class="pill" :disabled="!nameDraft.trim() || nameDraft.trim() === pack.name" data-test="pack-save">{{ t('Use this name') }}</button>
       <span v-if="status" class="status" :class="{ error: failed }" data-test="pack-status">{{ status }}</span>
     </form>
 
-    <label v-if="packs.length > 1" class="looking">{{ t('Looking at') }}
+    <label v-if="!only && packs.length > 1" class="looking">{{ t('Looking at') }}
       <select :value="viewed ? viewed.id : pack.id" :aria-label="t('Pack to look at')" data-test="pack-view" @change="look($event.target.value)">
         <option v-for="p in packs" :key="p.id" :value="p.id">{{ p.name }}{{ p.editable ? t(' (yours)') : t(' (read only)') }}</option>
       </select>
@@ -150,10 +151,10 @@ async function rename() {
       <button type="button" class="pill" data-test="back-to-mine" @click="look(pack.id)">{{ t('Back to my pack') }}</button>
     </p>
 
-    <nav class="groups" role="tablist" :aria-label="t('Kinds of homebrew')">
+    <nav v-if="!only" class="groups" role="tablist" :aria-label="t('Kinds of homebrew')">
       <button v-for="g in groups" :key="g.id" type="button" role="tab" class="group" :aria-selected="group?.id === g.id" :data-test="`group-${g.id}`" @click="pick(g.kinds[0])">{{ g.label }}</button>
     </nav>
-    <nav v-show="group && group.kinds.length > 1" class="kinds" :aria-label="t('What to make')">
+    <nav v-show="!only && group && group.kinds.length > 1" class="kinds" :aria-label="t('What to make')">
       <template v-for="g in groups" :key="g.id">
         <button v-for="id in g.kinds" v-show="group?.id === g.id" :key="id" type="button" class="chip" :class="{ active: kind === id }" :data-test="`kind-${id}`" @click="pick(id)">{{ kinds.find((k) => k.id === id).label }}</button>
       </template>
@@ -173,19 +174,19 @@ async function rename() {
 <style scoped>
 .pack { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; margin-bottom: 10px; }
 .pack label { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); }
-.pack input { font: inherit; color: var(--ink); padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fbf6e6; }
+.pack input { font: inherit; color: var(--ink); padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); }
 .groups { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--green-dark); margin-bottom: 10px; }
 .group { background: none; border: 0; border-bottom: 4px solid transparent; padding: 8px 14px; font: inherit; font-family: var(--display); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
 .group[aria-selected='true'] { color: var(--green-dark); border-bottom-color: var(--red); }
 .kinds { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .chip, .pill { padding: 4px 14px; border: 1px solid var(--green-dark); border-radius: 20px; background: none; color: var(--green-dark); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .chip:hover, .pill:hover:not(:disabled) { background: var(--parchment); }
-.chip.active { background: var(--green-dark); color: #f3ead2; }
+.chip.active { background: var(--green-dark); color: var(--on-accent); }
 .pill:disabled { opacity: 0.45; cursor: default; }
 .looking { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
-.looking select { font: inherit; color: var(--ink); padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fbf6e6; }
+.looking select { font: inherit; color: var(--ink); padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); }
 .looking-note { padding: 8px 12px; margin-bottom: 10px; font-size: 0.9rem; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-left: 3px solid var(--brown); }
 .making { padding: 8px 12px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.9rem; }
 .status { font-size: 0.85rem; color: var(--green-dark); }
-.status.error { color: var(--danger, #c0392b); }
+.status.error { color: var(--danger); }
 </style>

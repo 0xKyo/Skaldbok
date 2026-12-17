@@ -1,4 +1,4 @@
-// A backup of the GM's work, to move it to another computer: every file of the GM's folder (characters, chat, campaigns, sessions, the boards and their
+// A backup of the GM's work, to move it to another computer: every file of the GM's folder (characters, campaigns, sessions, the boards and their
 // pictures, adventure notes, homebrew...) in ONE JSON document: {"format": "skaldbok-backup", "version": 1, "created": ISO, "files": {"characters/x.json": <base64>}}.
 // What belongs to the computer (settings, the web links and tokens) stays out; the other computer makes its own. Importing REPLACES what the folder had.
 #pragma once

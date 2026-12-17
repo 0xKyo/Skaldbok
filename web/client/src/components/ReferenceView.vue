@@ -6,6 +6,7 @@ import { t } from '../i18n.js';
 import { createGlobalSearch } from '../lib/globalSearch.js';
 import ReferenceIndex from './ReferenceIndex.vue';
 import ReferencePanel from './ReferencePanel.vue';
+import RulesTools from './RulesTools.vue';
 
 const props = defineProps({
   state: { type: Object, required: true }, // from useReference()
@@ -65,7 +66,10 @@ function open(r) {
     <div class="ref-search">
       <input v-model="state.query" type="search" :placeholder="t('Search…')" :aria-label="t('Search')" class="ref-search-box" data-test="ref-search" />
     </div>
-    <ReferenceIndex class="ref-view-index" :state="state" />
+    <div class="ref-view-index">
+      <ReferenceIndex :state="state" />
+      <RulesTools v-if="gmPrefix === '/gm'" :state="state" :token="token" />
+    </div>
     <button v-if="state.current" type="button" class="ref-back link" data-test="reference-back" @click="state.current = null">{{ t('← All categories') }}</button>
     <div v-if="everywhere" class="ref-results panel" data-test="ref-results">
       <p v-if="searching" class="muted small">{{ t('Searching…') }}</p>
@@ -87,7 +91,7 @@ function open(r) {
 <style scoped>
 .ref-view { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; }
 .ref-search { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.ref-search-box { flex: 1 1 260px; min-width: 0; background: #fbf6e6; border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 10px 12px; font: inherit; }
+.ref-search-box { flex: 1 1 260px; min-width: 0; background: var(--field); border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 10px 12px; font: inherit; }
 .ref-search-box:focus-visible { outline: 2px solid var(--green); }
 @media (min-width: 720px) {
   .ref-view { grid-template-columns: 190px minmax(0, 1fr); }

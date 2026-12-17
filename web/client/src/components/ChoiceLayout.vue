@@ -57,8 +57,8 @@ const heading = computed(() => shown.value?.name ?? shown.value?.title ?? '');
 .rules-row { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; width: 100%; padding: 9px 12px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: var(--ink); cursor: pointer; text-align: left; }
 .rules-row:last-child { border-bottom: 0; }
 .rules-row:hover { background: var(--parchment); }
-.rules-row.active { background: var(--green-dark); color: #f3ead2; }
-.rules-row.active .rules-row-sub { color: rgba(243, 234, 210, 0.7); }
+.rules-row.active { background: var(--green-dark); color: var(--on-accent); }
+.rules-row.active .rules-row-sub { color: var(--on-accent-soft); }
 .rules-row-name { font-weight: 600; }
 .rules-row-sub { font-size: 0.8rem; color: var(--muted); flex-shrink: 0; }
 .rules-detail-head { margin-bottom: 8px; }

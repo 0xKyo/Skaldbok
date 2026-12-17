@@ -90,7 +90,7 @@ async function importBackup() {
       <button type="button" class="btn" data-test="backup-export" :disabled="busy" @click="exportBackup">{{ t('Export backup') }}</button>
       <button type="button" class="btn" data-test="backup-import" :disabled="busy" @click="fileInput.click()">{{ t('Import backup…') }}</button>
       <input ref="fileInput" type="file" accept=".json,application/json" hidden data-test="backup-file" @change="chosen" />
-      <p class="muted small">{{ t('Export saves characters, chat, campaigns, sessions, boards, notes and homebrew in one file. Import it on the other computer.') }}</p>
+      <p class="muted small">{{ t('Export saves characters, campaigns, sessions, boards, notes and homebrew in one file. Import it on the other computer.') }}</p>
       <div v-if="pending" class="backup-confirm" data-test="backup-confirm">
         <p>
           {{ t('Replace everything here with “{name}”', { name: pending.name }) }}<span v-if="pending.created"> ({{ pending.created }})</span>, {{ t('{n} files? What is here now is deleted.', { n: pending.files }) }}
@@ -106,7 +106,7 @@ async function importBackup() {
 <style scoped>
 .backup { position: relative; flex: none; }
 .backup-btn { background: none; border: 1px solid var(--green-dark); border-radius: 14px; color: var(--green-dark); font: inherit; font-size: 0.75rem; padding: 3px 10px; cursor: pointer; }
-.backup-btn:hover { background: var(--green-dark); color: #f3ead2; }
+.backup-btn:hover { background: var(--green-dark); color: var(--on-accent); }
 .backup-panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; width: 300px; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--paper); border: 1px solid var(--green-dark); border-radius: 8px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); }
 .backup-panel p { margin: 0; }
 .ok { color: var(--green-dark); }

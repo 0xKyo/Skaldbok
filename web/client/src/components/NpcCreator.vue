@@ -56,7 +56,7 @@ onMounted(async () => {
 <style scoped>
 .npc-creator { margin-top: 1rem; }
 .create-btn { padding: 8px 18px; border: 1px solid var(--green-dark); border-radius: 20px; background: var(--green-dark);
-  color: #f3ead2; font: inherit; font-weight: 600; cursor: pointer; }
+  color: var(--on-accent); font: inherit; font-weight: 600; cursor: pointer; }
 .create-btn:hover { background: var(--green); }
 .npc-card { margin-top: 12px; padding: 4px 14px; }
 .npc-row { display: grid; grid-template-columns: 7.5rem 1fr auto; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
@@ -65,5 +65,5 @@ onMounted(async () => {
 .npc-val { font-size: 1rem; }
 .reroll { padding: 2px 12px; border: 1px solid var(--line); border-radius: 20px; background: none; color: var(--muted); font: inherit; font-size: 0.8rem; cursor: pointer; }
 .reroll:hover { color: var(--green-dark); border-color: var(--green-dark); }
-.error { color: var(--danger, #c0392b); }
+.error { color: var(--danger); }
 </style>

@@ -1,12 +1,10 @@
 <script setup>
-// GM interface: tabs along the top, like the player's page. Character (a dropdown of every character, with its sheet), Chat, Rules
+// GM interface: tabs along the top, like the player's page. Character (a dropdown of every character, with its sheet), Rules
 // (the Reference, the same the players have) and Homebrew (only the GM has it: what the GM makes).
 import { computed, inject, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue';
 import { ApiError, apiGet, apiSend } from '../api.js';
 import { t } from '../i18n.js';
-import ChatView from './ChatView.vue';
 import AdventuresView from './AdventuresView.vue';
-import HomebrewView from './HomebrewView.vue';
 import MasterView from './MasterView.vue';
 import ReferenceView from './ReferenceView.vue';
 import { useBoard } from '../board.js';
@@ -24,15 +22,13 @@ const props = defineProps({
 
 // ---- state ----
 const characters = ref([]);
-const threads = ref([]);
 const system = ref(null);           // the game system that runs ({id, name, ruleset, creator}): what "New character" makes
 const creatorView = computed(() => (system.value?.creator === false ? null : creatorFor(system.value)));
 
-const TABS = ['character', 'chat', 'rules', 'adventures', 'master', 'homebrew'];
+const TABS = ['character', 'rules', 'adventures', 'master'];
 const tab = ref(TABS.includes(window.location.hash.slice(1).split('/')[0]) ? window.location.hash.slice(1).split('/')[0] : 'character');       // the tab is in the address (#master), so a reload comes back to it
-const selectedId = ref(null);       // the character the Character and Chat tabs show
+const selectedId = ref(null);       // the character the Character tab shows
 const sheet = ref(null);
-const chat = ref({ messages: [], gmRead: '', playerRead: '' });
 const reference = useReference(props.token, '/gm');
 const board = useBoard(() => props.token);      // the Master tab's canvas; a 📌 anywhere in the app adds to it
 provide('board', board);
@@ -49,16 +45,12 @@ const confirmingCharDelete = ref(false);
 let timer = null;
 
 const selected = computed(() => characters.value.find((c) => c.id === selectedId.value) ?? null);
-const unreadOf = (id) => threads.value.find((th) => th.characterId === id)?.unread ?? 0;
-const totalUnread = computed(() => threads.value.reduce((n, th) => n + (th.unread ?? 0), 0));
 
 const tabs = computed(() => [
   { id: 'character', label: t('Character') },
-  { id: 'chat', label: totalUnread.value > 0 && tab.value !== 'chat' ? t('Chat ({n})', { n: totalUnread.value }) : t('Chat') },
   { id: 'rules', label: t('Rules') },
   { id: 'adventures', label: t('Adventures') },
   { id: 'master', label: t('Master') },
-  { id: 'homebrew', label: t('Homebrew') },
 ]);
 
 // ---- data loading ----
@@ -73,23 +65,14 @@ async function loadCharacterList() {
 async function loadSelected() {
   if (!selectedId.value) return;
   const id = selectedId.value;
-  const [sheetData, chatData] = await Promise.all([
-    apiGet(`/gm/characters/${id}`, props.token),
-    apiGet(`/gm/chat/${id}`, props.token).catch(() => null),
-  ]);
+  const sheetData = await apiGet(`/gm/characters/${id}`, props.token);
   if (id !== selectedId.value) return;                 // another character was picked meanwhile
   sheet.value = sheetData;
-  if (chatData) chat.value = chatData;
-}
-
-async function loadThreadSummaries() {
-  const data = await apiGet('/gm/chat', props.token);
-  threads.value = data.threads ?? [];
 }
 
 async function refresh() {
   try {
-    await Promise.all([loadCharacterList(), loadThreadSummaries()]);
+    await loadCharacterList();
     // the dropdown always has a character picked while there is one
     if (!characters.value.some((c) => c.id === selectedId.value)) {
       selectedId.value = null;
@@ -114,7 +97,6 @@ async function selectCharacter(id) {
   confirmingCharDelete.value = false;
   selectedId.value = id || null;
   sheet.value = null;
-  chat.value = { messages: [], gmRead: '', playerRead: '' };
   if (id) await loadSelected();
 }
 
@@ -200,11 +182,11 @@ onBeforeUnmount(() => clearTimeout(timer));
     <p v-else-if="offline" class="error" style="padding: 0 0 1rem;">{{ t('Cannot reach the server. Trying again…') }}</p>
 
     <template v-if="!problem">
-      <!-- the character picked in the dropdown: Character shows its sheet, Chat its conversation -->
-      <div v-if="(tab === 'character' && !creator) || tab === 'chat'" class="pick-bar">
+      <!-- the character picked in the dropdown: Character shows its sheet -->
+      <div v-if="tab === 'character' && !creator" class="pick-bar">
         <select :value="selectedId ?? ''" :aria-label="t('Character')" data-test="character-select" :disabled="!characters.length" @change="selectCharacter($event.target.value)">
           <option v-if="!characters.length" value="">{{ t('No characters yet') }}</option>
-          <option v-for="c in characters" :key="c.id" :value="c.id">{{ c.name || c.id }}{{ unreadOf(c.id) ? ` (${unreadOf(c.id)})` : '' }}{{ describeCharacter(c) ? ` · ${describeCharacter(c)}` : '' }}</option>
+          <option v-for="c in characters" :key="c.id" :value="c.id">{{ c.name || c.id }}{{ describeCharacter(c) ? ` · ${describeCharacter(c)}` : '' }}</option>
         </select>
         <template v-if="tab === 'character'">
           <button type="button" class="pick-btn" data-test="new-character" @click="openCreator('wizard')">{{ t('+ New character') }}</button>
@@ -238,21 +220,6 @@ onBeforeUnmount(() => clearTimeout(timer));
         <p v-else class="muted" style="padding: 1rem;">{{ t('There are no characters yet. Use “+ New character” or “Random”.') }}</p>
       </template>
 
-      <!-- Chat: for now the player's own view, of the character picked above -->
-      <template v-else-if="tab === 'chat'">
-        <ChatView
-          v-if="selectedId"
-          :key="selectedId"
-          :thread="chat"
-          :token="token"
-          :send-path="`/gm/chat/${selectedId}`"
-          :read-path="`/gm/chat/${selectedId}/read`"
-          :as-gm="true"
-          @sent="loadSelected"
-        />
-        <p v-else class="muted" style="padding: 1rem;">{{ t('There are no characters to talk to yet.') }}</p>
-      </template>
-
       <!-- Rules: the Reference, exactly the players' -->
       <ReferenceView v-else-if="tab === 'rules'" :state="reference" :token="token" gm-prefix="/gm" />
 
@@ -260,8 +227,6 @@ onBeforeUnmount(() => clearTimeout(timer));
       <AdventuresView v-else-if="tab === 'adventures'" :token="token" />
       <!-- Master: the board where the GM pins things from anywhere, writes notes and links them -->
       <MasterView v-else-if="tab === 'master'" :token="token" />
-      <!-- Homebrew: the GM's own creatures -->
-      <HomebrewView v-else-if="tab === 'homebrew'" :token="token" />
     </template>
 
     <p v-if="board.notice.value" class="board-toast" role="status" data-test="board-toast">{{ board.notice.value }}</p>
@@ -270,20 +235,20 @@ onBeforeUnmount(() => clearTimeout(timer));
 
 <style scoped>
 .pick-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-.pick-bar select { flex: 1 1 260px; max-width: 460px; font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fbf6e6; color: var(--ink); }
+.pick-bar select { flex: 1 1 260px; max-width: 460px; font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); color: var(--ink); }
 .pick-btn { padding: 5px 14px; border: 1px solid var(--green-dark); border-radius: 20px; background: none; color: var(--green-dark); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
-.pick-btn:hover:not(:disabled) { background: var(--green-dark); color: #f3ead2; }
+.pick-btn:hover:not(:disabled) { background: var(--green-dark); color: var(--on-accent); }
 .pick-btn:disabled { opacity: 0.45; cursor: default; }
 
 .char-actions { margin-left: auto; display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
 .player-link { font-size: 0.85rem; color: var(--green-dark); }
 .player-link:hover { text-decoration: underline; }
 .del-btn { padding: 3px 12px; border: 1px solid var(--line); border-radius: 20px; background: none; color: var(--muted); font: inherit; font-size: 0.8rem; cursor: pointer; }
-.del-btn:hover { color: var(--danger, #c0392b); border-color: var(--danger, #c0392b); }
-.del-btn.sure { background: var(--danger, #c0392b); border-color: var(--danger, #c0392b); color: #fff; }
-.confirm { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.85rem; color: var(--danger, #c0392b); }
+.del-btn:hover { color: var(--danger); border-color: var(--danger); }
+.del-btn.sure { background: var(--danger); border-color: var(--danger); color: #fff; }
+.confirm { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.85rem; color: var(--danger); }
 
-.board-toast { position: fixed; z-index: 9000; left: 50%; bottom: 22px; transform: translateX(-50%); margin: 0; padding: 8px 18px; border-radius: 22px; background: var(--green-dark); color: #f3ead2; font-size: 0.88rem; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3); }
+.board-toast { position: fixed; z-index: 9000; left: 50%; bottom: 22px; transform: translateX(-50%); margin: 0; padding: 8px 18px; border-radius: 22px; background: var(--green-dark); color: var(--on-accent); font-size: 0.88rem; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3); }
 
 .muted { color: var(--muted); }
 </style>

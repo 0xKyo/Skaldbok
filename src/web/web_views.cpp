@@ -87,7 +87,7 @@ json includesShown(const ContentStore& cs, const std::vector<const std::string*>
             pos = end + 1;
             if (ref.empty() || !seen.insert(ref).second) continue;
             if (const Entry* c = cs.resolveCard(ref))
-                out.push_back({{"ref", ref}, {"key", c->key}, {"kind", kindKey(c->kind)}, {"name", c->title}, {"subtitle", c->subtitle}, {"fields", fieldList(c->fields)}, {"body", c->body}});
+                out.push_back({{"ref", ref}, {"key", c->key}, {"kind", kindKey(c->kind)}, {"name", c->title}, {"subtitle", c->subtitle}, {"fields", fieldList(c->fields)}, {"body", c->body}, {"tables", tablesShown(cs, {}, {&c->body})}});
         }
     }
     return out;
@@ -103,7 +103,7 @@ json typeEntry(const ContentStore& cs, const ContentType& t) {
 }
 
 // A kind's intro (null when it has none): body, sections and the tables they place.
-json introView(const ContentStore& cs, const Intro& intro) {
+json introView(const ContentStore& cs, const Intro& intro, const std::string& key = std::string()) {
     if (intro.empty()) return nullptr;
     json sects = json::array();
     for (const auto& s : intro.sections) sects.push_back({{"title", s.title}, {"canon", s.canon}, {"body", s.body}});
@@ -111,7 +111,7 @@ json introView(const ContentStore& cs, const Intro& intro) {
     std::vector<const std::string*> texts{&intro.body};
     for (const DataTable& t : intro.tables) own.push_back(&t);
     for (const auto& s : intro.sections) texts.push_back(&s.body);
-    return {{"body", intro.body}, {"sections", sects}, {"tables", tablesShown(cs, own, texts)}};
+    return {{"key", key}, {"edited", cs.isEdited(key)}, {"body", intro.body}, {"sections", sects}, {"tables", tablesShown(cs, own, texts)}};
 }
 
 json ruleTables(const ContentStore& cs, const RuleNode& n);
@@ -121,7 +121,7 @@ json chapterIntro(const ContentStore& cs, const RuleNode& root) {
     if (root.body.empty() && root.sections.empty()) return nullptr;
     json sects = json::array();
     for (const auto& s : root.sections) sects.push_back({{"title", s.title}, {"body", s.body}});
-    return {{"body", root.body}, {"sections", sects}, {"tables", ruleTables(cs, root)}};
+    return {{"key", root.key}, {"edited", cs.isEdited(root.key)}, {"body", root.body}, {"sections", sects}, {"tables", ruleTables(cs, root)}};
 }
 
 json ruleTables(const ContentStore& cs, const RuleNode& n) {
@@ -202,6 +202,8 @@ json publicCard(const ContentStore& cs, const Entry& e) {
             {"editedBy", e.editedBy},                          // the pack whose house rule replaced this card ("" if none)
             {"pack", packNameOf(cs, e.key)},
             {"homebrew", src && src->homebrew},
+            {"added", cs.isAdded(e.key)},
+            {"edited", cs.isEdited(e.key)},
             {"image", e.image.empty() ? json(nullptr) : json("/cards/" + e.key + "/image")},   // after the API prefix the page came in by
             {"props", e.props},                                // a generic card's data (a DC20 monster's numbers, a class's...)
             {"lists", e.lists}};
@@ -256,7 +258,7 @@ bool contentList(const ContentStore& cs, const std::string& typeId, const std::s
             if (const Entry* e = cs.entry(type->kind, h.id))
                 if (!weightless || catalogWeight(*e) == 0) entries.push_back(publicCard(cs, *e));
     }
-    out = {{"type", type->id}, {"label", tr(cs, type->label)}, {"entries", entries}, {"intro", introView(cs, cs.introOf(type->kind))}};
+    out = {{"type", type->id}, {"label", tr(cs, type->label)}, {"entries", entries}, {"intro", introView(cs, cs.introOf(type->kind), "intro/" + std::string(kindKey(type->kind)))}};
     return true;
 }
 
@@ -284,9 +286,10 @@ bool rulesChapter(const ContentStore& cs, const std::string& keyId, json& out) {
         json sects = json::array();
         for (const auto& s : n.sections) sects.push_back({{"title", s.title}, {"canon", s.canon}, {"body", s.body}});
         rules.push_back({{"key", n.key}, {"title", n.title}, {"canon", n.canon}, {"step", n.prop("step")}, {"tab", n.prop("tab")}, {"tool", n.prop("tool")},
-                         {"body", n.body}, {"sections", sects}, {"tables", ruleTables(cs, n)}, {"includes", ruleIncludes(cs, n)}, {"parentId", n.parent}});
+                         {"body", n.body}, {"sections", sects}, {"tables", ruleTables(cs, n)}, {"includes", ruleIncludes(cs, n)}, {"parentId", n.parent}, {"homebrew", cs.source(n.sourceId) && cs.source(n.sourceId)->homebrew},
+                         {"added", cs.isAdded(n.key)}, {"edited", cs.isEdited(n.key)}});
     }
-    out = {{"key", keyId}, {"title", chapter->title}, {"layout", chapter->prop("layout")}, {"intro", chapterIntro(cs, *chapter)}, {"rules", rules}};
+    out = {{"key", keyId}, {"rootKey", chapter->key}, {"added", cs.isAdded(chapter->key)}, {"title", chapter->title}, {"layout", chapter->prop("layout")}, {"intro", chapterIntro(cs, *chapter)}, {"rules", rules}};
     return true;
 }
 
@@ -323,7 +326,8 @@ json monsterDetail(const ContentStore& cs, const Monster& m, const std::string& 
             {"category", m.category}, {"description", m.description}, {"quote", m.quote},
             {"randomEncounter", m.randomEncounter}, {"adventureSeed", m.adventureSeed},
             {"statsRef", m.statsRef}, {"pack", packNameOf(cs, m.key)}, {"image", image}, {"blocks", blocks}, {"attacks", attacks},
-            {"abilities", abilities}, {"tables", tables}};
+            {"abilities", abilities}, {"tables", tables}, {"homebrew", cs.source(m.sourceId) && cs.source(m.sourceId)->homebrew},
+            {"added", cs.isAdded(m.key)}, {"edited", cs.isEdited(m.key)}};
 }
 
 json monsterList(const ContentStore& cs, const std::string& query) {
@@ -335,13 +339,13 @@ json monsterList(const ContentStore& cs, const std::string& query) {
         if (m.kind == "npc") sub = sub.empty() ? tr(cs, "NPC") : tr(cs, "NPC") + " · " + sub;
         else if (m.kind == "animal") sub = tr(cs, "Animal");
         const std::string tag = m.kind == "npc" || m.kind == "animal" ? m.kind : "monster";   // Monster: everything that is not an NPC or an animal
-        list.push_back({{"id", m.id}, {"key", m.key}, {"name", m.name}, {"sub", sub}, {"kind", tag}});
+        list.push_back({{"id", m.id}, {"key", m.key}, {"name", m.name}, {"sub", sub}, {"kind", tag}, {"homebrew", cs.source(m.sourceId) && cs.source(m.sourceId)->homebrew}});
     }
     // Sort by name
     std::sort(list.begin(), list.end(), [](const json& a, const json& b) {
         return lowerAscii(a["name"].get<std::string>()) < lowerAscii(b["name"].get<std::string>());
     });
-    return {{"creatures", list}, {"intro", introView(cs, cs.introOf(Kind::Monster))}};
+    return {{"creatures", list}, {"intro", introView(cs, cs.introOf(Kind::Monster), "intro/" + std::string(kindKey(Kind::Monster)))}};
 }
 
 }  // namespace gm

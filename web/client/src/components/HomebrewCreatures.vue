@@ -356,26 +356,26 @@ const removeAt = (list, i) => list.splice(i, 1);
 .form h3 { margin: 16px 0 6px; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brown); }
 .list-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .pill { padding: 4px 14px; border: 1px solid var(--green-dark); border-radius: 20px; background: none; color: var(--green-dark); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
-.pill:hover:not(:disabled) { background: var(--green-dark); color: #f3ead2; }
+.pill:hover:not(:disabled) { background: var(--green-dark); color: var(--on-accent); }
 .pill:disabled { opacity: 0.45; cursor: default; }
 .pill.small { padding: 2px 10px; font-size: 0.8rem; margin-top: 4px; align-self: flex-start; }
-.pill.primary { background: var(--green-dark); color: #f3ead2; }
-.pill.danger { border-color: var(--danger, #c0392b); color: var(--danger, #c0392b); }
-.pill.danger:hover { background: var(--danger, #c0392b); color: #fff; }
-.pill.sure { background: var(--danger, #c0392b); color: #fff; }
+.pill.primary { background: var(--green-dark); color: var(--on-accent); }
+.pill.danger { border-color: var(--danger); color: var(--danger); }
+.pill.danger:hover { background: var(--danger); color: #fff; }
+.pill.sure { background: var(--danger); color: #fff; }
 .row { display: flex; justify-content: space-between; gap: 6px; width: 100%; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--line); background: var(--cream); font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
 .row:hover { background: var(--parchment); }
-.row.active { background: var(--green-dark); color: #f3ead2; }
-.row.active .muted { color: rgba(243, 234, 210, 0.7); }
+.row.active { background: var(--green-dark); color: var(--on-accent); }
+.row.active .muted { color: var(--on-accent-soft); }
 .row-name { font-weight: 600; }
 .copy { margin-bottom: 10px; padding: 8px; }
-.copy input { width: 100%; box-sizing: border-box; font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fbf6e6; }
+.copy input { width: 100%; box-sizing: border-box; font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); }
 .copy ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: 220px; overflow-y: auto; }
 .copy li button { width: 100%; text-align: left; padding: 5px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; cursor: pointer; }
 .copy li button:hover { background: var(--parchment); }
 .form { display: flex; flex-direction: column; gap: 10px; }
 .form label { display: flex; flex-direction: column; gap: 3px; font-size: 0.85rem; color: var(--muted); }
-.form input, .form select, .form textarea { font: inherit; color: var(--ink); padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fbf6e6; width: 100%; box-sizing: border-box; }
+.form input, .form select, .form textarea { font: inherit; color: var(--ink); padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); width: 100%; box-sizing: border-box; }
 .grid2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
 @media (min-width: 560px) { .grid2 { grid-template-columns: 1fr 1fr; } }
 .block { padding: 8px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; }
@@ -386,11 +386,11 @@ const removeAt = (list, i) => list.splice(i, 1);
 .attack .roll { min-width: 0; }
 @media (max-width: 559px) { .attack { grid-template-columns: 1fr auto; } .attack textarea { grid-column: 1 / 2; } }
 .x { border: 0; background: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; }
-.x:hover { color: var(--danger, #c0392b); }
+.x:hover { color: var(--danger); }
 .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.confirm { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--danger, #c0392b); font-size: 0.85rem; }
+.confirm { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--danger); font-size: 0.85rem; }
 .status { font-size: 0.85rem; color: var(--green-dark); }
-.status.error, .error { color: var(--danger, #c0392b); }
+.status.error, .error { color: var(--danger); }
 .muted { color: var(--muted); }
 .hint { padding: 1rem; }
 </style>

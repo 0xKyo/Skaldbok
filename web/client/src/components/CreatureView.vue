@@ -3,7 +3,11 @@
 import { computed, onMounted, ref } from 'vue';
 import { apiGet } from '../api.js';
 import { t } from '../i18n.js';
+import AddItem from './AddItem.vue';
 import IntroBlocks from './IntroBlocks.vue';
+import { originLabel } from '../lib/origin.js';
+import ItemActions from './ItemActions.vue';
+import ItemEditor from './ItemEditor.vue';
 import MessageImage from './MessageImage.vue';
 import PinButton from './PinButton.vue';
 
@@ -12,6 +16,19 @@ const props = defineProps({
   jumpKey: { type: String, default: null },   // a creature to open when the list is read (a result of the search)
   prefix: { type: String, default: '' },      // '/gm' when the GM is signed in, '' for a player: the creatures are the same for both
 });
+
+const emit = defineEmits(['changed']);
+const canEdit = computed(() => props.prefix === '/gm');
+const editing = ref(null);     // {key}: writing over it; {draft}: making a new one
+async function changed(key) {
+  const keep = key ?? selected.value?.key ?? null;
+  editing.value = null;
+  selected.value = null;
+  emit('changed');
+  await search();
+  const wanted = list.value.find((c) => c.key === keep);
+  if (wanted) await pick(wanted);
+}
 
 const TAGS = computed(() => [{ id: 'npc', label: t('NPC') }, { id: 'animal', label: t('Animal') }, { id: 'monster', label: t('Monster') }]);
 
@@ -78,11 +95,18 @@ onMounted(search);
       <button v-for="tg in TAGS" :key="tg.id" class="tag" :aria-pressed="tags.includes(tg.id)" data-test="creature-tag" @click="toggleTag(tg.id)">{{ tg.label }}</button>
     </div>
 
-    <div v-if="intro && !showList" class="panel c-intro">
+    <div v-if="canEdit && !editing" class="gm-bar">
+      <button type="button" class="gm-btn" data-test="item-add" @click="editing = { draft: { kind: 'monster', section: 'creatures' } }">+ {{ t('Add') }}</button>
+      <button v-if="intro?.key && !showList" type="button" class="gm-btn" data-test="intro-edit" @click="editing = { key: intro.key }">{{ t('Edit intro') }}</button>
+    </div>
+    <ItemEditor v-if="editing?.key" :key="editing.key" :token="token" :item-key="editing.key" @saved="changed" @cancel="editing = null" />
+    <AddItem v-else-if="editing?.draft" :token="token" :draft="editing.draft" @saved="changed" @cancel="editing = null" />
+
+    <div v-if="intro && !showList" v-show="!editing" class="panel c-intro">
       <IntroBlocks :intro="intro" />
     </div>
 
-    <div v-show="showList" class="c-layout" :class="{ 'detail-open': detailOpen }">
+    <div v-show="showList && !editing" class="c-layout" :class="{ 'detail-open': detailOpen }">
       <nav class="c-list" :aria-label="t('Creatures')">
         <p v-if="loading" class="muted small" style="padding: 8px 12px;">{{ t('Loading…') }}</p>
         <p v-else-if="!shown.length" class="muted" style="padding: 8px 12px;">{{ t('Nothing found.') }}</p>
@@ -111,7 +135,10 @@ onMounted(search);
             <template v-if="selected.category"> · {{ selected.category }}</template>
           </span>
           <PinButton :snapshot="pinCreature" style="margin-left: 8px;" />
-          <span v-if="selected.pack" class="chip" style="margin-left: 8px;" data-test="source-chip">{{ t('Source') }} · {{ selected.pack }}</span>
+          <span class="chip" :class="{ homebrew: selected.homebrew }" style="margin-left: 8px;" data-test="source-chip">{{ originLabel(selected) }}</span>
+          <span v-if="selected.edited" class="chip homebrew" style="margin-left: 4px;">{{ t('Edited') }}</span>
+          <ItemActions v-if="canEdit" style="margin-left: 8px;" :token="token" :item-key="selected.key" :edited="selected.edited"
+            @edit="editing = { key: selected.key }" @copy="editing = { draft: { kind: 'monster', from: selected.key } }" @changed="changed()" />
         </div>
 
         <div class="stat-row" :class="{ 'has-image': selected.image }">
@@ -186,6 +213,9 @@ onMounted(search);
 
 <style scoped>
 .creature-page { display: flex; flex-direction: column; gap: 10px; }
+.gm-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+.gm-btn { font: inherit; font-size: 0.82rem; font-weight: 600; padding: 3px 14px; border: 1px solid var(--green-dark); border-radius: 20px; background: none; color: var(--green-dark); cursor: pointer; }
+.gm-btn:hover { background: var(--green-dark); color: var(--on-accent); }
 
 
 
@@ -222,8 +252,8 @@ onMounted(search);
 }
 .c-row:last-child { border-bottom: 0; }
 .c-row:hover { background: var(--parchment); }
-.c-row.active { background: var(--green-dark); color: #f3ead2; }
-.c-row.active .c-sub { color: rgba(243, 234, 210, 0.7); }
+.c-row.active { background: var(--green-dark); color: var(--on-accent); }
+.c-row.active .c-sub { color: var(--on-accent-soft); }
 
 .c-name { font-weight: 600; }
 .c-sub { font-size: 0.8rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
@@ -272,7 +302,7 @@ onMounted(search);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--accent, #2d7a68);
+  color: var(--accent);
   margin: 0 0 4px;
 }
 .fields-table { border-collapse: collapse; font-size: 0.88rem; }
@@ -292,7 +322,7 @@ onMounted(search);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--accent, #2d7a68);
+  color: var(--accent);
   margin: 0 0 6px;
 }
 .attacks-table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }

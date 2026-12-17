@@ -362,39 +362,39 @@ const removeAt = (list, i) => list.splice(i, 1);
 .form h3 { margin: 10px 0 6px; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brown); }
 .list-actions { display: flex; gap: 6px; margin-bottom: 10px; }
 .pill { padding: 4px 14px; border: 1px solid var(--green-dark); border-radius: 20px; background: none; color: var(--green-dark); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
-.pill:hover:not(:disabled) { background: var(--green-dark); color: #f3ead2; }
+.pill:hover:not(:disabled) { background: var(--green-dark); color: var(--on-accent); }
 .pill:disabled { opacity: 0.45; cursor: default; }
 .pill.small { padding: 2px 10px; font-size: 0.8rem; margin-top: 4px; align-self: flex-start; }
-.pill.primary { background: var(--green-dark); color: #f3ead2; }
-.pill.danger { border-color: var(--danger, #c0392b); color: var(--danger, #c0392b); }
-.pill.danger:hover { background: var(--danger, #c0392b); color: #fff; }
-.pill.sure { background: var(--danger, #c0392b); color: #fff; }
+.pill.primary { background: var(--green-dark); color: var(--on-accent); }
+.pill.danger { border-color: var(--danger); color: var(--danger); }
+.pill.danger:hover { background: var(--danger); color: #fff; }
+.pill.sure { background: var(--danger); color: #fff; }
 .row { display: flex; justify-content: space-between; gap: 6px; width: 100%; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--line); background: var(--cream); font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
 .row:hover { background: var(--parchment); }
-.row.active { background: var(--green-dark); color: #f3ead2; }
+.row.active { background: var(--green-dark); color: var(--on-accent); }
 .row-name { font-weight: 600; }
 .form { display: flex; flex-direction: column; gap: 10px; }
 .form label { display: flex; flex-direction: column; gap: 3px; font-size: 0.85rem; color: var(--muted); }
 .form label.check { flex-direction: row; align-items: center; gap: 8px; }
 .form label.check input { width: auto; }
-.form input, .form select, .form textarea { font: inherit; color: var(--ink); padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fbf6e6; width: 100%; box-sizing: border-box; }
+.form input, .form select, .form textarea { font: inherit; color: var(--ink); padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); width: 100%; box-sizing: border-box; }
 .group legend { font-size: 0.85rem; color: var(--muted); padding: 0 4px; }
 .group { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
 .plain { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .note { margin: 0; padding: 6px 10px; border-radius: 8px; background: var(--parchment); font-size: 0.85rem; }
 .note.house { border-left: 3px solid var(--brown); }
 .mark { font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brown); align-self: center; }
-.row.active .mark { color: #f3ead2; }
+.row.active .mark { color: var(--on-accent); }
 .lock { font-size: 0.8rem; }
 .picked { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .picked li { display: inline-flex; align-items: center; gap: 2px; padding: 2px 4px 2px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--cream); font-size: 0.85rem; }
 .pair { display: flex; gap: 6px; margin-bottom: 4px; }
 .x { border: 0; background: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; }
-.x:hover { color: var(--danger, #c0392b); }
+.x:hover { color: var(--danger); }
 .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.confirm { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--danger, #c0392b); font-size: 0.85rem; }
+.confirm { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--danger); font-size: 0.85rem; }
 .status { font-size: 0.85rem; color: var(--green-dark); }
-.status.error, .error { color: var(--danger, #c0392b); }
+.status.error, .error { color: var(--danger); }
 .muted { color: var(--muted); }
 .hint { padding: 1rem; }
 </style>

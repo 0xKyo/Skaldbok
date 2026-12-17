@@ -487,6 +487,10 @@ Un ejemplo es **Character Creation** en Core: los trece pasos del libro en orden
 y un `see` hacia donde salen sus opciones, y con los datos que el creador necesita (por ejemplo, `Young`, `Adult` y `Old` dicen cuántas
 habilidades entrenadas dan y cómo cambian los atributos). Sirve como referencia para el máster y como base del creador de personajes.
 
+## changes.yaml: ediciones y borrados desde la web
+
+Un pack puede traer un `changes.yaml` (lo escribe la web, docs/WEB.md "Editar las reglas"): `removed: {clave: título}`, `changed: {clave: ficha}` y `added: [ficha con `key`]`. Se aplica sobre todo lo cargado, sin tocar los archivos de los demás packs; el formato de una ficha está en la cabecera de `src/parsing/changes.cpp`.
+
 ## Cómo se combina con el resto
 
 * La búsqueda cubre todos los packs activos; las criaturas, hechizos, etc. del homebrew se listan en sus páginas

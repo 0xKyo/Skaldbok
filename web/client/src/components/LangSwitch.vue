@@ -11,10 +11,10 @@ function choose(id) {
 
 <template>
   <select class="lang" :value="lang" :aria-label="t('Language')" :title="t('Language')" data-test="lang" @change="choose($event.target.value)">
-    <option v-for="l in LANGUAGES" :key="l.id" :value="l.id">{{ l.id.toUpperCase() }} · {{ l.name }}</option>
+    <option v-for="l in LANGUAGES" :key="l.id" :value="l.id" :title="l.name">{{ l.id.toUpperCase() }}</option>
   </select>
 </template>
 
 <style scoped>
-.lang { font: inherit; font-size: 0.8rem; padding: 2px 4px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; max-width: 9.5rem; }
+.lang { font: inherit; font-size: 0.72rem; padding: 1px 2px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; max-width: 9.5rem; }
 </style>

@@ -84,3 +84,61 @@ describe('useReference', () => {
     expect(ref.current.label).toBe('Gear');
   });
 });
+
+describe('the Equipment entry', () => {
+  const load = async (types) => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ types, rules: [] }) })));
+    const ref = useReference('t');
+    await ref.load();
+    await flushPromises();
+    return ref;
+  };
+  const type = (id, label, count) => ({ id, label, count });
+
+  it('holds armor, shields, spell focuses and weapons as tabs where there is no Gear page, and links still open them', async () => {
+    const ref = await load([type('spells', 'Spells', 4), type('weapons', 'Weapons', 3), type('armor', 'Armor', 2), type('shields', 'Shields', 1), type('focuses', 'Spell Focuses', 5)]);
+    expect(ref.items.map((i) => i.label)).toEqual(['Equipment', 'Spells']);
+    expect(ref.items[0].count).toBe(11);
+    expect(ref.items[0].tabs.map((t) => t.label)).toEqual(['Armor', 'Shields', 'Spell Focuses', 'Weapons']);
+    ref.goTo({ key: 'weapons' });
+    expect(ref.current.label).toBe('Equipment');
+    expect(ref.jump.type).toBe('weapons');
+  });
+
+  it('a chapter about equipment is its General Info', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ types: [type('weapons', 'Weapons', 3), type('armor', 'Armor', 2)], rules: [{ key: 'equipment', title: 'Equipment' }] }) })));
+    const ref = useReference('t');
+    await ref.load();
+    expect(ref.items.map((i) => i.label)).toEqual(['Equipment']);
+    expect(ref.items[0].tabs.map((t) => t.label)).toEqual(['Armor', 'Weapons', 'General Info']);
+  });
+
+  it('Ancestry Traits is a tab of Ancestries, and a link to a trait opens it', async () => {
+    const ref = await load([type('ancestries', 'Ancestries', 11), type('traits', 'Ancestry Traits', 179)]);
+    expect(ref.items.map((i) => i.label)).toEqual(['Ancestries']);
+    expect(ref.items[0].count).toBe(11);
+    expect(ref.items[0].tabs.map((t) => t.label)).toEqual(['Ancestries', 'Ancestry Traits']);
+    ref.goTo({ key: 'traits' });
+    expect(ref.current.label).toBe('Ancestries');
+    expect(ref.jump.type).toBe('traits');
+  });
+
+  it('Class Features is a tab of Classes', async () => {
+    const ref = await load([type('classes', 'Classes', 13), type('features', 'Class Features', 120)]);
+    expect(ref.items.map((i) => i.label)).toEqual(['Classes']);
+    expect(ref.items[0].tabs.map((t) => t.label)).toEqual(['Classes', 'Class Features']);
+    ref.goTo({ key: 'features' });
+    expect(ref.jump.type).toBe('features');
+  });
+
+  it('Skills, Trades and Languages are one entry, a tab for each; skills alone stay as they are', async () => {
+    const ref = await load([type('languages', 'Languages', 15), type('skills', 'Skills', 12), type('spells', 'Spells', 4), type('trades', 'Trades', 28)]);
+    expect(ref.items.map((i) => i.label)).toEqual(['Skills, Trades, Languages', 'Spells']);
+    expect(ref.items[0].count).toBe(55);
+    expect(ref.items[0].tabs.map((t) => t.label)).toEqual(['Skills', 'Trades', 'Languages']);
+    ref.goTo({ key: 'languages' });
+    expect(ref.current.label).toBe('Skills, Trades, Languages');
+    expect(ref.jump.type).toBe('languages');
+    expect((await load([type('skills', 'Skills', 34)])).items.map((i) => i.label)).toEqual(['Skills']);
+  });
+});

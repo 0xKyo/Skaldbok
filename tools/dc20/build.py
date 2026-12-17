@@ -301,8 +301,11 @@ def card_text(name: str, body: list[Item], fields: list[str]) -> tuple[list[dict
 
 def spells(items):
     out = []
-    for head, body, groups in entries(items, 3, 69, 114):
-        fields, desc, tables = card_text(head.text, body, ["Source", "School", "Tags", "Cost", "Range", "Duration"])
+    for head, body, groups in entries(items, 3, 68, 114):             # (the first spell is on the page of its school's words)
+        fields, desc, tables = card_text(head.text, body, ["Source", "Spell List", "School", "Tags", "Cost", "Range", "Duration"])
+        for f in fields:
+            if f["label"] == "Spell List":                             # (one spell names its source this way)
+                f["label"] = "Source"
         if not any(f["label"] == "Source" for f in fields):
             continue
         for f in fields:
@@ -483,7 +486,27 @@ def class_features(items, class_cards, class_tables):
         while f["id"] in used:
             f["id"] += "X"
         used.add(f["id"])
+    for cls in class_cards:                             # the class's text does not copy its features: it includes their cards
+        cls["description"] = include_features(cls["name"], cls["description"], [f for f in features if f["class"] == cls["name"]])
     return features
+
+
+def include_features(owner: str, text: str, features) -> str:
+    """A class's text with each feature (its heading and its words) replaced by the line that includes the feature's card."""
+    lines, at = text.split("\n"), 0
+    for f in features:                                  # (in reading order, so a repeated name finds its own)
+        headings = (f["name"], f["name"] + " (Flavor Feature)")
+        body = f["description"].split("\n") if f["description"] else []
+        same = lambda a, b: a == b or (a.startswith("{{table:") and b.startswith("{{table:"))
+        for i in range(at, len(lines) - len(body)):
+            if lines[i] in headings and all(map(same, lines[i + 1:i + 1 + len(body)], body)):
+                f["description"] = "\n".join(lines[i + 1:i + 1 + len(body)])     # (its tables go by the names the class gave them)
+                lines[i:i + 1 + len(body)] = [f"{{{{include: {f['id']}}}}}"]
+                at = i + 1
+                break
+        else:
+            sys.exit(f"{owner}: the text of the feature {f['name']!r} is not in the class's text")
+    return "\n".join(lines)
 
 
 # What the program can do by itself with a trait: the numbers it changes, and the choice it asks for
@@ -504,22 +527,26 @@ TRAIT_EFFECTS = [
 
 def traits(ancestry_cards):
     """Each trait of an ancestry ("(1) Tough: Your HP maximum increases by 1.") as a card: its ancestry, its cost in Ancestry Points,
-    whether it is a default or an expanded one, and what it changes that a sheet can work out."""
+    whether it is a default or an expanded one, and what it changes that a sheet can work out. The ancestry's text does not copy them: each
+    is replaced by the line that includes its card."""
     out = []
     for a in ancestry_cards:
-        kind = "Default"
-        for line in a["description"].split("\n"):
-            line = line.removeprefix("• ").strip()
-            if line in ("Default Traits", "Expanded Traits"):
-                kind = line.split()[0]
-                continue
-            if line == "Beast Traits":
-                kind = "Beast"
-                continue
+        kind, cur, kept = "Default", None, []
+        for raw in a["description"].split("\n"):
+            line = raw.removeprefix("• ").strip()
+            section = {"Default Traits": "Default", "Expanded Traits": "Expanded", "Beast Traits": "Beast"}.get(line)
+            # a heading of a group of traits ("Mobility"), or the words that introduce one: the ancestry's, not the trait's before it
+            heading = line.startswith("The following ") or line.startswith("Below is ") or (len(line) <= 30 and not re.search(r"[.:!?)]$", line))
             m = re.match(r"^\((-?\d+)\)\s*([^:]{2,60}):\s*(.+)$", line)
             if not m:
-                if out and out[-1]["ancestry"] == a["name"] and line and not line.endswith("Traits"):
-                    out[-1]["description"] += "\n" + line            # a trait's text that goes on over more lines
+                if section:
+                    kind, cur = section, None
+                elif heading:
+                    cur = None
+                if cur:
+                    cur["description"] += "\n" + line              # a trait's text that goes on over more lines
+                else:
+                    kept.append(raw)
                 continue
             cost, name, text = int(m.group(1)), m.group(2).strip(), m.group(3).strip()
             card = {"id": camel(a["name"], name), "name": name, "source": SOURCE, "page": a["page"],
@@ -531,12 +558,12 @@ def traits(ancestry_cards):
                 if em:
                     card.update(eff(em))
                     break
+            while any(t["id"] == card["id"] for t in out):
+                card["id"] += "X"
             out.append(card)
-    used = set()
-    for t in out:
-        while t["id"] in used:
-            t["id"] += "X"
-        used.add(t["id"])
+            cur = card
+            kept.append(f"{{{{include: {card['id']}}}}}")
+        a["description"] = "\n".join(kept)
     return out
 
 
@@ -678,6 +705,52 @@ CATEGORIES = [   # key, file, title, intro page of the Rules (optional)
 ]
 
 
+def condense(chapters: list[dict]) -> None:
+    """What the book says in several places, or away from the cards it is about, put together: the pages of the Reference read as one."""
+    by_id = {c["id"]: c for c in chapters}
+
+    def take(source: str, pick, what: str) -> list[dict]:
+        found = [r for r in by_id[source]["children"] if pick(r)]
+        if not found:
+            sys.exit(f"{by_id[source]['name']} has no rules of {what}")
+        by_id[source]["children"] = [r for r in by_id[source]["children"] if r not in found]
+        return [{k: v for k, v in r.items() if k != "tab"} for r in found]
+
+    def page(title: str, rules: list[dict]) -> None:          # a chapter titled like a category is that page's "General Info"
+        cid = f"rule_{title.lower()}"
+        if cid not in by_id:
+            by_id[cid] = {"id": cid, "name": title, "nav": "Reference", "source": SOURCE, "page": rules[0]["page"], "children": []}
+            chapters.append(by_id[cid])
+        by_id[cid]["children"] += rules
+
+    page("Equipment", take("rule_generalRules", lambda r: r.get("tab") == "Equipment", "equipment"))
+    page("Skills", take("rule_coreRules", lambda r: r.get("tab") == "Mastery & Training" and "Combat" not in r["name"], "mastery"))
+    page("Talents", take("rule_characterCreation", lambda r: r.get("tab") == "Talents", "talents"))
+    page("Classes", take("rule_characterCreation", lambda r: r.get("tab") == "Character Paths", "character paths"))
+
+    # the Wild Magic Table is with the spells; the lists of spells by source repeat what every spell card says
+    take("rule_combatRules", lambda r: r["name"] == "Wild Magic Table", "the Wild Magic Table")
+    take("rule_spells", lambda r: r["name"] == "Spells sorted by Sources", "the lists of spells")
+
+    # a page for each School of Magic repeats its section of "Schools of Magic"
+    spells_rules = {r["name"]: r for r in by_id["rule_spells"]["children"]}
+    schools = {s["name"]: s["body"] for s in spells_rules["Schools of Magic"]["sections"]}
+    for name, body in schools.items():
+        own = spells_rules.get(name)
+        if own is None or own.get("sections") or own.get("tables") or not body.startswith(own.get("body", "").strip()):
+            sys.exit(f"the page of the school {name} says more than its section")
+    take("rule_spells", lambda r: r["name"] in schools, "the schools")
+
+    # and a page for each type of Maneuver, its section of "Maneuver Types"
+    kinds = {r["name"]: r for r in by_id["rule_maneuvers"]["children"]}["Maneuver Types"]["sections"]
+    for section in kinds:
+        own = take("rule_maneuvers", lambda r: r["name"] == f"{section['name']} Maneuvers", section["name"])[0]
+        said, more = section["body"].strip(), own["body"].strip()
+        if not more.startswith(said):
+            sys.exit(f"the page of {own['name']} says something else than its section")
+        section["body"] = more
+
+
 def main(pdf: str) -> int:
     items = stream(pdf, 9, 224)
     print(f"read {len(items)} pieces of text")
@@ -711,6 +784,29 @@ def main(pdf: str) -> int:
     else:
         print(f"  (no {starter.PDF_REL}: no Monsters chapter)")
 
+    # the rules about Conditions, Maneuvers and Spellcasting live with their cards: a chapter of their own, titled like the category, is its page's
+    # "General Info"
+    for source_id, about_what, category in (("rule_generalRules", "Conditions", "Conditions"), ("rule_combatRules", "Maneuvers", "Maneuvers"),
+                                            ("rule_combatRules", "Spellcasting", "Spells")):
+        source = next(c for c in chapters if c["id"] == source_id)
+        about = [r for r in source["children"] if r.get("tab") == about_what]
+        if not about:
+            sys.exit(f"{source['name']} has no rules about {about_what}")
+        source["children"] = [r for r in source["children"] if r not in about]
+        chapters.append({"id": f"rule_{category.lower()}", "name": category, "nav": "Reference", "source": SOURCE, "page": about[0]["page"],
+                         "children": [{k: v for k, v in r.items() if k != "tab"} for r in about]})
+    # skills, trades and languages are cards: of their tab of Core Rules only the general rules stay, as their page's "General Info"
+    # (a chapter titled like the Skills); what each one covers is on its card
+    core = next(c for c in chapters if c["id"] == "rule_coreRules")
+    tab = [r for r in core["children"] if r.get("tab") == "Skills, Trades & Languages"]
+    core["children"] = [r for r in core["children"] if r not in tab]
+    named = {r["name"]: {k: v for k, v in r.items() if k != "tab"} for r in tab}
+    if not {"Skills", "Trades", "Languages", "Knowledge"} <= named.keys():
+        sys.exit("Core Rules has not the rules of Skills, Trades and Languages")
+    named["Trades"].setdefault("sections", []).append({"name": "Custom Knowledge Trades", "body": named["Knowledge"]["body"]})
+    chapters.append({"id": "rule_skills", "name": "Skills", "nav": "Reference", "source": SOURCE, "page": named["Skills"]["page"],
+                     "children": [named[n] for n in ("Skills", "Trades", "Languages")]})
+    condense(chapters)
     targets = {r["name"] for c in chapters for r in [c, *c["children"]]}
     cards = [spell_cards, maneuver_cards, condition_cards, talent_cards, ancestry_cards, class_cards, skill_cards, trade_cards, feature_cards,
              trait_cards, language_cards, *gear.values()]

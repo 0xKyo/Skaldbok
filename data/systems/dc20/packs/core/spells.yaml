@@ -1,4 +1,17 @@
 spells:
+  - name: "Arcane Bolt"
+    source: "rulebook"
+    subtitle: "Astromancy · Arcane"
+    fields:
+      - label: "Source"
+        value: "Arcane"
+      - label: "School"
+        value: "Astromancy"
+    description: "Spell Tags: Bludgeoning, Piercing, Slashing\nCost: 1 AP Range: 10 Spaces Duration: Instantaneous\nYou conjure a bolt of pure magical energy that homes in on a target. Make a Ranged Spell Attack against the AD of a target within range. Hit: The target takes 1 Bludgeoning, Slashing or Piercing damage (your choice).\nSpell Enhancements\nRange: (1 AP, Repeatable) The range of the Spell increases by 5 Spaces. You can use this Enhancement a maximum of two times.\nDamage: (1 AP, Repeatable) The damage increases by 1 for 1 target of your choice.\nArcane Missiles: (1 AP + X MP) Choose X additional targets within range using the same Spell Attack for all targets.\nAutonomous: (1 MP) You can Attack a target you’ve seen since the start of your last turn, provided it’s within range and there’s a path between you and the target the projectile can follow. This attack ignores 1/2 or 3/4 Cover and you don’t have DisADV if the target is Unseen by you."
+    page: 68
+    school: "Astromancy"
+    sources:
+      - "Arcane"
   - name: "Arcane Wave"
     source: "rulebook"
     subtitle: "Astromancy · Arcane"
@@ -1742,6 +1755,27 @@ spells:
       - label: "Duration"
         value: "10 Minutes"
     description: "You ward a creature within range against death. Make a DC 15 Spell Check. Failure: The next time the target takes damage that would reduce it to 0 HP, it gains 3 Temp HP before taking the damage and the Spell ends. Success: The target gains 4 Temp HP instead. Success (Each 5): +1 Temp HP. If a creature is already on 0 HP or lower when this Spell is cast on it, the Spell activates when it next take damage instead.\nSpell Enhancements\nRange: (1 AP, Repeatable) The range of the Spell increases by 5 Spaces. You can use this Enhancement a maximum of two times.\nDuration: (1 MP, Repeatable, Sustained) The duration is increased by 1 step (10 min -> 1 hour -> 8 hours -> Long Rest).\nAdditional Temp HP: (1 MP, Repeatable) The target gains an additional 3 Temp HP.\nDoomed Protection: (1 MP, Repeatable) Up to 2 stacks of Doomed ends on the creature."
+    page: 100
+    school: "Invocation"
+    sources:
+      - "Divine"
+  - name: "Divine Protection"
+    source: "rulebook"
+    subtitle: "Invocation · Divine"
+    fields:
+      - label: "Source"
+        value: "Divine"
+      - label: "School"
+        value: "Invocation"
+      - label: "Tags"
+        value: "Death, Ward"
+      - label: "Cost"
+        value: "1 AP"
+      - label: "Range"
+        value: "1 Space"
+      - label: "Duration"
+        value: "Instantaneous"
+    description: "You magically transfer damage from an ally to yourself.\nTrigger: A target you can see within range is Hit by an Attack.\nReaction: The damage of the Attack is shared between you and the target. The damage you take bypasses any Damage Reduction you have.\nSpell Enhancements\nTargets: (1 AP, Repeatable) You can target 1 additional creature within range that’s also targeted by the same Attack.\nResistance: (1 MP or 2 AP) The target gains Resistance (Half) to the damage taken from the Attack. If you spent 2 AP to use this Enhancement you also gain Resistance (Half) to any damage you take from using this Spell. The cost of this Enhancement doubles if you take the Targets Enhancement.\nForbearance: (1 MP) If the damage taken reduces the target below their Death’s Door Threshold, they avoid dying for 1 Round. If their HP is restored to 1 HP or higher before the duration ends, they avoid dying. The cost of this Enhancement increases to 2 MP if you take the Targets Enhancement.\nExample: A creature with a Death’s Door Threshold of 4 will die if their HP is reduced to -4 or lower. If that creature is targeted by this Spell with the Forbearance Enhancement, damage from an Attack that reduces them to -4 HP or lower would not kill that creature for 1 Round (they remain at -4 HP regardless of how much damage was taken). If the creature regains 5 HP, enough to get them from -4 HP to 1 HP, they would avoid dying when the 1 Round has passed."
     page: 100
     school: "Invocation"
     sources:

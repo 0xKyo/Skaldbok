@@ -34,7 +34,7 @@ describe('the GM and a player in two tabs of the same browser', () => {
 
 describe('captureToken', () => {
   it('takes the token from the personal link and keeps it, in the browser and in the address bar', () => {
-    const win = fakeWindow('http://x/?t=abc123&lang=en#chat');
+    const win = fakeWindow('http://x/?t=abc123&lang=en#rules');
     expect(captureToken(win)).toBe('abc123');
     expect(win.history.replaceState).not.toHaveBeenCalled();
     expect(win.location.search).toBe('?t=abc123&lang=en');
@@ -79,7 +79,7 @@ describe('apiSend', () => {
   });
 
   it('reports a dead connection as status 0', async () => {
-    const error = await apiSend('POST', '/chat', 'tok', {}, vi.fn(async () => { throw new TypeError('failed'); })).catch((e) => e);
+    const error = await apiSend('PATCH', '/me', 'tok', {}, vi.fn(async () => { throw new TypeError('failed'); })).catch((e) => e);
     expect(error.status).toBe(0);
   });
 });

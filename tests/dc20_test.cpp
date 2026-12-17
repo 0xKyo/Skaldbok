@@ -157,6 +157,36 @@ int main(int argc, char** argv) {
     check(view["doc"].contains("hp") && !view["doc"].contains("class") && sheetView(doc, content, true)["doc"].contains("class"), "the editable part: the class only for the GM");
     check(view["points"]["skills"]["total"] == 6 && view["issues"].empty(), "the points the sheet has (5 + Intelligence 1)");
 
+    // ---- a class's text includes its features' cards, and every card and table it names is there
+    Kind classKind{};
+    check(kindFromKey("class", classKind), "there are classes");
+    size_t included = 0, drawn = 0, tables = 0, tablesDrawn = 0;
+    const auto markers = [](const std::string& text, const std::string& what) {
+        size_t n = 0;
+        for (size_t at = text.find(what); at != std::string::npos; at = text.find(what, at + 1)) ++n;
+        return n;
+    };
+    for (const Entry& c : content.entries(classKind)) {
+        const json card = publicCard(content, c);
+        included += markers(c.body, "{{include:");
+        drawn += card["includes"].size();
+        for (const json& f : card["includes"]) {
+            tables += markers(f["body"].get<std::string>(), "{{table:");
+            tablesDrawn += f["tables"].size();
+        }
+    }
+    check(included >= 100 && drawn == included, "every feature a class includes is a card");
+    check(tables >= 3 && tablesDrawn == tables, "the tables inside those features travel with them");
+    // ---- an ancestry's text includes each of its traits' cards, in the same way
+    Kind ancestryKind{}, traitKind{};
+    check(kindFromKey("ancestry", ancestryKind) && kindFromKey("trait", traitKind), "there are ancestries and traits");
+    size_t traitLines = 0, traitCards = 0;
+    for (const Entry& a : content.entries(ancestryKind)) {
+        traitLines += markers(a.body, "{{include:");
+        traitCards += publicCard(content, a)["includes"].size();
+    }
+    check(traitLines == content.entries(traitKind).size() && traitCards == traitLines, "every trait is a card inside its ancestry");
+
     // ---- monsters: the Starter Pack's in Core, the Bestiary's in its own pack (tools/dc20/monsters.py writes both)
     Kind creature{};
     check(kindFromKey("creature", creature) && content.entries(creature).size() == 5, "Core has the Starter Pack's five monsters");

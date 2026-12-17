@@ -568,24 +568,24 @@ const short = (text, max = 110) => (text.length > max ? `${text.slice(0, max)}â€
 .step-body h3 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 500; }
 .foot { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line); }
 .note { margin-left: 12px; }
-.btn { padding: 4px 14px; border: 1px solid var(--line); border-radius: 6px; background: #e3d3a1; color: var(--ink); font: inherit; cursor: pointer; }
+.btn { padding: 4px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--button-bg); color: var(--ink); font: inherit; cursor: pointer; }
 .btn:disabled { opacity: 0.45; cursor: default; }
 .btn.small { padding: 1px 8px; font-size: 0.8rem; }
 .btn.ghost { background: none; }
-.btn.primary { background: var(--green-dark); border-color: var(--green-dark); color: #f3ead2; font-weight: 600; }
+.btn.primary { background: var(--green-dark); border-color: var(--green-dark); color: var(--on-accent); font-weight: 600; }
 .choice { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; margin-top: 4px; padding: 6px 10px; border: 0; border-radius: 6px; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
 .choice:hover { background: var(--parchment); }
-.choice.on { background: #bcd9cf; }
+.choice.on { background: var(--choice-bg); }
 .choice span { font-size: 0.85rem; }
 .detail { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
 .muted { color: var(--muted); }
 .gold { color: var(--brown, #8a6d2f); }
 .accent { color: var(--green-dark); }
-.error { color: var(--danger, #c0392b); }
+.error { color: var(--danger); }
 .fields th { text-align: left; padding-right: 12px; color: var(--muted); font-weight: 500; vertical-align: top; }
 .attrs { border-collapse: collapse; margin-top: 8px; width: 100%; }
 .attrs th, .attrs td { padding: 3px 12px 3px 0; text-align: left; }
-.attrs input.bad { color: var(--danger, #c0392b); border-color: var(--danger, #c0392b); outline-color: var(--danger, #c0392b); }
+.attrs input.bad { color: var(--danger); border-color: var(--danger); outline-color: var(--danger); }
 .attrs input { width: 56px; font: inherit; padding: 2px 4px; }
 .swap { margin-top: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .derived { flex-basis: 100%; margin: 8px 0 0; }
@@ -594,8 +594,8 @@ const short = (text, max = 110) => (text.length > max ? `${text.slice(0, max)}â€
 .schools { display: grid; gap: 4px; margin: 4px 0 12px; padding: 8px 12px; border: 2px solid var(--green-dark); border-radius: var(--radius); background: var(--cream); }
 .radio { display: inline-block; margin-left: 12px; }
 .custom-filter { display: flex; gap: 8px; margin: 6px 0; }
-.custom-filter input { flex: 1; font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fbf6e6; color: var(--ink); }
-.custom-choices { max-height: 220px; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 12px; background: #fbf6e6; }
+.custom-filter input { flex: 1; font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--ink); }
+.custom-choices { max-height: 220px; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 12px; background: var(--field); }
 .custom-choice { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 5px 10px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
 .custom-choice:hover { background: var(--parchment); }
 .grow { flex: 1; }
@@ -604,7 +604,7 @@ const short = (text, max = 110) => (text.length > max ? `${text.slice(0, max)}â€
 .total { margin: 10px 0 0; }
 .gear-row { padding: 3px 0; display: flex; gap: 8px; align-items: center; }
 .field { display: flex; flex-direction: column; gap: 3px; margin-top: 10px; max-width: 340px; }
-.field input, select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fbf6e6; color: var(--ink); }
+.field input, select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--ink); }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
 .summary { white-space: pre-wrap; font: inherit; margin: 8px 0 0; }
 @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }

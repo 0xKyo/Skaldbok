@@ -2,11 +2,12 @@
 // The adventures the GM has loaded (a pack with an adventure.yaml): a dropdown to pick one, its outline on the left (chapters, sections,
 // locations) and the text of what is picked on the right. A chapter shows its text and the list of what is in it; anything else shows its
 // text and, below, everything inside it (the NPCs, sidebars, tables...) in the order of the book.
-import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { ApiError, apiGet, apiSend } from '../api.js';
 import { t } from '../i18n.js';
 import DataTable from './DataTable.vue';
 import AdventurePicture from './AdventurePicture.vue';
+import HomebrewAdventure from './HomebrewAdventure.vue';
 import LinkedText from './LinkedText.vue';
 import PinButton from './PinButton.vue';
 
@@ -27,6 +28,22 @@ const loadError = ref('');
 const loading = ref(false);
 const nav = inject('nav', null);      // back and forward between what was looked at (App provides it)
 let pendingNav = null;                // a step being put back that has to wait for its adventure to load
+
+// writing adventures of one's own, in place of reading them
+const writing = ref(false);
+async function doneWriting() {
+  writing.value = false;
+  try {
+    adventures.value = (await apiGet('/gm/adventures', props.token)).adventures ?? [];
+    loadError.value = '';
+    const open = adventures.value.some((a) => a.id === chosen.value) ? chosen.value : '';
+    chosen.value = '';                                   // read it again: it may be what was just written
+    await nextTick();
+    chosen.value = open || (adventures.value[0]?.id ?? '');
+  } catch (e) {
+    loadError.value = e instanceof ApiError ? e.message : t('Could not load the adventures.');
+  }
+}
 
 onMounted(async () => {
   pendingNav = nav?.restoring.value ? nav.slice('adv') : null;      // opened by going back to this tab
@@ -380,6 +397,12 @@ if (nav) {
 
 <template>
   <section class="adventures" data-test="adventures">
+    <div class="write-bar">
+      <button v-if="!writing" type="button" class="vtab" data-test="adventure-write" @click="writing = true">{{ t('Write adventures') }}</button>
+      <button v-else type="button" class="link" data-test="adventure-done" @click="doneWriting">← {{ t('Back to reading') }}</button>
+    </div>
+    <HomebrewAdventure v-if="writing" :token="token" />
+    <template v-else>
     <p v-if="loadError" class="error" data-test="load-error">{{ loadError }}</p>
 
     <p v-if="!adventures.length && !loadError" class="muted" data-test="none">{{ t('There is no adventure loaded. An adventure is a pack with an') }} <code>adventure.yaml</code>.</p>
@@ -511,12 +534,13 @@ if (nav) {
         </template>
       </article>
     </div>
+      </template>
   </section>
 </template>
 
 <style scoped>
 .picker { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
-.picker select { font: inherit; color: var(--ink); padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fbf6e6; }
+.picker select { font: inherit; color: var(--ink); padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); }
 .layout { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
 @media (min-width: 820px) { .layout { grid-template-columns: minmax(230px, 320px) 1fr; } .back { display: none; } .outline { position: sticky; top: 8px; max-height: calc(100vh - 120px); overflow-y: auto; } }
 @media (max-width: 819px) { .layout:not(.content-open) .page { display: none; } .layout.content-open .outline { display: none; } }
@@ -524,13 +548,13 @@ if (nav) {
 .views { display: flex; gap: 6px; margin-bottom: 10px; }
 .vtab { padding: 4px 16px; border: 1px solid var(--green-dark); border-radius: 20px; background: none; color: var(--green-dark); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
 .vtab:hover { background: var(--parchment); }
-.vtab.active { background: var(--green-dark); color: #f3ead2; }
-.npc-search { width: 100%; box-sizing: border-box; font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fbf6e6; margin-bottom: 6px; }
+.vtab.active { background: var(--green-dark); color: var(--on-accent); }
+.npc-search { width: 100%; box-sizing: border-box; font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); margin-bottom: 6px; }
 .check { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
 .ngroup { margin: 10px 0 2px; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brown); }
 .nrow { display: flex; flex-direction: column; align-items: flex-start; width: 100%; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: var(--ink); text-align: left; padding: 5px 8px; cursor: pointer; }
 .nrow:hover { background: var(--parchment); }
-.nrow.active { background: var(--green-dark); color: #f3ead2; }
+.nrow.active { background: var(--green-dark); color: var(--on-accent); }
 .nname { font-weight: 600; font-size: 0.9rem; }
 .nplace { font-size: 0.75rem; opacity: 0.7; }
 .jump-back { display: block; margin: 0 0 6px; border: 0; background: none; color: var(--brown); font: inherit; font-size: 0.85rem; cursor: pointer; padding: 0; }
@@ -546,7 +570,7 @@ if (nav) {
 .hint { padding: 1rem; }
 .notes { margin-top: 16px; padding-top: 8px; border-top: 1px solid var(--line); }
 .notes h3 { border-top: 0; margin-top: 0; }
-.notes textarea { width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fbf6e6; resize: vertical; }
+.notes textarea { width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); resize: vertical; }
 .note-status { margin: 4px 0 0; font-size: 0.8rem; }
 .has-note { color: var(--brown); }
 .orow { display: flex; align-items: baseline; }
@@ -554,9 +578,9 @@ if (nav) {
 .olabel { flex: 1; text-align: left; border: 0; border-radius: 6px; background: none; font: inherit; font-size: 0.9rem; color: var(--ink); padding: 3px 6px; cursor: pointer; }
 .olabel.chapter { font-weight: 700; color: var(--green-dark); }
 .olabel:hover { background: var(--parchment); }
-.olabel.active { background: var(--green-dark); color: #f3ead2; }
+.olabel.active { background: var(--green-dark); color: var(--on-accent); }
 .num { color: var(--brown); margin-right: 4px; }
-.olabel.active .num { color: #f3ead2; }
+.olabel.active .num { color: var(--on-accent); }
 .page { padding: 12px 16px; }
 .page h2 { margin: 0 0 8px; font-size: 1.25rem; color: var(--green-dark); }
 .page h3 { margin: 18px 0 6px; font-size: 1rem; color: var(--green-dark); border-top: 1px solid var(--line); padding-top: 10px; }
@@ -572,5 +596,5 @@ if (nav) {
 .contents a { color: var(--green-dark); }
 .inner.deeper { margin-left: 12px; padding-left: 10px; border-left: 2px solid var(--line); }
 .muted { color: var(--muted); }
-.error { color: var(--danger, #c0392b); }
+.error { color: var(--danger); }
 </style>

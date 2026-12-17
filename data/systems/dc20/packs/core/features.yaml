@@ -413,7 +413,7 @@ features:
   - name: "Wild Form Stat Block"
     source: "rulebook"
     subtitle: "Druid · Level 1"
-    description: "Small or Medium Beast (your choice)\n{{table: Wild Form Stat Block}}\nDC Tip: Shapeshifting presents a unique problem for players, since they can have Mastery in something that’s physically difficult or even impossible for them. Fish don’t pick locks and slugs can’t intimidate, but maybe a monkey can. Consider changing DCs for Checks in some animal forms."
+    description: "Small or Medium Beast (your choice)\n{{table: Druid (2)}}\nDC Tip: Shapeshifting presents a unique problem for players, since they can have Mastery in something that’s physically difficult or even impossible for them. Fish don’t pick locks and slugs can’t intimidate, but maybe a monkey can. Consider changing DCs for Checks in some animal forms."
     page: 196
     id: "druidWildFormStatBlock"
     class: "Druid"
@@ -887,7 +887,7 @@ features:
   - name: "Rune Names"
     source: "rulebook"
     subtitle: "Spellblade · Rune Knight · Level 3"
-    description: "Here’s a section to add some flavor to the names of the runes.\n{{table: Rune Names}}"
+    description: "Here’s a section to add some flavor to the names of the runes.\n{{table: Spellblade (2)}}"
     page: 217
     id: "spellbladeRuneKnightRuneNames"
     class: "Spellblade"

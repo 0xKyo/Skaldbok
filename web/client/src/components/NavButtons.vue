@@ -16,6 +16,6 @@ const nav = inject('nav', null);
 <style scoped>
 .nav-buttons { display: inline-flex; gap: 4px; align-self: center; }
 .nav-btn { width: 30px; height: 26px; padding: 0; border: 1px solid var(--green-dark); border-radius: 14px; background: none; color: var(--green-dark); font-size: 0.7rem; line-height: 1; cursor: pointer; }
-.nav-btn:hover:not(:disabled) { background: var(--green-dark); color: #f3ead2; }
+.nav-btn:hover:not(:disabled) { background: var(--green-dark); color: var(--on-accent); }
 .nav-btn:disabled { opacity: 0.35; cursor: default; }
 </style>

@@ -25,7 +25,7 @@ bool isDir(const std::string& path) {
     return SDL_GetPathInfo(path.c_str(), &info) && info.type == SDL_PATHTYPE_DIRECTORY;
 }
 
-// "chat/c1/m-1.json": every part a plain name, never "..", a drive or a backslash.
+// "characters/c1.yaml": every part a plain name, never "..", a drive or a backslash.
 bool plainPath(const std::string& path) {
     if (path.empty() || path.size() > 200) return false;
     size_t from = 0;

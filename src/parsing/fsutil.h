@@ -19,6 +19,8 @@ std::string withoutTrailingSlash(std::string path);                 // "dir/" an
 std::string stampedId(std::string_view prefix);
 // Ids that end up in file names: letters, digits, '-' and '_' only (no path tricks).
 bool safeId(std::string_view id);
+// png, jpg, gif or webp, judged by the bytes (never by a name); "" if these bytes are not a picture
+std::string imageExtension(std::string_view bytes);
 
 }  // namespace gm::fs
 

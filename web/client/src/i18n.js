@@ -48,7 +48,7 @@ export function useDefault(l) {
 }
 
 /**
- * The text in the language of the page. `params` fill the "{name}" marks of the text: t('Chat ({n})', { n: 3 }).
+ * The text in the language of the page. `params` fill the "{name}" marks of the text: t('Error {n}', { n: 3 }).
  */
 export function t(text, params) {
   const dict = DICTIONARIES[lang.value];

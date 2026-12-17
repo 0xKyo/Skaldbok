@@ -6,7 +6,6 @@
 
 #include <SDL3/SDL.h>
 
-#include "game/messages.h"
 #include "parsing/content.h"
 #include "parsing/fsutil.h"
 #include "parsing/fts.h"
@@ -272,7 +271,7 @@ HomebrewResult deleteAdventure(const std::string& prefsDir, const std::string& i
 HomebrewResult saveAdventureImage(const std::string& prefsDir, const std::string& id, std::string_view bytes) {
     const std::string dir = adventureDir(prefsDir, id);
     if (dir.empty()) return failure(404, "There is no such adventure.");
-    const std::string ext = MessageStore::imageExtension(bytes);
+    const std::string ext = fs::imageExtension(bytes);
     if (ext != "png" && ext != "jpg" && ext != "webp") return failure(400, "The picture must be a PNG, JPEG or WebP file.");
     if (bytes.size() > kMaxImage) return failure(413, "The picture is too big (8 MB at most).");
     SDL_CreateDirectory((dir + "/images").c_str());

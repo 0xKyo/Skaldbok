@@ -18,7 +18,8 @@ const emit = defineEmits(['follow']);
 
 <template>
   <template v-for="(b, i) in textBlocks(text, tables, includes)" :key="i">
-    <IncludedCard v-if="b.card" :card="b.card" @follow="emit('follow', $event)" />
+    <!-- (a class's features start closed: its page is a list of them, each opened when wanted) -->
+    <IncludedCard v-if="b.card" :card="b.card" :start-open="!['feature', 'trait'].includes(b.card.kind)" @follow="emit('follow', $event)" />
     <DataTable v-else-if="b.table" :table="b.table" :pinnable="pinnable" />
     <ul v-else-if="b.list" class="rule-list"><li v-for="(it, k) in b.list" :key="k"><RuleText :text="it" @follow="emit('follow', $event)" /></li></ul>
     <p v-else :class="intro ? 'intro-p' : 'block-p'"><RuleText :text="b.text" @follow="emit('follow', $event)" /></p>

@@ -1,7 +1,9 @@
 // Shared reference state for the GM sidebar and the player Rules tab: one merged, alphabetical index of
 // content types + rules chapters. An index entry can have several tabs:
 //  - a chapter titled like a content type becomes that entry's "General info" tab;
-//  - GROUPS folds other content types into one entry (Gear holds Weapons and Armor).
+//  - GROUPS folds other content types into one entry (Gear holds Weapons and Armor);
+//  - a system with no Gear page but several kinds of equipment (DC20) gets an Equipment entry, one tab for each;
+//  - a system with skills and also trades or languages (DC20) has them in one entry, one tab for each.
 import { computed, reactive, ref } from 'vue';
 import { apiGet } from './api.js';
 import { locale, t } from './i18n.js';
@@ -13,6 +15,48 @@ const GROUPS = {
   gear: { first: 'General', others: [{ id: 'weapons', label: 'Weapons' }, { id: 'armor', label: 'Armor' }] },
 };
 
+// the content types that are equipment, folded into one "Equipment" entry when the system has no Gear page to hold them
+const EQUIPMENT = ['armor', 'shields', 'focuses', 'weapons'];
+
+function foldEquipment(list) {
+  const parts = list.filter((i) => EQUIPMENT.includes(i.type));
+  if (parts.length < 2 || list.some((i) => i.type === 'gear')) return list;
+  parts.sort((a, b) => a.label.localeCompare(b.label, locale()));
+  const tabs = parts.map((p) => ({ label: p.label, mode: 'tables', type: p.type, count: p.count }));
+  for (const p of parts) tabs.push(...p.tabs.filter((x) => x.mode === 'rules'));   // (the general text of one of them, if it has one)
+  const equipment = { mode: 'tables', type: 'equipment', label: t('Equipment'), count: parts.reduce((n, p) => n + p.count, 0), tabs };
+  return [...list.filter((i) => !parts.includes(i)), equipment];
+}
+
+// what a character can be trained in, folded into one entry when there is more than skills
+const TRAINING = ['skills', 'trades', 'languages'];
+
+function foldTraining(list) {
+  const parts = TRAINING.map((type) => list.find((i) => i.type === type)).filter(Boolean);      // (in this order, not by name)
+  if (parts.length < 2) return list;
+  const tabs = parts.map((p) => ({ label: p.label, mode: 'tables', type: p.type, count: p.count }));
+  for (const p of parts) tabs.push(...p.tabs.filter((x) => x.mode === 'rules'));
+  const label = t('Skills, Trades, Languages');
+  const training = { mode: 'tables', type: 'training', label, count: parts.reduce((n, p) => n + p.count, 0), tabs };
+  return [...list.filter((i) => !parts.includes(i)), training];
+}
+
+// content types that live inside another one's entry, as more tabs of it (the count stays the host's)
+const NESTED = { ancestries: ['traits'], classes: ['features'] };
+
+function nest(list) {
+  const moved = new Set();
+  const out = list.map((host) => {
+    const parts = list.filter((i) => NESTED[host.type]?.includes(i.type));
+    if (!parts.length) return host;
+    const own = host.tabs.length ? host.tabs : [{ label: host.label, mode: 'tables', type: host.type, count: host.count }];
+    parts.forEach((p) => moved.add(p));
+    const added = parts.map((p) => ({ label: p.label, mode: 'tables', type: p.type, count: p.count }));
+    return { ...host, tabs: [own[0], ...added, ...own.slice(1)] };
+  });
+  return out.filter((i) => !moved.has(i));
+}
+
 export function useReference(token, gmPrefix = '') {
   const contentTypes = ref([]); // [{id, label, count}]
   const rulesChapters = ref([]); // [{key, title, introOnly?}]
@@ -23,7 +67,7 @@ export function useReference(token, gmPrefix = '') {
     const typeById = new Map(contentTypes.value.map((t) => [t.id, t]));
     const absorbed = new Set();
     const merged = new Set();
-    const list = contentTypes.value.map((type) => {
+    let list = contentTypes.value.map((type) => {
       const group = GROUPS[type.id];
       // the general text of a type is an intro-only chapter with the type's id as key ("Magic" for spells), or a chapter titled like it
       const ch = rulesChapters.value.find((r) => r.introOnly && r.key === type.id) ?? rulesChapters.value.find((r) => sameLabel(r.title, type.label));
@@ -52,6 +96,14 @@ export function useReference(token, gmPrefix = '') {
       }
       return { mode: 'tables', type: type.id, label: !group && ch ? ch.title : type.label, count, tabs };
     }).filter((i) => !absorbed.has(i.type));
+    list = nest(foldTraining(foldEquipment(list)));
+    // (the general text of the equipment, when there is an entry that was made to hold it)
+    const gear = list.find((i) => i.type === 'equipment');
+    const about = rulesChapters.value.find((r) => r.key === 'equipment' && !merged.has(r.key));
+    if (gear && about) {
+      merged.add(about.key);
+      gear.tabs.push({ label: t('General Info'), mode: 'rules', type: about.key });
+    }
     for (const r of rulesChapters.value) {
       if (!merged.has(r.key)) list.push({ mode: 'rules', type: r.key, label: r.title, count: null, tabs: [] });
     }

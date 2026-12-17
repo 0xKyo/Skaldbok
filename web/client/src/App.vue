@@ -2,7 +2,6 @@
 // App root: detects GM vs player mode from the URL token (?gm=... or ?t=...) and renders the matching view.
 import { computed, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue';
 import { ApiError, apiGet, apiSend, captureToken, captureGmToken, forgetToken } from './api.js';
-import ChatView from './components/ChatView.vue';
 import GmView from './components/GmView.vue';
 import BackupMenu from './components/BackupMenu.vue';
 import LangSwitch from './components/LangSwitch.vue';
@@ -11,6 +10,7 @@ import NavButtons from './components/NavButtons.vue';
 import ReferenceView from './components/ReferenceView.vue';
 import { sheetFor } from './systems/index.js';
 import { locale, t } from './i18n.js';
+import { followSystem } from './theme.js';
 import { createNav } from './nav.js';
 import { useReference } from './reference.js';
 
@@ -19,39 +19,22 @@ const POLL_MS = 3000; // a change by the GM shows up within a few seconds
 const gmToken = ref(captureGmToken());
 const token = ref(captureToken());
 const me = ref(null);
-const chat = ref({ messages: [], gmRead: '', playerRead: '' });
 const problem = ref(''); // why the link does not work
 const offline = ref(false);
 const lastUpdate = ref(null);
-const tab = ref(['sheet', 'chat', 'rules'].includes(window.location.hash.slice(1)) ? window.location.hash.slice(1) : 'sheet');
+const tab = ref(['sheet', 'rules'].includes(window.location.hash.slice(1)) ? window.location.hash.slice(1) : 'sheet');
 const reference = useReference(() => token.value); // shared with the GM view; kept here so it survives tab switches
 let timer = null;
 const nav = createNav();            // back and forward between what was looked at; the parts of the app report to it
 provide('nav', nav);
 
-// what the GM wrote after the last message this player read (the server keeps the marker, so it follows them from phone to phone)
-const unread = computed(() => chat.value.messages.filter((m) => m.from === 'gm' && m.id > chat.value.playerRead).length);
 const tabs = computed(() => [
   { id: 'sheet', label: t('My character') },
-  { id: 'chat', label: unread.value && tab.value !== 'chat' ? t('Chat ({n})', { n: unread.value }) : t('Chat') },
   { id: 'rules', label: t('Rules') },
 ]);
 
-// Looking at the chat is reading it.
-async function markRead() {
-  if (tab.value !== 'chat' || !unread.value) return;
-  const newest = chat.value.messages[chat.value.messages.length - 1].id;
-  chat.value = { ...chat.value, playerRead: newest };
-  try {
-    await apiSend('POST', '/chat/read', token.value, { upTo: newest });
-  } catch {
-    /* the next look tries again */
-  }
-}
-
 function pick(id, replace = false) {
   tab.value = id;
-  markRead();
   const url = `${window.location.pathname}${window.location.search}#${id}`;
   if (replace) window.history.replaceState(null, '', url);
   else window.history.pushState(null, '', url);
@@ -64,9 +47,12 @@ watch(() => nav.tick.value, () => {
   if (!gmToken.value && t && t !== tab.value) pick(t, true);
 });
 
+// a player's page takes the colors of the system the table plays (the GM's takes them from SystemSwitch)
+watch(() => me.value?.running?.id, followSystem);
+
 const onPopState = () => {
   const id = window.location.hash.slice(1);
-  if (['sheet', 'chat', 'rules'].includes(id)) tab.value = id;
+  if (['sheet', 'rules'].includes(id)) tab.value = id;
 };
 
 function goToRules(target) {
@@ -77,13 +63,11 @@ function goToRules(target) {
 async function refresh() {
   if (!token.value) return;
   try {
-    const [mine, thread] = await Promise.all([apiGet('/me', token.value), apiGet('/chat', token.value).catch(() => null)]);
+    const mine = await apiGet('/me', token.value);
     // the GM switched the game system: the sheet and the Reference are the other one's now (the address keeps the link)
     if (me.value?.running?.id && mine?.running?.id && me.value.running.id !== mine.running.id) return window.location.reload();
     me.value = mine;
-    if (thread) chat.value = thread; // an older server has no chat: the rest still works
     if (!reference.items.length) reference.load().catch(() => {});
-    markRead();
     offline.value = false;
     problem.value = '';
     lastUpdate.value = new Date();
@@ -179,7 +163,6 @@ document.title = 'Skaldbok';                         // the tab is always called
         </span>
       </header>
       <component :is="sheetFor(me)" v-if="tab === 'sheet'" :me="me" :token="token" @updated="(fresh) => (me = fresh)" @goto-rules="goToRules" />
-      <ChatView v-else-if="tab === 'chat'" :thread="chat" :token="token" @sent="refresh" />
       <ReferenceView v-else-if="tab === 'rules'" :state="reference" :token="token" />
     </template>
   </main>

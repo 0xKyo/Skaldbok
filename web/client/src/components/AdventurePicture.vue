@@ -59,7 +59,7 @@ const pinPicture = () => ({ type: 'image', key: `image:${props.adventure}:${prop
 
 <style scoped>
 .pic { margin: 6px 0 10px; position: relative; }
-.pin-corner { position: absolute; top: 4px; right: 4px; opacity: 0; transition: opacity 0.15s; background: rgba(251, 246, 230, 0.92); border-radius: 12px; }
+.pin-corner { position: absolute; top: 4px; right: 4px; opacity: 0; transition: opacity 0.15s; background: var(--field-veil); border-radius: 12px; }
 .pic:hover .pin-corner, .pin-corner:focus-visible { opacity: 1; }
 .pic img { display: block; width: 100%; height: auto; cursor: zoom-in; }
 .pic.maps img { border: 1px solid var(--line); border-radius: 6px; }
@@ -70,5 +70,5 @@ const pinPicture = () => ({ type: 'image', key: `image:${props.adventure}:${prop
 .pic-missing { font-size: 0.8rem; }
 @media (max-width: 560px) { .pic.people { width: 110px; } .pic.art { width: 130px; } }
 .lightbox { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20, 16, 8, 0.82); cursor: zoom-out; }
-.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; background: #fbf6e6; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; background: var(--field); }
 </style>

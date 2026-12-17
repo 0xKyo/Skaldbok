@@ -1,8 +1,8 @@
 // The web application, independent of any socket: a request goes in, a response comes out. This makes it testable
 // without a network; web_server.h puts it on HTTP.
 //
-// The players' page: they see their sheet and the rules, and can edit their own sheet and write in their own chat, nothing else.
-// The GM app writes the files (characters/, chat/, packs/, settings.json) and so does this, one field at a time; it reads
+// The players' page: they see their sheet and the rules, and can edit their own sheet, nothing else.
+// The GM app writes the files (characters/, packs/, settings.json) and so does this, one field at a time; it reads
 // them again whenever they change, so what the GM does shows up within a second, whether or not the GM app is running.
 #pragma once
 
@@ -20,7 +20,6 @@
 #include "game/dice.h"
 #include "parsing/content.h"
 #include "game/changelog.h"
-#include "game/messages.h"
 #include "parsing/packs.h"
 #include "parsing/systems.h"
 #include "web/web_access.h"
@@ -86,9 +85,6 @@ private:
     WebResponse gmApi(const WebRequest& request, long long now);
     std::optional<WebResponse> referenceApi(const std::string& sub, const WebRequest& request, const std::string& prefix);
     WebResponse serveStatic(const WebRequest& request);
-    WebResponse chatImage(const std::string& characterId, const std::string& messageId);
-    WebResponse postChat(const WebRequest& request, const std::string& characterId);
-    WebResponse postGmChat(const WebRequest& request, const std::string& characterId);
     WebResponse editSheet(const WebRequest& request, const std::string& characterId, long long now, bool asPlayer);
     bool tooManyWrites(const std::string& characterId, long long now);
     void refresh(long long now);
@@ -125,12 +121,11 @@ private:
     std::unique_ptr<PackManager> packs_;
     std::string contentSignature_;
     DirCache<CharacterFile> characters_;
-    MessageStore chat_;                                  // the conversation with the GM, written by both programs
     ChangeLog changes_;                                  // what players changed on their sheets
     WebAccess access_;
     long long refreshedAt_ = -1;
     std::map<std::string, std::vector<long long>> failures_;
-    std::map<std::string, std::vector<long long>> writes_;      // per character: when they last wrote (chat, sheet edits)
+    std::map<std::string, std::vector<long long>> writes_;      // per character: when they last changed their sheet
 };
 
 }  // namespace gm

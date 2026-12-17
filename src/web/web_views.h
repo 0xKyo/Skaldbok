@@ -8,7 +8,6 @@
 
 #include "parsing/content.h"
 #include "parsing/jsonutil.h"
-#include "game/messages.h"
 
 namespace gm {
 

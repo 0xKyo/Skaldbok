@@ -478,8 +478,8 @@ const identity = computed(() => [props.me.ancestries.map((a) => a.name).join(' /
 <style scoped>
 .dc-sheet { display: flex; flex-direction: column; gap: 12px; min-width: 0; max-width: 100%; box-sizing: border-box; }
 .dc-tools, .dc-issues { display: flex; flex-direction: column; gap: 6px; }
-.issue { background: #f6d9d4; border: 1px solid var(--red); border-radius: 8px; padding: 6px 10px; }
-.issue.rejected { background: #f2c6bf; }
+.issue { background: var(--bad-bg); border: 1px solid var(--red); border-radius: 8px; padding: 6px 10px; }
+.issue.rejected { background: var(--issue-strong-2); }
 .dc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px; border-bottom: 2px solid var(--brown); padding-bottom: 8px; }
 .dc-name { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .dc-name h2 { margin: 0; font-family: var(--display); font-size: 1.8rem; color: var(--brown); }
@@ -501,10 +501,10 @@ const identity = computed(() => [props.me.ancestries.map((a) => a.name).join(' /
 .bar { height: 6px; background: var(--parchment-dark); border-radius: 3px; overflow: hidden; }
 .fill { height: 100%; background: var(--green); transition: width 0.2s; }
 .pool.hp .fill { background: var(--red); }
-.pool.mp .fill { background: #4a6fa5; }
+.pool.mp .fill { background: var(--mp); }
 .pool.sp .fill { background: var(--yellow); }
 .pool.bloodied, .pool.well { border-color: var(--red); }
-.pool.door, .pool.dead { border-color: var(--red-dark); background: #f3d6d0; }
+.pool.door, .pool.dead { border-color: var(--red-dark); background: var(--bad-strong); }
 .pool-edit { display: flex; gap: 4px; align-items: center; }
 .pool-edit :deep(input) { width: 4em; text-align: center; }
 .pm { min-width: 28px; border: 1px solid var(--line); background: var(--parchment); border-radius: 6px; cursor: pointer; }
@@ -525,7 +525,7 @@ const identity = computed(() => [props.me.ancestries.map((a) => a.name).join(' /
 .attrs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .attr { border: 1px solid var(--line); border-radius: 8px; padding: 6px; display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'short value' 'name name' 'save save'; align-items: center; background: var(--paper); }
 .attr.prime { border: 2px solid var(--green); }
-.attr.bad { border-color: var(--red); background: #f6d9d4; }
+.attr.bad { border-color: var(--red); background: var(--bad-bg); }
 .attr-short { grid-area: short; font-family: var(--display); font-weight: bold; color: var(--brown); }
 .attr-value, .attr :deep(input) { grid-area: value; font-size: 1.5rem; font-weight: bold; text-align: right; }
 .attr :deep(input) { width: 3em; justify-self: end; font-size: 1.1rem; }
@@ -548,14 +548,14 @@ const identity = computed(() => [props.me.ancestries.map((a) => a.name).join(' /
 
 .conditions { display: flex; flex-wrap: wrap; gap: 6px; }
 .cond { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 4px 1px 8px; font-size: 0.85rem; background: var(--paper); }
-.cond.on { background: #f3d6d0; border-color: var(--red); }
+.cond.on { background: var(--bad-strong); border-color: var(--red); }
 .cond-toggle { border: none; background: none; cursor: pointer; font: inherit; padding: 0; }
 .cond :deep(input) { width: 2.6em; }
 .info { border: none; background: var(--parchment-dark); border-radius: 50%; width: 18px; height: 18px; font-size: 0.7rem; cursor: pointer; }
 
 .skills { width: 100%; border-collapse: collapse; }
 .skills td { padding: 3px 2px; border-bottom: 1px dotted var(--line); }
-.skills tr.bad td { background: #f6d9d4; }
+.skills tr.bad td { background: var(--bad-bg); }
 .skills tr.dis .s-bonus { color: var(--red-dark); }
 .s-bonus { text-align: right; font-weight: bold; width: 3em; }
 .s-mastery { text-align: center; }
@@ -567,7 +567,7 @@ const identity = computed(() => [props.me.ancestries.map((a) => a.name).join(' /
 .pips i.on { background: var(--brown); }
 
 .row { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
-.row.bad { background: #f6d9d4; }
+.row.bad { background: var(--bad-bg); }
 .grow { flex: 1; min-width: 0; }
 .link { background: none; border: none; padding: 0; color: var(--green-dark); cursor: pointer; font: inherit; text-align: left; }
 .x { border: none; background: none; color: var(--red-dark); font-size: 1.1rem; cursor: pointer; }

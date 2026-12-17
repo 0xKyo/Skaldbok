@@ -23,7 +23,7 @@ const type = computed(() => tab.value?.type ?? props.state.current?.type);
         {{ tb.label }}
       </button>
     </div>
-    <CreatureView v-if="type === 'creatures'" :token="token" :prefix="gmPrefix" :jump-key="state.jump?.key ?? null" />
+    <CreatureView v-if="type === 'creatures'" :token="token" :prefix="gmPrefix" :jump-key="state.jump?.key ?? null" @changed="state.load()" />
     <RulesView
       v-else
       :key="type + mode"
@@ -34,6 +34,7 @@ const type = computed(() => tab.value?.type ?? props.state.current?.type);
       hide-tabs
       @follow-key="(key) => state.goTo(key)"
       @seen="(key) => state.seen(key)"
+      @changed="state.load()"
     />
   </div>
   <p v-else class="muted" style="padding: 1rem;">{{ t('Pick something from the index.') }}</p>

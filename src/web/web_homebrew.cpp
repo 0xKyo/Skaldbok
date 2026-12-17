@@ -8,7 +8,6 @@
 
 #include "game/attributes.h"
 #include "parsing/content.h"
-#include "game/messages.h"
 #include "parsing/fsutil.h"
 #include "parsing/fts.h"
 #include "parsing/i18n.h"
@@ -284,7 +283,7 @@ HomebrewResult saveHomebrewCreature(const std::string& packDir, const std::strin
 
 HomebrewResult saveHomebrewCreatureImage(const std::string& packDir, std::string_view bytes) {
     HomebrewResult r;
-    const std::string ext = MessageStore::imageExtension(bytes);
+    const std::string ext = fs::imageExtension(bytes);
     if (ext != "png" && ext != "jpg" && ext != "webp") {
         r.status = 400;
         r.error = "The picture must be a PNG, JPEG or WebP file.";
@@ -733,9 +732,17 @@ json homebrewEntries(const std::string& packDir, const std::string& coreDir, con
     const std::vector<Section> all = allSections(coreDir);
     const Section* s = findSection(all, section);
     if (!s) return nullptr;
+    // a pack's files write keys (`name: LOC_ABILITY_ADAPTIVE`), not words: the form shows the English text of each (what a copy or a
+    // house rule saves to the GM's pack, which has no localization file of its own)
+    i18n::Texts words;
+    i18n::loadTexts(systemDirOf(coreDir), i18n::kDefault, words);
+    i18n::loadTexts(packDir, i18n::kDefault, words);
+    json root = readFile(packDir, *s, coreDir);
+    const i18n::TextOf english = [&](const std::string& key) { const auto it = words.find(key); return it == words.end() ? key : it->second; };
+    if (!words.empty()) i18n::resolveTexts(root, english, english, false);
     json out = json::array();
     int index = 0;
-    for (json e : entriesOf(readFile(packDir, *s, coreDir), *s)) {
+    for (json e : entriesOf(root, *s)) {
         if (e.is_object()) e["index"] = index;
         for (const char* key : {"attribute", "key_attribute"})                     // an entry written with the old codes shows its attribute by id
             if (e.is_object() && e.contains(key) && e[key].is_string()) e[key] = legacyAttributeId(e[key].get<std::string>());

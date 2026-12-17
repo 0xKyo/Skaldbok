@@ -3,16 +3,17 @@
 // card of its own that can be opened and closed; its name is a link to the entity's own page.
 import { ref } from 'vue';
 import { t } from '../i18n.js';
+import { textBlocks } from '../lib/ruletables.js';
+import DataTable from './DataTable.vue';
 import RuleText from './RuleText.vue';
 
 const props = defineProps({
-  card: { type: Object, required: true },        // {key, name, subtitle, fields[], body}
+  card: { type: Object, required: true },        // {key, name, subtitle, fields[], body, tables[]}
   startOpen: { type: Boolean, default: true },
   closable: { type: Boolean, default: true },    // false where something else opens and closes it (InlineCard)
 });
 const open = ref(props.startOpen);
 const emit = defineEmits(['follow']);
-const paragraphs = (text) => (text ?? '').split('\n').filter((p) => p.trim() !== '');
 </script>
 
 <template>
@@ -26,7 +27,11 @@ const paragraphs = (text) => (text ?? '').split('\n').filter((p) => p.trim() !==
     <dl v-if="card.fields?.length" class="included-fields">
       <template v-for="f in card.fields" :key="f.label"><dt>{{ f.label }}</dt><dd><RuleText :text="f.value" @follow="(k) => emit('follow', k)" /></dd></template>
     </dl>
-    <p v-for="(p, i) in paragraphs(card.body)" :key="i"><RuleText :text="p" @follow="(k) => emit('follow', k)" /></p>
+    <template v-for="(b, i) in textBlocks(card.body, card.tables ?? [])" :key="i">
+      <DataTable v-if="b.table" :table="b.table" :pinnable="false" />
+      <ul v-else-if="b.list"><li v-for="(it, k) in b.list" :key="k"><RuleText :text="it" @follow="(k2) => emit('follow', k2)" /></li></ul>
+      <p v-else><RuleText :text="b.text" @follow="(k) => emit('follow', k)" /></p>
+    </template>
     </template>
   </aside>
 </template>
@@ -42,4 +47,5 @@ const paragraphs = (text) => (text ?? '').split('\n').filter((p) => p.trim() !==
 .included-fields dd { margin: 0; }
 .included p { margin: 0 0 0.5em; }
 .included p:last-child { margin-bottom: 0; }
+.included ul { margin: 0 0 0.5em; padding-left: 1.2em; }
 </style>

@@ -28,7 +28,7 @@ defineProps({ state: { type: Object, required: true } });
   border-left: 3px solid transparent;
 }
 .ref-item:hover { background: var(--hover-bg, #f5f5f5); }
-.ref-item.active { background: var(--active-bg, #e8f0fe); border-left-color: var(--accent, #2d7a68); }
+.ref-item.active { background: var(--active-bg); border-left-color: var(--accent); }
 .ref-name { flex: 1; font-size: 0.88rem; font-weight: 500; }
 .ref-count { font-size: 0.75rem; color: var(--muted); margin-left: 4px; }
 </style>

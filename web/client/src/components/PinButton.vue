@@ -25,6 +25,6 @@ function pin() {
 
 <style scoped>
 .pin-btn { padding: 2px 12px; border: 1px solid var(--green-dark); border-radius: 20px; background: none; color: var(--green-dark); font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
-.pin-btn:hover { background: var(--green-dark); color: #f3ead2; }
+.pin-btn:hover { background: var(--green-dark); color: var(--on-accent); }
 .pin-btn.small { padding: 0 6px; font-size: 0.75rem; line-height: 1.4; }
 </style>

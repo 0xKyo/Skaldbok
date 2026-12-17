@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import GmView from './GmView.vue';
 import { createNav } from '../nav.js';
-import ChatView from './ChatView.vue';
 import SheetView from '../systems/dragonbane/SheetView.vue';
 
 const ch = (id, name, kin = 'Human', profession = 'Fighter') => ({
@@ -20,9 +19,7 @@ function stub() {
     calls.push({ method, path, body: opts.body ? JSON.parse(opts.body) : null });
     const ok = (body, status = 200) => ({ ok: true, status, json: async () => structuredClone(body) });
     if (method === 'GET' && path === '/gm/characters') return ok({ characters });
-    if (method === 'GET' && path === '/gm/chat') return ok({ threads: [{ characterId: 'c2', unread: 2 }] });
     if (method === 'GET' && path.startsWith('/gm/characters/')) return ok({ ...characters.find((c) => c.id === path.split('/')[3]), doc: null });
-    if (method === 'GET' && path.startsWith('/gm/chat/')) return ok({ messages: [], gmRead: '', playerRead: '' });
     if (method === 'GET' && path === '/gm/content') return ok({ types: [], packs: [], rules: [] });
     if (method === 'GET' && path === '/gm/creation') {
       return ok({ kins: [{ key: 'k', title: 'Human', movement: '10', innate: [], names: [], body: '', source: '' }], professions: [{ key: 'p', title: 'Bard', keyAttribute: 'CHA', schools: [], skills: [], nicknames: [], body: '', fields: [], skillsBySchool: {}, heroic: [], gearSets: [], magic: {}, source: '' }], ages: [], attributes: [], baseChance: [], tables: {}, selectableSkills: [], skillAttributes: {}, heroicAbilities: [], spells: [] });
@@ -34,7 +31,7 @@ function stub() {
 
 async function mountGm(nav = null) {
   stub();
-  const w = mount(GmView, { props: { token: 'gm-token' }, global: { provide: nav ? { nav } : {}, stubs: { SheetView: true, ChatView: true, ReferenceView: true, HomebrewView: true, AdventuresView: true, MasterView: true } } });
+  const w = mount(GmView, { props: { token: 'gm-token' }, global: { provide: nav ? { nav } : {}, stubs: { SheetView: true, ReferenceView: true, AdventuresView: true, MasterView: true } } });
   await flushPromises();
   return w;
 }
@@ -50,7 +47,7 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 describe('GmView tabs', () => {
   it('has its tabs along the top, like the player page, and no Parties tab', async () => {
     const w = await mountGm();
-    expect(tabLabels(w)).toEqual(['Character', 'Chat (2)', 'Rules', 'Adventures', 'Master', 'Homebrew']);
+    expect(tabLabels(w)).toEqual(['Character', 'Rules', 'Adventures', 'Master']);
     expect(w.get('[data-test=gm-tab][aria-selected=true]').text()).toBe('Character');
     expect(w.find('.gm-sidebar').exists()).toBe(false);
   });
@@ -102,23 +99,7 @@ describe('GmView Character tab', () => {
   });
 });
 
-describe('GmView Chat and Rules tabs', () => {
-  it('Chat shows the conversation of the character picked in the dropdown, like the player\'s', async () => {
-    const w = await mountGm();
-    await goTo(w, 'Chat');
-    expect(w.findComponent(ChatView).props('sendPath')).toBe('/gm/chat/c1');
-    await w.get('[data-test=character-select]').setValue('c2');
-    await flushPromises();
-    expect(w.findComponent(ChatView).props('sendPath')).toBe('/gm/chat/c2');
-    expect(w.findComponent(ChatView).props('asGm')).toBe(true);
-  });
-
-  it('Homebrew is the GM\'s own tab', async () => {
-    const w = await mountGm();
-    await goTo(w, 'Homebrew');
-    expect(w.findComponent({ name: 'HomebrewView' }).exists()).toBe(true);
-  });
-
+describe('GmView Rules and other tabs', () => {
   it('the tab is in the address: a link or a reload opens it, and changing tabs updates it', async () => {
     window.history.replaceState(null, '', '/#master');
     const w = await mountGm();

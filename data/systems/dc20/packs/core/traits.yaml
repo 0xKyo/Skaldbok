@@ -1570,7 +1570,7 @@ traits:
     fields:
       - label: "Cost"
         value: "0"
-    description: "You can understand and speak to (in a limited capacity) the species of Beast your Beastborn is modeled after. You can understand the meaning of their noises and behaviors, and they understand the meanings of simple words, concepts, or states of emotion.\nDC Tip: It’s up to the GM how far the category of the beast you choose can be applied. Turtle for example might reference ONLY turtles, or might also include other reptiles. If you choose to be a “hybrid creature” of sorts, you’d have to choose just 1 type of Beast unless your GM makes an exception for you.\nBelow is a list of Beast Traits. You can only choose a Beast Trait once unless it says otherwise.\nSenses"
+    description: "You can understand and speak to (in a limited capacity) the species of Beast your Beastborn is modeled after. You can understand the meaning of their noises and behaviors, and they understand the meanings of simple words, concepts, or states of emotion.\nDC Tip: It’s up to the GM how far the category of the beast you choose can be applied. Turtle for example might reference ONLY turtles, or might also include other reptiles. If you choose to be a “hybrid creature” of sorts, you’d have to choose just 1 type of Beast unless your GM makes an exception for you."
     page: 174
     id: "beastbornBeastkind"
     ancestry: "Beastborn"
@@ -1618,7 +1618,7 @@ traits:
     fields:
       - label: "Cost"
         value: "-2"
-    description: "While you or your target is in sunlight, you have DisADV on Attacks and Awareness Checks that rely on sight.\nMobility"
+    description: "While you or your target is in sunlight, you have DisADV on Attacks and Awareness Checks that rely on sight."
     page: 174
     id: "beastbornSunlightSensitivity"
     ancestry: "Beastborn"
@@ -1739,7 +1739,7 @@ traits:
     fields:
       - label: "Cost"
         value: "2"
-    description: "You gain a Burrow Speed equal to half your Movement Speed.\nJumping"
+    description: "You gain a Burrow Speed equal to half your Movement Speed."
     page: 174
     id: "beastbornBurrowSpeed"
     ancestry: "Beastborn"
@@ -1763,7 +1763,7 @@ traits:
     fields:
       - label: "Cost"
         value: "1"
-    description: "You no longer need to move 2 Spaces before performing a Running Jump, and you take 0 damage from Controlled Falling 5 Spaces or less.\nFlying"
+    description: "You no longer need to move 2 Spaces before performing a Running Jump, and you take 0 damage from Controlled Falling 5 Spaces or less."
     page: 174
     id: "beastbornStrongJumper"
     ancestry: "Beastborn"
@@ -1835,7 +1835,7 @@ traits:
     fields:
       - label: "Cost"
         value: "-1"
-    description: "(requires any Flying Beast Trait) Your arms are also your wings. Anytime you use a Glide Speed or Flying Speed, you can’t hold anything in your hands.\nBody"
+    description: "(requires any Flying Beast Trait) Your arms are also your wings. Anytime you use a Glide Speed or Flying Speed, you can’t hold anything in your hands."
     page: 174
     id: "beastbornWingedArms"
     ancestry: "Beastborn"
@@ -2029,7 +2029,7 @@ traits:
     fields:
       - label: "Cost"
         value: "-1"
-    description: "Your PD decreases by 1.\nNatural Weapons"
+    description: "Your PD decreases by 1."
     page: 174
     id: "beastbornReckless"
     ancestry: "Beastborn"
@@ -2041,7 +2041,7 @@ traits:
     fields:
       - label: "Cost"
         value: "1"
-    description: "You have up to 2 Natural Weapons (claws, horns, fangs, tail, etc.) which you can use to make Unarmed Strikes that deal 1 Bludgeoning, Piercing, or Slashing damage (your choice upon gaining this Trait). You can perform Martial Enhancements with your Natural Weapons.\nThe following Traits require the Natural Weapon Trait:"
+    description: "You have up to 2 Natural Weapons (claws, horns, fangs, tail, etc.) which you can use to make Unarmed Strikes that deal 1 Bludgeoning, Piercing, or Slashing damage (your choice upon gaining this Trait). You can perform Martial Enhancements with your Natural Weapons."
     page: 174
     id: "beastbornNaturalWeapon"
     ancestry: "Beastborn"
@@ -2113,7 +2113,7 @@ traits:
     fields:
       - label: "Cost"
         value: "1"
-    description: "When you Hit a creature with your Natural Weapon, they make a Physical Save against your Save DC. Failure: The target becomes Impaired until the start of your next turn.\nMiscellaneous"
+    description: "When you Hit a creature with your Natural Weapon, they make a Physical Save against your Save DC. Failure: The target becomes Impaired until the start of your next turn."
     page: 174
     id: "beastbornVenomousNaturalWeapon"
     ancestry: "Beastborn"

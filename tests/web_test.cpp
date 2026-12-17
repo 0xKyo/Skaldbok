@@ -11,7 +11,6 @@
 #include "parsing/fsutil.h"
 #include "parsing/jsonutil.h"
 #include "game/changelog.h"
-#include "game/messages.h"
 #include "game/sheet_edit.h"
 #include "systems/dragonbane/character.h"
 #include "parsing/packs.h"
@@ -176,7 +175,7 @@ void authentication() {
     check(app.ok(), "the app starts on the fixtures: " + app.error());
     const std::string brenna = tokenOf(app, "Brenna");
     check(get(app, "/api/health").status == 200, "health needs no token");
-    check(get(app, "/api/me").status == 401 && get(app, "/api/chat").status == 401 && get(app, "/api/content").status == 401, "without a token every route is refused");
+    check(get(app, "/api/me").status == 401 && get(app, "/api/content").status == 401, "without a token every route is refused");
     check(get(app, "/api/me", "not-a-real-token-at-all-1234").status == 401, "a wrong token is refused");
     WebRequest basic;
     basic.path = "/api/me";
@@ -276,43 +275,10 @@ void privacy() {
     check(get(app, "/api/content/tables", token).status == 404, "no tables either");
 }
 
-void chat() {
-    Env e = makeEnv("chat");
+void gmPage() {
+    Env e = makeEnv("gmpage");
     WebApp app(e.config);
     const std::string brenna = tokenOf(app, "Brenna"), garmander = tokenOf(app, "Garmander");
-    const std::string brennaId = byName(app, "Brenna")->id, garmanderId = byName(app, "Garmander")->id;
-    check(get(app, "/api/chat").status == 401 && get(app, "/api/chat", "", "10.0.0.1", "POST", "{}").status == 401 && get(app, "/api/chat/m-1/image").status == 401, "the chat needs a token too");
-    check(body(get(app, "/api/chat", brenna))["messages"].empty(), "no messages yet: an empty conversation");
-
-    const std::string picture = e.root + "goblin.png";
-    test::write(picture, kPng);
-    MessageStore gm;                                    // the GM's app
-    gm.setPrefDir(e.prefs + "/");
-    std::string err;
-    const std::vector<std::string> onlyBrenna = {brennaId}, bothOfThem = {brennaId, garmanderId};
-    check(gm.sendFromGm(onlyBrenna, false, "", "You recognise the symbol.", picture, &err), "the GM writes Brenna a private message with a picture");
-    check(gm.sendFromGm(bothOfThem, true, "Everyone", "The bridge is out.", "", &err), "and broadcasts a note to several characters");
-
-    const json mine = body(get(app, "/api/chat", brenna))["messages"];
-    check(mine.size() == 2 && mine[0]["text"] == "You recognise the symbol." && mine[0]["from"] == "gm" && mine[0]["kind"] == "message" && mine[1]["kind"] == "broadcast" && mine[1]["to"] == "Everyone",
-          "Brenna sees both, oldest first, the broadcast marked as one");
-    check(mine[0]["image"] == "/chat/" + mine[0]["id"].get<std::string>() + "/image" && mine[1]["image"].is_null(), "a picture is named by the address that serves it");
-    const json theirs = body(get(app, "/api/chat", garmander))["messages"];
-    check(theirs.size() == 1 && theirs[0]["kind"] == "broadcast" && !contains(get(app, "/api/chat", garmander).body, "symbol"), "the other player gets only the broadcast");
-
-    const std::string imageUrl = "/api" + mine[0]["image"].get<std::string>();
-    const WebResponse img = get(app, imageUrl, brenna);
-    check(img.status == 200 && img.contentType == "image/png" && img.body == kPng && contains(img.headers.at("Cache-Control"), "private"), "the picture is served with its type");
-    check(get(app, imageUrl, garmander).status == 404 && get(app, imageUrl).status == 401 && get(app, "/api/chat/m-nothing/image", brenna).status == 404, "another player cannot fetch it, even knowing the address");
-    check(get(app, "/api/chat/../../settings.json/image", brenna).status == 404 && get(app, "/api/chat//image", brenna).status == 404, "a picture is found through the conversation only: no path tricks");
-
-    // the player writes
-    WebResponse sent = get(app, "/api/chat", brenna, "10.0.0.1", "POST", R"({"text": "The door is trapped, I think. <b>bold</b>"})");
-    check(sent.status == 201 && body(sent)["message"]["from"] == "player" && body(sent)["message"]["text"] == "The door is trapped, I think. <b>bold</b>", "a player writes to the GM");
-    MessageStore seenByGm;                              // the GM's app looks at the folder
-    seenByGm.setPrefDir(e.prefs + "/");
-    check(seenByGm.thread(brennaId).messages.size() == 3 && seenByGm.thread(brennaId).messages.back().from == "player" && seenByGm.unread(brennaId, true) == 1, "and the GM's side reads it, as unread");
-    check(body(get(app, "/api/chat", garmander))["messages"].size() == 1, "nobody else sees it: players never write to each other");
     {
         // the GM web page creates characters: a new one must be read back from the list
         const std::string gmTok = app.access().gmToken();
@@ -659,35 +625,15 @@ void chat() {
         for (const json& c : body(get(app, "/api/gm/characters", gmTok))["characters"]) stillListed |= c["id"] == newCharId;
         check(!stillListed, "a deleted character is no longer listed");
     }
-    sent = get(app, "/api/chat", brenna, "10.0.0.1", "POST", "{\"image\": \"" + base64(kPng) + "\"}");
-    const std::string sentImage = body(sent)["message"]["image"].is_null() ? "" : body(sent)["message"]["image"].get<std::string>();
-    check(sent.status == 201 && !sentImage.empty() && get(app, "/api" + sentImage, brenna).body == kPng && get(app, "/api" + sentImage, garmander).status == 404, "a picture from the player is stored and served only to them (and the GM's app)");
-    check(get(app, "/api/chat", brenna, "10.0.0.1", "POST", R"({"image": "%%%not base64%%%"})").status == 400 && get(app, "/api/chat", brenna, "10.0.0.1", "POST", "{\"image\": \"" + base64("<svg onload=alert(1)>") + "\"}").status == 400,
-          "bytes that are not a picture are refused, whatever they claim");
-    check(get(app, "/api/chat", brenna, "10.0.0.1", "POST", "{}").status == 400 && get(app, "/api/chat", brenna, "10.0.0.1", "POST", "not json").status == 400 &&
-              get(app, "/api/chat", brenna, "10.0.0.1", "POST", "{\"text\": \"" + std::string(5000, 'a') + "\"}").status == 400,
-          "empty, malformed or too long: 400");
-    check(get(app, "/api/chat", brenna, "10.0.0.1", "POST", std::string(13 * 1024 * 1024, 'a')).status == 413 && get(app, "/api/me", brenna, "10.0.0.1", "PATCH", std::string(70 * 1024, ' ')).status == 413,
-          "a body over the limit is refused, and only the chat may carry a picture-sized one");
-
-    // read markers
-    const json thread = body(get(app, "/api/chat", brenna));
-    const std::string last = thread["messages"].back()["id"];
-    check(get(app, "/api/chat/read", brenna, "10.0.0.1", "POST", "{\"upTo\": \"" + last + "\"}").status == 200 && body(get(app, "/api/chat", brenna))["playerRead"] == last &&
-              seenByGm.unread(brennaId, false) == 0,
-          "the player marks what they have read");
-    check(get(app, "/api/chat/read", brenna, "10.0.0.1", "POST", "{\"upTo\": \"../x\"}").status == 200 && body(get(app, "/api/chat", brenna))["playerRead"] == last, "a marker only moves forward, and a bad id is ignored");
-    seenByGm.markRead(brennaId, true, last);
-    check(body(get(app, "/api/chat", brenna))["gmRead"] == last, "the player can tell the GM has read it");
-
-    check(get(app, "/api/chat", brenna, "10.0.0.1", "PUT", "{}").status == 405 && get(app, "/api/chat", brenna, "10.0.0.1", "DELETE").status == 405 && get(app, "/api/me", brenna, "10.0.0.1", "POST", "{}").status == 405 &&
-              get(app, "/api/chat", brenna, "10.0.0.1", "PATCH", "{}").status == 405 && get(app, "/api/content", brenna, "10.0.0.1", "POST", "{}").status == 405,
-          "only the two writes exist: POST /chat and PATCH /me");
-    check(contains(get(app, "/api/chat", brenna).headers.at("Content-Security-Policy"), "blob:"), "the page may show a picture it fetched");
+    check(get(app, "/api/me", brenna, "10.0.0.1", "PATCH", std::string(70 * 1024, ' ')).status == 413, "a body over the limit is refused");
+    check(get(app, "/api/me", brenna, "10.0.0.1", "POST", "{}").status == 405 && get(app, "/api/me", brenna, "10.0.0.1", "DELETE").status == 405 &&
+              get(app, "/api/content", brenna, "10.0.0.1", "POST", "{}").status == 405 && get(app, "/api/chat", brenna).status == 404,
+          "a player has one write, PATCH /me; the chat is gone");
+    check(contains(get(app, "/api/me", brenna).headers.at("Content-Security-Policy"), "blob:"), "the page may show a picture it fetched");
 
     int refused = 0;
-    for (int i = 0; i < 80; ++i) refused += get(app, "/api/chat", garmander, "10.0.0.2", "POST", "{\"text\": \"spam\"}").status == 429;
-    check(refused >= 15 && get(app, "/api/chat", brenna, "10.0.0.1", "POST", "{\"text\": \"still fine\"}").status == 201, "someone hammering the server is slowed down, and only they are");
+    for (int i = 0; i < 80; ++i) refused += get(app, "/api/me", garmander, "10.0.0.2", "PATCH", R"({"set": {}})").status == 429;
+    check(refused >= 15 && get(app, "/api/me", brenna, "10.0.0.1", "PATCH", R"({"set": {}})").status != 429, "someone hammering the server is slowed down, and only they are");
 }
 
 void editing() {
@@ -1152,9 +1098,86 @@ void realData() {
             if (!r["tables"].empty() && !r["tables"][0]["rows"].empty()) ++withTables;
     }
     check(withTables > 0, "the tables of the real rules travel with their text");
+
+    // Homebrew looks into Core in words, not in the keys its files write, and can house-rule one of its cards
+    const json coreAbilities = body(get(app, "/api/gm/homebrew/abilities?pack=core", gmToken));
+    bool words = !coreAbilities["entries"].empty(), keyed = true;
+    for (const json& a : coreAbilities["entries"]) {
+        words &= !a.value("name", "").starts_with("LOC_") && !a.value("description", "").starts_with("LOC_");
+        keyed &= a.contains("key");
+    }
+    check(words && keyed, "Core's abilities show their names and texts, not LOC_ keys, each with the card a house rule would replace");
 }
 
 }  // namespace
+
+// The GM's changes to the Rules: add, edit, remove and take back, without touching Core; the players see them and cannot make them.
+void rulesChanges() {
+    Env e = makeEnv("changes");
+    WebApp app(e.config);
+    const std::string brenna = tokenOf(app, "Brenna"), gm = app.access().gmToken();
+    const auto send = [&](const std::string& method, const std::string& path, const std::string& key, const json& data = json::object()) {
+        WebRequest r;
+        r.method = method;
+        r.path = path;
+        r.query["key"] = key;
+        r.headers["authorization"] = "Bearer " + gm;
+        r.body = data.dump();
+        return app.handle(r);
+    };
+    const auto cards = [&](const std::string& type) { return body(get(app, "/api/content/" + type, brenna))["entries"]; };
+    const auto named = [](const json& list, const std::string& name) {
+        for (const json& c : list)
+            if (c.value("name", "") == name || c.value("title", "") == name) return c;
+        return json(nullptr);
+    };
+
+    json first;
+    for (const json& c : cards("abilities"))
+        if (first.is_null() && c["key"].get<std::string>().starts_with("core/")) first = c;
+    const std::string key = first["key"].get<std::string>(), name = first["name"].get<std::string>();
+    check(first["homebrew"] == false && first["edited"] == false, "a card of Core says so");
+
+    const WebResponse edit = send("PUT", "/api/gm/changes/item", key, {{"title", "Changed spell"}, {"body", "New words."}});
+    const json edited = named(cards("abilities"), "Changed spell");
+    check(edit.status == 200 && !edited.is_null() && edited["key"] == key && edited["body"] == "New words." && edited["edited"] == true && edited["homebrew"] == false && edited["fields"] == first["fields"],
+          "an edit changes what was sent and keeps the rest, under the same key");
+    check(send("POST", "/api/gm/changes/restore", key).status == 200 && !named(cards("abilities"), name).is_null() && named(cards("abilities"), "Changed spell").is_null(), "an edit is taken back");
+
+    const size_t before = cards("abilities").size();
+    check(send("DELETE", "/api/gm/changes/item", key).status == 200 && cards("abilities").size() == before - 1 && named(cards("abilities"), name).is_null(), "a removed card is gone from the Reference");
+    const json removed = body(send("GET", "/api/gm/changes", ""))["removed"];
+    check(removed.size() == 1 && removed[0]["key"] == key && removed[0]["title"] == name, "and is listed to bring back");
+    check(send("POST", "/api/gm/changes/restore", key).status == 200 && cards("abilities").size() == before, "it comes back");
+
+    const WebResponse made = send("POST", "/api/gm/changes/item", "", {{"kind", "ability"}, {"title", "Frost Bite"}, {"body", "Cold."}, {"fields", json::array({{{"label", "Range"}, {"value", "Touch"}}})}});
+    const std::string mine = made.status == 201 ? body(made).value("key", "") : std::string();
+    const json added = named(cards("abilities"), "Frost Bite");
+    check(mine == "homebrew/ability/frost-bite" && !added.is_null() && added["homebrew"] == true && added["fields"][0]["value"] == "Touch", "what is added is Homebrew");
+    check(send("DELETE", "/api/gm/changes/item", mine).status == 200 && named(cards("abilities"), "Frost Bite").is_null() && body(send("GET", "/api/gm/changes", ""))["removed"].empty(),
+          "removing one's own takes it away for good");
+
+    // a category of one's own, with a rule and its table
+    const std::string category = body(send("POST", "/api/gm/changes/item", "", {{"kind", "rule"}, {"title", "House Rules"}})).value("key", "");
+    const json table = {{"title", "Luck"}, {"columns", {"Result"}}, {"rows", json::array({{{"cells", {"Good"}}}})}};
+    const WebResponse rule = send("POST", "/api/gm/changes/item", "", {{"kind", "rule"}, {"parent", category}, {"title", "Fumbles"}, {"body", "{{table: Luck}}"}, {"tables", json::array({table})}});
+    const json page = body(get(app, "/api/rules/house-rules", brenna));
+    check(rule.status == 201 && page["title"] == "House Rules" && page["rules"].size() == 1 && page["rules"][0]["homebrew"] == true && page["rules"][0]["tables"][0]["rows"][0]["cells"][0] == "Good",
+          "a new category holds new rules and their tables");
+    check(send("DELETE", "/api/gm/changes/item", category).status == 200 && get(app, "/api/rules/house-rules", brenna).status == 404, "removing a category removes what is in it");
+
+    check(get(app, "/api/gm/changes", brenna).status != 200 && get(app, "/api/gm/changes/item", brenna, "10.0.0.1", "POST", R"({"kind": "ability", "title": "No"})").status != 201 &&
+              named(cards("abilities"), "No").is_null(),
+          "players cannot change the Rules");
+    check(send("POST", "/api/gm/changes/item", "", {{"kind", "ability"}, {"title", "  "}}).status == 400 && send("PUT", "/api/gm/changes/item", "core/ability/none", {{"body", "x"}}).status == 404,
+          "what has no name, or is not there, is refused");
+
+    // a pack with only changes is still of its own game system: another one's do not apply here
+    test::write(e.prefs + "/packs/homebrew-other/manifest.yaml", "format: 1\nid: homebrew-other\nname: Other\nsystem: dc20\n");
+    test::write(e.prefs + "/packs/homebrew-other/changes.yaml", "removed:\n  " + key + ": Gone\n");
+    WebApp again(e.config);
+    check(!named(body(get(again, "/api/content/abilities", tokenOf(again, "Brenna")))["entries"], name).is_null(), "the changes made for another game system are left alone");
+}
 
 int main() {
     std::setvbuf(stdout, nullptr, _IONBF, 0);            // if a check crashes, everything before it is already on screen
@@ -1162,7 +1185,8 @@ int main() {
     sheetView();
     resolution();
     privacy();
-    chat();
+    gmPage();
+    rulesChanges();
     editing();
     rules();
     liveUpdates();

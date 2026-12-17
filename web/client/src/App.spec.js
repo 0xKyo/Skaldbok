@@ -4,7 +4,6 @@ import App from './App.vue';
 import me from './test/fixtures/me.json';
 import content from './test/fixtures/content.json';
 import spells from './test/fixtures/spells.json';
-import chat from './test/fixtures/chat.json';
 
 // A fake server: routes by path, checks the Bearer token.
 function server(routes, goodToken = 'good-token') {
@@ -61,54 +60,20 @@ describe('App', () => {
     expect(localStorage.getItem('skaldbok.token')).toBeNull();
   });
 
-  it('switches between the sheet, the chat and the rules', async () => {
+  it('switches between the sheet and the rules', async () => {
     vi.stubGlobal('fetch', server({ '/me': me, '/content': content, '/content/spells': spells }));
     localStorage.setItem('skaldbok.token', 'good-token');
     const w = mount(App);
     await flushPromises();
     const tabs = w.findAll('[role=tab]');
-    expect(tabs.map((t) => t.text())).toEqual(['My character', 'Chat', 'Rules']);
-    await tabs[2].trigger('click');
+    expect(tabs.map((t) => t.text())).toEqual(['My character', 'Rules']);
+    await tabs[1].trigger('click');
     await flushPromises();
     await w.findAll('.ref-item').find((i) => i.text().startsWith('Magic')).trigger('click');
     await flushPromises();
     expect(w.text()).toContain('Rime Ward');
-    expect(w.text()).toContain('Source · Frostmarch Tales');
+    expect(w.text()).toContain('Homebrew · Frostmarch Tales');
     expect(w.text()).not.toContain('From:');
-  });
-
-  it('counts what the GM wrote since the player last read, and tells the server when they open the chat', async () => {
-    const thread = structuredClone(chat);
-    const f = server({ '/me': me, '/chat': thread });
-    vi.stubGlobal('fetch', f);
-    localStorage.setItem('skaldbok.token', 'good-token');
-    const w = mount(App);
-    await flushPromises();
-    const tab = () => w.findAll('[role=tab]')[1];
-    expect(tab().text()).toBe('Chat (1)');
-    await tab().trigger('click');
-    await flushPromises();
-    expect(tab().text()).toBe('Chat');
-    expect(w.findAll('[data-test=message]')).toHaveLength(2);
-    expect(w.findAll('[data-test=broadcast]')).toHaveLength(1);
-    const read = f.mock.calls.find(([url]) => url === '/api/chat/read');
-    expect(JSON.parse(read[1].body)).toEqual({ upTo: 'm-000000000003-cccccc' });
-    await w.findAll('[role=tab]')[0].trigger('click');
-    thread.messages.push({ id: 'm-000000000004-dddddd', at: '2026-09-20T19:00:00Z', from: 'gm', kind: 'message', to: '', text: 'One more.', image: null });
-    thread.playerRead = 'm-000000000003-cccccc';
-    await vi.advanceTimersByTimeAsync(3100);
-    await flushPromises();
-    expect(tab().text()).toBe('Chat (1)');
-  });
-
-  it('works with a server that has no chat yet', async () => {
-    vi.stubGlobal('fetch', server({ '/me': me }));
-    localStorage.setItem('skaldbok.token', 'good-token');
-    const w = mount(App);
-    await flushPromises();
-    expect(w.get('[data-test=name]').element.value).toContain('Brenna');
-    expect(w.text()).not.toContain('offline');
-    expect(w.findAll('[role=tab]')[1].text()).toBe('Chat');
   });
 
   it('keeps showing the last data when the connection drops, and says so', async () => {

@@ -2,8 +2,8 @@
 
 El servidor `skaldbok_web` sirve **dos interfaces** desde la misma página Vue:
 
-* **Vista del máster** — se abre con `/?gm=<token>`. Es la interfaz principal del máster desde el browser y se parece a la del jugador: **pestañas arriba** — **Character** (un desplegable con todos los personajes y su ficha), **Chat** (por ahora, el mismo chat del jugador, del personaje elegido), **Rules** (la Reference, idéntica a la de los jugadores). El enlace personal de cada jugador se ve en la cabecera de su ficha (**Player link ↗**) y se imprime con `skaldbok_web --links`.
-* **Vista del jugador** — se abre con `/?t=<token>`. Cada jugador ve solo su ficha, su chat con el máster y las reglas; no puede ver ni modificar nada de los demás.
+* **Vista del máster** — se abre con `/?gm=<token>`. Es la interfaz principal del máster desde el browser y se parece a la del jugador: **pestañas arriba** — **Character** (un desplegable con todos los personajes y su ficha), **Rules** (la Reference, idéntica a la de los jugadores). El enlace personal de cada jugador se ve en la cabecera de su ficha (**Player link ↗**) y se imprime con `skaldbok_web --links`.
+* **Vista del jugador** — se abre con `/?t=<token>`. Cada jugador ve solo su ficha y las reglas; no puede ver ni modificar nada de los demás.
 
 ```
 skaldbok_web  (C++, sin ventana)  ──JSON──►  web/client (Vue 3, ya compilado)  ──► browser del máster
@@ -16,11 +16,11 @@ skaldbok_web  (C++, sin ventana)  ──JSON──►  web/client (Vue 3, ya com
 
 * **`skaldbok_web`** es un ejecutable aparte, hecho con la misma librería que la app de escritorio (`gm_core`): carga los mismos packs, usa las mismas reglas y lee los mismos archivos. No tiene base de datos propia ni lógica duplicada. Puede correr aunque la app de escritorio esté cerrada, incluso en otra máquina con los archivos sincronizados.
 * **`web/client`** es una página Vue 3 (Vite). Node solo hace falta para *compilarla*; el servidor sirve los archivos ya compilados (`web/client/dist`, o la carpeta `web/` junto al ejecutable en el paquete).
-* **Escritura acotada**: el jugador solo puede cambiar su propia hoja (`PATCH /api/me`) y escribir en su chat; el máster puede editar cualquier ficha y gestionar personajes y el chat vía `/api/gm/*`.
+* **Escritura acotada**: el jugador solo puede cambiar su propia hoja (`PATCH /api/me`); el máster puede editar cualquier ficha y gestionar personajes vía `/api/gm/*`.
 
 ## Ir hacia atrás y hacia adelante
 
-Arriba, junto al nombre, hay dos botones **◀ ▶** (en la página del máster y en la del jugador) para **moverte entre lo que ya viste**, como en un navegador. Cada paso recuerda: la **pestaña** (y el personaje elegido, en la del máster), la **página del Rules** abierta con la entrada de su lista, la **aventura** con su pestaña (*Story* / *NPCs*), la página o el NPC abierto, y lo que está abierto en **Homebrew** (el tipo, y el pack que estás mirando). Ir atrás vuelve a poner todo eso; si después abrís otra cosa, lo que quedaba adelante se descarta. Los botones se apagan cuando no hay adónde ir. El historial vive en la pantalla (hasta 100 pasos): al recargar la página empieza de nuevo. El botón *Atrás* del navegador sigue cambiando las pestañas del jugador como antes.
+Arriba, junto al nombre, hay dos botones **◀ ▶** (en la página del máster y en la del jugador) para **moverte entre lo que ya viste**, como en un navegador. Cada paso recuerda: la **pestaña** (y el personaje elegido, en la del máster), la **página del Rules** abierta con la entrada de su lista, la **aventura** con su pestaña (*Story* / *NPCs*), la página o el NPC abierto. Ir atrás vuelve a poner todo eso; si después abrís otra cosa, lo que quedaba adelante se descarta. Los botones se apagan cuando no hay adónde ir. El historial vive en la pantalla (hasta 100 pasos): al recargar la página empieza de nuevo. El botón *Atrás* del navegador sigue cambiando las pestañas del jugador como antes.
 
 **Encabezado del máster:** el nombre *Skaldbok* con la versión, las flechas y las pestañas van en **una sola línea** (ya no hay etiqueta "Game Master"); el encabezado queda fijo arriba al hacer scroll. Lo mismo en la página del jugador (sin el resumen del personaje).
 
@@ -54,7 +54,7 @@ Las tablas con dado (las categorías `rollable` de los yaml, o con `dice`) tiene
 
 ## Creatures
 
-**Reference › Creatures** lista las criaturas con buscador y muestra su ficha completa (estadísticas, ataques, habilidades, texto) **con su ilustración** si la tiene. Arriba de la lista hay tres etiquetas para filtrar, **NPC**, **Animal** y **Monster** (todo lo que no es NPC ni animal); se pueden combinar y, sin ninguna activa, se ve todo. `GET /api/gm/creatures/<key>` trae `image` (la ruta de la imagen, o `null`) y `GET /api/gm/creatures/<key>/image` sirve el archivo; el navegador la pide con el token del máster, igual que las fotos del chat.
+**Reference › Creatures** lista las criaturas con buscador y muestra su ficha completa (estadísticas, ataques, habilidades, texto) **con su ilustración** si la tiene. Arriba de la lista hay tres etiquetas para filtrar, **NPC**, **Animal** y **Monster** (todo lo que no es NPC ni animal); se pueden combinar y, sin ninguna activa, se ve todo. `GET /api/gm/creatures/<key>` trae `image` (la ruta de la imagen, o `null`) y `GET /api/gm/creatures/<key>/image` sirve el archivo; el navegador la pide con el token del máster.
 
 ## Personajes (máster)
 
@@ -77,7 +77,18 @@ En **Gear**, además de los sets, hay **Custom**: se busca y se agrega cualquier
 
 Las reglas son las de la app (`game/creation.cpp`); la web solo junta las elecciones: `GET /api/gm/creation` (todo lo que ofrece cada paso, con las tablas del libro cara por cara), `POST /api/gm/creation/preview` (problemas, atributos con la edad, HP/WP/movimiento y la hoja en texto), `POST /api/gm/creation/random` (una creación aleatoria) y `POST /api/gm/characters` con `{creation: {...}}` (400 con el primer problema si algo falta). Solo con el token del máster.
 
-## Homebrew (máster)
+## Editar las reglas (máster)
+
+En **Rules**, el máster (y solo con su link) puede cambiar todo, en los dos sistemas de juego. Los jugadores leen lo mismo, sin botones, y el servidor les rechaza cualquier cambio.
+
+* En cada ficha, regla o criatura: **Edit**, **Duplicate**, **Remove** (pide confirmación) y, si fue editada, **Restore original**.
+* En cada página: **+ Add** (y **Edit intro** si tiene texto general). En Dragonbane, los hechizos, aptitudes, habilidades, razas, profesiones, armas, armaduras, objetos y criaturas usan su formulario propio; el resto, el editor general.
+* En el índice: **+ New category** y **Removed (n)**, para recuperar lo quitado. Arriba de una categoría de reglas: **This category** (editarla o quitarla).
+* Cada cosa lleva su etiqueta: **Homebrew** si la agregaste (o viene de un pack de homebrew), **Core** si no; una de Core que cambiaste dice además **Edited**.
+
+Core nunca se escribe: todo va a `changes.yaml`, en el pack Homebrew del sistema (`<packs>/homebrew/` o `homebrew-dc20/`), que entra en el backup. El editor general cambia lo que se ve (nombre, subtítulo, campos, texto, secciones, tablas y, si la ficha los tiene, los datos que lee el programa); renombrar algo no reescribe los textos que lo nombran. Rutas (solo máster): `GET /api/gm/changes` (lo quitado), `GET|PUT|DELETE /api/gm/changes/item?key=<clave>`, `POST /api/gm/changes/item` (con `kind`, y para una regla `parent` y `tab`) y `POST /api/gm/changes/restore?key=`. Código: `src/parsing/changes.cpp`, `src/web/web_changes.*`, `ItemEditor.vue`, `ItemActions.vue`, `RulesTools.vue`.
+
+## Aventuras propias y formularios de Dragonbane (máster)
 
 **Adventure (escribir tus propias aventuras).** La subpestaña **Adventure** es un editor de aventuras. Arriba: el desplegable con tus aventuras, **+ New adventure** (pide el nombre), el **título** (se puede cambiar) y **Delete adventure** (pide confirmación y borra también sus imágenes). Abajo, a la izquierda el **índice** (capítulos y, dentro, secciones a cualquier profundidad, con el nombre que elijas) y a la derecha el editor de lo elegido:
 
@@ -90,7 +101,7 @@ Se guarda solo un instante después del último cambio (aparece *Saved*). Cada a
 
 **Subpestañas.** Los tipos se agrupan en una fila de subpestañas arriba: **Creatures** (criaturas, weakness, fear), **Characters** (kin, professions, abilities, skills, age, appearance, memento), **Magic** (spells, magic, duration, mishaps), **Equipment** (weapons, armor, gear, improvised weapons), **Combat** (actions, damage types, injuries, melee y ranged demon rolls) **World** (traps, terrain, treasure, hunting) y **Adventure** (el editor de aventuras, abajo). Debajo se ven solo los tipos del grupo abierto; un tipo que no esté en ninguno cae en **More**.
 
-La pestaña **Homebrew**, solo del máster, es donde se hace contenido propio. Arriba, el **nombre del pack** (por defecto **Homebrew**; **Use this name** lo cambia y lo que hagas desde entonces va a una carpeta con ese nombre) y una fila de qué hacer: **Creatures** y un tipo por cada yaml de `data/systems/dragonbane/packs/core` (menos `manifest.yaml`): Abilities, Spells, Skills, Kin, Professions, Weapons, Armor, Gear (los tres de `equipment.yaml`), Traps, Actions y las tablas (Age, Appearance, Damage Types, Fear, Hunting, Improvised Weapons, Injuries, Magic, Melee y Ranged Demon Rolls, Memento, Mishaps, Terrain, Treasure, Weakness).
+Las aventuras propias se escriben en **Adventures › Write adventures**; los formularios de abajo se abren con **+ Add** en la página de su tipo, en Rules. Arriba, el **nombre del pack** (por defecto **Homebrew**; **Use this name** lo cambia y lo que hagas desde entonces va a una carpeta con ese nombre) y una fila de qué hacer: **Creatures** y un tipo por cada yaml de `data/systems/dragonbane/packs/core` (menos `manifest.yaml`): Abilities, Spells, Skills, Kin, Professions, Weapons, Armor, Gear (los tres de `equipment.yaml`), Traps, Actions y las tablas (Age, Appearance, Damage Types, Fear, Hunting, Improvised Weapons, Injuries, Magic, Melee y Ranged Demon Rolls, Memento, Mishaps, Terrain, Treasure, Weakness).
 
 **Criaturas**: a la izquierda la lista de las que hiciste (**+ New creature**, o **Start from a creature…** para partir de una copia de cualquiera del libro) y a la derecha el formulario: nombre, tipo (monster / npc / animal), categoría, dado de ataque, cita, descripción, **bloques de estadísticas**, **ataques**, **aptitudes**, semilla de aventura y encuentro aleatorio. **Save** la guarda, **Delete** la borra (con confirmación). En el teléfono la lista y el formulario se turnan.
 
@@ -152,7 +163,7 @@ Cada campaña es un archivo del servidor (`<carpeta del máster>/campaigns/<id>.
 
 El botón **Backup** del encabezado del máster (a la derecha) abre dos opciones:
 
-* **Export backup** descarga un solo archivo, `skaldbok-backup-AAAA-MM-DD.json`, con **todo el trabajo del máster**: personajes, chat, campañas, sesiones, tablero y sus imágenes, notas de aventuras y homebrew. Las imágenes van dentro (en base64), así que el archivo pesa más que la carpeta.
+* **Export backup** descarga un solo archivo, `skaldbok-backup-AAAA-MM-DD.json`, con **todo el trabajo del máster**: personajes, campañas, sesiones, tablero y sus imágenes, notas de aventuras y homebrew. Las imágenes van dentro (en base64), así que el archivo pesa más que la carpeta.
 * **Import backup…** (en la otra computadora): eliges el archivo, te dice cuántos archivos trae y pide confirmación; **reemplaza todo** lo que había (lo de ahí se borra) y recarga la página.
 
 Lo que **no** viaja, porque es de cada computadora: los ajustes (`settings.*`), el estado del servidor y los **enlaces de los jugadores** (`web-access.*`): en la otra máquina los personajes reciben enlaces nuevos. Tampoco viajan los packs de contenido ni los datos del libro: cada máquina trae los suyos. Si el archivo no es un backup, o trae nombres de archivo no permitidos (`..`, rutas absolutas), se rechaza entero y no se toca nada.
@@ -254,15 +265,6 @@ movimiento, habilidades en pergamino (rombo = marca de avance; las no entrenadas
 hechizos que se abren con su texto, armas, armadura y casco con su valor y su *Bane on*, inventario numerado, monedas, recuerdo y objetos
 diminutos. En pantallas anchas usa las tres columnas de la hoja impresa; en el teléfono, un solo carril en el orden en que se usa en la mesa.
 
-## Chat con el máster
-
-`GET /api/chat` devuelve la conversación del jugador (más vieja primero: `id`, `at`, `from` = `gm` o `player`, `kind` = `message` o `broadcast`, `to`, `text`,
-`image`) y dónde leyó cada lado (`gmRead`, `playerRead`). `POST /api/chat` `{text?, image?}` escribe al máster (texto de hasta 4000 letras; `image` en base64:
-PNG, JPEG, GIF o WebP de hasta 8 MB, reconocido **por sus bytes**, no por un nombre: un SVG, que puede llevar código, se rechaza). `POST /api/chat/read`
-`{upTo}` marca lo leído. `GET /api/chat/<id>/image` sirve una imagen **solo de la conversación del propio jugador**: el archivo sale de la conversación, nunca de la
-petición, y otro jugador (o una ruta con `..`) recibe 404. La página baja la imagen con el token en la cabecera y la muestra desde una dirección `blob:` (la CSP
-permite `img-src blob:`). Un jugador nunca escribe a otro jugador: su única conversación es con el máster.
-
 ## Editar la hoja
 
 Las bonificaciones al daño y el movimiento van a la derecha de los atributos (en el teléfono, debajo de ellos, en la pestaña de atributos). Las casillas **Round Rest** (Descanso de ronda) y **Stretch Rest** (Descanso corto), a la derecha de PG y PV en la computadora, en un recuadro del tamaño de su texto: el jugador las tilda y destilda, y se guardan en `round_rest` / `stretch_rest` (`GET /api/me` trae `rest: {round, stretch}`). Cuando el Máster pasa al siguiente tramo largo (el contador **Shifts** de arriba de Master, cuatro círculos que se llenan, guardado en la campaña como `shifts` de 0 a 4 con `PUT /api/gm/campaigns/<id>`), el servidor las limpia en todos los personajes de esa campaña. El botón **Reiniciar** (Reset) junto a los círculos deja los tramos largos en 0 y también devuelve los descansos (`PUT` con `{"shifts": 0, "reset": true}`: aunque ya estuvieran en 0), y los jugadores lo ven en su próxima actualización.
@@ -296,7 +298,7 @@ Seguridad:
 * El token va en la cabecera `Authorization: Bearer` (nunca en la URL de la API, para que no quede en registros). La página lo
   guarda en el navegador y lo **deja en la barra de direcciones** (`?t=…` o `?gm=…`): cada pestaña dice quién es, así que se puede abrir la del máster y la de un jugador a la vez en el mismo navegador, y cada una se recarga como lo que era (una pestaña con `?t=` es de jugador aunque el enlace del máster esté guardado).
 * Tras 20 intentos fallidos desde una dirección se bloquea unos minutos. Los mensajes de error no dicen por qué falló.
-* GET, y solo dos escrituras (`PATCH /api/me`, `POST /api/chat` y su marca de leído); el token va en una cabecera, no en una cookie, así que no hay CSRF; hasta 60 escrituras cada 10 s por personaje; cuerpos de más de 64 KB se rechazan (salvo una imagen del chat, hasta 12 MB en base64); respuestas de la API con `Cache-Control: no-store`; cabeceras `nosniff`, `X-Frame-Options: DENY`,
+* GET, y una sola escritura (`PATCH /api/me`); el token va en una cabecera, no en una cookie, así que no hay CSRF; hasta 60 escrituras cada 10 s por personaje; cuerpos de más de 64 KB se rechazan (salvo las imágenes que sube el máster, hasta 12 MB en base64); respuestas de la API con `Cache-Control: no-store`; cabeceras `nosniff`, `X-Frame-Options: DENY`,
   `Referrer-Policy: no-referrer` y una CSP estricta; los textos se muestran siempre como texto (nunca como HTML).
 * Los archivos del máster no se escriben de forma atómica: si una petición cae justo en medio de un guardado, el servidor sigue
   mostrando la última versión buena, y **nunca** borra el token de un jugador por no poder leer su archivo un instante.
@@ -325,7 +327,7 @@ Los campos de las cartas (`fields[].value`) pueden llevar links `[[nombre|clave]
 (`STR`...; los viejos se siguen aceptando). La abreviatura mostrada sale del idioma activo (`attributeShort`) y `derived.damageBonus` es una lista
 `[{key, value}]` (un elemento por atributo con bonificación de daño).
 
-La **Reference es idéntica para el máster y para los jugadores**: son las mismas rutas de solo lectura, con el token del jugador bajo `/api/…` y con el del máster bajo `/api/gm/…` (mismas respuestas). Lo que sigue siendo solo del máster es lo demás de `/api/gm/*`: personajes ajenos, chat, creador de personajes.
+La **Reference es idéntica para el máster y para los jugadores**: son las mismas rutas de solo lectura, con el token del jugador bajo `/api/…` y con el del máster bajo `/api/gm/…` (mismas respuestas). Lo que sigue siendo solo del máster es lo demás de `/api/gm/*`: personajes ajenos, creador de personajes.
 
 Errores: `401` enlace no válido, `429` demasiados intentos, `404` ruta o tipo desconocido, `405` método no permitido.
 

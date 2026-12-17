@@ -21,4 +21,11 @@ describe('IncludedCard (the include pattern)', () => {
     expect(mount(IncludedCard, { props: { card, startOpen: false } }).text()).not.toContain('Choose another skill.');
     expect(mount(IncludedCard, { props: { card, closable: false } }).find('[data-test=included-toggle]').exists()).toBe(false);
   });
+
+  it('draws the lists and tables of its text', () => {
+    const w = mount(IncludedCard, { props: { card: { ...card, body: '\u2022 One\n{{table: Names}}', tables: [{ name: 'Names', title: 'Names', columns: ['Rune'], rows: [{ cells: ['Ash'] }] }] } } });
+    expect(w.find('li').text()).toBe('One');
+    expect(w.find('td').text()).toBe('Ash');
+    expect(w.text()).not.toContain('{{table');
+  });
 });

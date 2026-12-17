@@ -60,10 +60,10 @@ function parse(str) {
   border: none;
   padding: 0;
   font: inherit;
-  color: var(--teal, #2e7d77);
+  color: var(--teal);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--teal, #2e7d77) 40%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--teal) 40%, transparent);
   cursor: pointer;
 }
-.rule-link:hover { text-decoration-color: var(--teal, #2e7d77); }
+.rule-link:hover { text-decoration-color: var(--teal); }
 </style>

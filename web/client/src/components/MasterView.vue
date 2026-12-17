@@ -248,10 +248,10 @@ const openCurrent = async () => { await sessions.open(current.value.id); };
 .shifts-reset:hover { background: var(--parchment); }
 .part { padding: 4px 18px; border: 1px solid var(--green-dark); border-radius: 20px; background: none; color: var(--green-dark); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
 .part:hover { background: var(--parchment); }
-.part.active { background: var(--green-dark); color: #f3ead2; }
+.part.active { background: var(--green-dark); color: var(--on-accent); }
 .bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; font-size: 0.85rem; }
 .group { display: inline-flex; align-items: center; gap: 4px; min-width: 0; flex: 0 1 auto; }
-.pick { font: inherit; font-weight: 400; color: var(--ink); padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fbf6e6; min-width: 0; width: 100%; max-width: 230px; }
+.pick { font: inherit; font-weight: 400; color: var(--ink); padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); min-width: 0; width: 100%; max-width: 230px; }
 .pick.name { font-weight: 600; }
 select.pick { text-overflow: ellipsis; }
 .state { flex: none; margin-left: 4px; }
@@ -260,25 +260,25 @@ select.pick { text-overflow: ellipsis; }
 .actions { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex: none; }
 @media (min-width: 900px) { .bar { flex-wrap: nowrap; } }                              /* on a wide screen it is one line */
 .icon { width: 24px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--green-dark); font-size: 0.75rem; line-height: 1; cursor: pointer; flex: none; }
-.icon:hover { background: var(--green-dark); color: #f3ead2; }
-.icon.danger { color: var(--danger, #c0392b); }
-.icon.danger:hover { background: var(--danger, #c0392b); color: #fff; }
+.icon:hover { background: var(--green-dark); color: var(--on-accent); }
+.icon.danger { color: var(--danger); }
+.icon.danger:hover { background: var(--danger); color: #fff; }
 .dropdown { position: relative; flex: 0 1 auto; min-width: 0; }
-.drop-btn { display: inline-flex; align-items: center; gap: 6px; max-width: 220px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fbf6e6; color: var(--ink); font: inherit; cursor: pointer; }
+.drop-btn { display: inline-flex; align-items: center; gap: 6px; max-width: 220px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); color: var(--ink); font: inherit; cursor: pointer; }
 .drop-label { color: var(--muted); }
 .drop-value { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.drop-panel { position: absolute; z-index: 100; top: calc(100% + 4px); left: 0; min-width: 240px; max-height: 280px; overflow-y: auto; padding: 6px; background: #fbf6e6; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); }
+.drop-panel { position: absolute; z-index: 100; top: calc(100% + 4px); left: 0; min-width: 240px; max-height: 280px; overflow-y: auto; padding: 6px; background: var(--field); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); }
 .check-row { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
 .check-row:hover { background: var(--parchment); }
 .btn { padding: 3px 12px; border: 1px solid var(--green-dark); border-radius: 18px; background: none; color: var(--green-dark); font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
-.btn:hover { background: var(--green-dark); color: #f3ead2; }
-.btn.primary { background: var(--green-dark); color: #f3ead2; }
-.btn.danger { border-color: var(--danger, #c0392b); color: var(--danger, #c0392b); }
-.btn.danger:hover, .btn.danger.sure { background: var(--danger, #c0392b); color: #fff; }
-.confirm { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(251, 246, 230, 0.8); font-size: 0.85rem; color: var(--brown); }
+.btn:hover { background: var(--green-dark); color: var(--on-accent); }
+.btn.primary { background: var(--green-dark); color: var(--on-accent); }
+.btn.danger { border-color: var(--danger); color: var(--danger); }
+.btn.danger:hover, .btn.danger.sure { background: var(--danger); color: #fff; }
+.confirm { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--field-veil-3); font-size: 0.85rem; color: var(--brown); }
 .nosessions { white-space: nowrap; }
 .empty-sessions { padding: 2rem 1rem; max-width: 520px; line-height: 1.5; }
-.error { color: var(--danger, #c0392b); }
+.error { color: var(--danger); }
 .muted { color: var(--muted); }
 .small { font-size: 0.78rem; }
 </style>

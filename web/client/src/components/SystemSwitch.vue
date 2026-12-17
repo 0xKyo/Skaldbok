@@ -5,6 +5,7 @@
 import { onMounted, ref } from 'vue';
 import { apiGet, apiSend } from '../api.js';
 import { t } from '../i18n.js';
+import { followSystem } from '../theme.js';
 
 const props = defineProps({ token: { type: String, required: true } });
 
@@ -18,6 +19,7 @@ onMounted(async () => {
     const data = await apiGet('/gm/systems', props.token);
     systems.value = data.systems ?? [];
     active.value = data.active ?? '';
+    followSystem(active.value);
   } catch { /* an older server: no selector */ }
 });
 
@@ -27,6 +29,7 @@ async function choose(id) {
   error.value = '';
   try {
     await apiSend('PUT', '/gm/system', props.token, { id });
+    followSystem(id);
     window.location.reload();
   } catch (e) {
     error.value = e?.message ?? t('Could not switch the game system.');
@@ -51,5 +54,5 @@ async function choose(id) {
 </template>
 
 <style scoped>
-.system { font: inherit; font-size: 0.8rem; padding: 2px 4px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; max-width: 9.5rem; }
+.system { font: inherit; font-size: 0.72rem; padding: 1px 2px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; max-width: 6.5rem; }
 </style>

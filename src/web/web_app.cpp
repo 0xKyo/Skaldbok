@@ -19,6 +19,7 @@
 #include "web/web_adventure_editor.h"
 #include "web/web_backup.h"
 #include "web/web_board.h"
+#include "web/web_changes.h"
 #include "web/web_homebrew.h"
 
 namespace gm {
@@ -93,16 +94,6 @@ constexpr size_t kPictureBody = 12 * 1024 * 1024;                 // 8 MB of pic
 constexpr size_t kWritesPerWindow = 60;
 constexpr long long kWriteWindowMs = 10 * 1000;
 
-json chatMessageView(const Message& m) {
-    return {{"id", m.id}, {"at", m.at}, {"from", m.from}, {"kind", m.kind}, {"to", m.to}, {"text", m.text}, {"image", m.image.empty() ? json(nullptr) : json("/chat/" + m.id + "/image")}};
-}
-
-json chatView(const Thread& t) {
-    json list = json::array();
-    for (const Message& m : t.messages) list.push_back(chatMessageView(m));
-    return {{"messages", list}, {"gmRead", t.gmRead}, {"playerRead", t.playerRead}};
-}
-
 }  // namespace
 
 template <class T>
@@ -137,7 +128,6 @@ WebApp::WebApp(WebConfig config, Clock clock)
         error_ = "Cannot find a game system (" + config_.dataDir + "/systems/<system>/packs/core)";
         return;
     }
-    chat_.setPrefDir(config_.prefsDir + "/");
     changes_.setPrefDir(config_.prefsDir + "/");
     refresh(clock_());
 }
@@ -311,13 +301,13 @@ WebResponse WebApp::handle(const WebRequest& request) {
 }
 
 WebResponse WebApp::route(const WebRequest& request, long long now) {
-    const bool picture = request.method == "POST" && request.path == "/api/chat";
     const bool board = request.method == "PUT" && (request.path == "/api/gm/board" || request.path.starts_with("/api/gm/sessions/"));
     const bool boardPicture = request.method == "POST" && request.path == "/api/gm/board/images";
     const bool backup = request.method == "POST" && request.path == "/api/gm/backup/import";
     const bool adventure = request.path.starts_with("/api/gm/homebrew/adventures/") && request.method == "PUT";
     const bool adventurePicture = (request.path.starts_with("/api/gm/homebrew/adventures/") && request.path.ends_with("/images") && request.method == "POST") || (request.path == "/api/gm/homebrew/creatures/image" && request.method == "POST");
-    if (request.body.size() > (backup ? kBackupBody : picture || boardPicture || adventurePicture ? kPictureBody : board || adventure ? kBoardBody : kSmallBody)) return errorResponse(413, "That is too big.");
+    const bool change = request.path == "/api/gm/changes/item" && (request.method == "PUT" || request.method == "POST");   // (a page of rules, tables and all)
+    if (request.body.size() > (backup ? kBackupBody : boardPicture || adventurePicture ? kPictureBody : board || adventure || change ? kBoardBody : kSmallBody)) return errorResponse(413, "That is too big.");
     if (request.path == "/api" || request.path.starts_with("/api/")) return api(request, now);
     return serveStatic(request);
 }
@@ -351,54 +341,13 @@ WebResponse WebApp::api(const WebRequest& request, long long now) {
         return errorResponse(401, "This link is not valid. Ask your GM for your personal link.");
     }
     const bool reading = request.method == "GET" || request.method == "HEAD";
-    const bool writing = (request.method == "POST" && (sub == "/chat" || sub == "/chat/read")) || (request.method == "PATCH" && sub == "/me");
+    const bool writing = request.method == "PATCH" && sub == "/me";
     if (!reading && !writing) return errorResponse(405, "That is not allowed.");
     if (writing && tooManyWrites(id, now)) return errorResponse(429, "Too many changes at once. Wait a moment.");
 
     if (sub == "/me") return request.method == "PATCH" ? editSheet(request, id, now, true) : jsonResponse(200, sheetView(*me, false));
-    if (sub == "/chat") return request.method == "POST" ? postChat(request, id) : jsonResponse(200, chatView(chat_.thread(id)));
-    if (sub == "/chat/read") {
-        json body;
-        if (!bodyObject(request, body)) return errorResponse(400, "Send {\"upTo\": <message id>}.");
-        chat_.markRead(id, false, jsonStr(body, "upTo"));
-        return jsonResponse(200, {{"ok", true}});
-    }
-    if (sub.size() > 12 && sub.starts_with("/chat/") && sub.ends_with("/image")) return chatImage(id, sub.substr(6, sub.size() - 6 - 6));
     if (auto reference = referenceApi(sub, request, "")) return std::move(*reference);
     return errorResponse(404, "Not found");
-}
-
-// A picture from the conversation: only if it is in this player's own conversation (the file name comes from there, never from
-// the request).
-WebResponse WebApp::chatImage(const std::string& characterId, const std::string& messageId) {
-    for (const Message& m : chat_.thread(characterId).messages) {
-        if (m.id != messageId || m.image.empty()) continue;
-        auto bytes = fs::readFile(chat_.mediaFile(m.image));
-        if (!bytes) break;
-        WebResponse r;
-        r.body = std::move(*bytes);
-        r.contentType = mimeOf(m.image);
-        r.headers["Cache-Control"] = "private, max-age=86400";
-        return r;
-    }
-    return errorResponse(404, "No such picture");
-}
-
-WebResponse WebApp::postChat(const WebRequest& request, const std::string& characterId) {
-    json body;
-    if (!bodyObject(request, body)) return errorResponse(400, "Send {\"text\": ..., \"image\": <base64>}.");
-    const json* text = jsonFind(body, "text");
-    if (text && !text->is_string()) return errorResponse(400, "The text must be text.");
-    std::string bytes;
-    if (const json* image = jsonFind(body, "image")) {
-        const auto decoded = image->is_string() ? base64Decode(image->get<std::string>()) : std::nullopt;
-        if (!decoded) return errorResponse(400, "The picture must be sent as base64.");
-        bytes = *decoded;
-    }
-    std::string error;
-    if (!chat_.sendFromPlayer(characterId, text ? text->get<std::string>() : std::string(), bytes, &error)) return errorResponse(400, "Could not send: " + error + ".");
-    const Thread& t = chat_.thread(characterId);
-    return jsonResponse(201, {{"message", t.messages.empty() ? json(nullptr) : chatMessageView(t.messages.back())}});
 }
 
 // Applies a set of field changes to a character. Called with asPlayer=true from the player's PATCH /me,
@@ -426,19 +375,6 @@ bool WebApp::tooManyWrites(const std::string& characterId, long long now) {
     if (list.size() >= kWritesPerWindow) return true;
     list.push_back(now);
     return false;
-}
-
-// The GM sends a direct message to one player.
-WebResponse WebApp::postGmChat(const WebRequest& request, const std::string& characterId) {
-    json body;
-    if (!bodyObject(request, body)) return errorResponse(400, "Send {\"text\": \"...\"}.");
-    const json* text = jsonFind(body, "text");
-    if (!text || !text->is_string() || text->get<std::string>().empty()) return errorResponse(400, "Text is required.");
-    const std::vector<std::string> ids = {characterId};
-    std::string error;
-    if (!chat_.sendFromGm(ids, false, "", text->get<std::string>(), "", &error)) return errorResponse(400, "Could not send: " + error + ".");
-    const Thread& t = chat_.thread(characterId);
-    return jsonResponse(201, {{"message", t.messages.empty() ? json(nullptr) : chatMessageView(t.messages.back())}});
 }
 
 // The Reference is the same for everybody who is signed in, GM or player: the content types, the rule chapters, the creatures and the NPC
@@ -491,7 +427,7 @@ std::optional<WebResponse> WebApp::referenceApi(const std::string& sub, const We
     return std::nullopt;
 }
 
-// Full GM API: list/create/edit/delete characters, read/send chat.
+// Full GM API: list/create/edit/delete characters.
 WebResponse WebApp::gmApi(const WebRequest& request, long long now) {
     const std::string sub = request.path.size() > 4 ? request.path.substr(4) : std::string();
     const bool reading = request.method == "GET" || request.method == "HEAD";
@@ -706,6 +642,31 @@ WebResponse WebApp::gmApi(const WebRequest& request, long long now) {
         return errorResponse(405, "That is not allowed.");
     }
 
+    // ---- the GM's changes to the Rules: edit, remove, add (web_changes.h) ----
+    if (sub == "/gm/changes" && reading) return jsonResponse(200, changeList(shown()));
+    if (sub == "/gm/changes/item" || sub == "/gm/changes/restore") {
+        const auto asked = request.query.find("key");
+        const std::string key = asked == request.query.end() ? std::string() : asked->second.substr(0, 200);
+        const auto respond = [&](const HomebrewResult& r) {
+            if (r.status >= 300) return errorResponse(r.status, r.error);
+            contentSignature_.clear();
+            reloadContentIfChanged();
+            return jsonResponse(r.status, r.body);
+        };
+        if (sub == "/gm/changes/restore")
+            return request.method == "POST" ? respond(restoreItem(config_.prefsDir, key)) : errorResponse(405, "That is not allowed.");
+        if (reading) {
+            const json item = changeItem(shown(), key);
+            return item.is_null() ? errorResponse(404, "There is no such item.") : jsonResponse(200, item);
+        }
+        if (request.method == "DELETE") return respond(removeItem(config_.prefsDir, shown(), key));
+        json body;
+        if (!jsonParse(request.body, body, nullptr)) return errorResponse(400, "Send the item as JSON.");
+        if (request.method == "PUT") return respond(saveChange(config_.prefsDir, shown(), key, body));
+        if (request.method == "POST") return respond(addItem(config_.prefsDir, shown(), body));
+        return errorResponse(405, "That is not allowed.");
+    }
+
     // ---- homebrew: the GM's own pack (creatures, and an entry of every kind of data file of Core) ----
     if (sub == "/gm/homebrew" || sub.starts_with("/gm/homebrew/")) {
         const std::string pack = customPackDir(config_.prefsDir);
@@ -879,42 +840,6 @@ WebResponse WebApp::gmApi(const WebRequest& request, long long now) {
             SDL_RemovePath(path.c_str());
             refreshedAt_ = -1;
             refresh(now);
-            return jsonResponse(200, {{"ok", true}});
-        }
-    }
-
-    // ---- chat (GM side) ----
-    if (sub == "/gm/chat" && reading) {
-        json list = json::array();
-        for (const auto& [id, item] : characters_.items) {
-            const int unread = chat_.unread(id, true);
-            const Thread& t = chat_.thread(id);
-            json last = nullptr;
-            if (!t.messages.empty()) {
-                const Message& m = t.messages.back();
-                last = {{"id", m.id}, {"at", m.at}, {"from", m.from}, {"text", m.text.size() > 100 ? m.text.substr(0, 100) : m.text}};
-            }
-            list.push_back({{"characterId", id}, {"name", item.doc.name.empty() ? id : item.doc.name}, {"unread", unread}, {"last", last}});
-        }
-        return jsonResponse(200, {{"threads", list}});
-    }
-
-    static const std::string kChat = "/gm/chat/";
-    if (sub.starts_with(kChat)) {
-        const std::string rest = sub.substr(kChat.size());
-        const auto slash = rest.find('/');
-        const std::string cid = slash == std::string::npos ? rest : rest.substr(0, slash);
-        const std::string tail = slash == std::string::npos ? std::string() : rest.substr(slash);
-        if (!fs::safeId(cid)) return errorResponse(400, "Invalid character id.");
-        if (tail.empty() && reading) {
-            const Thread& t = chat_.thread(cid);
-            return jsonResponse(200, chatView(t));
-        }
-        if (tail.empty() && request.method == "POST") return postGmChat(request, cid);
-        if (tail == "/read" && request.method == "POST") {
-            json body;
-            if (!bodyObject(request, body)) return errorResponse(400, "Send {\"upTo\": <message id>}.");
-            chat_.markRead(cid, true, jsonStr(body, "upTo"));
             return jsonResponse(200, {{"ok", true}});
         }
     }
