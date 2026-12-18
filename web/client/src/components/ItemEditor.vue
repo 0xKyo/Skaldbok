@@ -50,6 +50,11 @@ onMounted(async () => {
   }
 });
 
+// DC20's sheet adds up some fields of these cards (systems/dc20/sheet.cpp)
+const BONUS_KINDS = ['talent', 'feature', 'trait', 'weapon', 'focus', 'armor', 'shield', 'magicitem'];
+const givesBonuses = computed(() => document.documentElement.dataset.theme === 'dc20'
+  && BONUS_KINDS.includes(props.draft?.kind ?? (props.itemKey || props.draft?.from || '').split('/')[1]));
+
 const has = computed(() => ({
   title: what.value !== 'intro',
   subtitle: what.value === 'card' || what.value === 'creature',
@@ -122,6 +127,7 @@ function dropColumn(tb, i) {
           <button type="button" class="drop" :title="t('Remove')" @click="form.fields.splice(i, 1)">✕</button>
         </div>
         <button type="button" class="more" @click="form.fields.push({ label: '', value: '' })">+ {{ t('Field') }}</button>
+        <p v-if="givesBonuses" class="hint" data-test="bonus-hint">{{ t('The character sheet adds up these fields: {labels}. Put “Unarmored” before one to count it only without armor.', { labels: 'Max HP, Max SP, Max MP, PD, AD, Speed, Jump, PDR, EDR, MDR' }) }}</p>
       </fieldset>
 
       <label>{{ t('Text') }}<textarea v-model="form.body" rows="10" data-test="editor-body"></textarea></label>

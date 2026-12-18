@@ -5,6 +5,8 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { apiGet, apiSend } from '../../api.js';
 import { t } from '../../i18n.js';
+import PickDetail from './PickDetail.vue';
+import PickSlots from './PickSlots.vue';
 import SheetView from './SheetView.vue';
 
 const props = defineProps({
@@ -172,23 +174,29 @@ function spellFits(s) {
 }
 const spellsOffered = computed(() => (catalog.value?.spells ?? []).filter(spellFits));
 const maneuverTypes = computed(() => [...new Set((catalog.value?.maneuvers ?? []).map((m) => m.type))]);
-function togglePick(field, key, most) {
-  const at = cr[field].indexOf(key);
-  if (at >= 0) cr[field].splice(at, 1);
-  else if (cr[field].length < most) cr[field].push(key);
-}
-const openCard = ref('');
+// (maneuvers and spells are chosen in boxes of their own: an empty one is a '' in the list, which does not count)
+const chosen = (list) => list.filter(Boolean);
 const fieldLine = (c) => (c.fields ?? []).filter((f) => ['Cost', 'Range', 'Duration', 'School'].includes(f.label)).map((f) => `${f.label} ${f.value}`).join(' · ');
-
+const offered = (list, groupOf, hintOf) => list.map((x) => ({ key: x.key, name: x.name, group: groupOf(x), hint: hintOf(x) }));
+const maneuverItems = computed(() => offered(catalog.value?.maneuvers ?? [], (m) => m.type, fieldLine));
+const spellItems = (list) => offered(list, (s) => s.school, fieldLine);
 // ---- 6. equipment
 const training = computed(() => cls.value?.combatTraining ?? '');
-const weaponGroups = computed(() => {
-  const groups = {};
-  for (const w of catalog.value?.weapons ?? []) (groups[w.subtitle || t('Weapons')] ??= []).push(w);
-  return groups;
-});
-const fieldOf = (c, label) => c?.fields?.find((f) => f.label === label)?.value ?? '';
-const toggleWeapon = (key) => togglePick('weapons', key, 6);
+// weapons and spell focuses are carried together, up to 6: each kind has its boxes, and one more while there is room
+const CARRIED = 6;
+const statLine = (c) => (c.fields ?? []).filter((f) => f.label !== 'Type').map((f) => `${f.label} ${f.value}`).join(' · ');
+const gearItems = (list, hintOf) => offered(list ?? [], (x) => x.subtitle || t('Weapons'), hintOf);
+const weaponItems = computed(() => gearItems(catalog.value?.weapons, (w) => ['Damage', 'Properties'].map((l) => fieldValue(w, l)).filter(Boolean).join(' · ')));
+const focusItems = computed(() => gearItems(catalog.value?.focuses, (f) => fieldValue(f, 'Properties')));
+const armorItems = computed(() => gearItems(catalog.value?.armor, statLine));
+const shieldItems = computed(() => gearItems(catalog.value?.shields, statLine));
+const fieldValue = (c, label) => c?.fields?.find((f) => f.label === label)?.value ?? '';
+const carried = (items) => cr.weapons.filter((k) => items.some((x) => x.key === k));
+const carriedSlots = (items) => carried(items).length + (cr.weapons.length < CARRIED ? 1 : 0);
+function carry(items, keys) {
+  cr.weapons = [...cr.weapons.filter((k) => !items.some((x) => x.key === k)), ...chosen(keys)];
+}
+const looked = ref(null);                              // {type, key}: the piece of equipment whose card is shown
 
 // ---- moving between steps
 const stepDone = (i) => {
@@ -197,7 +205,7 @@ const stepDone = (i) => {
   if (i === 1) return cr.ancestries.length > 0 && ancestryPoints.value <= catalog.value.points.ancestry && cr.traits.every((x) => !traitCard(x.key)?.choice || x.choice);
   if (i === 2) return attributesReady.value || furthest.value === LAST;
   if (i === 3) return used.value.skills <= skillTotal.value;
-  if (i === 4) return cr.maneuvers.length <= (cls.value?.maneuversKnown ?? 0) && cr.spells.length <= (cls.value?.spellsKnown ?? 0);
+  if (i === 4) return chosen(cr.maneuvers).length <= (cls.value?.maneuversKnown ?? 0) && chosen(cr.spells).length <= (cls.value?.spellsKnown ?? 0);
   if (i === 6) return cr.name.trim().length > 0;
   return true;
 };
@@ -233,13 +241,15 @@ async function randomize() {
   }
 }
 
+const request = () => ({ ...cr, maneuvers: chosen(cr.maneuvers), spells: chosen(cr.spells) });
+
 let timer = null;
 watch([step, () => JSON.stringify(cr)], () => {
   clearTimeout(timer);
   if (!catalog.value || step.value !== LAST) return;
   timer = setTimeout(async () => {
     try {
-      preview.value = await apiSend('POST', '/gm/creation/preview', props.token, { ...cr });
+      preview.value = await apiSend('POST', '/gm/creation/preview', props.token, request());
     } catch { /* the review shows nothing until the server answers */ }
   }, 150);
 });
@@ -249,7 +259,7 @@ async function create() {
   if (busy.value) return;
   busy.value = true;
   try {
-    const made = await apiSend('POST', '/gm/characters', props.token, { creation: { ...cr } });
+    const made = await apiSend('POST', '/gm/characters', props.token, { creation: request() });
     emit('created', made.id);
   } catch (e) {
     note.value = e.message ?? t('Could not create the character.');
@@ -369,7 +379,7 @@ const short = (text, max = 160) => (text && text.length > max ? `${text.slice(0,
             <p class="budget" :class="{ over: used.skills > skillTotal }" data-test="skill-points">
               {{ t('Skill Points') }} {{ used.skills }} / {{ skillTotal }} · {{ t('Trade Points') }} {{ used.trades }} / {{ catalog.points.trades }} · {{ t('Language Points') }} {{ used.langs }} / {{ catalog.points.languages }}
             </p>
-            <div class="cols">
+            <div class="cols three">
               <div>
                 <h4>{{ t('Skills') }}</h4>
                 <label v-for="s in catalog.skills" :key="s.key" class="check" :title="short(s.description, 300)">
@@ -387,6 +397,8 @@ const short = (text, max = 160) => (text && text.length > max ? `${text.slice(0,
                     <span v-if="expertiseOf('trade', tr.name)" class="small accent">+1 {{ t('(trait)') }}</span>
                   </label>
                 </details>
+              </div>
+              <div>
                 <h4>{{ t('Languages') }}</h4>
                 <p class="small muted">{{ t('Common: fluent.') }}</p>
                 <div v-for="l in catalog.languages.filter((x) => x.name !== 'Common')" :key="l.key" class="lang">
@@ -402,15 +414,9 @@ const short = (text, max = 160) => (text && text.length > max ? `${text.slice(0,
           <!-- 5. Maneuvers and spells -->
           <template v-else-if="step === 4">
             <template v-if="cls?.maneuversKnown">
-              <p class="budget" data-test="maneuver-count">{{ t('Maneuvers') }}: {{ cr.maneuvers.length }} / {{ cls.maneuversKnown }}</p>
-              <div v-for="type in maneuverTypes" :key="type" class="pick-group">
-                <h4>{{ type }}</h4>
-                <div v-for="m in catalog.maneuvers.filter((x) => x.type === type)" :key="m.key" class="pick-row" :class="{ on: cr.maneuvers.includes(m.key) }">
-                  <label><input type="checkbox" :checked="cr.maneuvers.includes(m.key)" :disabled="!cr.maneuvers.includes(m.key) && cr.maneuvers.length >= cls.maneuversKnown"
-                                :data-test="`maneuver-${m.name}`" @change="togglePick('maneuvers', m.key, cls.maneuversKnown)" /> <b>{{ m.name }}</b></label>
-                  <span class="small muted">{{ fieldLine(m) }}</span>
-                </div>
-              </div>
+              <p class="budget" data-test="maneuver-count">{{ t('Maneuvers') }}: {{ chosen(cr.maneuvers).length }} / {{ cls.maneuversKnown }}</p>
+              <PickSlots :key="cr.class" :picks="cr.maneuvers" :slots="cls.maneuversKnown" :items="maneuverItems" :all="maneuverItems" type="maneuvers"
+                         :label="t('Maneuver')" testid="maneuver" :token="token" @update="cr.maneuvers = $event" />
             </template>
             <template v-if="cls?.spellsKnown">
               <div v-if="spellChoice" class="spell-list" data-test="spell-list">
@@ -419,12 +425,9 @@ const short = (text, max = 160) => (text && text.length > max ? `${text.slice(0,
                   <button v-for="x in spellChoiceOptions" :key="x" type="button" class="chip" :class="{ on: cr.spellList.includes(x) }" :data-test="`list-${x}`" @click="toggleSpellList(x)">{{ x }}</button>
                 </div>
               </div>
-              <p class="budget" data-test="spell-count">{{ t('Spells') }}: {{ cr.spells.length }} / {{ cls.spellsKnown }} <span class="muted small">({{ spellsOffered.length }} {{ t('on your list') }})</span></p>
-              <div v-for="s in spellsOffered" :key="s.key" class="pick-row" :class="{ on: cr.spells.includes(s.key) }">
-                <label><input type="checkbox" :checked="cr.spells.includes(s.key)" :disabled="!cr.spells.includes(s.key) && cr.spells.length >= cls.spellsKnown"
-                              :data-test="`spell-${s.name}`" @change="togglePick('spells', s.key, cls.spellsKnown)" /> <b>{{ s.name }}</b></label>
-                <span class="small muted">{{ s.subtitle }} · {{ fieldLine(s) }}</span>
-              </div>
+              <p class="budget" data-test="spell-count">{{ t('Spells') }}: {{ chosen(cr.spells).length }} / {{ cls.spellsKnown }} <span class="muted small">({{ spellsOffered.length }} {{ t('on your list') }})</span></p>
+              <PickSlots :key="cr.class" :picks="cr.spells" :slots="cls.spellsKnown" :items="spellItems(spellsOffered)" :all="spellItems(catalog.spells)" type="spells"
+                         :label="t('Spell')" testid="spell" :token="token" @update="cr.spells = $event" />
             </template>
             <p v-if="!cls?.maneuversKnown && !cls?.spellsKnown" class="muted">{{ t('Your class learns no maneuvers or spells at level 1.') }}</p>
           </template>
@@ -432,44 +435,33 @@ const short = (text, max = 160) => (text && text.length > max ? `${text.slice(0,
           <!-- 6. Equipment -->
           <template v-else-if="step === 5">
             <p class="muted">{{ t('Combat Training') }}: <b>{{ training }}</b></p>
-            <div class="cols">
+            <div class="equip">
               <div>
                 <h4>{{ t('Weapons') }}</h4>
-                <details v-for="(list, group) in weaponGroups" :key="group" :open="list.some((w) => cr.weapons.includes(w.key))">
-                  <summary>{{ group }}</summary>
-                  <label v-for="w in list" :key="w.key" class="check">
-                    <input type="checkbox" :checked="cr.weapons.includes(w.key)" :data-test="`weapon-${w.name}`" @change="toggleWeapon(w.key)" />
-                    {{ w.name }} <span class="muted small">{{ fieldOf(w, 'Damage') }} · {{ fieldOf(w, 'Properties') }}</span>
-                  </label>
-                </details>
+                <PickSlots bare :numbered="false" :picks="carried(weaponItems)" :slots="carriedSlots(weaponItems)" :items="weaponItems" :all="weaponItems" type="weapons"
+                           :label="t('Weapon')" testid="weapon" :none="t('None')" @update="carry(weaponItems, $event)" @look="looked = $event" />
                 <h4>{{ t('Spell Focuses') }}</h4>
-                <label v-for="f in catalog.focuses" :key="f.key" class="check">
-                  <input type="checkbox" :checked="cr.weapons.includes(f.key)" @change="toggleWeapon(f.key)" /> {{ f.name }} <span class="muted small">{{ fieldOf(f, 'Properties') }}</span>
-                </label>
-              </div>
-              <div>
+                <PickSlots bare :numbered="false" :picks="carried(focusItems)" :slots="carriedSlots(focusItems)" :items="focusItems" :all="focusItems" type="focuses"
+                           :label="t('Spell Focus')" testid="focus" :none="t('None')" @update="carry(focusItems, $event)" @look="looked = $event" />
                 <h4>{{ t('Armor') }}</h4>
-                <label class="check"><input type="radio" name="armor" :checked="!cr.armor" @change="cr.armor = ''" /> {{ t('None') }}</label>
-                <label v-for="a in catalog.armor" :key="a.key" class="check">
-                  <input type="radio" name="armor" :checked="cr.armor === a.key" :data-test="`armor-${a.name}`" @change="cr.armor = a.key" />
-                  {{ a.name }} <span class="muted small">{{ a.fields.filter((f) => f.label !== 'Type').map((f) => `${f.label} ${f.value}`).join(' · ') }}</span>
-                </label>
+                <PickSlots bare :numbered="false" :picks="[cr.armor]" :slots="1" :items="armorItems" :all="armorItems" type="armor"
+                           :label="t('Armor')" testid="armor" :none="t('None')" @update="cr.armor = $event[0]" @look="looked = $event" />
                 <h4>{{ t('Shield') }}</h4>
-                <label class="check"><input type="radio" name="shield" :checked="!cr.shield" @change="cr.shield = ''" /> {{ t('None') }}</label>
-                <label v-for="s in catalog.shields" :key="s.key" class="check">
-                  <input type="radio" name="shield" :checked="cr.shield === s.key" @change="cr.shield = s.key" />
-                  {{ s.name }} <span class="muted small">{{ s.fields.filter((f) => f.label !== 'Type').map((f) => `${f.label} ${f.value}`).join(' · ') }}</span>
-                </label>
+                <PickSlots bare :numbered="false" :picks="[cr.shield]" :slots="1" :items="shieldItems" :all="shieldItems" type="shields"
+                           :label="t('Shield')" testid="shield" :none="t('None')" @update="cr.shield = $event[0]" @look="looked = $event" />
               </div>
+              <PickDetail :pick-key="looked?.key ?? ''" :type="looked?.type ?? ''" :token="token" data-test="equipment-detail" />
             </div>
           </template>
 
           <!-- 7. Name and details -->
           <template v-else-if="step === 6">
-            <label class="field">{{ t('Name') }}<input v-model="cr.name" maxlength="80" data-test="creator-name" /></label>
-            <label class="field">{{ t('Player') }}<input v-model="cr.player" maxlength="80" /></label>
-            <label class="field wide">{{ t('Appearance') }}<textarea v-model="cr.appearance" rows="2" maxlength="1500"></textarea></label>
-            <label class="field wide">{{ t('Notes') }}<textarea v-model="cr.notes" rows="4" maxlength="4000"></textarea></label>
+            <div class="details-form">
+              <label>{{ t('Name') }}<input v-model="cr.name" maxlength="80" data-test="creator-name" /></label>
+              <label>{{ t('Player') }}<input v-model="cr.player" maxlength="80" /></label>
+              <label class="wide">{{ t('Appearance') }}<textarea v-model="cr.appearance" rows="3" maxlength="1500"></textarea></label>
+              <label class="wide">{{ t('Notes') }}<textarea v-model="cr.notes" rows="6" maxlength="4000"></textarea></label>
+            </div>
           </template>
 
           <!-- 8. Review: the sheet the choices make -->
@@ -544,20 +536,25 @@ const short = (text, max = 160) => (text && text.length > max ? `${text.slice(0,
 .count { display: inline-block; min-width: 1.5rem; text-align: center; }
 .prime { color: var(--green-dark); }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.cols.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .check { display: block; padding: 1px 0; }
 .lang { display: flex; gap: 8px; align-items: center; padding: 1px 0; }
 .grow { flex: 1; }
 .accent { color: var(--green-dark); }
-.pick-row { display: flex; flex-direction: column; padding: 3px 6px; border-bottom: 1px dotted var(--line); }
 .pick-row.on { background: var(--pick-bg); }
 .spell-list { padding: 8px 12px; border: 2px solid var(--green-dark); border-radius: var(--radius); background: var(--cream); margin-bottom: 8px; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
 .chip { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; background: var(--parchment); cursor: pointer; font: inherit; }
 .chip.on { background: var(--green); color: #fff; border-color: var(--green-dark); }
 .field { display: flex; flex-direction: column; gap: 3px; margin-top: 10px; max-width: 340px; }
-.field.wide { max-width: 640px; }
+.equip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px; align-items: start; }
+.details-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.details-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.details-form .wide { grid-column: 1 / -1; }
+.details-form :is(input, textarea) { width: 100%; box-sizing: border-box; background: var(--field); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font: inherit; font-weight: 400; padding: 7px 10px; }
+@media (max-width: 700px) { .equip, .details-form { grid-template-columns: 1fr; } }
 .field input, .field textarea, select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--ink); }
 .muted { color: var(--muted); }
 .error { color: var(--red-dark); }
-@media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .cols, .cols.three { grid-template-columns: 1fr; } }
 </style>

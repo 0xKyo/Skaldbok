@@ -215,7 +215,7 @@ maneuvers:
         value: "1 AP + 1 SP"
       - label: "Range"
         value: "Melee"
-    description: "You restrain a grappled target.\nYou make a Martial Check against the target’s Repeated Physical Save. Contest Success: The target is Restrained until the Grapple ends or they succeed on their Repeated Save.\nDC Tip: A creature can spend 1 AP to attempt to break a Grapple (see [[Grapple|Offensive Actions]] for more information).\nManeuver Enhancements\nProne: (1 SP) The target also falls Prone (you don’t fall Prone unless you choose to do so).\nChokehold: (2 SP) The target also can’t speak or breathe until they are no longer Restrained by you."
+    description: "You restrain a grappled target.\nYou make a Martial Check against the target’s Repeated Physical Save. Contest Success: The target is Restrained until the Grapple ends or they succeed on their Repeated Save.\nDC Tip: A creature can spend 1 AP to attempt to break a Grapple (see [[Grapple]] for more information).\nManeuver Enhancements\nProne: (1 SP) The target also falls Prone (you don’t fall Prone unless you choose to do so).\nChokehold: (2 SP) The target also can’t speak or breathe until they are no longer Restrained by you."
     page: 56
     type: "Grapple"
   - name: "Body Block"

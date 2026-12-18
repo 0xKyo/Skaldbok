@@ -34,7 +34,42 @@ std::string lower(std::string s) {
     return s;
 }
 
+// What cards add to the sheet, by the labels of their fields: "Max HP" +1, "AD" +2, "PDR" (any value). "Unarmored AD" counts
+// only while no armor is worn.
+struct Bonuses {
+    int hp = 0, sp = 0, mp = 0, pd = 0, ad = 0, speed = 0, jump = 0;
+    bool pdr = false, edr = false, mdr = false, agilityDisadvantage = false;
+
+    void add(const Entry* e, bool armored) {
+        if (!e) return;
+        for (const Field& f : e->fields) {
+            std::string label = lower(f.label);
+            if (label.starts_with("unarmored ")) {
+                if (armored) continue;
+                label.erase(0, 10);
+            }
+            if (label == "max hp") hp += numberIn(f.value);
+            else if (label == "max sp") sp += numberIn(f.value);
+            else if (label == "max mp") mp += numberIn(f.value);
+            else if (label == "pd") pd += numberIn(f.value);
+            else if (label == "ad") ad += numberIn(f.value);
+            else if (label == "speed") speed += numberIn(f.value);
+            else if (label == "jump") jump += numberIn(f.value);
+            else if (label == "pdr") pdr = pdr || !f.value.empty();
+            else if (label == "edr") edr = edr || !f.value.empty();
+            else if (label == "mdr") mdr = mdr || !f.value.empty();
+            else if (label == "agility checks") agilityDisadvantage = agilityDisadvantage || lower(f.value).find("disadv") != std::string::npos;
+        }
+    }
+};
+
 }  // namespace
+
+bool featureHeld(const Entry& feature, const Entry& cls, int level, const std::string& subclass) {
+    if (feature.prop("class") != cls.canon || std::atoi(feature.prop("level").c_str()) > level) return false;
+    const std::string sub = feature.prop("subclass");
+    return sub.empty() || sub == subclass;
+}
 
 int Numbers::attribute(const std::string& id) const {
     if (id == "might") return might;
@@ -103,40 +138,55 @@ Numbers numbersOf(const json& doc, const ContentStore& content) {
         n.classKind = cls->prop("kind");
         n.combatTraining = cls->prop("combat_training");
     }
-    n.hpMax = classHp + n.might + traitHp + intOf(doc, "hp_bonus");
-    n.spMax = classColumn(content, cls, "Stamina Points", n.level) + intOf(doc, "sp_bonus");
-    n.mpMax = classColumn(content, cls, "Mana Points", n.level) + intOf(doc, "mp_bonus");
+    // what the character has and wears, and what each of those adds
+    Bonuses b;
+    const json* armorRef = jsonFind(doc, "armor");
+    const bool armored = armorRef && armorRef->is_object();
+    const auto addCards = [&](const char* list, const char* category) {
+        if (const json* l = jsonFind(doc, list); l && l->is_array())
+            for (const json& r : *l) b.add(cardOf(content, category, r), armored);
+    };
+    addCards("talents", "talent");
+    addCards("traits", "trait");
+    if (const json* l = jsonFind(doc, "weapons"); l && l->is_array())
+        for (const json& r : *l) {
+            const Entry* e = cardOf(content, "weapon", r);
+            b.add(e ? e : cardOf(content, "focus", r), armored);
+        }
+    if (const json* l = jsonFind(doc, "inventory"); l && l->is_array())            // magic items: the rows that name a card
+        for (const json& r : *l)
+            if (!jsonStr(r, "key").empty()) b.add(cardOf(content, "magicitem", r), armored);
+    for (const char* slot : {"armor", "shield"}) {
+        const json* ref = jsonFind(doc, slot);
+        b.add(ref ? cardOf(content, slot, *ref) : nullptr, armored);
+    }
+    Kind featureKind;
+    if (cls && kindFromKey("feature", featureKind) && kindActive(featureKind))
+        for (const Entry& f : content.entries(featureKind))
+            if (featureHeld(f, *cls, n.level, jsonStr(doc, "subclass"))) b.add(&f, armored);
+
+    n.hpMax = classHp + n.might + traitHp + b.hp;
+    n.spMax = classColumn(content, cls, "Stamina Points", n.level) + b.sp;
+    n.mpMax = classColumn(content, cls, "Mana Points", n.level) + b.mp;
     n.maneuversKnown = classColumn(content, cls, "Maneuvers Known", n.level);
     n.spellsKnown = classColumn(content, cls, "Spells Known", n.level);
     n.cantripsKnown = classColumn(content, cls, "Cantrips Known", n.level);
     n.restMax = std::max(0, n.hpMax);
     n.gritMax = std::max(0, 2 + n.charisma);
 
-    // what is worn: armor and shield add to the Defenses, may give damage reduction, slow down, and hinder Agility
-    int wornPd = 0, wornAd = 0, wornSpeed = 0;
-    for (const char* slot : {"armor", "shield"}) {
-        const json* ref = jsonFind(doc, slot);
-        const Entry* e = ref ? cardOf(content, slot, *ref) : nullptr;
-        if (!e) continue;
-        wornPd += numberIn(field(e, "PD"));
-        wornAd += numberIn(field(e, "AD"));
-        wornSpeed += numberIn(field(e, "Speed"));
-        n.pdr = n.pdr || !field(e, "PDR").empty();
-        n.edr = n.edr || !field(e, "EDR").empty();
-        n.agilityDisadvantage = n.agilityDisadvantage || lower(field(e, "Agility Checks")).find("disadv") != std::string::npos;
-    }
-    n.pdr = n.pdr || intOf(doc, "pdr") > 0;
-    n.edr = n.edr || intOf(doc, "edr") > 0;
-    n.mdr = intOf(doc, "mdr") > 0;
-    n.pd = 8 + n.combatMastery + n.agility + n.intelligence + wornPd + intOf(doc, "pd_bonus");
-    n.ad = 8 + n.combatMastery + n.might + n.charisma + wornAd + intOf(doc, "ad_bonus");
+    n.pdr = b.pdr;
+    n.edr = b.edr;
+    n.mdr = b.mdr;
+    n.agilityDisadvantage = b.agilityDisadvantage;
+    n.pd = 8 + n.combatMastery + n.agility + n.intelligence + b.pd;
+    n.ad = 8 + n.combatMastery + n.might + n.charisma + b.ad;
 
     n.attack = n.combatMastery + n.prime;
     n.saveDc = 10 + n.combatMastery + n.prime;
     n.initiative = n.combatMastery + n.agility;
     n.deathThreshold = -(n.prime + n.combatMastery) - traitDeath;
-    n.speed = std::max(0, 5 + traitSpeed + wornSpeed + intOf(doc, "speed_bonus"));
-    n.jump = std::max(1, n.agility);
+    n.speed = std::max(0, 5 + traitSpeed + b.speed);
+    n.jump = std::max(1, n.agility) + b.jump;
     return n;
 }
 

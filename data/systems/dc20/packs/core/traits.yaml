@@ -156,6 +156,8 @@ traits:
     fields:
       - label: "Cost"
         value: "1"
+      - label: "Unarmored PD"
+        value: "+1"
     description: "While you aren’t wearing Armor, you gain +1 PD."
     page: 167
     id: "elfQuickReactions"
@@ -318,6 +320,8 @@ traits:
     fields:
       - label: "Cost"
         value: "1"
+      - label: "Unarmored AD"
+        value: "+1"
     description: "While you aren’t wearing Armor, you gain +1 AD."
     page: 168
     id: "dwarfThickSkinned"
@@ -955,6 +959,8 @@ traits:
     fields:
       - label: "Cost"
         value: "1"
+      - label: "Unarmored AD"
+        value: "+1"
     description: "While you aren’t wearing Armor, you gain +1 AD."
     page: 170
     id: "dragonbornThickSkinned"
@@ -1630,6 +1636,8 @@ traits:
     fields:
       - label: "Cost"
         value: "1"
+      - label: "Unarmored PD"
+        value: "+1"
     description: "While you aren’t wearing Armor, you gain +1 PD."
     page: 174
     id: "beastbornQuickReactions"
@@ -1860,6 +1868,8 @@ traits:
     fields:
       - label: "Cost"
         value: "1"
+      - label: "Unarmored AD"
+        value: "+1"
     description: "While you aren’t wearing Armor, you gain +1 AD."
     page: 174
     id: "beastbornThickSkinned"
@@ -1920,6 +1930,8 @@ traits:
     fields:
       - label: "Cost"
         value: "2"
+      - label: "Unarmored PDR"
+        value: "Yes"
     description: "(requires Thick-Skinned) While not wearing Armor, you gain PDR."
     page: 174
     id: "beastbornNaturalArmor"
@@ -1932,6 +1944,10 @@ traits:
     fields:
       - label: "Cost"
         value: "1"
+      - label: "Unarmored AD"
+        value: "+1"
+      - label: "Speed"
+        value: "-1"
     description: "(requires Thick-Skinned) You have a large shell around your body for protection. Your AD increases by 1 (while you’re not wearing Armor), your Movement Speed decreases by 1, and you’re immune to being Flanked."
     page: 174
     id: "beastbornHardShell"

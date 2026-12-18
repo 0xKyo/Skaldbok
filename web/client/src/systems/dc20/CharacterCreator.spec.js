@@ -73,8 +73,8 @@ describe('DC20 CharacterCreator', () => {
 
     await w.get('[data-test=skill-Athletics]').setValue(true);
     await next(w);
-    await w.get('[data-test="maneuver-Heroic Bash"]').setValue(true);
-    await w.get('[data-test=maneuver-Cleave]').setValue(true);
+    await w.get('[data-test=maneuver-slot-0]').setValue('core/maneuver/heroic-bash');
+    await w.get('[data-test=maneuver-slot-1]').setValue('core/maneuver/cleave');
     expect(w.get('[data-test=maneuver-count]').text()).toContain('2 / 2');
     await next(w);
     await next(w);

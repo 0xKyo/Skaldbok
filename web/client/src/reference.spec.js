@@ -105,12 +105,12 @@ describe('the Equipment entry', () => {
     expect(ref.jump.type).toBe('weapons');
   });
 
-  it('a chapter about equipment is its General Info', async () => {
+  it('a chapter about equipment is its Misc tab', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ types: [type('weapons', 'Weapons', 3), type('armor', 'Armor', 2)], rules: [{ key: 'equipment', title: 'Equipment' }] }) })));
     const ref = useReference('t');
     await ref.load();
     expect(ref.items.map((i) => i.label)).toEqual(['Equipment']);
-    expect(ref.items[0].tabs.map((t) => t.label)).toEqual(['Armor', 'Weapons', 'General Info']);
+    expect(ref.items[0].tabs.map((t) => t.label)).toEqual(['Armor', 'Weapons', 'Misc']);
   });
 
   it('Ancestry Traits is a tab of Ancestries, and a link to a trait opens it', async () => {

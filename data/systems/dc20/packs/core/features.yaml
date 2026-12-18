@@ -10,6 +10,11 @@ features:
   - name: "Berserker"
     source: "rulebook"
     subtitle: "Barbarian · Level 1"
+    fields:
+      - label: "Unarmored AD"
+        value: "+2"
+      - label: "Speed"
+        value: "+1"
     description: "Your primal savagery grants you the following benefits:\nCharge: When you make a Melee Martial Attack on your turn, you can move up to 2 Spaces immediately before making the Attack.\nBerserker Defense: While you aren’t wearing Armor you gain +2 AD.\nFast Movement: You gain +1 Speed.\nMighty Leap: You can use your Might instead of Agility to determine your Jump Distance and the damage you take from Falling."
     page: 179
     id: "barbarianBerserker"
@@ -571,6 +576,13 @@ features:
   - name: "Monk Training"
     source: "rulebook"
     subtitle: "Monk · Level 1"
+    fields:
+      - label: "Unarmored PD"
+        value: "+2"
+      - label: "Speed"
+        value: "+1"
+      - label: "Jump"
+        value: "+1"
     description: "Your martial arts training grants you greater offense, defense, and movement.\nIron Palm: Choose a Melee Weapon Style when you gain this Feature. Your limbs are considered Natural Weapons that deal 2 Bludgeoning damage and can perform the Weapon Enhancement of the chosen Weapon Style.\nDC Tip: Your hands are Natural Weapons that count as Melee Weapons Weapons for the purposes of Dual Wielding and abilities that require a Melee Weapon.\nPatient Defense: While you aren’t wearing Armor, you gain +2 PD.\nStep of the Wind: You gain the following benefits:\n• You gain +1 Speed and Jump Distance.\n• You can move a number of Spaces up to your Speed along vertical surfaces and across liquids without falling during your move.\n• You can use your Prime Modifier instead of Agility to determine your Jump Distance and the damage you take from Falling."
     page: 205
     id: "monkMonkTraining"
@@ -729,6 +741,9 @@ features:
   - name: "Innate Power"
     source: "rulebook"
     subtitle: "Sorcerer · Level 1"
+    fields:
+      - label: "Max MP"
+        value: "+1"
     description: "Choose a Sorcerous Origin that grants you a benefit: Intuitive Magic, Resilient Magic, or Unstable Magic. Additionally, you gain the following benefits:\n• Your Maximum MP increases by 1.\n• You gain the benefit of a 1 point Focus Property of your choice. You can change the Property when you complete a Long Rest.\nSorcerous Origins\n• Intuitive Magic: You learn 2 Spells of your choice from your Spell List.\n• Resilient Magic: You gain Dazed Resistance.\n• Unstable Magic: When you Critically Succeed or Fail on a Spell Attack or Spell Check, roll on the Wild Magic Table. If it’s a Critical Success you roll with ADV, if it’s a Critical Failure you roll with DisADV. The effect lasts until the end of your next turn, unless stated otherwise. When you roll on the Wild Magic Table in this way, you gain ADV on the next Spell Attack or Spell Check you make before the end of your next turn.\nSorcerer Wild Magic Table\n{{table: Sorcerer Wild Magic Table}}"
     page: 211
     id: "sorcererInnatePower"

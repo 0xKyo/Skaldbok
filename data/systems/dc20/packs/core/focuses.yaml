@@ -1,3 +1,12 @@
+intro:
+  body: "You must hold a Spell Focus in a hand to benefit from its Properties.\n• Holding it counts as performing Somatic Components, but you are still noticeably casting a Spell.\n• Without Training in the Focus you wield, you don’t benefit from its Properties."
+  sections:
+    - name: "Customized Spell Focus"
+      body: "At Character Creation (or crafting one later), give it 1 point of Properties, none more than once. If a Property has a requirement, the Focus must meet it first."
+    - name: "Properties"
+      body: "The cost in points is in parentheses.\n• (1) Channeling: +1 to Spell Checks.\n• (1) Close Quarters: no DisADV on your Ranged Spell Attacks with enemies in Melee Range.\n• (1) Long-Ranged: Spells with a Range greater than 1 get +5 Spaces of range.\n• (1) Muffled: the Verbal Components of your Spells are heard only within 5 Spaces.\n• (2) Powerful: your Spell Attacks deal +1 damage to all targets.\n• (1) Protective: +1 AD.\n• (1) Reach: Spells with a Range of 1 get +1 Space of range.\n• (1) Reactive: when you are the Challenger in a Spell Duel, or helping them, they have ADV on the Check to stop the Spell.\n• (-1) Two-Handed: needs 2 hands to benefit from its Properties.\n• (1) Vicious: +1 to hit with Spell Attacks.\n• (1) Warded: you have MDR."
+    - name: "Reskinning"
+      body: "With your GM’s approval a Focus can look like anything: its look is just flavor, and similar-looking Focuses needn’t work alike. A Wand may have the Warded Property; a Two-Handed Focus may be two Focuses, one in each hand, working together.\nDC Tip: such a pair only works while both of your hands hold them."
 focuses:
   - name: "Orb"
     source: "rulebook"

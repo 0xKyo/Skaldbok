@@ -50,7 +50,7 @@ using namespace dc20;
 
 const std::set<std::string, std::less<>> kPlayerKeys = {"level", "attributes", "skills", "trades", "languages", "maneuvers", "spells", "talents", "traits",
                                                         "weapons", "armor", "shield", "inventory", "coins", "hp", "temp_hp", "sp", "mp", "rest_points",
-                                                        "grit", "conditions", "hp_bonus", "sp_bonus", "mp_bonus", "pd_bonus", "ad_bonus", "speed_bonus", "pdr", "edr", "mdr", "subclass"};
+                                                        "grit", "conditions", "subclass"};
 const std::set<std::string, std::less<>> kGmKeys = {"ancestries", "class"};
 const std::set<std::string, std::less<>> kMergedObjects = {"attributes", "coins", "skills", "trades", "languages"};
 
@@ -83,8 +83,6 @@ std::string validateKey(const std::string& key, const json& v) {
     if (key == "level") return isInt(v, 1, kMaxLevel) ? "" : "level must be 1 to " + std::to_string(kMaxLevel);
     if (key == "hp" || key == "temp_hp" || key == "sp" || key == "mp" || key == "rest_points" || key == "grit")
         return isInt(v, -99, 999) ? "" : key + " must be a whole number";
-    if (key == "hp_bonus" || key == "sp_bonus" || key == "mp_bonus" || key == "pd_bonus" || key == "ad_bonus" || key == "speed_bonus" || key == "pdr" || key == "edr" || key == "mdr")
-        return isInt(v, -99, 99) ? "" : key + " must be a whole number";
     if (key == "attributes") {
         if (!v.is_object()) return "attributes must be an object";
         for (auto it = v.begin(); it != v.end(); ++it)
@@ -109,7 +107,7 @@ std::string validateKey(const std::string& key, const json& v) {
         if (!v.is_array() || v.size() > 100) return "inventory must be a list of at most 100";
         for (const json& it : v)
             if (!it.is_object() || !it.contains("name") || !isText(it["name"], 80) || (it.contains("count") && !isInt(it["count"], 1, 9999)) ||
-                (it.contains("note") && !isText(it["note"], 200)))
+                (it.contains("note") && !isText(it["note"], 200)) || (it.contains("key") && !isText(it["key"], 200)))
                 return "inventory has a bad item";
         return {};
     }
@@ -132,8 +130,7 @@ std::string validateKey(const std::string& key, const json& v) {
 std::string labelOf(const std::string& key) {
     static const std::map<std::string, std::string, std::less<>> labels = {
         {"hp", "HP"}, {"temp_hp", "temporary HP"}, {"sp", "SP"}, {"mp", "MP"}, {"rest_points", "Rest Points"}, {"grit", "Grit Points"},
-        {"hp_bonus", "max HP bonus"}, {"sp_bonus", "max SP bonus"}, {"mp_bonus", "max MP bonus"}, {"pd_bonus", "PD bonus"}, {"ad_bonus", "AD bonus"}, {"speed_bonus", "Speed bonus"}, {"pdr", "PDR"},
-        {"edr", "EDR"}, {"mdr", "MDR"}, {"level", "level"}, {"armor", "armor"}, {"shield", "shield"}, {"class", "class"}, {"subclass", "subclass"}};
+        {"level", "level"}, {"armor", "armor"}, {"shield", "shield"}, {"class", "class"}, {"subclass", "subclass"}};
     const auto it = labels.find(key);
     return it == labels.end() ? key : it->second;
 }
@@ -303,12 +300,6 @@ public:
                 {"coins", {{"platinum", 0}, {"gold", 0}, {"silver", 0}, {"copper", 0}}},
                 {"hp", 0},
                 {"temp_hp", 0},
-                {"hp_bonus", 0},
-                {"sp_bonus", 0},
-                {"mp_bonus", 0},
-                {"pd_bonus", 0},
-                {"ad_bonus", 0},
-                {"speed_bonus", 0},
                 {"sp", 0},
                 {"mp", 0},
                 {"rest_points", 0},

@@ -143,7 +143,7 @@ json sheetView(const json& doc, const ContentStore& content, bool asGm) {
             const int at = std::atoi(f.prop("level").c_str());
             const std::string sub = f.prop("subclass");
             if (!sub.empty() && std::ranges::find(subclasses, json(sub)) == subclasses.end()) subclasses.push_back(sub);
-            if (at > level || (!sub.empty() && sub != subclass)) continue;
+            if (!featureHeld(f, *cls, level, subclass)) continue;
             features.push_back({{"name", f.title}, {"key", f.key}, {"subtitle", f.subtitle}, {"level", at}, {"subclass", sub}, {"flavor", f.prop("flavor") == "true"}});
         }
     }
@@ -198,17 +198,16 @@ json sheetView(const json& doc, const ContentStore& content, bool asGm) {
              {{"current", intOf(doc, "hp")},
               {"max", hpMax},
               {"temp", intOf(doc, "temp_hp")},
-              {"bonus", intOf(doc, "hp_bonus")},
               {"bloodied", hpMax / 2},
               {"wellBloodied", hpMax / 4},
               {"deathThreshold", n.deathThreshold}}},
-            {"sp", {{"current", intOf(doc, "sp")}, {"max", n.spMax}, {"bonus", intOf(doc, "sp_bonus")}}},
-            {"mp", {{"current", intOf(doc, "mp")}, {"max", n.mpMax}, {"bonus", intOf(doc, "mp_bonus")}}},
+            {"sp", {{"current", intOf(doc, "sp")}, {"max", n.spMax}}},
+            {"mp", {{"current", intOf(doc, "mp")}, {"max", n.mpMax}}},
             {"rest", {{"current", intOf(doc, "rest_points")}, {"max", n.restMax}}},
             {"grit", {{"current", intOf(doc, "grit")}, {"max", n.gritMax}}},
             {"defenses",
-             {{"pd", {{"value", n.pd}, {"heavy", n.pd + 5}, {"brutal", n.pd + 10}, {"bonus", intOf(doc, "pd_bonus")}}},
-              {"ad", {{"value", n.ad}, {"heavy", n.ad + 5}, {"brutal", n.ad + 10}, {"bonus", intOf(doc, "ad_bonus")}}},
+             {{"pd", {{"value", n.pd}, {"heavy", n.pd + 5}, {"brutal", n.pd + 10}}},
+              {"ad", {{"value", n.ad}, {"heavy", n.ad + 5}, {"brutal", n.ad + 10}}},
               {"pdr", n.pdr},
               {"edr", n.edr},
               {"mdr", n.mdr}}},

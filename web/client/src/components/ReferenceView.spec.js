@@ -3,6 +3,7 @@ import { flushPromises } from '@vue/test-utils';
 import { createNav } from '../nav.js';
 import { mount } from '@vue/test-utils';
 import { reactive } from 'vue';
+import ReferenceIndex from './ReferenceIndex.vue';
 import ReferenceView from './ReferenceView.vue';
 
 const stubs = { ReferenceIndex: { template: '<nav class="index">index</nav>' }, ReferencePanel: { template: '<div class="panel">panel</div>' } };
@@ -43,5 +44,20 @@ describe('ReferenceView and the back / forward buttons', () => {
     await flushPromises();
     expect(state.current).toBeNull();                                             // before anything was open
     w.unmount();
+  });
+});
+
+describe('the index of the Reference', () => {
+  it('lists the pages of the open entry under it, the first one chosen', async () => {
+    const equipment = { mode: 'tables', type: 'equipment', label: 'Equipment', count: 2, tabs: [{ label: 'Armor', mode: 'tables', type: 'armor', count: 1 }, { label: 'Weapons', mode: 'tables', type: 'weapons', count: 1 }] };
+    const state = reactive({ items: [equipment], current: null, select(item) { this.current = { ...item, tab: 0 }; } });
+    const w = mount(ReferenceIndex, { props: { state } });
+    expect(w.findAll('[data-test=ref-sub]')).toHaveLength(0);
+    await w.get('.ref-item').trigger('click');
+    const subs = w.findAll('[data-test=ref-sub]');
+    expect(subs.map((x) => x.get('.ref-name').text())).toEqual(['Armor', 'Weapons']);
+    expect(subs[0].classes()).toContain('active');
+    await subs[1].trigger('click');
+    expect(state.current.tab).toBe(1);
   });
 });

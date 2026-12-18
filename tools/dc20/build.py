@@ -20,6 +20,11 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pdftree import Item, stream  # noqa: E402
+import actions  # noqa: E402
+import armor  # noqa: E402
+import focuses  # noqa: E402
+import weapons  # noqa: E402
+import shields  # noqa: E402
 import starter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -631,7 +636,9 @@ def equipment(items):
                 group = [r[0]] if r[0].endswith("Weapons") or not group or not group[0].endswith("Weapons") else [group[0], r[0]]
                 continue
             names = [n.strip() for n in (r[1] if kind == "weapon" else r[0]).split(",") if n.strip()]
-            labels = [{"Speed Agility": "Speed", "Checks": "Agility Checks"}.get(h, h) for h in header]
+            # (Armor's "Speed | Agility Checks" comes out as "Speed Agility" and a column with no name, its "Checks" a row below)
+            split = {"armor": {"Speed Agility": "Speed", "": "Agility Checks"}, "shield": {"Agility": "Agility Checks"}}.get(kind, {})
+            labels = [split.get(h, h) for h in header]
             fields = [{"label": labels[i], "value": r[i]} for i in range(len(header)) if r[i] and i != (1 if kind == "weapon" else 0)]
             if kind == "weapon":
                 fields = [{"label": "Style", "value": r[0]}] + [f for f in fields if f["label"] != "Styles"]
@@ -700,9 +707,25 @@ CATEGORIES = [   # key, file, title, intro page of the Rules (optional)
     ("armor", "armor", "Armor"),
     ("shield", "shields", "Shields"),
     ("focus", "focuses", "Spell Focuses"),
+    ("magicitem", "items", "Magic Items"),       # none in the rulebook: the GM makes them on the Rules tab
     ("creature", "monsters", "Monsters"),        # written by monsters.py, not from the rulebook
     ("table", "tables", "Tables"),
 ]
+
+
+# The permanent bonuses the sheet adds up, on the cards that give them without a choice to make (systems/dc20/sheet.cpp reads these
+# labels; "Unarmored ..." only counts while no armor is worn). A trait's extra HP and Speed are data of its own already.
+FEATURE_BONUSES = {
+    "Berserker": [("Unarmored AD", "+2"), ("Speed", "+1")],
+    "Monk Training": [("Unarmored PD", "+2"), ("Speed", "+1"), ("Jump", "+1")],
+    "Innate Power": [("Max MP", "+1")],
+}
+TRAIT_BONUSES = {
+    "Quick Reactions": [("Unarmored PD", "+1")],
+    "Thick-Skinned": [("Unarmored AD", "+1")],
+    "Natural Armor": [("Unarmored PDR", "Yes")],
+    "Hard Shell": [("Unarmored AD", "+1"), ("Speed", "-1")],
+}
 
 
 def condense(chapters: list[dict]) -> None:
@@ -727,6 +750,47 @@ def condense(chapters: list[dict]) -> None:
     page("Skills", take("rule_coreRules", lambda r: r.get("tab") == "Mastery & Training" and "Combat" not in r["name"], "mastery"))
     page("Talents", take("rule_characterCreation", lambda r: r.get("tab") == "Talents", "talents"))
     page("Classes", take("rule_characterCreation", lambda r: r.get("tab") == "Character Paths", "character paths"))
+
+    # the book sets the Classes out in two columns, which read as one come out mixed: said again, shorter, each Class a link
+    def links(*names: str) -> str:
+        return ", ".join(f"[[{n}]]" for n in names)
+
+    if "Spellcaster Classes" not in by_id["rule_classes"].get("body", ""):
+        sys.exit("the Classes' introduction is not the one that was rewritten")
+    by_id["rule_classes"]["body"] = "\n".join([
+        "Every character belongs to a Class, which defines their role, strengths and progression.",
+        "Martial Classes (physical prowess, tactics and Stamina): "
+        + links("Barbarian", "Champion", "Commander", "Hunter", "Monk", "Rogue") + ".",
+        "Spellcaster Classes (arcane, divine or primal magic): "
+        + links("Bard", "Cleric", "Druid", "Sorcerer", "Warlock", "Wizard") + ".",
+        "Both: the [[Spellblade]], which blends martial discipline with spellcasting.",
+    ])
+
+    # the rules about each kind of equipment go above its cards, said once (armor.py, shields.py, focuses.py, weapons.py)
+    for said, title in ((armor, "Armor"), (focuses, "Spell Focuses"), (weapons, "Weapons"), (shields, "Shields")):
+        taken = take("rule_equipment", lambda r: r["name"] in said.REPLACED, title)
+        if sorted(r["name"] for r in taken) != sorted(said.REPLACED):
+            sys.exit(f"the rules about {title} are not the ones that were rewritten")
+        ALIASES.update({name: title for name in said.REPLACED if name != title})
+    # what Maneuvers are is the header of their General Info, not a line of its list
+    by_id["rule_maneuvers"]["body"] = take("rule_maneuvers", lambda r: r["name"] == "Maneuvers", "Maneuvers")[0]["body"]
+
+    # the Game Master Guide is one rule: a tab of the Core Rules, not a chapter of its own
+    guide = by_id.pop("rule_gmGuide")
+    by_id["rule_coreRules"]["children"] += [{**r, "tab": guide["name"]} for r in guide["children"]]
+    chapters.remove(guide)
+    ALIASES[guide["name"]] = "Core Rules"
+
+    # the Actions tab says much of itself twice: said once, as three tabs (actions.py); what led to one of the old rules leads to its tab
+    combat = by_id["rule_combatRules"]["children"]
+    at = [i for i, r in enumerate(combat) if r["name"] in actions.REPLACED]
+    if [combat[i]["name"] for i in at] != actions.REPLACED:
+        sys.exit("the Actions tab is not the one that was rewritten")
+    combat[at[0]:at[-1] + 1] = actions.RULES
+    now = {name: "How Reactions Work" if "React" in name else "Minor Actions" if name == "Taking an Action" else "Combat Rules" for name in actions.REPLACED}
+    ALIASES.update({k: now.get(v, v) for k, v in ALIASES.items()})
+    ALIASES.update({old: new for old, new in now.items() if old != new})
+    ALIASES.update({"Minor Action": "Minor Actions", "Sustained Action": "Sustain", "Moving the Target": "Grapple", "Ending a Grapple": "Grapple"})
 
     # the Wild Magic Table is with the spells; the lists of spells by source repeat what every spell card says
     take("rule_combatRules", lambda r: r["name"] == "Wild Magic Table", "the Wild Magic Table")
@@ -820,7 +884,7 @@ def main(pdf: str) -> int:
     write(SYSTEM / "system.yaml", {
         "id": "dc20", "name": "DC20", "ruleset": "dc20",
         "categories": [{"key": k, "file": f, "title": t, "loader": "table" if k == "table" else "card"} for k, f, t in CATEGORIES],
-        "reference": ["spells", "maneuvers", "conditions", "monsters", "talents", "ancestries", "traits", "classes", "features", "skills", "trades", "languages", "weapons", "armor", "shields", "focuses"],
+        "reference": ["spells", "maneuvers", "conditions", "monsters", "talents", "ancestries", "traits", "classes", "features", "skills", "trades", "languages", "weapons", "armor", "shields", "focuses", "items"],
     })
     (SYSTEM / "system.yaml").write_text(
         "# DC20 (docs/SYSTEMS.md): made by tools/dc20/build.py from the rulebook (DC20 RPG 0.10 Beta). Its cards are generic cards (a name, its\n"
@@ -835,7 +899,7 @@ def main(pdf: str) -> int:
         "sources": [{"key": SOURCE, "title": "DC20 RPG 0.10 Beta", "short": "Rulebook", "file": PDF_REL, "pages": 231, "page_offset": 0},
                     {"key": starter.SOURCE, "title": starter.TITLE, "short": "Monsters", "file": starter.PDF_REL, "pages": 10, "page_offset": 0}],
     })
-    def pack(file, key, cards, extra=()):
+    def pack(file, key, cards, extra=(), intro=None):
         rows = []
         for c in cards:
             row = {"name": c["name"], "source": SOURCE}
@@ -843,9 +907,18 @@ def main(pdf: str) -> int:
                 if c.get(k) not in (None, "", []):
                     row[k] = c[k]
             rows.append(row)
-        write(CORE / f"{file}.yaml", {file: rows})
+        write(CORE / f"{file}.yaml", {**({"intro": intro} if intro else {}), file: rows})
         print(f"  {file}: {len(rows)}")
 
+    for cards, bonuses in ((feature_cards, FEATURE_BONUSES), (trait_cards, TRAIT_BONUSES)):
+        for name, fields in bonuses.items():
+            found = [c for c in cards if c["name"] == name]
+            if not found:
+                sys.exit(f"no card {name} to give its bonuses to")
+            for c in found:
+                c["fields"] = [*c.get("fields", []), *({"label": k, "value": v} for k, v in fields)]
+
+    pack("items", "magicitem", [])
     pack("spells", "spell", spell_cards, ("school", "sources"))
     pack("maneuvers", "maneuver", maneuver_cards, ("type",))
     pack("conditions", "condition", condition_cards)
@@ -857,10 +930,10 @@ def main(pdf: str) -> int:
     pack("skills", "skill", skill_cards, ("attribute",))
     pack("trades", "trade", trade_cards, ("category",))
     pack("languages", "language", language_cards, ("group",))
-    pack("weapons", "weapon", gear.get("weapon", []))
-    pack("armor", "armor", gear.get("armor", []))
-    pack("shields", "shield", gear.get("shield", []))
-    pack("focuses", "focus", gear.get("focus", []))
+    pack("weapons", "weapon", gear.get("weapon", []), intro=weapons.intro())
+    pack("armor", "armor", gear.get("armor", []), intro=armor.intro())
+    pack("shields", "shield", gear.get("shield", []), intro=shields.intro())
+    pack("focuses", "focus", gear.get("focus", []), intro=focuses.intro())
     write(CORE / "tables.yaml", {"tables": class_tables})
     print(f"  tables: {len(class_tables)}; rules: {sum(len(c['children']) for c in chapters)} in {len(chapters)} chapters")
     return 0

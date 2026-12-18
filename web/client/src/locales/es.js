@@ -1,6 +1,8 @@
 // Spanish for the texts of the page: "English text": "traducción". The words of the game are the Spanish books' (Raza, Capacidades,
 // PG, PV, desventaja...); the page's own words are Rioplatense (voseo). The texts of the books come from the server already in Spanish.
 export default {
+  'Add a magic item': 'Agregar un objeto mágico',
+  'The character sheet adds up these fields: {labels}. Put “Unarmored” before one to count it only without armor.': 'La hoja de personaje suma estos campos: {labels}. Con “Unarmored” delante, solo cuenta sin armadura.',
   // ---- the header, the tabs, the language
   'Language': 'Idioma',
   'GM': 'DJ',
@@ -236,6 +238,12 @@ export default {
   'Entries': 'Entradas',
   'General': 'General',
   'General Info': 'Información general',
+  'Maneuver': 'Maniobra',
+  'Spell': 'Hechizo',
+  'Choose one to see what it does.': 'Elige uno para ver lo que hace.',
+  'Weapon': 'Arma',
+  'Spell Focus': 'Foco de hechizos',
+  'Misc': 'Varios',
   'All {what}': 'Todas: {what}',
   'Search the rules': 'Buscar en las reglas',
   'Close': 'Cerrar',

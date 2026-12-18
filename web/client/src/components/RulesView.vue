@@ -73,6 +73,12 @@ const showDetail = computed(() => selected.value !== null);
 // a card its system draws its own way (a DC20 monster's stat block); the rest, as fields and text
 const cardView = computed(() => (selected.value?.kind ? cardViewFor(summary.value?.system?.ruleset, selected.value.kind) : null));
 
+// a monster's subtitle in two lines: what it is, then its level and role (with its tier, when it has one)
+function sideLines(e) {
+  const [what, ...rest] = (e.subtitle ?? '').split(' · ');
+  return [what, rest.join(' · ')].filter(Boolean);
+}
+
 // what the 📌 button puts on the master's board: the entry open now, as it is on screen
 function pinSelected() {
   const e = selected.value;
@@ -108,13 +114,72 @@ const showInlineIntro = computed(() =>
   intro.value !== null && (props.mode === 'rules' ? !isIntroOnly.value : !rulesIntroTypes.includes(type.value)),
 );
 
+const introAsked = computed(() => !!props.jumpTo?.key
+  && (intro.value?.sections ?? []).some((s) => [s.title, s.canon].some((n) => n?.toLowerCase() === props.jumpTo.key.toLowerCase())));
 const paragraphs = computed(() =>
   selected.value ? (selected.value.body ?? '').split('\n').filter((p) => p.trim() !== '') : [],
 );
 const selectedSections = computed(() => selected.value?.sections ?? []);
 
+// ---- the tabs above a category's list: its cards by what their subtitle says they are (Light and Heavy Armor...), and its General Info
+const viewTab = ref(0);
+const infoRow = ref(0);
+const fileOrder = ref([]);     // the cards as the server sends them
+const groupOf = (e) => (e.subtitle ?? '').split(' · ')[0];
+// only where it makes a few groups of several cards each, and every card is in one
+const cardGroups = computed(() => {
+  if (props.mode === 'rules' || isIntroOnly.value) return [];
+  const all = fileOrder.value.map(groupOf);
+  const names = [...new Set(all)];
+  if (all.some((g) => !g) || names.length < 2 || names.length > 16 || all.length < 2 * names.length) return [];
+  const together = all.filter((g, i) => g !== all[i - 1]).length === names.length;     // the file already has them one after another
+  return together ? names : names.sort((a, b) => a.localeCompare(b, locale()));
+});
+const infoRows = computed(() => {
+  if (props.mode === 'rules' || !showInlineIntro.value) return [];
+  const { body = '', sections = [], tables = [] } = intro.value;
+  const inSections = sections.flatMap((s) => tablesMarkedIn(s.body, tables));
+  // (a section named like one of the groups is that group's: it is shown in its tab, not here)
+  const rows = sections.filter((s) => !cardGroups.value.includes(s.title)).map((s) => ({ title: s.title, canon: s.canon, body: s.body, tables: tablesMarkedIn(s.body, tables) }));
+  const own = tables.filter((tb) => !inSections.includes(tb));
+  // (with group tabs, the category's own text has the first of them, "Rules")
+  if ((body || own.length) && !cardGroups.value.length) rows.unshift({ title: t('General'), body, tables: own });
+  return rows;
+});
+const groupInfo = computed(() => {
+  const name = currentGroup.value;
+  const found = props.mode !== 'rules' && name ? (intro.value?.sections ?? []).find((s) => s.title === name) : null;
+  return found ? { body: found.body, sections: [], tables: tablesMarkedIn(found.body, intro.value.tables ?? []) } : null;
+});
+const ownText = computed(() => {
+  if (!cardGroups.value.length || !showInlineIntro.value) return null;
+  const { body = '', sections = [], tables = [] } = intro.value;
+  const inSections = sections.flatMap((s) => tablesMarkedIn(s.body, tables));
+  const own = tables.filter((tb) => !inSections.includes(tb));
+  return body || own.length ? { body, sections: [], tables: own } : null;
+});
+// the Rules tab, when there is one, goes before the groups
+const before = computed(() => (ownText.value ? 1 : 0));
+const onRules = computed(() => before.value === 1 && viewTab.value === 0);
+const currentGroup = computed(() => cardGroups.value[viewTab.value - before.value]);
+const viewTabs = computed(() => {
+  const what = summary.value?.types?.find((x) => x.id === type.value)?.label ?? '';
+  const cards = cardGroups.value.length ? cardGroups.value : [t('All {what}', { what: what.toLowerCase() })];
+  // one thing left to say has a tab of its own name; several share a "General Info" with a list
+  const info = infoRows.value.length === 1 ? infoRows.value[0].title : t('General Info');
+  const list = [...(ownText.value ? [t('Rules')] : []), ...cards, ...(infoRows.value.length ? [info] : [])];
+  return list.length > 1 ? list : [];
+});
+const onInfo = computed(() => infoRows.value.length > 0 && viewTab.value === viewTabs.value.length - 1);
+const shownInfo = computed(() => infoRows.value[infoRow.value] ?? infoRows.value[0] ?? null);
+const showTabOf = (e) => { if (cardGroups.value.length) viewTab.value = before.value + Math.max(0, cardGroups.value.indexOf(groupOf(e))); };
+watch(viewTab, () => {
+  if (!onInfo.value && !onRules.value && cardGroups.value.length && !shownEntries.value.includes(selected.value)) selected.value = firstOf(shownEntries.value);
+});
+
 const byTitle = (a, b) => (a.title ?? '').localeCompare(b.title ?? '', locale(), { sensitivity: 'base', numeric: true });   // (Step 2 before Step 10)
 const shownEntries = computed(() => {
+  if (cardGroups.value.length) return entries.value.filter((e) => groupOf(e) === currentGroup.value);
   const tabList = grouped.value ? entries.value.filter((e) => e.tab === groupNames.value[groupTab.value]) : entries.value;
   return grouped.value ? [...tabList].sort(byTitle) : tabList;      // (the entries of a category and of a chapter are already in their order: see load)
 });
@@ -153,6 +218,9 @@ async function load() {
   groupTab.value = 0;
   tab.value = 0;
   row.value = null;
+  viewTab.value = 0;
+  infoRow.value = 0;
+  fileOrder.value = [];
   if (!type.value) return;
   const mine = ++request;
   loading.value = true;
@@ -198,12 +266,20 @@ async function load() {
       // A to Z, ignoring case; a search keeps the server's order (best match first)
       entries.value = [...res.entries].sort((a, b) => (a.name ?? '').localeCompare(b.name ?? '', locale(), { sensitivity: 'base' }));
       intro.value = res.intro ?? null;
+      fileOrder.value = res.entries;
+      const wanted = pendingKey && entries.value.find((e) => e.key === pendingKey);
+      const section = pendingKey && !wanted ? infoRows.value.findIndex((s) => [s.title, s.canon].some((n) => n?.toLowerCase() === pendingKey.toLowerCase())) : -1;
       if (entries.value.length) {
-        selected.value = pendingKey
-          ? (entries.value.find((e) => e.key === pendingKey) ?? firstOf(entries.value))
-          : firstOf(entries.value);
-        pendingKey = null;
+        selected.value = wanted || firstOf(shownEntries.value);
+        if (wanted) showTabOf(wanted);
       }
+      const group = pendingKey === null ? -1 : cardGroups.value.findIndex((g) => g.toLowerCase() === pendingKey.toLowerCase());
+      if (group >= 0) viewTab.value = before.value + group;   // (a section that is in a group's tab)
+      if (section >= 0) {                      // a link to a section of the General Info: that tab, on that section
+        infoRow.value = section;
+        viewTab.value = viewTabs.value.length - 1;
+      }
+      pendingKey = null;
     }
     if (grouped.value && selected.value) groupTab.value = Math.max(0, groupNames.value.indexOf(selected.value.tab));   // open on the tab of the wanted rule
     error.value = '';
@@ -223,6 +299,7 @@ async function followLink(key) {
   );
   if (found) {
     if (grouped.value) groupTab.value = Math.max(0, groupNames.value.indexOf(found.tab));
+    showTabOf(found);
     selected.value = found;
     return;
   }
@@ -299,6 +376,9 @@ watch(
       <div v-if="tabbed" class="subtabs" role="group" :aria-label="t('Sections')">
         <button v-for="(e, i) in entries" :key="e.key" :aria-pressed="tab === i" data-test="chapter-tab" @click="tab = i">{{ e.title }}</button>
       </div>
+      <div v-if="viewTabs.length" class="subtabs" role="group" :aria-label="t('Sections')">
+        <button v-for="(g, i) in viewTabs" :key="g" :aria-pressed="viewTab === i" data-test="view-tab" @click="viewTab = i">{{ g }}</button>
+      </div>
       <div v-if="summary && !hideTabs" class="subtabs" role="group" :aria-label="t('Kind')">
         <template v-if="mode === 'tables'">
           <button v-for="ty in summary.types" :key="ty.id" :aria-pressed="type === ty.id" @click="type = ty.id">
@@ -334,8 +414,14 @@ watch(
     <AddItem v-else-if="editing?.draft" :token="token" :draft="editing.draft" @saved="changed" @cancel="editing = null" />
 
     <!-- inline intro for abilities / professions: full width above list and detail -->
-    <div v-if="showInlineIntro" class="inline-intro panel">
-      <IntroBlocks :intro="intro" @follow="followLink" />
+    <!-- the intro above a list starts folded, so the list is in sight; a link to one of its sections opens it -->
+    <details v-if="showInlineIntro && mode === 'rules'" :key="type" class="inline-intro panel" :open="introAsked" data-test="folded-intro">
+      <summary>{{ t('General Info') }}</summary>
+      <IntroBlocks :intro="intro" fold :asked="jumpTo?.key ?? ''" @follow="followLink" />
+    </details>
+
+    <div v-if="groupInfo && !editing" class="inline-intro panel" data-test="group-info">
+      <IntroBlocks :key="viewTab" :intro="groupInfo" @follow="followLink" />
     </div>
 
     <!-- tabbed chapter: the tab's own text as its intro, then the rows of its table with the info of the chosen one beside them -->
@@ -347,9 +433,10 @@ watch(
       </template>
     </article>
     <template v-else-if="tabbed && activeEntry && !textTab">
-      <div v-if="paragraphsOf(activeEntry.body).some((l) => !l.trim().startsWith('{{table:'))" class="inline-intro panel">
+      <details v-if="paragraphsOf(activeEntry.body).some((l) => !l.trim().startsWith('{{table:'))" :key="activeEntry.key" class="inline-intro panel">
+        <summary>{{ t('General Info') }}</summary>
         <TextBlocks :text="activeEntry.body" intro @follow="followLink" />
-      </div>
+      </details>
       <div class="rows-layout">
         <nav class="rules-list" :aria-label="t('Entries')">
           <p v-if="!shownRows.length" class="muted" style="padding: 8px 12px;">{{ t('Nothing found.') }}</p>
@@ -367,6 +454,24 @@ watch(
       </div>
     </template>
 
+    <!-- the Rules of a category with group tabs: what holds for all of them -->
+    <article v-else-if="onRules" v-show="!editing" class="rules-detail panel" data-test="own-text">
+      <IntroBlocks :key="type" :intro="ownText" @follow="followLink" />
+    </article>
+
+    <!-- the General Info of a category: its sections as the list, the text of the chosen one beside it -->
+    <div v-else-if="onInfo" v-show="!editing" :class="{ 'rows-layout': infoRows.length > 1 }" data-test="info">
+      <nav v-if="infoRows.length > 1" class="rules-list" :aria-label="t('Entries')">
+        <button v-for="(s, i) in infoRows" :key="s.title + i" class="rules-row" :class="{ active: shownInfo === s }" data-test="info-row" @click="infoRow = i">
+          <span class="rules-row-name">{{ s.title }}</span>
+        </button>
+      </nav>
+      <article v-if="shownInfo" class="rules-detail panel">
+        <h2 class="rules-detail-name">{{ shownInfo.title }}</h2>
+        <IntroBlocks :key="infoRow" :intro="{ body: shownInfo.body, sections: [], tables: shownInfo.tables }" @follow="followLink" />
+      </article>
+    </div>
+
     <!-- list + detail layout -->
     <div v-else v-show="!editing" class="rules-layout" :class="{ 'detail-open': showDetail }">
 
@@ -381,8 +486,15 @@ watch(
           @click="selected = e"
         >
           <span class="rules-row-name">{{ e.step ? `${e.step}. ${e.name ?? e.title}` : (e.name ?? e.title) }}</span>
-          <span v-if="e.homebrew" class="rules-row-hb" data-test="row-homebrew">{{ t('Homebrew') }}</span>
-          <span v-if="e.subtitle && e.kind !== 'class'" class="rules-row-sub">{{ e.subtitle }}</span>
+          <!-- a monster has too much to say for one line: the name in one column, what it is stacked in the other -->
+          <span v-if="e.kind === 'creature'" class="rules-row-side" data-test="row-side">
+            <span v-if="e.homebrew" class="rules-row-hb" data-test="row-homebrew">{{ t('Homebrew') }}</span>
+            <span v-for="(line, li) in sideLines(e)" :key="li" class="rules-row-sub">{{ line }}</span>
+          </span>
+          <template v-else>
+            <span v-if="e.homebrew" class="rules-row-hb" data-test="row-homebrew">{{ t('Homebrew') }}</span>
+            <span v-if="e.subtitle && e.kind !== 'class' && !cardGroups.includes(e.subtitle)" class="rules-row-sub">{{ e.subtitle }}</span>
+          </template>
         </button>
       </nav>
 
@@ -446,6 +558,8 @@ watch(
 
 /* Intro, always open above the list */
 .inline-intro { margin-bottom: 10px; }
+.inline-intro > summary { cursor: pointer; font-weight: 600; color: var(--green-dark); }
+.inline-intro[open] > summary { margin-bottom: 6px; }
 
 /* tabbed chapter: list and info always shown together (stacked on a phone) */
 .rows-layout { display: grid; grid-template-columns: 1fr; gap: 10px; }
@@ -503,6 +617,7 @@ watch(
 
 .rules-row-name { font-weight: 600; }
 .rules-row-sub { font-size: 0.8rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.rules-row-side { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; line-height: 1.35; }
 
 .rules-detail { max-height: calc(100vh - 12rem); overflow-y: auto; }
 .rules-detail-head { margin-bottom: 8px; }

@@ -6,6 +6,8 @@
 //   Heavy / Brutal    a hit 5 / 10 over a Defense       Saves  Attribute + CM          Save DC  10 + CM + Prime
 //   Attack, Spell and Martial Checks   CM + Prime       Initiative  CM + Agility       Death's Door  -(Prime + CM)
 //   Speed 5, Jump = Agility (at least 1), Rest Points = max HP, Grit Points = 2 + Charisma
+// The "bonus" above is what the fields of the character's cards say (talents, features, traits, weapons, what is worn, magic items):
+// "Max HP", "Max SP", "Max MP", "PD", "AD", "Speed", "Jump", "PDR", "EDR", "MDR", each also as "Unarmored ..." (sheet.cpp).
 #pragma once
 
 #include <string>
@@ -33,6 +35,9 @@ struct Numbers {
     int attribute(const std::string& id) const;        // "might"... and "prime"
     int save(const std::string& id) const { return attribute(id) + combatMastery; }
 };
+
+// Whether a class feature is the character's: of its class, of its level or below, and of no subclass or of theirs.
+bool featureHeld(const Entry& feature, const Entry& cls, int level, const std::string& subclass);
 
 Numbers numbersOf(const json& doc, const ContentStore& content);
 

@@ -105,3 +105,68 @@ describe('RulesView list and entry on a phone', () => {
     expect(w.get('.rules-detail').text()).toContain('Minor things.');
   });
 });
+
+describe("RulesView list of DC20's monsters", () => {
+  it('puts the name in one column and what the monster is, line by line, in the other', async () => {
+    const entries = [{ key: 'm/r', kind: 'creature', name: 'Wild Hunt Rider', subtitle: 'Medium Fey · Level 8 Skirmisher', homebrew: true, fields: [], body: '', tables: [] }];
+    vi.stubGlobal('fetch', vi.fn(async (url) => {
+      const path = url.replace('/api', '').split('?')[0];
+      const body = path === '/content' ? { types: [{ id: 'monsters', label: 'Monsters', count: 1 }], packs: [], rules: [] } : path === '/content/monsters' ? { entries, intro: null } : null;
+      return body ? { ok: true, status: 200, json: async () => structuredClone(body) } : { ok: false, status: 404, json: async () => ({ error: 'Not found' }) };
+    }));
+    const w = mount(RulesView, { props: { token: 't', mode: 'tables', jumpTo: { type: 'monsters', key: null }, hideTabs: true } });
+    await flushPromises();
+    expect(w.get('[data-test=row-side]').findAll('span').map((s) => s.text())).toEqual(['Homebrew', 'Medium Fey', 'Level 8 Skirmisher']);
+  });
+});
+
+describe('RulesView tabs of a category', () => {
+  const armor = (name, subtitle) => ({ key: `a/${name}`, name, subtitle, fields: [], body: '', tables: [] });
+  const entries = [armor('Coat', 'Light Armor'), armor('Robe', 'Light Armor'), armor('Plate', 'Heavy Armor'), armor('Mail', 'Heavy Armor')];
+  const intro = { body: 'Armor rules.', sections: [{ title: 'Light Armor', body: 'Leather and robes.' }, { title: 'Customized Armor', body: 'Two points.' }], tables: [] };
+
+  async function mountArmor(key = null) {
+    vi.stubGlobal('fetch', vi.fn(async (url) => {
+      const path = url.replace('/api', '').split('?')[0];
+      const body = path === '/content' ? { types: [{ id: 'armor', label: 'Armor', count: 4 }], packs: [], rules: [] } : path === '/content/armor' ? { entries, intro } : null;
+      return body ? { ok: true, status: 200, json: async () => structuredClone(body) } : { ok: false, status: 404, json: async () => ({ error: 'Not found' }) };
+    }));
+    const w = mount(RulesView, { props: { token: 't', mode: 'tables', jumpTo: { type: 'armor', key }, hideTabs: true } });
+    await flushPromises();
+    return w;
+  }
+  const tabs = (w) => w.findAll('[data-test=view-tab]');
+
+  it('has the Rules first, then a tab for each kind of card, then the section left', async () => {
+    const w = await mountArmor();
+    expect(tabs(w).map((b) => b.text())).toEqual(['Rules', 'Light Armor', 'Heavy Armor', 'Customized Armor']);
+    expect(w.get('[data-test=own-text]').text()).toContain('Armor rules.');
+    expect(names(w)).toEqual([]);
+    await tabs(w)[1].trigger('click');
+    expect(names(w)).toEqual(['Coat', 'Robe']);
+    expect(w.find('[data-test=own-text]').exists()).toBe(false);
+    await tabs(w)[2].trigger('click');
+    expect(names(w)).toEqual(['Mail', 'Plate']);
+    expect(w.get('.rules-detail-name').text()).toBe('Mail');
+  });
+
+  it('shows the section named like a group above the cards of its tab', async () => {
+    const w = await mountArmor();
+    await tabs(w)[1].trigger('click');
+    expect(w.get('[data-test=group-info]').text()).toContain('Leather and robes.');
+    await tabs(w)[2].trigger('click');
+    expect(w.find('[data-test=group-info]').exists()).toBe(false);
+  });
+
+  it('gives the one section left a tab of its own, with no list beside it', async () => {
+    const w = await mountArmor();
+    await tabs(w)[3].trigger('click');
+    expect(w.findAll('.rules-row')).toHaveLength(0);
+    expect(w.get('.rules-detail').text()).toContain('Two points.');
+  });
+
+  it('opens on the tab of the card or section a link leads to', async () => {
+    expect((await mountArmor('a/Plate')).get('[data-test=view-tab][aria-pressed=true]').text()).toBe('Heavy Armor');
+    expect((await mountArmor('Customized Armor')).get('.rules-detail').text()).toContain('Two points.');
+  });
+});

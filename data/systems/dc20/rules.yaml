@@ -606,6 +606,15 @@ rules:
             body: "If you add bonus damage to an Attack that targets multiple targets, the bonus damage only applies to 1 target of your choice. The Attack still benefits from Critical Hits, Heavy Hits, and beyond against each target."
           - name: "Shared Damage"
             body: "When 2 or more creatures share damage, divide the damage by the number of creatures (rounding up), and distribute the damage equally among the creatures. If the creatures are sharing damage of multiple types, you calculate the shared damager for each type taken (see example 3)\nExample 1: A Champion steps in front of an Attack against an ally and they share the damage. If the total damage was 5, then each creature now takes 3 damage (half of 5 is 2.5, rounded up to 3).\nExample 2: A creature is thrown 10 Spaces into a wall, taking 10 Bludgeoning damage upon impact. However, if 2 creatures were to stand side-by-side in the thrown creature’s path, all 3 creatures would share the damage upon impact. The 10 damage would be divided by the 3 creatures, resulting in each creature taking 3.33 Bludgeoning damage. No matter what the fraction is, you always round up in DC20, so now each creature takes 4 damage.\nExample 3: A Barbarian steps in front of an Attack against an ally and they share the damage. If the total damage was 3 Bludgeoning and 2 Lightning damage, then each creature now takes 2 Bludgeoning (half of 3 is 1.5, rounded up to 2). and 1 Lightning damage.\nDC Tip: Yes this does mean that sharing damage might result in the group as a whole taking more damage than if they had not shared the damage. This is on purpose and also accounts for everyone smashing into each other and truly sharing the blow."
+      - name: "Variable Attribute Skill Checks"
+        tab: "Game Master Guide"
+        page: 149
+        body: "Each Skill has a Base Attribute that is its “home” on the Character Sheet. This is the default Attribute you would add to each Skill unless the GM calls for something else. In most scenarios, you will find yourself using the Skill’s Base Attribute.\nExample: When your GM tells you to make an Athletics Check, that’ll most likely be based off your Might Attribute. When your GM tells you to make an Influence Check, that’ll most likely be based off your Charisma Attribute.\nThis keeps the game moving quickly and avoids confusion on which Attribute you add to a given Check. If you’re interested in a more customizable and creative approach to Skills, then here is how the “Variable Attribute Rule” works."
+        sections:
+          - name: "Variable Attribute Rule"
+            body: "Which Attribute you use for a given Skill Check depends on how you’re using the Skill. This is a much more open approach to Skill Checks, and can be used to create any possible Check.\nDC Tip: Players can get creative with alternative Attributes for Checks, but the GM always retains the authority to decide which Check the player will make.\nDetermining the default Check can be straightforward, but what if the PC wants to use a different Attribute or Skill with the Check or the GM wants to make the Check more precisely match the actions of the PC? This is where the Variable Attribute Rule comes in. There are 2 things to determine when making a Variable Skill Check:\nDetermine The Skill: Which skill is the PC trying to use in this moment? Based on what they’re trying to accomplish, the Skill being used is usually pretty obvious.\nDetermine The Attribute: Which attribute are they using to accomplish this task? How are they using their Skill? Are they using Might, Agility, Intelligence, or Charisma to make this Check? There are many ways to approach the actions a PC might take during gameplay. See the examples below.\nDC Tip: The GM should ideally choose a Variable Check that is well suited for the PC. If the Variable Check is worse off for the PC, they can always just choose to use the “default” Skill Check instead."
+          - name: "Variable Check Examples"
+            body: "Here are some examples of Variable Attributes being applied to scenarios for some great Skill Check results. I challenge you to think of how you could combine each of the 4 Attributes to each of the 13 General Skills. The format\nfor describing these Checks is “Skill (Attribute) Check” with the Skill being the first word and the Attribute being used inside of the parentheses.\nAnimal (Might) Check: A PC is wrestling a wild boar.\n- Yes, this could be an Athletics (Might) Check, and maybe for most characters, that’s what it would be. However, if you have a unique character that has a really high Animal Skill, it might make more sense for them to use that expertise with animals to their advantage.\n- Alternatively, when you try to quickly grab an Animal you could make an Animal (Agility) Check.\nTrickery (Charisma) Check: A PC is trying to impersonate the speech or accent of another NPC to trick someone into thinking they’re someone else.\n- Yes, this could be an Influence (Charisma) Check, because they’re talking to another NPC to convince them of something, but if a character has put a lot of points into Trickery, it makes sense for this “sly” character to be able to impersonate people better than most.\n- If they were trying to devise a cunning plan to sneak into a location and infiltrate it, they could make a Trickery (Intelligence) Check instead.\nMedicine (Agility) Check: A character is trying to carefully remove metal shards from an ally.\n- Yes, I know Medicine’s “home” is Intelligence, and I would usually have Medicine Checks be used to see if you know something about things having to do with medicine. This, though, is a careful application of your medical knowledge needing the use of agile hand movements. I could even see someone using a Medicine (Might) Check to perform CPR or to jam a dislocated shoulder back into place.\nIntimidation (Intelligence) Check: A character is trying to convince an NPC not to go into the dangerous forests, so they start listing off a bunch of scary facts about how terrifying a beast that lives in this forest is.\n- Intimidation can easily be any of the 4 Base Attributes. Breaking something in half would be Might. Throwing a dagger right next to someone’s head barely missing them would be Agility. Trying to manipulate a creature’s actions using a social threat, extortion, or blackmail, could be an Intimidation (Charisma) Check. If your threat involves knowledge of key information or about the target specifically, you could make an Intimidation (Intelligence) Check.\nInsight (Intelligence) Check: A PC is trying to figure something out based on past experiences. You can think of this as a PC’s intuition."
   - id: "rule_combatRules"
     name: "Combat Rules"
     nav: "Reference"
@@ -659,123 +668,130 @@ rules:
             body: "Bearing Damage: When you’re Hit by an Attack, you can spend 1 or more Grit Points to reduce the damage you take by 1 per Grit Point spent.\nSave Resolve: When you make a Save, you can spend Grit Points to grant yourself ADV on the Save. You must do so before you roll any dice as part of making the Save."
           - name: "Regaining Grit Points"
             body: "You regain all spent Grit Points when you complete a Long Rest."
-      - name: "Actions"
+      - name: "Attack"
         tab: "Actions"
         page: 43
-        body: "Anything that you spend Action Points on is considered an Action."
-      - name: "Taking an Action"
+        body: "Cost: 1 AP\nMake 1 Attack Check."
+      - name: "Disarm"
         tab: "Actions"
         page: 43
-        body: "A creature can take an Action on its turn by spending Action Points (AP). The AP cost of taking an Action is listed in the Action’s description."
-        sections:
-          - name: "Minor Action"
-            body: "Once per turn, you can perform up to 2 of the following tasks without spending AP. You can’t take Actions (such as the Attack Action) between these 2 tasks.\n• Open or Close a Door.\n• Grab or Release an Item.\n• Retrieve or Stow an Item.\n• Draw or Sheathe a Weapon.\nAdditional Minor Actions: You can spend 1 AP to perform a Minor Action again during the same turn."
-      - name: "Types of Actions"
+        body: "Cost: 1 AP\nAttack Check contested by the target’s Athletics, Acrobatics or Trickery (its choice). The target has ADV if it holds the object with 2 hands; you have DisADV if it is larger than you. You can’t Disarm a creature 2 Sizes larger than you.\nSuccess: the object falls into an unoccupied space of your choice within 1 Space of the creature."
+      - name: "Grapple"
         tab: "Actions"
         page: 43
-        body: "A creature can take the following Actions on its turn: Attack, Move, Disengage, Dodge, Grapple, Help, Hide, Object, Shove, and Spell Action."
-      - name: "Offensive Actions"
+        body: "Cost: 1 AP\nNeeds a free hand, target within 1 Space. Athletics contested by its Acrobatics or Athletics; either of you may have ADV or DisADV from your relative sizes. Success: the creature is Grappled by you.\n• Moving the target: spend your own Movement to move it to any Space adjacent to you, or take it with you as you move, while Slowed (each Space costs 1 extra Space of movement).\n• Multiple grapplers: to move or throw (see [[Throw Creature]]) a target others also Grapple, win a Contested Athletics Check against all of them. Success: you move or throw it and break their Grapples.\n• Escape: the target spends 1 AP and makes Acrobatics or Athletics contested by your Athletics. Success: the Grapple ends.\n• Incapacitated: if you become Incapacitated, the Grapple ends.\n• Forced movement: if an effect would move the target beyond your reach, you make the Check or Save instead of it (only 1 for both if it targets you both). Success: neither moves. Failure: the Grapple ends and its targets are moved.\n• Falling: if the target falls and you don’t, the Grapple ends unless you can carry its weight, holding it suspended."
+      - name: "Shove"
         tab: "Actions"
         page: 43
-        sections:
-          - name: "Attack"
-            body: "You can spend 1 AP to make 1 Attack Check."
-          - name: "Disarm"
-            body: "You can spend 1 AP to make an Attack Check contested by the target’s Athletics, Acrobatics, or Trickery Check (target’s choice), the target has ADV if they’re holding the object with 2 hands, you have DisADV if the target is larger than you. You can’t Disarm a creature that’s 2 Sizes larger than you. Success: The targeted object falls into an unoccupied space of your choice within 1 Space of the creature."
-          - name: "Grapple"
-            body: "Using a free hand, you can spend 1 AP to attempt to Grapple another creature within 1 Space. Make an Athletics Check contested by the opposing creature’s Acrobatics or Athletics Check. You or the target may have ADV or DisADV on your Check based on each other’s size.\nSuccess: The creature is Grappled by you."
-          - name: "Moving the Target"
-            body: "You can move the target to any Space adjacent to you by spending your own Movement to do so. Alternatively, when you move, you can move the target with you, but you’re considered Slowed (Every 1 Space you move costs an extra 1 Space of movement).\nMultiple Grapplers: If you attempt to move or throw a target (see [[Throw Creature]]) that’s also Grappled by 1 or more other creatures, you must make a Contested Athletics Check against all the other Grapplers.\nSuccess: You move or throw the target as normal and break the Grapple of all other creatures who were also Grappling that target."
-          - name: "Ending a Grapple"
-            body: "Escape Grapple: The target can spend 1 AP to attempt to free itself from the Grapple. When it does, it makes an Acrobatics or Athletics Check contested by your Athletics Check. Success: The Grapple immediately ends.\nIncapacitated Grappler: If you become Incapacitated, the Grapple immediately ends.\nForced Movement: If an effect attempts to forcibly move the target beyond your reach, you make the Check or Save instead of the target. If the effect targets both you and the target, you make 1 Check or Save for both of you. Success: The targets of the effect are not moved. Failure: The Grapple immediately ends, and the targets of the effect are moved.\nFalling: If the target begins falling (and you don’t), the Grapple ends if you can’t carry the target’s weight. If you can carry its weight, you hold it suspended in the air."
-          - name: "Shove"
-            body: "You can spend 1 AP to attempt to push a creature within 1 Space of you. Make an Athletics Check contested by the target’s Acrobatics or Athletics Check. Success: You push the creature 1 Space away from you or to its left or right.\nSuccess (each 5): Push up to 1 additional Space.\nKnock Prone: After the result, you can choose to reduce the total distance the target is pushed by 1 Space to knock them Prone instead.\nDC Tip: If you shove a creature into a target, follow the rules for hitting the target in the Collision section."
-          - name: "Tackle"
-            body: "If you move at least 2 Spaces in a straight line, you can spend 1 AP to attempt to Tackle a creature that’s your Size or smaller. Make an Athletics Check contested by the target’s Acrobatics or Athletics Check. Success: You Grapple the target and you both move 1 Space in the same direction you’re moving then immediately fall Prone. Success (each\n5): +1 Space moved."
-      - name: "Defensive Actions"
+        body: "Cost: 1 AP\nTarget within 1 Space. Athletics contested by its Acrobatics or Athletics. Success: push it 1 Space away, or to its left or right. Success (each 5): push up to 1 more Space.\nKnock Prone: after the result, you can reduce the push by 1 Space to knock it Prone.\nDC Tip: shoving a creature into a target follows the Collision rules for hitting the target."
+      - name: "Tackle"
         tab: "Actions"
-        page: 44
-        sections:
-          - name: "Disengage"
-            body: "You can spend 1 AP to impose DisADV on Opportunity Attacks made against you until the start of your next turn.\nFull Disengage: When you take the Disengage Action, you can spend an additional 1 AP to become Immune to Opportunity Attacks until the start of your next turn."
-          - name: "Dodge"
-            body: "You can spend 1 AP to impose DisADV on the next Attack or Grapple made against you before the start of your next turn.\nFull Dodge: When you take the Dodge Action, you can spend an additional 1 AP to impose DisADV on all Attacks or Grapples made against you until the start of your next turn."
-          - name: "Hide"
-            body: "You can spend 1 AP to attempt to Hide from 1 or more creatures that can’t see you (Unseen). Make a Stealth Check against any opposing creatures’ Passive Awareness.\nSuccess: You become Hidden from creatures whose Passive Awareness you beat (making you Unseen and Unheard by them). You remain Hidden until you make a noise louder than a whisper, make an Attack, cast a Spell with a Verbal Component, or a creature takes the Search Action and successfully locates you.\nSee [[Hidden Creatures]] for more on hiding.\nDC Tip: When you take the Hide Action and beat an enemy’s Passive Awareness, you only become Hidden from that creature because it can’t see or hear you (you are both Unseen and Unheard). However, if your Stealth Check beats one enemy’s Awareness Score but not another’s, then you are Hidden from the first enemy, but you’re not Hidden from the second enemy."
-      - name: "Utility Actions"
+        page: 43
+        body: "Cost: 1 AP\nAfter moving at least 2 Spaces in a straight line, against a creature your Size or smaller. Athletics contested by its Acrobatics or Athletics. Success: you Grapple it, you both move 1 Space in your direction and fall Prone. Success (each 5): +1 Space moved."
+      - name: "Disengage"
         tab: "Actions"
-        page: 44
-        sections:
-          - name: "Move"
-            body: "You can spend 1 AP to move up to your Speed in Spaces (default of 5). You choose where to move, and can break up your movement by moving before and after taking a different Action. You can’t end your turn in a Space occupied by another creature.\nExample: A creature with 4 AP can take the Move Action to move 1 Space, take the Attack Action, move 1 Space again (2 total Spaces), take the Attack Action again, and then move 2 Spaces again (4 total Spaces)."
-          - name: "Help"
-            body: "You can spend 1 AP to grant another creature a d8 Help Die that lasts until the start of your next turn. Upon granting the Help Die, you must declare which creature you’re Helping and the type of Check you’ll be aiding them with, while meeting the following conditions:\nAttack: You declare 1 target for the Attack. You must be within 1 Space of the Attacker or the target of the Attack. While the Help Die lasts, it can be added to an Attack made against the target.\nSkill or Trade Check: You declare a type of Skill or Trade Check. You describe how you’re Helping them and must do so with a Skill or Trade that you have at least 1 Mastery Level in. You can use the same Skill or Trade or a different one.\nThe Help Die can only be used to aid the type of Check declared and disappears once it’s used.\nMultiple Help Penalty: Once you take the Help Action, each time you take the Help Action again before the end of your turn, your Help Die decay by 1 step, to a minimum of a d4 (d8 > d6 > d4). These Help Dice only decay when using the Help Action. Help Die granted by other sources decay independently of any Help Dice grant through the Help Action.\nExample: A Barbarian is about to wrestle an alligator and will need to make an Athletics Checks. A Hunter with Mastery in the Animal Skill can grant the Barbarian a Help Die to add to their Athletics Check made to wrestle the alligator.\nDC Tip: When taking the Help Action, the GM may allow the PC to contribute to a Skill or Trade Check by using something other than their own Skill or Trade Mastery. If the PC is a Wizard, they may try to use a Spell to contribute to another creature’s Skill or Trade Check, but only if the GM decides that it makes sense to do so."
-          - name: "Object"
-            body: "You can spend 1 AP to perform 1 of the following object interactions:\n• Drink a Potion or Administer a Potion to another Creature.\n• Attempt to Lock or Unlock a Lock.\n• Make a Trickery Check to activate or disable a trap or other mechanism.\n• Transfer an Item to or from another Creature (only 1 of the two creatures spends 1 AP).\n• Throw an Item to location you can see up to 5 Spaces away."
-          - name: "Spell"
-            body: "You can spend 1 or more AP to cast a Spell that you know. If the Spell has a Mana Point requirement, you must spend that much MP to cast the Spell."
-          - name: "Sustained Action"
-            body: "You must spend 1 AP at the start of each of your turns to Sustain an effect until the start of your next turn. You can’t Sustain an effect while Dazed. When you become Dazed, any effect you’re Sustaining ends. You can choose to end the effect at anytime for free.\nOutside of Combat: You can only Sustain 1 effect at a time outside of Combat. If you attempt to Sustain a second effect while already Sustaining a first, the first effect immediately ends."
-      - name: "Skill Based Actions"
+        page: 43
+        body: "Cost: 1 AP\nOpportunity Attacks against you have DisADV until the start of your next turn.\nFull Disengage: spend 1 more AP to be Immune to them instead."
+      - name: "Dodge"
         tab: "Actions"
-        page: 45
-        body: "A creature can take the following Skill Actions on its turn: Analyze Creature, Calm Animal, Combat Insight, Conceal, Feint, Intimidate, Investigate, Jump, Medicine, Mounted Defense, Pass Through, or Search."
-        sections:
-          - name: "Analyze Creature"
-            body: "You can spend 1 AP to attempt to recall or discern some information about a creature that you can see or hear. Make a DC 10 Knowledge Check.\nSuccess: You learn a piece of lore about the creature.\nSuccess (each 5): You learn 1 creature statistic (PD, AD, Attacks, Abilities, Resistances, Vulnerabilities, Immunities, etc.)\nDC Tip: There are 5 types of Knowledge Checks related to creature types: Arcana (Constructs, Monstrosities, and Oozes), History (Dragons, Giants, and Humanoids), Nature (Beasts, Elementals, Fey, and Plants), Occultism (Aberrations, Fiends, and Undead), and Religion (Celestials). If a PC has a custom Knowledge Trade they think might help in the situation, they can ask the GM to use that Knowledge Trade instead."
-          - name: "Calm Animal"
-            body: "You can spend 1 AP to attempt to beguile a Beast that can see or hear you. Make an Animal Check contested by the target’s Repeated Charisma Save.\nSuccess: The animal is Taunted by you for 1 minute or until you target it with a harmful Attack, Spell, or other effect. Success (5): It’s instead Intimidated. Success (10): It’s also Charmed."
-          - name: "Combat Insight"
-            body: "You can spend 1 AP to attempt to discern the course of actions a creature might take on its next turn. Make an Insight Check contested by the target’s Trickery or Influence Check (its choice).\nSuccess: You learn the target’s emotional state and whether it plans to make an Attack, cast a Spell, or flee combat during its next turn. Success (5): You know who the creature is likely to target with a harmful ability. Success\n(10): You know which ability the creature plans to use.\nDC Tip: If the target is a PC, its player tells you what the creature plans to do. If the target is an NPC, the GM tells you what the creature plans to do."
-          - name: "Conceal"
-            body: "You can spend 1 AP to attempt to hide an object on yourself or in nearby foliage, debris, or decor to render it Hidden. Make a contested Trickery Check against the Passive Awareness of creatures that can see you.\nSuccess: The object is Hidden from any creature whose Passive Awareness you beat."
-          - name: "Feint"
-            body: "You can spend 1 AP to make a Trickery Check contested by the Insight Check of a creature that can see you within 3 Spaces.\nSuccess: The next Attack against the target before the start of your next turn has ADV and deals +1 damage."
-          - name: "Intimidate"
-            body: "You can spend 1 AP to attempt to intimidate a creature that can see or hear you within 10 Spaces. Make an Intimidation Check contested by the target’s Charisma Save. Success: The target is Intimidated by you for 1 Round."
-          - name: "Investigate"
-            body: "You can spend 1 AP to attempt to uncover a concealed object on a creature, a secret compartment, or the intended function of a mechanism within 1 Space of you.\nConcealed Objects: You can attempt to uncover any objects concealed on a creature. Make an Investigation Check contested by the target’s Trickery Check.\nSuccess: You know the location of any concealed object on the creature.\nSecret Compartments: You can attempt to uncover any secret comportments. Make an Investigation Check against the discovery DC of any secret compartments.\nSuccess: You discover the location of any secret compartments whose discovery DC you beat.\nDiscern Mechanism: You can attempt to discern the functionality of a mechanism (the effect of a trap, how to open a secret door, or activate a device). Make an Investigation Check.\nSuccess: You learn how the mechanism works and the methods to activate and disable it (if any)."
-          - name: "Extend Jump"
-            body: "When you perform a Jump, you can spend 1 AP to increase your Jump Distance for the Jump. Make a DC 10 Acrobatics Check. Failure: Your Jump Distance increases by 1. Success: Your Jump Distance increases by 2. Success\n(each 5): +1 Jump Distance.\nDC Tip: Remember, your Long Jump Distance equals your Jump Distance in Spaces, and your High Jump distance equals your Jump Distance in feet."
-          - name: "Medicine"
-            body: "You can spend 1 AP to touch a creature and tend to its wounds. Make a DC 10 Medicine Check. Success: You end 1 stack of Bleeding on the target. Success (each 5): You end 1 additional stack of Bleeding on the target."
-          - name: "Mounted Defense"
-            body: "You can spend 1 AP to maneuver a mount you’re riding to avoid danger. Make a DC 10 Animal Check.\nSuccess: The mount’s PD increases by 2 until the start of your next turn. Success (5): +2 PD. Success (10): +4 PD."
-          - name: "Pass Through"
-            body: "You can spend 1 AP to attempt to move through a Space occupied by a hostile creature that’s within 1 size of you. Make a contested Martial Check against the target.\nSuccess: You can move through the creature’s Space as if it were Difficult Terrain (Slowed while moving through the area). Success (5): You can move through the creature’s space without it counting as Difficult Terrain."
-          - name: "Search"
-            body: "You can spend 1 AP to attempt to locate 1 or more Hidden creatures and concealed objects within your Line of Sight.\nHidden Creatures: You attempt to locate any Hidden creatures in the area. Make an Awareness Check against the Stealth Check of any Hidden creatures. Success: You know the location of any Hidden creature whose Stealth Check you beat until the end of your turn. Knowing a creature’s location doesn’t grant you the ability to see it.\nHidden Objects: You attempt to locate any Hidden objects in the area. Make an Awareness Check against the DC to discover any concealed objects (such as traps, secret doors, or hidden items). Success: You discover the location of any Hidden object whose discovery DC you beat.\nDC Tip: Without obstruction, a PC’s line of sight could reach the horizon. You might ask your PC to make their Awareness Check with Disadvantage to detect a creature that’s far away, such as beyond 10 Spaces."
-          - name: "Taunt"
-            body: "You can spend 1 AP to attempt to taunt a creature that can see or hear you within 10 Spaces. Make an Influence Check contested by the target’s Charisma Save. Success: The target is Taunted by you for 1 Round."
-      - name: "Held Actions"
+        page: 43
+        body: "Cost: 1 AP\nThe next Attack or Grapple against you before the start of your next turn has DisADV.\nFull Dodge: spend 1 more AP to give DisADV to all of them until then."
+      - name: "Hide"
         tab: "Actions"
-        page: 46
-        body: "Sometimes the circumstances aren’t exactly right for the action you want to take. When that happens, you can choose to wait until just the right moment by Holding your Action. To Hold your Action, you must declare an Action you want to take and state a Trigger. Once you do so, you can’t change the Action or Trigger.\nDeclare Action: When you declare the Action, you must immediately spend the Action Points required to take that Action. The Multiple Check Penalty from this turn applies to any Checks you make as part of this Reaction.\nState Trigger: The Trigger must be an observable event, such as “I want to wait until an enemy moves into range to make an Attack against them” , “I want to wait until I see my ally get out of range before I shoot the barrel filled with explosives” , or something else.\nTake Reaction: If the stated Trigger occurs at any time before the start of your next turn, you can take the declared Action as a Reaction. If the Reaction requires you to spend any additional resources (such as Stamina Points or Mana Points) you spend them now. Your Reaction interrupts the events stated in the Trigger, allowing you to act before the events resolve. If the Trigger never occurs, then the declared Action can’t be taken and the AP spent is wasted.\nExample: It’s your turn and you have 2 AP remaining to spend, but you really want to work together with an ally. You tell the GM that you want to spend 2 AP on Held Actions. You declare that you will be taking the Move Action and the Attack Action and you spend 2 AP right now. You also state the Trigger for these Held Actions is “your ally is in melee range of an enemy” . Once the Trigger occurs you take those 2 Actions immediately. You take a Move Action to move to the creatures and then you make an Attack Action on a creature. If the creatures are too far away for 1 Move Action (1 AP), then you would only be able to move as far as you can and the Attack Action (1 AP) is wasted since you were not close enough to make an Attack. You can’t convert the 1 AP spent on the Attack Action into another Move Action, since that’s not what you declared.\nDC Tip: PCs can set triggers to be something less specific like, “I’m going to shoot an arrow at the next enemy I see.” Just make sure the PC and the GM are on the same page on what the intent of what they’re wanting to do is for their Reactions Trigger."
-      - name: "Reactions"
+        page: 43
+        body: "Cost: 1 AP\nHide from creatures that can’t see you (Unseen): Stealth against their Passive Awareness. Success: you are Hidden (Unseen and Unheard) from those you beat, until you make a noise louder than a whisper, Attack, cast a Spell with a Verbal Component, or a creature finds you with the Search Action.\nSee [[Hidden Creatures]] for more on hiding.\nDC Tip: you can be Hidden from one enemy whose Awareness you beat and not from another whose you didn’t."
+      - name: "Move"
         tab: "Actions"
-        page: 47
-        body: "Reactions are Actions that a creature can take during another creature’s turn. A creature can’t take a Reaction on their own turn, unless the Reaction allows them to do so in response to another creature’s Reaction. Reactions are not affected by the Multiple Check Penalty."
-      - name: "Taking a Reaction"
+        page: 43
+        body: "Cost: 1 AP\nMove up to your Speed in Spaces (default 5). You can split the movement before and after other Actions, and can’t end your turn in another creature’s Space.\nExample: with 4 AP you can Move 1 Space, Attack, move 1 more (2 total), Attack again, then move 2 more (4 total)."
+      - name: "Help"
         tab: "Actions"
-        page: 47
-        body: "A creature can take a Reaction on another creature’s turn provided it meets the requirements to do so. The requirements to take a Reaction are listed in the Reaction’s Prerequisite and Trigger statements. You can only take 1 Reaction per Trigger.\nExample 1: When a creature leaves a Martial PC’s reach, they would only be able to make 1 Opportunity Attack against the creature (they could still spend AP to perform Martial Enhancements with their Opportunity Attack).\nExample 2: When an Attack is made within 1 Space of a Martial PC, the PC could take the Parry Maneuver against the Attack (1st trigger). If the Attack still Hits (2nd trigger), the PC could take the Protection Maneuver to share the damage with the target."
-        sections:
-          - name: "Reaction Requirements"
-            body: "Prerequisite: A prerequisite states the Feature (Martial Feature, Spellcasting Feature, or a different Feature) required to gain access to the Reaction.\nTrigger: A trigger states the conditions that must be met in order for a creature to take the Reaction."
-          - name: "Spending Resources"
-            body: "If a Reaction has a resource cost (Action Points, Mana Points, Stamina Points, etc.), a creature must spend those resources to take the Reaction.\nRegaining Resources: Reactions give a creature an opportunity to spend Action Points during another creature’s turn. If a creature spends Action Points, they’ll have less Action Points to spend on their next turn. Any spent Action Points are not regained until the end of a creature’s turn.\nExample: If you take a Reaction to spend 1 Action Point, on your next turn you will only have 3 Action Points to use (4 -1 = 3).\nDC Tip: If you somehow manage to spend all 4 of your AP before your turn, then you would have 0 AP at the start of your next turn. You wouldn’t be able to do anything, so your turn would immediately end and you’d get your 4 AP back.\nMultiple Reactions: A creature can spend Action Points to take multiple Reactions provided they meet all the conditions and can spend enough resources to do so."
-      - name: "Types of Reactions"
+        page: 43
+        body: "Cost: 1 AP\nGive another creature a d8 Help Die that lasts until the start of your next turn, declaring whom you help and with which type of Check. The die only aids that type and is gone once used.\n• Attack: declare 1 target; you must be within 1 Space of the attacker or the target. The die can be added to an Attack against that target.\n• Skill or Trade Check: declare the type and describe how you help, using a Skill or Trade (the same or another) in which you have at least 1 Mastery Level.\nMultiple Help Penalty: each further Help Action before the end of your turn drops your die 1 step (d8 > d6 > d4, minimum d4). Only the Help Action causes this; Help Dice from other sources decay independently.\nExample: a Hunter with Mastery in Animal can give a Help Die to a Barbarian’s Athletics Check to wrestle an alligator.\nDC Tip: the GM may let a PC contribute with something else, such as a Wizard’s Spell, if it makes sense."
+      - name: "Object"
         tab: "Actions"
-        page: 47
-        sections:
-          - name: "Opportunity Attack"
-            body: "Prerequisite: Martial Path\nTrigger: A creature you can see within your Melee Range uses its movement to leave your Melee Range, draws a Weapon or Spell Focus, picks an item up off the ground, or takes the Object Action.\nReaction: You can spend 1 AP to make a Melee Martial Attack against the provoking creature.\nDC Tip: You can spend additional AP to gain ADV or to perform Maneuvers with the Attack."
-          - name: "Spell Duel"
-            body: "Prerequisite: Spellcasting Path\nDuring a Spell Duel, the creature casting the Spell is referred to as the Caster and the opposing creature is referred to as the Challenger.\nIf multiple creatures attempt to initiate a Spell Duel, one of them must be chosen as the Challenger, while the others assist them through Combo Casting. Additional creatures can also choose to assist the Caster when a Spell Duel is initiated (see [[Combo Spellcasting]] for more information).\nTrigger: You see an MP Effect being cast, provided the Caster or a target is within 5 Spaces of you.\nReaction: You can spend an amount of AP and 1 or more MP (up to your Mana Spend Limit) to attempt to stop the Caster’s MP Effect. The amount of AP spent is equal to the base AP cost of the MP Effect you’re trying to stop."
-          - name: "Contest"
-            body: "Make a Spell Check contested by the Spell Check or Spell Attack that the Caster makes to cast their MP Effect. If the Caster’s MP Effect doesn’t require a Check, they have to make a Spell Check as a Reaction as part of the Spell Duel. For the purposes of the Spell Duel, the Caster and Challenger each gain a bonus to their Check equal to twice the MP spent they spent respectively.\nBeta Note: Since enemies don’t have MP costs for their MP Effects, you can assume their MP Effects cost an amount of MP equal to half their Level (rounded up)."
-          - name: "Outcomes"
-            body: "Success: The Caster’s MP Effect fails and has no effect.\nFailure: The Caster’s MP Effect succeeds and takes effect. The Check bonus gained from MP spent doesn’t apply to the MP Effect’s Success and Failure Statements.\nTie: The Caster’s MP Effect fails, has no effect, and you each roll on the Wild Magic Surge Table. The effect from the table lasts until 1 Round has passed.\nResources Lost: Whatever the result, each creature still spends all AP, MP, or other resources as normal.\nExample: A Caster makes an MP based Spell Attack and a Challenger attempts to stop it. The Caster’s Spell Attack cost 1 AP and 2 MP. The Challenger must spend 1 AP and at least 1 MP to attempt to stop the Spell Attack. The Caster makes an Attack Check (since its a Spell Attack) and the Challenger makes a Spell Check. The Caster gets a +4 bonus to their Attack Check (2 MP spent) and the Challenger gets a +2 bonus to their Spell Check (1 MP spent). Should the Caster win the Contest, their MP Effect takes effect but they don’t include the +4 bonus from MP spent to determine if they score a Heavy Hit or higher."
+        page: 43
+        body: "Cost: 1 AP\nOne object interaction:\n• Drink a Potion or give one to another creature.\n• Attempt to lock or unlock a Lock.\n• Make a Trickery Check to activate or disable a trap or mechanism.\n• Transfer an Item to or from another creature (only 1 of you spends the AP).\n• Throw an Item to a location you can see up to 5 Spaces away."
+      - name: "Spell"
+        tab: "Actions"
+        page: 43
+        body: "Cost: 1 or more AP\nCast a Spell you know, spending its Mana Points (MP) if it requires them."
+      - name: "Sustain"
+        tab: "Actions"
+        page: 43
+        body: "Cost: 1 AP\nPaid at the start of each of your turns, to Sustain an effect until your next one. You can end it at any time for free. You can’t Sustain while Dazed, and becoming Dazed ends it.\nOutside Combat you can Sustain only 1 effect: starting a second ends the first."
+      - name: "Analyze Creature"
+        tab: "Actions"
+        page: 43
+        body: "Cost: 1 AP\nA creature you can see or hear: DC 10 Knowledge Check. Success: a piece of lore. Success (each 5): 1 statistic (PD, AD, Attacks, Abilities, Resistances, Vulnerabilities, Immunities, etc.).\nDC Tip: the Check depends on the creature’s type: Arcana (Constructs, Monstrosities, Oozes), History (Dragons, Giants, Humanoids), Nature (Beasts, Elementals, Fey, Plants), Occultism (Aberrations, Fiends, Undead), Religion (Celestials). A PC can ask to use a custom Knowledge Trade instead."
+      - name: "Calm Animal"
+        tab: "Actions"
+        page: 43
+        body: "Cost: 1 AP\nA Beast that can see or hear you: Animal contested by its Repeated Charisma Save. Success: it is Taunted by you for 1 minute, or until you target it with a harmful Attack, Spell or other effect. Success (5): Intimidated instead. Success (10): also Charmed."
+      - name: "Combat Insight"
+        tab: "Actions"
+        page: 43
+        body: "Cost: 1 AP\nA creature you can see or hear: Insight contested by its Trickery or Influence (its choice). Success: its emotional state, and whether it plans to Attack, cast a Spell or flee on its next turn. Success (5): whom it is likely to target with a harmful ability. Success (10): which ability.\nDC Tip: the player says what a PC plans; the GM says what an NPC plans."
+      - name: "Conceal"
+        tab: "Actions"
+        page: 43
+        body: "Cost: 1 AP\nHide an object on yourself or in nearby foliage, debris or decor: Trickery against the Passive Awareness of creatures that can see you. Success: it is Hidden from those you beat."
+      - name: "Feint"
+        tab: "Actions"
+        page: 43
+        body: "Cost: 1 AP\nA creature within 3 Spaces that can see you: Trickery contested by its Insight. Success: the next Attack against it before the start of your next turn has ADV and deals +1 damage."
+      - name: "Intimidate"
+        tab: "Actions"
+        page: 43
+        body: "Cost: 1 AP\nA creature within 10 Spaces that can see or hear you: Intimidation contested by its Charisma Save. Success: it is Intimidated by you for 1 Round."
+      - name: "Investigate"
+        tab: "Actions"
+        page: 43
+        body: "Cost: 1 AP\nWithin 1 Space of you, uncover one of these with an Investigation Check:\n• Concealed objects on a creature: contested by its Trickery. Success: you know where each is.\n• Secret compartments: against their discovery DC. Success: you find those you beat.\n• A mechanism (trap, secret door, device). Success: you learn how it works and how to activate and disable it (if it can be)."
+      - name: "Extend Jump"
+        tab: "Actions"
+        page: 43
+        body: "Cost: 1 AP\nWhen you Jump: DC 10 Acrobatics. Failure: +1 Jump Distance. Success: +2. Success (each 5): +1 more.\nDC Tip: Long Jump distance is your Jump Distance in Spaces; High Jump is your Jump Distance in feet."
+      - name: "Medicine"
+        tab: "Actions"
+        page: 43
+        body: "Cost: 1 AP\nTouch a creature: DC 10 Medicine. Success: end 1 stack of Bleeding. Success (each 5): end 1 more."
+      - name: "Mounted Defense"
+        tab: "Actions"
+        page: 43
+        body: "Cost: 1 AP\nManeuver your mount out of danger: DC 10 Animal. Success: the mount’s PD +2 until the start of your next turn. Success (5): +2 PD. Success (10): +4 PD."
+      - name: "Pass Through"
+        tab: "Actions"
+        page: 43
+        body: "Cost: 1 AP\nMove through the Space of a hostile creature within 1 Size of you: contested Martial Check. Success: you move through it as Difficult Terrain (Slowed). Success (5): without it counting as Difficult Terrain."
+      - name: "Search"
+        tab: "Actions"
+        page: 43
+        body: "Cost: 1 AP\nLocate Hidden creatures and concealed objects in your Line of Sight with an Awareness Check.\n• Creatures: against their Stealth. Success: you know where those you beat are until the end of your turn, though you can’t necessarily see them.\n• Objects (traps, secret doors, items): against their discovery DC. Success: you find those you beat.\nDC Tip: unobstructed sight reaches the horizon; consider DisADV to detect a creature far away, such as beyond 10 Spaces."
+      - name: "Taunt"
+        tab: "Actions"
+        page: 43
+        body: "Cost: 1 AP\nA creature within 10 Spaces that can see or hear you: Influence contested by its Charisma Save. Success: it is Taunted by you for 1 Round."
+      - name: "Hold an Action"
+        tab: "Actions"
+        page: 43
+        body: "Cost: the AP of the declared Action\nWait for the right moment: declare an Action and a Trigger (an observable event, such as “an enemy moves into range”). Neither can then change.\n• Pay its AP when you declare it; this turn’s Multiple Check Penalty applies to its Checks.\n• If the Trigger occurs before the start of your next turn, take the Action as a Reaction, spending any other resources (SP, MP) then. It interrupts the Trigger, resolving before those events do.\n• If the Trigger never occurs, the Action is lost and so is the AP.\nExample: with 2 AP left you hold a Move and an Attack for “my ally is in melee range of an enemy”. When it happens you move and attack. If 1 Move can’t get you close enough, the Attack is wasted: its AP can’t become a second Move.\nDC Tip: a Trigger can be less specific (“I shoot the next enemy I see”), as long as player and GM agree on the intent."
+      - name: "Minor Actions"
+        tab: "Minor Actions"
+        page: 43
+        body: "Once per turn you can do up to 2 of these without spending AP, with no other Action (such as an Attack) between the two:\n• Open or close a door.\n• Grab or release an item.\n• Retrieve or stow an item.\n• Draw or sheathe a weapon.\nTo perform a Minor Action again during the same turn, spend 1 AP."
+      - name: "How Reactions Work"
+        tab: "Reactions"
+        page: 43
+        body: "Actions you take during another creature’s turn. You can’t take one on your own turn, unless it answers another creature’s Reaction. The Multiple Check Penalty doesn’t affect them.\n• Each lists a Prerequisite (the Feature needed to have it: Martial, Spellcasting or other) and a Trigger (when you can take it).\n• Only 1 Reaction per Trigger, but any number of Reactions if you meet their conditions and can pay for them.\n• Pay their resources (AP, MP, SP, etc.). Spent AP isn’t regained until the end of your turn, so a Reaction costing 1 AP leaves you 3 of your 4 on your next turn.\nExample: a creature leaving a Martial PC’s reach allows only 1 Opportunity Attack (which can still take AP for Martial Enhancements).\nExample: an Attack within 1 Space of a Martial PC lets them Parry it (1st Trigger); if it still Hits (2nd Trigger), they can use Protection to share the damage with the target.\nDC Tip: a creature that spent all 4 AP before its turn starts it with 0, so the turn ends at once and it gets the 4 back."
+      - name: "Opportunity Attack"
+        tab: "Reactions"
+        page: 43
+        body: "Prerequisite: Martial Path\nTrigger: a creature you can see in your Melee Range moves out of it, draws a Weapon or Spell Focus, picks an item up off the ground or takes the Object Action.\nReaction: spend 1 AP to make a Melee Martial Attack against it. You can spend more AP to gain ADV or use Maneuvers."
+      - name: "Spell Duel"
+        tab: "Reactions"
+        page: 43
+        body: "Prerequisite: Spellcasting Path\nTrigger: you see an MP Effect being cast, with the Caster or a target within 5 Spaces of you.\nReaction: as the Challenger, try to stop it by spending AP equal to the MP Effect’s base AP cost and 1 or more MP (up to your Mana Spend Limit). If several want to, one is the Challenger and the others assist through Combo Casting; others can also assist the Caster (see [[Combo Spellcasting]]).\n• Contest: your Spell Check against the Spell Check or Spell Attack that casts the effect (if it needs none, the Caster makes a Spell Check as a Reaction). Each side adds twice the MP it spent.\n• Success: the MP Effect fails.\n• Failure: it takes effect; the Caster’s MP bonus doesn’t count toward its Success and Failure Statements.\n• Tie: it fails, and you each roll on the Wild Magic Surge Table; that effect lasts until 1 Round has passed.\n• Whatever the result, both spend their AP, MP and other resources.\nExample: the Caster spends 1 AP and 2 MP on a Spell Attack; the Challenger spends 1 AP and at least 1 MP. The Caster’s Attack Check gets +4 and the Challenger’s Spell Check +2. If the Caster wins, the +4 doesn’t count toward a Heavy Hit or higher.\nBeta Note: enemies have no MP costs, so assume their MP Effects cost half their Level (rounded up)."
       - name: "Combat Encounters"
         tab: "Starting Combat"
         page: 115
@@ -1259,7 +1275,7 @@ rules:
       - name: "Moving Through Creatures"
         tab: "Creatures"
         page: 130
-        body: "While moving in Combat, there will be times when you’ll want or need to move through another creature’s Space. Whether the creature is friendly or hostile to you will determine if you can freely move through their Space.\nFriendly Creatures: You can move through a Space occupied by a friendly creature without having to spend any extra movement.\nHostile Creatures: You can move through the Space of hostile creatures that are 2 sizes larger or smaller than you, but you are considered to be Slowed while moving through the Space they occupy. If the creature is within 1 size of you, you can’t move through its Space unless you take the Pass Through Action (see [[Pass Through|Skill Based Actions]]).\nEnding Your Movement: You can’t end your turn in a Space that’s occupied by another creature."
+        body: "While moving in Combat, there will be times when you’ll want or need to move through another creature’s Space. Whether the creature is friendly or hostile to you will determine if you can freely move through their Space.\nFriendly Creatures: You can move through a Space occupied by a friendly creature without having to spend any extra movement.\nHostile Creatures: You can move through the Space of hostile creatures that are 2 sizes larger or smaller than you, but you are considered to be Slowed while moving through the Space they occupy. If the creature is within 1 size of you, you can’t move through its Space unless you take the Pass Through Action (see [[Pass Through]]).\nEnding Your Movement: You can’t end your turn in a Space that’s occupied by another creature."
       - name: "Collision"
         tab: "Creatures"
         page: 130
@@ -1415,22 +1431,6 @@ rules:
         tab: "DCs in DC20"
         page: 148
         body: "When someone fails a Check of some kind, it doesn’t always mean they literally didn’t do what they were trying to. If someone tries to break open a door and they fail the Might Check for it, that doesn’t have to mean that the door didn’t break. It could break but make such a loud noise that the guards are alerted, or maybe they’re unlucky and there’s a guard directly on the other side of the door. You could even have them smashing the door in this way lower the DC for the next person to attempt something.\nIt can feel really bad and take forever if you gate progress of the story behind needing to hit certain numbers. This can bring the game to a screeching halt, so instead, let them fail forward. Let each moment move the story forward in an interesting way."
-  - id: "rule_gmGuide"
-    name: "Game Master Guide"
-    nav: "Reference"
-    layout: "groups"
-    source: "rulebook"
-    page: 149
-    children:
-      - name: "Variable Attribute Skill Checks"
-        tab: "Game Master Guide"
-        page: 149
-        body: "Each Skill has a Base Attribute that is its “home” on the Character Sheet. This is the default Attribute you would add to each Skill unless the GM calls for something else. In most scenarios, you will find yourself using the Skill’s Base Attribute.\nExample: When your GM tells you to make an Athletics Check, that’ll most likely be based off your Might Attribute. When your GM tells you to make an Influence Check, that’ll most likely be based off your Charisma Attribute.\nThis keeps the game moving quickly and avoids confusion on which Attribute you add to a given Check. If you’re interested in a more customizable and creative approach to Skills, then here is how the “Variable Attribute Rule” works."
-        sections:
-          - name: "Variable Attribute Rule"
-            body: "Which Attribute you use for a given Skill Check depends on how you’re using the Skill. This is a much more open approach to Skill Checks, and can be used to create any possible Check.\nDC Tip: Players can get creative with alternative Attributes for Checks, but the GM always retains the authority to decide which Check the player will make.\nDetermining the default Check can be straightforward, but what if the PC wants to use a different Attribute or Skill with the Check or the GM wants to make the Check more precisely match the actions of the PC? This is where the Variable Attribute Rule comes in. There are 2 things to determine when making a Variable Skill Check:\nDetermine The Skill: Which skill is the PC trying to use in this moment? Based on what they’re trying to accomplish, the Skill being used is usually pretty obvious.\nDetermine The Attribute: Which attribute are they using to accomplish this task? How are they using their Skill? Are they using Might, Agility, Intelligence, or Charisma to make this Check? There are many ways to approach the actions a PC might take during gameplay. See the examples below.\nDC Tip: The GM should ideally choose a Variable Check that is well suited for the PC. If the Variable Check is worse off for the PC, they can always just choose to use the “default” Skill Check instead."
-          - name: "Variable Check Examples"
-            body: "Here are some examples of Variable Attributes being applied to scenarios for some great Skill Check results. I challenge you to think of how you could combine each of the 4 Attributes to each of the 13 General Skills. The format\nfor describing these Checks is “Skill (Attribute) Check” with the Skill being the first word and the Attribute being used inside of the parentheses.\nAnimal (Might) Check: A PC is wrestling a wild boar.\n- Yes, this could be an Athletics (Might) Check, and maybe for most characters, that’s what it would be. However, if you have a unique character that has a really high Animal Skill, it might make more sense for them to use that expertise with animals to their advantage.\n- Alternatively, when you try to quickly grab an Animal you could make an Animal (Agility) Check.\nTrickery (Charisma) Check: A PC is trying to impersonate the speech or accent of another NPC to trick someone into thinking they’re someone else.\n- Yes, this could be an Influence (Charisma) Check, because they’re talking to another NPC to convince them of something, but if a character has put a lot of points into Trickery, it makes sense for this “sly” character to be able to impersonate people better than most.\n- If they were trying to devise a cunning plan to sneak into a location and infiltrate it, they could make a Trickery (Intelligence) Check instead.\nMedicine (Agility) Check: A character is trying to carefully remove metal shards from an ally.\n- Yes, I know Medicine’s “home” is Intelligence, and I would usually have Medicine Checks be used to see if you know something about things having to do with medicine. This, though, is a careful application of your medical knowledge needing the use of agile hand movements. I could even see someone using a Medicine (Might) Check to perform CPR or to jam a dislocated shoulder back into place.\nIntimidation (Intelligence) Check: A character is trying to convince an NPC not to go into the dangerous forests, so they start listing off a bunch of scary facts about how terrifying a beast that lives in this forest is.\n- Intimidation can easily be any of the 4 Base Attributes. Breaking something in half would be Might. Throwing a dagger right next to someone’s head barely missing them would be Agility. Trying to manipulate a creature’s actions using a social threat, extortion, or blackmail, could be an Intimidation (Charisma) Check. If your threat involves knowledge of key information or about the target specifically, you could make an Intimidation (Intelligence) Check.\nInsight (Intelligence) Check: A PC is trying to figure something out based on past experiences. You can think of this as a PC’s intuition."
   - id: "rule_characterCreation"
     name: "Character Creation"
     nav: "Reference"
@@ -1816,7 +1816,7 @@ rules:
     layout: "groups"
     source: "rulebook"
     page: 176
-    body: "In DC20, all characters belong to one of several Classes, each defining their role, strengths, and progression in combat and adventure. Classes fall into two primary categories: Martial\nMartial Classes rely on physical prowess, tactical skill, and Stamina to overcome their foes—these include the Champion, Commander, Monk, Hunter, and Rogue.\nSpellcaster Classes, on the other hand, wield magical power drawn from arcane, divine, or primal sources—such as the Bard, Cleric, Druid, Sorcerer, Warlock, and Wizard.\nStanding at the crossroads of both worlds, the Spellblade blends martial discipline with spellcasting, making it both a Martial and a Spellcaster Class.\nMartial Classes\n• Barbarian\n• Champion\n• Commander\n• Hunter\n• Monk\n• Rogue\n• Spellblade*\nand Spellcaster.\nBarbarian,\nSpellcaster Classes\n• Bard\n• Cleric\n• Druid\n• Sorcerer\n• Spellblade*\n• Warlock\n• Wizard"
+    body: "Every character belongs to a Class, which defines their role, strengths and progression.\nMartial Classes (physical prowess, tactics and Stamina): [[Barbarian]], [[Champion]], [[Commander]], [[Hunter]], [[Monk]], [[Rogue]].\nSpellcaster Classes (arcane, divine or primal magic): [[Bard]], [[Cleric]], [[Druid]], [[Sorcerer]], [[Warlock]], [[Wizard]].\nBoth: the [[Spellblade]], which blends martial discipline with spellcasting."
     children:
       - name: "Character Paths"
         page: 161
@@ -2212,9 +2212,6 @@ rules:
       - name: "Martial Chapter"
         page: 49
         body: "Martial characters in DC20 don’t merely fight - they wage war with precision, discipline, and skill that elevates them far beyond the capabilities of an ordinary sword-wielder. Their prowess is represented through a specialized combat system which includes:\n• Maneuvers: Tactical feats of strength, speed, and finesse used to control the battlefield.\n• Enhancements: Modifications to Maneuvers that add extra impact, reach, area effects, or debilitating conditions, or upgrades that empower Martial Attacks with increased damage, range, or area of effect."
-      - name: "Maneuvers"
-        page: 49
-        body: "Maneuvers are the signature techniques of martial combatants; deliberate, high-impact actions that go beyond basic attacks. Whether it’s a sweeping strike to knock enemies back or a sudden burst of speed to reposition, Maneuvers allow warriors to control the flow of battle with skill and force."
       - name: "Maneuvers Known"
         page: 49
         body: "Martial Classes (Barbarian, Champion, Commander, Hunter, Rogue, Monk, and Spellblade*) know a number of Maneuvers as shown in the Maneuvers Known column of their Class Tables, plus any Maneuvers learned from Class Features, Talents, or Martial Path progression (see [[Character Paths]] for more information)."
@@ -2230,7 +2227,7 @@ rules:
         page: 49
         sections:
           - name: "Duration"
-            body: "Maneuvers can either be instantaneous or continuous in their duration, and some Maneuvers require you to Sustain them in order to keep them going (see the [[Sustained Action|Utility Actions]] for more information).\n• Instantaneous: Instantaneous Maneuvers take effect the moment they’re performed.\n• Continuous: These Maneuvers last a specified amount of time. They often end early when the affected creature Succeeds on a subsequent Save against the effect, it or another creature within 1 Space performs an Action to end the effect, or some other method stated to end the effect occurs (such as breaking line of sight).\n• Sustained: Some effects require you to Sustain them or they end."
+            body: "Maneuvers can either be instantaneous or continuous in their duration, and some Maneuvers require you to Sustain them in order to keep them going (see the [[Sustained Action|Sustain]] for more information).\n• Instantaneous: Instantaneous Maneuvers take effect the moment they’re performed.\n• Continuous: These Maneuvers last a specified amount of time. They often end early when the affected creature Succeeds on a subsequent Save against the effect, it or another creature within 1 Space performs an Action to end the effect, or some other method stated to end the effect occurs (such as breaking line of sight).\n• Sustained: Some effects require you to Sustain them or they end."
           - name: "Range"
             body: "This is the distance within which a target of the Maneuver, or the origin of its Area of Effect, must be. When selecting the targets of your Maneuver, they must be within the listed Range and fulfill any other listed requirement of the Maneuver (such as being visible or capable of hearing you). If the chosen Maneuver uses an Area of Effect to determine its targets, the origin of the Maneuver must be within its listed Range (see Areas of Effect for more information)."
       - name: "Performing a Maneuver"
@@ -2268,6 +2265,7 @@ rules:
       - name: "Combo Maneuvers"
         page: 51
         body: "Prerequisite: Martial Path\nDuring a Combo Maneuver, the creature performing the SP Effect is referred to as the Performer while the other creatures assisting are called Participants.\nTrigger: You can see an SP Effect you know being performed, provided the SP Effect’s Performer or a target is within 2 Space of you.\nReaction: You can spend an amount of AP equal to the base AP cost of the SP Effect you are trying to assist. When you do, the SP Effect gains a +2 bonus to its Check and Save DC for this turn.\nSpending SP: You can choose to spend 1 or more SP to add SP Enhancements to the Performer’s SP Effect (up to your Stamina Spend Limit).\nExample: Martials A & B each have a Stamina Spend Limit of 3. Martial A spends 1 AP and 3 SP to perform the Bash Maneuver. Martial B can also spend 1 AP and 3 SP as a Reaction to increase the total SP spent on the Maneuver to 6 (the Stamina Spend Limit of both Martials together). Martial A then gains a +2 bonus to their Martial Attack.\nDC Tip: Martials must be within 2 Spaces of each other when performing a Combo Maneuver but they can spend Stamina Points up to each of their Stamina Spend Limits together. However, Spellcasters performing a Combo Spellcasting can do so from a range of 5 Spaces but they can only spend a total amount of Mana Points equal to only the Caster’s Mana Spend Limit."
+    body: "Maneuvers are the signature techniques of martial combatants; deliberate, high-impact actions that go beyond basic attacks. Whether it’s a sweeping strike to knock enemies back or a sudden burst of speed to reposition, Maneuvers allow warriors to control the flow of battle with skill and force."
   - id: "rule_spells"
     name: "Spells"
     nav: "Reference"
@@ -2297,7 +2295,7 @@ rules:
           - name: "Components"
             body: "There are 3 types of Components that a Spell could have: Verbal, Somatic, and Material. All Spells require Verbal and Somatic components, unless stated otherwise. A few rare Spells require Material components. In order to cast any Spell you must satisfy its Components outlined below.\nVerbal: These are the magical words and incantations needed to manifest the magical effects of a spell. This represents the PC uttering a few words to cast the Spell.\n• Creatures that can hear you will notice that you’re casting a Spell.\n• If you’re silenced by either magical or mundane means (Muffle Spell or your mouth is gagged) you can’t cast Spells with a Verbal Component.\n• You can still speak underwater to cast a Spell, but you lose your Breath (see Breath).\nDC Tip: From a roleplay perspective, the PC could say a specific word, a phrase, or a strange sound. It’s just important for both GM and Player to understand that the PC is making a sound of some kind when casting a Spell.\nSomatic: These are the gestures, movements, and physical actions needed to control the magical energies within a Spell.\n• Creatures that can see you will notice that you’re casting a Spell.\n• You need to be able to move at least one hand that’s not holding an object, or have a Spell Focus to satisfy the Somatic Component.\nDC Tip: From a roleplay perspective, the PC could move their arms around in a grand display or use simple hand gestures. It’s just important for both GM and Player to understand that the PC is visibly moving their hand around when casting a Spell.\nMaterial: These are objects, items, ingredients, and other physical items needed to cast the Spell. Most Spells do not have Material Components required to cast them, but those that do usually either have a high gold cost or use an item that the GM can determine the rarity of.\n• You can’t cast these Spells without having the Material Component.\n• If the Spell consumes the Material Component, you must replace it before you can cast it again.\n• Could have a high gold cost or be rare to obtain the item.\nDC Tip: From a roleplay perspective, the PC could weave the Spell Components into their description of them casting a Spell. Players that want to add flavor to their spellcasting can create their own Material Components for a Spell (like slime from a frog to cast the Grease Spell). But these “flavor” Components should not be held against them by the GM, unless the Player wants to track how many Spell Components they have."
           - name: "Duration"
-            body: "Spells can either be instantaneous or continuous in their duration, and some Spells require you to Sustain them in order to keep them going (see the [[Sustained Action|Utility Actions]] for more information).\n• Instantaneous: Instantaneous Spells take effect the moment they’re performed.\n• Continuous: These Spells last a specified amount of time. They often end early when the affected creature Succeeds on a subsequent Save against the effect, it or another creature within 1 Space performs an Action to end the effect, or some other method stated to end the effect occurs (such as breaking line of sight).\n• Sustained: Some effects require you to Sustain them or they end."
+            body: "Spells can either be instantaneous or continuous in their duration, and some Spells require you to Sustain them in order to keep them going (see the [[Sustained Action|Sustain]] for more information).\n• Instantaneous: Instantaneous Spells take effect the moment they’re performed.\n• Continuous: These Spells last a specified amount of time. They often end early when the affected creature Succeeds on a subsequent Save against the effect, it or another creature within 1 Space performs an Action to end the effect, or some other method stated to end the effect occurs (such as breaking line of sight).\n• Sustained: Some effects require you to Sustain them or they end."
           - name: "Range"
             body: "This is the distance within which a target of the Spell, or the origin of its Area of Effect, must be. When selecting the targets of your Spell, they must be within the listed Range and fulfill any other listed requirement of the Spell (such as being visible or capable of hearing you). If the chosen Spell uses an Area of Effect to determine its targets, the origin of the Spell must be within its listed Range (see Areas of Effect for more information)."
       - name: "Casting a Spell"
@@ -2902,670 +2900,6 @@ rules:
     source: "rulebook"
     page: 133
     children:
-      - name: "Weapons"
-        page: 133
-        body: "Every Weapon has a Weapon Type (Melee or Ranged), a Weapon Style (Axe, Sword, Hammer, etc.), and Weapon Properties (Reach, Thrown, Two-Handed, etc.)."
-      - name: "Weapon Types"
-        page: 133
-        body: "There are 2 types of Weapons : Melee Weapons and Ranged Weapons."
-        sections:
-          - name: "Melee Weapons"
-            body: "Melee Weapons use your Melee Range (see [[Melee Attack|Attack Ranges]])."
-          - name: "Ranged Weapons"
-            body: "Ranged Weapons have a Range of 15/45 (see [[Ranged Attack|Attack Ranges]]).\nDC Tip: A Weapon with the Long-Ranged Property has a Range of 30/90."
-          - name: "Wielding a Weapon"
-            body: "A Weapon requires 1 hand when you Attack with it, unless it has the Two-Handed Property (requires 2 hands to Attack).\nThrowing Weapons: When you throw a Weapon that lacks the Toss or Thrown Properties, the Weapon is considered an Improvised Weapon for the purposes of the Attack. See [[Throwing Melee Weapons|Throwing]] for more information."
-      - name: "Weapon Styles"
-        page: 133
-        body: "Each Weapon Style listed below possesses a Weapon Enhancement that defines their unique combat applications and flair. When a PC with Weapon Training makes an Attack with a Weapon, they can spend 1 AP or 1 SP to use its Weapon Enhancement.\nAxe Bleed: The target makes a Repeated Physical Save.\nFailure: The target begins Bleeding.\nBow Slow: The target makes an Agility Save. Failure: The target is Slowed until the end of its next turn.\nCrossbow Accuracy: You add a d4 to your Attack Check.\nFist Fist Weapons are considered to be a free hand for the purposes of Grappling.\nGrapple: The target makes a Physical Save. Failure: The target becomes Grappled by you.\nHammer Knockback: The target makes a Might Save. Failure: The target is pushed 1 Space away. Each time you use this Enhancement, the target is pushed 1 additional Space.\nPick Hinder: The target makes an Agility Save. Failure: The target becomes Hindered until the end of their next turn.\nSling Hinder: The target makes an Agility Save. Failure: The target becomes Hindered until the end of their next turn.\nSpear Slow: The target makes an Agility Save. Failure: The target becomes Slowed until the end of their next turn.\nStaff Trip: The target makes a Physical Save. Failure: The target falls Prone.\nSword Accuracy: You add a d4 to your Attack Check.\nWhip Pull: The target makes a Might Save. Failure: The target is moved horizontally 1 Space toward you or to your left or right. Each time you use this Enhancement, the target is moved 1 additional Space."
-        sections:
-          - name: "Lacking Weapon Training"
-            body: "While wielding a Weapon you lack Training with, you can’t use its Weapon Enhancement."
-      - name: "Weapon Properties"
-        page: 134
-        body: "Weapons have certain properties that grant them different benefits or drawbacks.\n• Ammo: This Weapon requires ammunition to make Attacks. You can load a Weapon as part of an Attack made with it.\n• Concealable: Drawing the Weapon doesn’t provoke Opportunity Attacks. If you draw the Weapon as part of an Attack, you have ADV on the Attack. You can only gain this benefit once against each creature per Combat.\n• Cumbersome: It takes 1 AP to draw, stow, or pick up this Weapon.\n• Deft: Ranged Attacks with this Weapon don’t have DisADV as a result of you being Prone.\n• Guard: You gain +1 PD while wielding the Weapon.\n• Heavy: The Weapon’s damage increases by 1.\n• Impact: The Weapon deals +1 damage on Heavy Hits.\n• Long-Ranged: The Weapon’s Range increases to 30/90.\n• Multi-Faceted: The Weapon gains a second Weapon Style. When you make an Attack with the Weapon, you can use both Weapon Enhancements and choose which of the Weapon Style damage types it deals.\nExample: A Halberd has the Axe and Pick weapon styles. When you attack with it, you can choose either Slashing or Piercing damage. You can also spend AP or SP to add either or both of the Bleed and Hinder Weapon Enhancements.\n• Reach: This Weapon adds 1 Space to your Melee Range when you Attack with it.\n• Reload: The Weapon’s damage increases by 1, but you must spend 1 AP or 1 SP and use a free hand to reload the Weapon. If the Weapon stops being held, it must be loaded again.\n• Silent: When you make a Ranged Attack with the Weapon while Hidden, you remain Unheard by creatures you’re Hidden from.\nDC Tip: You must be both Unseen and Unheard to be Hidden. If you become seen while making the Attack, you are no longer Hidden.\n• Toss: You can throw the Weapon to make a Ranged Martial Attack (5/10). If you throw it further than this range (see [[Throwing]]) it’s considered an Improvised Weapon.\nDC Tip: This uses the Ranged Martial Attack rules where you make a normal attack up to 5 spaces and a DisADV attack up to 10 spaces.\n• Thrown: You can throw the Weapon to make a Ranged Martial Attack (10/20). If you throw it further than this range (see [[Throwing]]) it’s considered an Improvised Weapon.\n• Two-Handed: The Weapon requires 2 hands when you Attack with it.\n• Unwieldy: You have DisADV on Attacks made with the Weapon against targets within 1 Space of you.\n• Versatile: This Weapon can be wielded with 1 or 2 hands. When you wield the Weapon with 2 hands, you\ngain a +2 bonus to Hit using it.\n• Returning: When you Miss a Ranged Attack with the Weapon, it returns to your hand."
-      - name: "Weapon Examples"
-        page: 135
-        body: "{{table: Weapon Examples}}"
-        tables:
-          - name: "Weapon Examples"
-            columns:
-              - "Styles"
-              - "Type"
-              - "Damage"
-              - "Properties"
-              - "Range"
-            rows:
-              - cells:
-                  - "Melee Weapons"
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-              - cells:
-                  - "One-Handed"
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-              - cells:
-                  - "Axe"
-                  - "Sickle, Hand Axe, Throwing Star"
-                  - "1 S"
-                  - "Concealable, Toss"
-                  - "5/10"
-              - cells:
-                  - "Fist"
-                  - "Brass Knuckles"
-                  - "1 B"
-                  - "Concealable, Impact"
-                  - "1"
-              - cells:
-                  - "Hammer"
-                  - "Club"
-                  - "1 B"
-                  - "Concealable, Toss"
-                  - "5/10"
-              - cells:
-                  - "Hammer"
-                  - "Light Hammer"
-                  - "1 B"
-                  - "Impact, Toss"
-                  - "5/10"
-              - cells:
-                  - "Hammer"
-                  - "Boomerang"
-                  - "1 B"
-                  - "Toss, Returning"
-                  - "5/10"
-              - cells:
-                  - "Pick"
-                  - "Mining Pick"
-                  - "1 P"
-                  - "Impact, Toss"
-                  - "5/10"
-              - cells:
-                  - "Spear"
-                  - "Dart"
-                  - "1 P"
-                  - "Concealable, Toss"
-                  - "5/10"
-              - cells:
-                  - "Spear"
-                  - "Javelin"
-                  - "1 P"
-                  - "Thrown"
-                  - "10/20"
-              - cells:
-                  - "Sword"
-                  - "Throwing Dagger"
-                  - "1 S"
-                  - "Concealable, Toss"
-                  - "5/10"
-              - cells:
-                  - "Sword"
-                  - "Short Sword"
-                  - "1 S"
-                  - "Guard, Impact"
-                  - "1"
-              - cells:
-                  - "Sword/Spear"
-                  - "Rapier"
-                  - "1 S/P"
-                  - "Guard, Multi-Faceted"
-                  - "1"
-              - cells:
-                  - "Whip"
-                  - "Chain Whip"
-                  - "1 S"
-                  - "Reach, Impact"
-                  - "2"
-              - cells:
-                  - "Versatile"
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-              - cells:
-                  - "Axe"
-                  - "Battleaxe"
-                  - "1 S"
-                  - "Versatile, Impact"
-                  - "1"
-              - cells:
-                  - "Hammer/Whip"
-                  - "Flail"
-                  - "1 B/S"
-                  - "Versatile, Multi-Faceted"
-                  - "1"
-              - cells:
-                  - "Hammer/Pick"
-                  - "Morningstar, Warhammer"
-                  - "1 B/P"
-                  - "Versatile, Multi-Faceted"
-                  - "1"
-              - cells:
-                  - "Pick"
-                  - "Pickaxe"
-                  - "1 P"
-                  - "Versatile, Impact"
-                  - "1"
-              - cells:
-                  - "Spear"
-                  - "Spear"
-                  - "1 P"
-                  - "Versatile, Toss"
-                  - "5/10"
-              - cells:
-                  - "Spear"
-                  - "Long Spear"
-                  - "1 P"
-                  - "Versatile, Reach"
-                  - "2"
-              - cells:
-                  - "Staff"
-                  - "Bo Staff"
-                  - "1 B"
-                  - "Versatile, Guard"
-                  - "1"
-              - cells:
-                  - "Sword"
-                  - "Longsword"
-                  - "1 S"
-                  - "Versatile, Guard"
-                  - "1"
-              - cells:
-                  - "Sword"
-                  - "Bastard Sword"
-                  - "1 S"
-                  - "Versatile, Impact"
-                  - "1"
-              - cells:
-                  - "Whip"
-                  - "Bull Whip"
-                  - "1 S"
-                  - "Versatile, Reach, Unwieldy, Impact"
-                  - "2"
-              - cells:
-                  - "Two-Handed"
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-              - cells:
-                  - "Axe"
-                  - "Scythe"
-                  - "2 S"
-                  - "Two-Handed, Heavy, Reach"
-                  - "2"
-              - cells:
-                  - "Axe"
-                  - "Greataxe"
-                  - "2 S"
-                  - "Two-Handed, Heavy, Impact"
-                  - "1"
-              - cells:
-                  - "Axe/Pick"
-                  - "Halberd"
-                  - "1 S/P"
-                  - "Two-Handed, Multi-Faceted, Reach, Impact"
-                  - "2"
-              - cells:
-                  - "Hammer/Whip"
-                  - "War Flail"
-                  - "2 B/S"
-                  - "Two-Handed, Heavy, Multi-Faceted"
-                  - "1"
-              - cells:
-                  - "Hammer/Whip"
-                  - "Meteor Hammer"
-                  - "2 B/S"
-                  - "Two-Handed, Heavy, Multi-Faceted, Reach, Unwieldy"
-                  - "2"
-              - cells:
-                  - "Hammer"
-                  - "Greatmaul"
-                  - "2 B"
-                  - "Two-Handed, Heavy, Impact"
-                  - "1"
-              - cells:
-                  - "Spear"
-                  - "Pike"
-                  - "2 P"
-                  - "Two-Handed, Heavy, Reach, Impact, Unwieldy"
-                  - "2"
-              - cells:
-                  - "Staff"
-                  - "Quarterstaff"
-                  - "1 B"
-                  - "Two-Handed, Guard, Reach, Impact"
-                  - "2"
-              - cells:
-                  - "Sword"
-                  - "Glaive"
-                  - "2 S"
-                  - "Two-Handed, Heavy, Reach"
-                  - "2"
-              - cells:
-                  - "Sword"
-                  - "Greatsword"
-                  - "2 S"
-                  - "Two-Handed, Heavy, Impact"
-                  - "1"
-              - cells:
-                  - "Whip"
-                  - "Great Whip"
-                  - "2 S"
-                  - "Two-Handed, Heavy, Reach, Impact, Unwieldy"
-                  - "2"
-              - cells:
-                  - "Ranged Weapons"
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-              - cells:
-                  - "One-Handed"
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-              - cells:
-                  - "Sling"
-                  - "Sling"
-                  - "1 B"
-                  - "Ammo, Impact"
-                  - "15/45"
-              - cells:
-                  - "Crossbow"
-                  - "Hand Crossbow"
-                  - "2 P"
-                  - "Ammo, Reload, Deft, Impact"
-                  - "15/45"
-              - cells:
-                  - "Crossbow/Sling"
-                  - "Hand Stonebow"
-                  - "2 B/P"
-                  - "Ammo, Reload, Deft, Multi-Faceted"
-                  - "15/45"
-              - cells:
-                  - "Two-Handed"
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-              - cells:
-                  - "Bow"
-                  - "Shortbow"
-                  - "1 P"
-                  - "Two-Handed, Ammo, Impact, Silent"
-                  - "15/45"
-              - cells:
-                  - "Bow"
-                  - "Longbow"
-                  - "1 P"
-                  - "Two-Handed, Ammo, Impact, Long-Ranged"
-                  - "30/90"
-              - cells:
-                  - "Bow"
-                  - "Greatbow"
-                  - "2 P"
-                  - "Two-Handed, Ammo, Impact, Heavy, Cumbersome"
-                  - "15/45"
-              - cells:
-                  - "Crossbow"
-                  - "Blowgun (Needle)"
-                  - "1 P"
-                  - "Two-Handed, Ammo, Deft, Silent"
-                  - "15/45"
-              - cells:
-                  - "Crossbow"
-                  - "Light Crossbow"
-                  - "3 P"
-                  - "Two-Handed, Ammo, Reload, Deft, Heavy"
-                  - "15/45"
-              - cells:
-                  - "Crossbow"
-                  - "Heavy Crossbow"
-                  - "3 P"
-                  - "Two-Handed, Ammo, Reload, Deft, Impact, Heavy, Cumbersome"
-                  - "15/45"
-              - cells:
-                  - "Crossbow/Sling"
-                  - "Stonebow"
-                  - "3 B/P"
-                  - "Two-Handed, Ammo, Reload, Deft, Multi-Faceted, Heavy, Cumbersome"
-                  - "15/45"
-              - cells:
-                  - "Sling"
-                  - "Slingshot"
-                  - "1 B"
-                  - "Two-Handed, Ammo, Impact, Silent"
-                  - "15/45"
-              - cells:
-                  - "Sling"
-                  - "War Sling"
-                  - "2 B"
-                  - "Two-Handed, Ammo, Heavy"
-                  - "15/45"
-      - name: "Customized Weapons"
-        page: 136
-        body: "You can create your own unique Weapons by following a 3 step process:\n1. Choose the Weapon Type. 2. Choose the Weapon Style & Damage. 3. Choose the Weapon Properties."
-      - name: "Step 1: Weapon Types"
-        page: 136
-        body: "There are 2 types of Weapons : Melee Weapons and Ranged Weapons."
-        sections:
-          - name: "Melee Weapons"
-            body: "Melee Weapons use your Melee Range (see [[Melee Attack|Attack Ranges]]) and deal 1 damage."
-          - name: "Ranged Weapons"
-            body: "Ranged Weapons have a Range of 15/45 (see [[Ranged Attack|Attack Ranges]]) and deal 1 damage. Additionally, they automatically gain the following properties: Ammo and Two-Handed."
-          - name: "Wielding a Weapon"
-            body: "A Weapon requires 1 hand when you Attack with it, unless it has the Two-Handed Property (requires 2 hands to Attack)."
-      - name: "Step 2: Weapon Style & Damage"
-        page: 136
-        body: "Each Weapon Style has a particular damage type (in parentheses) and Weapon Enhancement as shown below:\nDC Tip: You can only use a Weapon’s Enhancement if you have Weapon Training."
-        sections:
-          - name: "Melee Weapon Styles"
-            body: "Axe (Slashing) Bleed: The target makes a Repeated Physical Save.\nFailure: The target begin Bleeding.\nFist (Bludgeoning, Piercing, or Slashing) Fist Weapons are considered to be a free hand for the purposes of Grappling.\nGrapple: The target makes a Physical Save. Failure: The target becomes Grappled by you.\nHammer (Bludgeoning) Knockback: The target makes a Might Save. Failure: The target is pushed 1 Space away. Each time you use this Enhancement, the target is pushed 1 additional Space.\nPick (Piercing) Hinder: The target makes an Agility Save. Failure: The target becomes Hindered until the end of their next turn.\nSpear (Piercing) Slow: The target makes an Agility Save. Failure: The target becomes Slowed until the end of their next turn.\nStaff (Bludgeoning) Trip: The target makes a Physical Save. Failure: The target falls Prone.\nSword (Slashing) Accuracy: You grant your Attack a d4 Help Die.\nWhip (Slashing) Pull: The target makes a Might Save. Failure: The target is moved horizontally 1 Space toward you or to your left or right. Each time you use this Enhancement, the target is moved 1 additional Space."
-          - name: "Ranged Weapon Styles"
-            body: "Bow (Piercing) Slow: The target makes an Agility Save. Failure: The target is Slowed until the end of its next turn.\nCrossbow (Piercing) Accuracy: You grant your Attack a d4 Help Die.\nSling (Bludgeoning) Hinder: The target makes an Agility Save. Failure: The target becomes Hindered until the end of their next turn."
-          - name: "Changing Damage Type"
-            body: "Each Weapon Style comes with a default damage type (shown above), but you can switch any of these default damage types to a different one (Bludgeoning, Piercing, or Slashing)."
-      - name: "Step 3: Weapon Properties"
-        page: 137
-        body: "When you pick a Melee or Ranged Weapon during Character Creation (or craft one later), you can grant it 2 points worth of Weapon Properties. You can’t grant a Weapon the same Property more than once.\nDC Tip: The Two-Handed property given to Ranged Weapons doesn’t give you an additional property."
-        sections:
-          - name: "Property Requirements"
-            body: "If a Weapon Property has a requirement, the Weapon must meet that requirement before you can add that Weapon Property to it."
-          - name: "Melee Weapon Properties"
-            body: "These Weapon Properties are available to Melee Weapons.\n• (1) Concealable: Drawing the Weapon doesn’t provoke Opportunity Attacks. If you draw the Weapon as part of an Attack, you have ADV on the Attack. You can only gain this benefit once against each creature per Combat.\n• (1) Guard: You gain +1 PD while wielding the Weapon.\n• (2) Heavy: (Requires: Two-Handed Property) The Weapon’s damage increases by 1.\n• (1) Impact: You deal +1 damage on Heavy Hits.\n• (1) Multi-Faceted: The Weapon gains a second Weapon Style. When you make an Attack with the Weapon, you can use both Weapon Enhancements and choose which of the Weapon Style damage types it deals.\n• (1) Reach: This Weapon adds 1 Space to your Melee Range when you Attack with it.\n• (1) Returning: (Requires: Toss Property) When you Miss a Ranged Attack with the Weapon, it returns to your hand.\nDC Tip: When this weapon Hits, it falls to the ground.\n• (1) Silent: Ranged Attacks made using the Weapon while you are Hidden don’t reveal your position to the creatures you’re Hidden from.\n• Toss: You can throw the Weapon to make a Ranged Martial Attack (5/10). If you throw it further than this range (see [[Throwing]]) it’s considered an Improvised Weapon.\nDC Tip: This uses the Ranged Martial Attack rules where you make a normal attack up to 5 spaces and a DisADV attack up to 10 spaces.\n• Thrown: You can throw the Weapon to make a Ranged Martial Attack (10/20). If you throw it further than this range (see [[Throwing]]) it’s considered an Improvised Weapon.\n• (-1) Two-Handed: The Weapon requires 2 hands when you Attack with it. Cannot be taken with the Versatile Property.\n• (-1) Unwieldy: You have DisADV on Attacks made with the weapon against targets within 1 Space of you.\n• (1) Versatile: This Weapon can be wielded with 1 or 2 hands. When you wield the weapon with 2 hands, you gain a +2 bonus to Hit with it. Can’t be taken with the Two-Handed Property."
-          - name: "Ranged Weapon Properties"
-            body: "These Weapon Properties are available to Ranged Weapons. Additionally, you can spend 1 Property to remove the Two-Handed Property.\n• (2) Heavy: (Requires: Two-Handed Property and Weapon Mastery) The Weapon’s damage increases by 1.\n• (1) Deft: Ranged Attacks with this Weapon don’t have DisADV as a result of you being Prone.\n• (1) Impact: The Weapon deals +1 damage on Heavy Hits.\n• (1) Long-Ranged: The Weapon’s Range increases to 30/90.\n• (-1) Cumbersome: It takes 1 AP to draw, stow, or pick up this Weapon.\n• (1) Multi-Faceted: The Weapon gains a second Weapon Style. When you make an Attack with the Weapon, you can use both Weapon Enhancements and choose which of the Weapon Style damage types it deals.\n• (-1) Reload: The Weapon’s damage increases by 1, but you must spend 1 AP or 1 SP and use a free hand to reload the Weapon. If the Weapon stops being held, it must be loaded again.\nDC Tip: If you want to run a misfire mechanic, any loaded Weapons are at risk of misfiring while stowed.\n• (1) Silent: When you made a Ranged Attack with the Weapon while Hidden, you remain Unheard by creatures you’re Hidden from."
-      - name: "Reskinning Weapons"
-        page: 137
-        body: "Ultimately the Style and Properties of a Weapon you create are purely mechanical. With approval from your GM you can re-flavor the weapon to look like anything you want. You could make a Weapon that looks like a Sword but uses the Axe Weapon Style. You could also use an Axe Weapon Style on a Ranged Weapon.\nDC Tip: The visual look of a weapon is just flavor. All similarlooking weapons don’t have to function the exact same. Maybe your sword has a serrated edge and that’s why you chose the Axe Style."
-      - name: "Spell Focuses"
-        page: 138
-        body: "You must be holding a Spell Focus in a hand to benefit from its Properties. Holding a Spell Focus counts as performing Somatic Components but is still considered noticeably casting a Spell."
-      - name: "Spell Focus Properties"
-        page: 138
-        body: "Spell Focuses have certain properties that grant them different benefits or drawbacks.\n• Channeling: You gain a +1 bonus to Spell Checks.\n• Close Quarters: Your Ranged Spell Attacks don’t have DisADV if you’re within the Melee Range of enemies.\n• Long-Ranged: Spells you cast with a Range greater than 1 have their range increase by 5 Spaces.\n• Muffled: Your Verbal Components can only be heard within 5 Spaces of you.\n• Powerful: Your Spell Attacks deal +1 damage to all targets.\n• Protective: Your AD increases by 1.\n• Reach: Spells you cast with a Range of 1 have their range increase by 1 Space.\n• Reactive: When you are the Challenger or a Participant helping the Challenger in a Spell Duel, they gain ADV on their Check to stop the Spell.\n• Two-Handed: The Spell Focus requires 2 hands to benefit from its properties.\n• Vicious: You gain a +1 bonus to hit with Spell Attacks.\n• Warded: You have MDR."
-        sections:
-          - name: "Lacking Spell Focus Training"
-            body: "While wielding a Spell Focus you lack Training with, you do not benefit from its properties."
-      - name: "Spell Focus Examples"
-        page: 138
-        body: "{{table: Spell Focus Examples}}"
-        tables:
-          - name: "Spell Focus Examples"
-            columns:
-              - "Type"
-              - "Properties"
-            rows:
-              - cells:
-                  - "One-Handed"
-                  - ""
-              - cells:
-                  - "Orb"
-                  - "Channeling"
-              - cells:
-                  - "Ceremonial Dagger"
-                  - "Close Quarters"
-              - cells:
-                  - "Crystal"
-                  - "Vicious"
-              - cells:
-                  - "Totem"
-                  - "Protective"
-              - cells:
-                  - "Holy Medallion, Relic"
-                  - "Warded"
-              - cells:
-                  - "Wand"
-                  - "Long-Ranged"
-              - cells:
-                  - "Rod"
-                  - "Reach"
-              - cells:
-                  - "Poppet"
-                  - "Muffled"
-              - cells:
-                  - "Ritual Bell"
-                  - "Reactive"
-              - cells:
-                  - "Two-Handed"
-                  - ""
-              - cells:
-                  - "Mage Staff, Twin Crystals"
-                  - "Powerful, Two-Handed"
-              - cells:
-                  - "Grimoire, Tarot Deck"
-                  - "Channeling, Vicious, Two-Handed"
-              - cells:
-                  - "Censer"
-                  - "Protective, Warded, Two-Handed"
-              - cells:
-                  - "Magical Instrument"
-                  - "Long-Ranged, Reactive, Two-Handed"
-      - name: "Customized Focuses"
-        page: 138
-        body: "When you pick a Spell Focus during Character Creation (or craft one later), you can grant it 1 point worth of Focus Properties. You can’t grant a Focus the same Property more than once."
-        sections:
-          - name: "Property Requirements"
-            body: "If a Spell Focus Property has a requirement, the Focus must meet that requirement before you can add that Property to it."
-          - name: "Spell Focus Properties"
-            body: "Spell Focuses have certain properties that grant them different benefits or drawbacks.\n• (1) Channeling: You gain a +1 bonus to Spell Checks.\n• (1) Close Quarters: Your Ranged Spell Attacks don’t have DisADV if you’re within the Melee Range of enemies.\n• (1) Long-Ranged: Spells you cast with a Range greater than 1 have their range increase by 5 Spaces.\n• (1) Muffled: Verbal Components of Spells you cast can only be heard within 5 Spaces of you.\n• (2) Powerful: Your Spell Attacks deal +1 damage to all targets.\n• (1) Protective: Your AD increases by 1.\n• (1) Reach: Spells you cast with a Range of 1 have their range increase by 1 Space.\n• (1) Reactive: When you are the Challenger or a Participant helping the Challenger in a Spell Duel, they gain ADV on their Check to stop the Spell.\n• (-1) Two-Handed: The Spell Focus requires 2 hands to benefit from its properties.\n• (1) Vicious: You gain a +1 bonus to hit with Spell Attacks.\n• (1) Warded: You have MDR."
-      - name: "Reskinning Spell Focus"
-        page: 138
-        body: "Ultimately the Properties of a Spell Focus you create are purely mechanical. With approval from your GM you can re-flavor the Focus to look like anything you want. You could make a Focus that looks like a Wand but has the Warded Property. You can flavor your Two-Handed Spell Focus as two different Spell Focuses in both your hands that work together to create the same effect. The visual look of a Spell Focus is just flavor. All similar-looking Focus don’t have to function the exact same.\nDC Tip: If you have a Two-Handed Spell Focus and reflavor it as being 2 different Focuses that work in tandem, you do not gain its benefits unless both of your hands are holding the Spell Focuses."
-      - name: "Armor"
-        page: 139
-        body: "Wearing Armor can improve your Defense and provide Damage Reduction. Creatures that aren’t wearing Armor are considered Unarmored."
-      - name: "Armor Type"
-        page: 139
-        body: "There are 2 types of Armor : Light Armor and Heavy Armor."
-        sections:
-          - name: "Light Armor"
-            body: "Light Armor is a type of protection worn by most creatures to protect them from injury. Leather coats, padded jackets, and heavy robes are types of Light Armor.\nNon-Metal Armor: Light Armor can be described to be made of many things but is not made of enough metal to be considered Metal Armor for the purpose of game mechanics (Features, Spells, Weapon effects, etc.) unless otherwise stated."
-          - name: "Heavy Armor"
-            body: "Heavy Armor is designed with greater attention in protecting the wearer in traditional warfare, requiring extensive combat training to use most effectively. Lamellar, laminar, and plate armor are types of Heavy Armor.\nMetal Armor: All Heavy Armor is considered to be Metal Armor for the purpose of game mechanics (Features, Spells, Weapon effects, etc.) unless otherwise stated.\nImpactful Unarmed Strikes: Your Unarmed Strikes deal +1 damage on a Heavy Hits while wearing Heavy Armor."
-      - name: "Wearing Armor"
-        page: 139
-        body: "It takes 1 minute to don or doff Light Armor, or 10 minutes to do the same with Heavy Armor. You gain the benefits of Armor while wearing it."
-        sections:
-          - name: "Lacking Armor Training"
-            body: "While wearing Armor that you lack Training in, you have DisADV on Attack Checks and Spell Checks."
-          - name: "Damage Reduction"
-            body: "Some types of Armor grant Physical or Elemental Damage Reduction (see [[Damage Reduction]] for more information)."
-      - name: "Armor Examples"
-        page: 139
-        body: "{{table: Armor Examples}}"
-        tables:
-          - name: "Armor Examples"
-            columns:
-              - "Type"
-              - "PD"
-              - "AD"
-              - "PDR"
-              - "Speed Agility"
-              - ""
-            rows:
-              - cells:
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-                  - "Checks"
-              - cells:
-                  - "Light Armor"
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-              - cells:
-                  - "Defensive"
-                  - "1"
-                  - "1"
-                  - ""
-                  - ""
-                  - ""
-              - cells:
-                  - "Deflecting"
-                  - "2"
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-              - cells:
-                  - "Fortified"
-                  - ""
-                  - "2"
-                  - ""
-                  - ""
-                  - ""
-              - cells:
-                  - "Heavy Armor"
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-              - cells:
-                  - "Defensive"
-                  - "1"
-                  - "1"
-                  - "Half"
-                  - "-1"
-                  - "DisADV"
-              - cells:
-                  - "Deflecting"
-                  - "2"
-                  - ""
-                  - "Half"
-                  - "-1"
-                  - "DisADV"
-              - cells:
-                  - "Fortified"
-                  - ""
-                  - "2"
-                  - "Half"
-                  - "-1"
-                  - "DisADV"
-              - cells:
-                  - "Highly Defensive"
-                  - "2"
-                  - "2"
-                  - ""
-                  - "-1"
-                  - "DisADV"
-      - name: "Customized Armor"
-        page: 139
-        body: "When you pick your Armor during Character Creation (or craft one later), you choose for it to be Light or Heavy Armor and can grant it 2 points worth of Armor Properties available to that Armor type. You can’t grant Armor the same Property more than once, unless otherwise stated."
-        sections:
-          - name: "Light Armor Properties"
-            body: "These Armor Properties are available to Light Armor.\n• (1) PD Increase: The Armor’s PD Bonus increases by 1. You can take this Property twice.\n• (1) AD Increase: The Armor’s AD Bonus increases by 1. You can take this Property twice.\n• (2) EDR: The Armor grants Elemental Damage Reduction."
-          - name: "Heavy Armor Properties"
-            body: "These Armor Properties are available to Heavy Armor.\n• (1) PD Increase: The Armor’s PD Bonus increases by 1. You can take this Property twice.\n• (1) AD Increase: The Armor’s AD Bonus increases by 1. You can take this Property twice.\n• (2) PDR: The Armor grants Physical Damage Reduction.\n• (2) EDR: The Armor grants Elemental Damage Reduction.\n• (-1) Bulky: Your Speed is reduced by 1.\n• (-1) Rigid: You have DisADV on Agility Checks."
-      - name: "Shield Type"
-        page: 140
-        body: "There are 2 types of Shields: Light Shields and Heavy Shields."
-        sections:
-          - name: "Light Shields"
-            body: "Light Shields are simple and easy to wield. A Buckler is a type of Light Shield."
-          - name: "Heavy Shields"
-            body: "Heavy Shields are designed for warfare. A Tower Shield is a type of Heavy Shield."
-      - name: "Wielding a Shield"
-        page: 140
-        body: "You can spend 1 AP to equip or stow a Shield. A Shield occupies the hand that’s wielding it. You gain the benefits of a Shield while wielding it."
-        sections:
-          - name: "Lacking Shield Training"
-            body: "While wielding a Shield that you lack Training in, you have DisADV on Attack Checks and Spell Checks."
-          - name: "Attacking with Shields"
-            body: "You can make a Melee Martial Attack with a Shield you have Training in, dealing 1 Bludgeoning damage on a Hit.\nThrowing Shields: When you throw a Shield that lacks the Toss Property, the Shield is considered an Improvised Weapon for the purposes of the Attack. See Throwing Weapons for more information."
-          - name: "Wielding Two Shields"
-            body: "While wielding multiple Shields, you are subjected to the following:\n• You only gain the bonuses of one Shield at a time (your choice). You can spend a Minor Action to change which wielded Shield to benefit from.\n• You are immune to Flanking."
-      - name: "Shield Properties"
-        page: 140
-        body: "Shields have certain properties that grant them different benefits.\n• Grasp: The Shield is considered to be a free hand when Grappling, Reloading a Weapon, or Attacking with Versatile Weapon.\n• Mounted: The Shield’s Bonus also applies to your Mount’s Defense.\n• Toss: You can throw the Shield to make a Ranged Martial Attack (5/10). If you throw it further than this range (see [[Throwing Melee Weapons|Throwing]]) it’s considered an Improvised Weapon."
-      - name: "Shield Table"
-        page: 140
-        body: "{{table: Shield Table}}"
-        tables:
-          - name: "Shield Table"
-            columns:
-              - "Type"
-              - "PD"
-              - "AD"
-              - "Speed"
-              - "Agility"
-              - "Properties"
-            rows:
-              - cells:
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-                  - "Checks"
-                  - ""
-              - cells:
-                  - "Light Shields"
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-              - cells:
-                  - "Buckler"
-                  - "1"
-                  - ""
-                  - ""
-                  - ""
-                  - "Grasp"
-              - cells:
-                  - "Round Shield"
-                  - ""
-                  - "1"
-                  - ""
-                  - ""
-                  - "Toss"
-              - cells:
-                  - "Heater Shield"
-                  - "1"
-                  - "1"
-                  - ""
-                  - ""
-                  - ""
-              - cells:
-                  - "Heavy Shields"
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-                  - ""
-              - cells:
-                  - "Kite Shield"
-                  - "1"
-                  - "2"
-                  - "-1"
-                  - "DisADV"
-                  - "Mounted"
-              - cells:
-                  - "Tower Shield"
-                  - "2"
-                  - "2"
-                  - "-1"
-                  - "DisADV"
-                  - ""
-      - name: "Customized Shields"
-        page: 140
-        body: "When you pick your Shield during Character Creation (or craft one later), you choose for it to be a Light or Heavy Shield and can grant it 2 points worth of Shield Properties available to that Shield type. You can’t grant a Shield the same Property more than once, unless otherwise stated."
-        sections:
-          - name: "Light Shield Properties"
-            body: "These Shield Properties are available to Light Shields.\n• (1) PD Increase: The Shield’s PD Bonus increases by 1.\n• (1) AD Increase: The Shield’s AD Bonus increases by 1.\n• (1) Grasp: The Shield is considered to be a free hand when Grappling, Reloading a Weapon, or Attacking with Versatile Weapon.\n• (1) Toss: You can throw the Shield to make a Ranged Martial Attack (5/10). If you throw it further than this range (see Throwing Rules) it’s considered an Improvised Weapon."
-          - name: "Heavy Shield Properties"
-            body: "These Shield Properties are available to Heavy Shields.\n• (1) PD Increase: The Shield’s PD Bonus increases by 1. You can take this Property twice.\n• (1) AD Increase: The Shield’s AD Bonus increases by 1. You can take this Property twice.\n• (1) Mounted: The Shield’s PD and AD Bonuses also apply to your Mount’s Defenses.\n• (2) PDR: The Shields grants Physical Damage Reduction.\n• (2) EDR: The Shield grants Elemental Damage Reduction.\n• (-1) Bulky: Your Speed is reduced by 1.\n• (-1) Rigid: You have DisADV on Agility Checks."
       - name: "Gauntlet"
         page: 141
         body: "You can purchase Gauntlets from a Blacksmith (or they come automatically with Heavy Armor). Wearing a Gauntlet gives your Unarmed Strikes with that hand the Impact Weapon Property (+1 damage on Heavy Hits).\nBeta Note: Prices are not set for things like Gauntlets, so a simple 5g should be a good price for now."

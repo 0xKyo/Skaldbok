@@ -1,3 +1,12 @@
+intro:
+  body: "Armor can improve your Defense and give Damage Reduction. Creatures not wearing it are Unarmored.\n• Don or doff: 1 minute for Light Armor, 10 minutes for Heavy. You have its benefits while wearing it.\n• Without Training in the Armor you wear, you have DisADV on Attack Checks and Spell Checks.\n• Some Armor grants Physical or Elemental [[Damage Reduction]] (PDR, EDR)."
+  sections:
+    - name: "Light Armor"
+      body: "Protection worn by most creatures: leather coats, padded jackets, heavy robes. Describe it as you like, but it doesn’t count as Metal Armor (for Features, Spells, Weapon effects, etc.) unless stated."
+    - name: "Heavy Armor"
+      body: "Made for traditional warfare, and needs extensive combat training to use best: lamellar, laminar and plate. It all counts as Metal Armor unless stated.\nImpactful Unarmed Strikes: your Unarmed Strikes deal +1 damage on Heavy Hits while you wear it."
+    - name: "Customized Armor"
+      body: "At Character Creation (or crafting one later), choose Light or Heavy and give it 2 points of Properties, none more than once unless stated. The cost in points is in parentheses.\nLight or Heavy:\n• (1) PD Increase: +1 PD Bonus. Can be taken twice.\n• (1) AD Increase: +1 AD Bonus. Can be taken twice.\n• (2) EDR: Elemental Damage Reduction.\nHeavy only:\n• (2) PDR: Physical Damage Reduction.\n• (-1) Bulky: your Speed is reduced by 1.\n• (-1) Rigid: you have DisADV on Agility Checks."
 armor:
   - name: "Defensive (Light Armor)"
     source: "rulebook"
@@ -34,7 +43,7 @@ armor:
         value: "Half"
       - label: "Speed"
         value: "-1"
-      - label: ""
+      - label: "Agility Checks"
         value: "DisADV"
     page: 139
   - name: "Deflecting (Heavy Armor)"
@@ -47,7 +56,7 @@ armor:
         value: "Half"
       - label: "Speed"
         value: "-1"
-      - label: ""
+      - label: "Agility Checks"
         value: "DisADV"
     page: 139
   - name: "Fortified (Heavy Armor)"
@@ -60,7 +69,7 @@ armor:
         value: "Half"
       - label: "Speed"
         value: "-1"
-      - label: ""
+      - label: "Agility Checks"
         value: "DisADV"
     page: 139
   - name: "Highly Defensive (Heavy Armor)"
@@ -73,6 +82,6 @@ armor:
         value: "2"
       - label: "Speed"
         value: "-1"
-      - label: ""
+      - label: "Agility Checks"
         value: "DisADV"
     page: 139

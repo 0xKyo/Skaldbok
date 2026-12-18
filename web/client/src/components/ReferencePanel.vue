@@ -18,7 +18,7 @@ const type = computed(() => tab.value?.type ?? props.state.current?.type);
 
 <template>
   <div v-if="state.current" class="ref-panel">
-    <div v-if="state.current.tabs.length > 1" class="subtabs" role="group" :aria-label="t('View')">
+    <div v-if="state.current.tabs.length > 1" class="subtabs ref-pages" role="group" :aria-label="t('View')">
       <button v-for="(tb, i) in state.current.tabs" :key="tb.type + tb.mode" :aria-pressed="state.current.tab === i" @click="state.current.tab = i">
         {{ tb.label }}
       </button>
@@ -42,4 +42,6 @@ const type = computed(() => tab.value?.type ?? props.state.current?.type);
 
 <style scoped>
 .muted { color: var(--muted); }
+/* on a wide screen the pages of an entry are listed under it in the index; on a phone the index is out of sight, so they are tabs here */
+@media (min-width: 720px) { .ref-pages { display: none; } }
 </style>

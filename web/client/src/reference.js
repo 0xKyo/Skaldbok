@@ -16,7 +16,7 @@ const GROUPS = {
 };
 
 // the content types that are equipment, folded into one "Equipment" entry when the system has no Gear page to hold them
-const EQUIPMENT = ['armor', 'shields', 'focuses', 'weapons'];
+const EQUIPMENT = ['armor', 'shields', 'focuses', 'weapons', 'items'];
 
 function foldEquipment(list) {
   const parts = list.filter((i) => EQUIPMENT.includes(i.type));
@@ -97,12 +97,12 @@ export function useReference(token, gmPrefix = '') {
       return { mode: 'tables', type: type.id, label: !group && ch ? ch.title : type.label, count, tabs };
     }).filter((i) => !absorbed.has(i.type));
     list = nest(foldTraining(foldEquipment(list)));
-    // (the general text of the equipment, when there is an entry that was made to hold it)
+    // (what else there is about the equipment, when there is an entry that was made to hold it)
     const gear = list.find((i) => i.type === 'equipment');
     const about = rulesChapters.value.find((r) => r.key === 'equipment' && !merged.has(r.key));
     if (gear && about) {
       merged.add(about.key);
-      gear.tabs.push({ label: t('General Info'), mode: 'rules', type: about.key });
+      gear.tabs.push({ label: t('Misc'), mode: 'rules', type: about.key });
     }
     for (const r of rulesChapters.value) {
       if (!merged.has(r.key)) list.push({ mode: 'rules', type: r.key, label: r.title, count: null, tabs: [] });
@@ -167,12 +167,12 @@ export function useReference(token, gmPrefix = '') {
       select(found.item, target?.type ? key : null, found.tab);
       return;
     }
-    // a link to a section of a page's intro ([[Encumbrance]]): open that page, its intro is always shown
+    // a link to a section of a page's intro ([[Encumbrance]]): open that page, with the intro open (the key says which section)
     const owner = contentTypes.value.find((t) => (t.sections ?? []).some((s) => sameLabel(s, key)));
     const home = owner && hostOf('tables', owner.id);
     if (home) {
       const info = home.item.tabs.findIndex((t) => t.mode === 'rules');
-      select(home.item, null, info >= 0 ? info : home.tab);
+      select(home.item, key, info >= 0 ? info : home.tab);
     }
   }
 

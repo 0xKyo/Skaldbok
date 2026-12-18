@@ -1,3 +1,12 @@
+intro:
+  body: "A Shield occupies the hand wielding it, and you have its benefits while wielding it.\n• Equip or stow: 1 AP.\n• Without Training in the Shield you wield, you have DisADV on Attack Checks and Spell Checks.\n• With Training, you can make a Melee Martial Attack with it, dealing 1 Bludgeoning damage on a Hit.\n• Throwing one without Toss makes it an Improvised Weapon for that Attack (see [[Throwing Melee Weapons|Throwing]]).\n• With two Shields, you gain the bonuses of only one (a Minor Action changes which), and you are immune to Flanking."
+  sections:
+    - name: "Light Shields"
+      body: "Simple and easy to wield, like a Buckler."
+    - name: "Heavy Shields"
+      body: "Designed for warfare, like a Tower Shield."
+    - name: "Customized Shields"
+      body: "At Character Creation (or crafting one later), choose Light or Heavy and give it 2 points of Properties, none more than once unless stated. The cost in points is in parentheses.\nLight:\n• (1) PD Increase: +1 PD Bonus.\n• (1) AD Increase: +1 AD Bonus.\n• (1) Grasp: counts as a free hand when Grappling, Reloading a Weapon or Attacking with a Versatile Weapon.\n• (1) Toss: throw it as a Ranged Martial Attack (5/10). Thrown farther, it is an Improvised Weapon.\nHeavy:\n• (1) PD Increase: +1 PD Bonus. Can be taken twice.\n• (1) AD Increase: +1 AD Bonus. Can be taken twice.\n• (1) Mounted: its PD and AD Bonuses also apply to your Mount’s Defenses.\n• (2) PDR: Physical Damage Reduction.\n• (2) EDR: Elemental Damage Reduction.\n• (-1) Bulky: your Speed is reduced by 1.\n• (-1) Rigid: you have DisADV on Agility Checks."
 shields:
   - name: "Buckler"
     source: "rulebook"
@@ -36,7 +45,7 @@ shields:
         value: "2"
       - label: "Speed"
         value: "-1"
-      - label: "Agility"
+      - label: "Agility Checks"
         value: "DisADV"
       - label: "Properties"
         value: "Mounted"
@@ -51,6 +60,6 @@ shields:
         value: "2"
       - label: "Speed"
         value: "-1"
-      - label: "Agility"
+      - label: "Agility Checks"
         value: "DisADV"
     page: 140

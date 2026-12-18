@@ -150,7 +150,32 @@ int main(int argc, char** argv) {
     check(field(view, "hp", "max") == 13 && field(view, "hp", "bloodied") == 6 && field(view, "hp", "deathThreshold") == -4, "HP, Bloodied and Death's Door on the sheet");
     check(view["defenses"]["pd"]["value"] == 12 + 1 && view["defenses"]["pd"]["heavy"] == 18 && view["defenses"]["pdr"] == true && view["movement"]["speed"] == 4,
           "heavy armor: +1 PD and AD, Physical Damage Reduction, -1 Speed");
+    check(view["movement"]["agilityDisadvantage"] == true, "heavy armor: DisADV on Agility Checks");
+    json shielded = doc;
+    shielded.erase("armor");
+    shielded["shield"] = {{"name", "Tower Shield"}, {"key", "core/shield/tower-shield"}};
+    check(sheetView(shielded, content, false)["movement"]["agilityDisadvantage"] == true, "a heavy shield too");
     check(view["features"].size() >= 2 && view["traits"].size() == 1 && view["equipment"]["weapons"][0]["fields"].size() >= 3, "features, traits and weapons with their numbers");
+    // the bonuses of the cards the character has: a Barbarian's Berserker (+2 AD without armor, +1 Speed), a trait's "Unarmored AD"
+    json bare = doc;
+    bare.erase("armor");
+    bare.erase("shield");
+    bare["traits"] = json::array();
+    bare["talents"] = json::array();
+    bare["weapons"] = json::array();
+    bare["class"] = {{"name", "Cleric"}};
+    const json plain = sheetView(bare, content, false);
+    json barbarian = bare;
+    barbarian["class"] = {{"name", "Barbarian"}};
+    const json raging = sheetView(barbarian, content, false);
+    check(raging["defenses"]["ad"]["value"] == plain["defenses"]["ad"]["value"].get<int>() + 2 && raging["movement"]["speed"] == plain["movement"]["speed"].get<int>() + 1,
+          "a class feature's bonuses are added");
+    barbarian["armor"] = doc["armor"];
+    check(sheetView(barbarian, content, false)["defenses"]["ad"]["value"] == plain["defenses"]["ad"]["value"].get<int>() + 1, "an Unarmored bonus stops with armor on");
+    json skinned = bare;
+    skinned["traits"] = json::array({{{"name", "Thick-Skinned"}}});
+    check(sheetView(skinned, content, false)["defenses"]["ad"]["value"] == plain["defenses"]["ad"]["value"].get<int>() + 1, "a trait's bonus is added");
+
     bool bleeding = false;
     for (const json& c : view["conditions"]) bleeding |= c["id"] == "Bleeding X" && c["value"] == 2 && c["stacks"] == true && c["name"] == "Bleeding";
     check(bleeding && view["conditions"].size() == 28, "the conditions, stacking ones with their stacks");
